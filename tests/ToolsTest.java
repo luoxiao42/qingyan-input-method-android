@@ -252,7 +252,8 @@ public final class ToolsTest {
             try { VoiceHints.normalize(value); throw new AssertionError(); }
             catch(IllegalArgumentException expected) {}
         }
-        for(String value:new String[]{"小王","github","一二三四五六七八九十一"}) {
+        assert Hotwords.offline("GitHub，github,青岚小学,OpenAI").equals("GitHub,青岚小学,OpenAI");
+        for(String value:new String[]{"小王","AI","a-b","abc123","abcdefghijklmnopq","一二三四五六七八九十一"}) {
             try {Hotwords.offline(value);throw new AssertionError();}
             catch(IllegalArgumentException expected) {}
         }

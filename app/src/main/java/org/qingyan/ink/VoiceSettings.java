@@ -291,6 +291,8 @@ final class VoiceSettings {
         ui.note(card,"保存后生效。开启时，AI 还会收到光标前最多 24 个字符。");
         LinearLayout extras=advanced(ui,body,"整理偏好与热词");
         ui.toggle(extras,"短句直接上屏","offlinePolishSkipShort",true);
+        ui.toggle(extras,"本机优先识别整理热词","paraBias",true);
+        ui.toggle(extras,"优先识别「轻言输入法」","offlineName",true);
         editWords(extras,true);
         action=ui.action("",true,v->{
             int i=order[pick.getSelectedItemPosition()];
@@ -503,7 +505,7 @@ final class VoiceSettings {
         EditText input=ui.field(terms?"公司名、地名等，用逗号分隔":"例如 轻言，会员=混元",0);
         input.setText(p.getString(key,""));
         field(panel,input);
-        ui.note(panel,terms?"每个词 3–10 个汉字，最多 20 个。仅供整理时参考。":"听写后点选才替换。可填两字专名，或用等号指定替换。");
+        ui.note(panel,terms?"最多 20 个词，每个 3–10 个汉字或 3–16 个英文字母。中文可用于本机听写，英文可给 DeepSeek 提供拼写备选。关闭本机优先后，AI 整理仍会收到热词。":"听写后点选才替换。可填两字专名，或用等号指定替换。");
         panel.addView(ui.action("保存"+name,false,v->{
             try{
                 String value=terms?Hotwords.offline(input.getText().toString()):VoiceHints.normalize(input.getText().toString());

@@ -26,6 +26,7 @@ with tempfile.TemporaryDirectory() as folder:
                     "app/src/main/java/org/qingyan/ink/SpaceHold.java",
                     "app/src/main/java/org/qingyan/ink/EmojiSuggest.java",
                     "app/src/main/java/org/qingyan/ink/SpeechText.java",
+                    "app/src/main/java/org/qingyan/ink/DictatedTerms.java",
                     "app/src/main/java/org/qingyan/ink/SpeechNumbers.java",
                     "app/src/main/java/org/qingyan/ink/Clips.java",
                     "app/src/main/java/org/qingyan/ink/PackDownload.java"], cwd=root, check=True)

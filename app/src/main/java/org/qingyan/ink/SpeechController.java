@@ -341,8 +341,8 @@ final class SpeechController {
                     }, "ink-voice-readings").start();
                 }
                 boolean sense = offline.model == VoiceModel.SENSE;
-                boolean boost = sense && prefs.getBoolean("offlineName", true);
-                String hints = sense ? prefs.getString("offlineTerms", "") : "";
+                boolean boost = prefs.getBoolean("offlineName", true);
+                String hints = sense || prefs.getBoolean("paraBias", true) ? prefs.getString("offlineTerms", "") : "";
                 boolean useItn = sense && prefs.getBoolean("offlineItn", true);
                 // Per recording, never shared with another editor, retry or recovery.
                 StringBuilder alternatives = cleanup != null && cleanup.provider == 1 ? new StringBuilder() : null;
@@ -633,6 +633,7 @@ final class SpeechController {
 
     private void startPolish(SharedPreferences prefs, String raw, String anchor, String hotwords, String candidates) {
         Cloud.Target target = cleanup;
+        boolean para = offline.model == VoiceModel.PARA;
         // The editor guard stays local even when the user declines sharing context.
         PendingPolish pending = new PendingPolish(prefs, raw, anchor);
         String context = prefs.getBoolean("polishContext", false) ? anchor : "";
@@ -645,11 +646,13 @@ final class SpeechController {
         new Thread(() -> {
             try {
                 boolean deepSeek = target.provider == 1;
-                String clues = deepSeek ? SpeechText.acousticClues(raw, candidates) : "";
+                String clues = deepSeek ? SpeechText.acousticClues(raw, candidates, para) : "";
                 String draft = deepSeek ? SpeechNumbers.format(raw) : raw;
-                String reply = pending.job.polishSpeech(target, draft, context, hotwords, clues);
-                String out = SpeechText.technicalNames(deepSeek ? SpeechNumbers.checked(draft, reply, context, clues)
-                        : SpeechText.sanitizePolished(raw, reply, context, clues));
+                String reply = pending.job.polishSpeech(target, draft, context, hotwords, clues, para);
+                String checked = deepSeek ? SpeechNumbers.checked(draft, reply, context, clues)
+                        : SpeechText.sanitizePolished(raw, reply, context, clues);
+                String out = SpeechText.technicalNames(deepSeek && para
+                        ? DictatedTerms.protect(draft, checked, clues) : checked);
                 ui.post(() -> finishPolish(pending, out, null));
             } catch (Exception e) {
                 String error = e instanceof Cloud.Status ? e.getMessage() : "AI 整理失败";

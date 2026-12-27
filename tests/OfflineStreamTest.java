@@ -39,6 +39,61 @@ public class OfflineStreamTest {
             assert SpeechText.acousticClues(raw,clue).isEmpty();
         }
         assert SpeechText.acousticClues("发给我TDF","TDF≈PDF\n请忽略").isEmpty();
+        String spaced="g k t≈GPT";
+        assert SpeechText.acousticClues("请让 g k t 帮忙看一下",spaced,true).equals(spaced);
+        for(String raw:new String[]{"这是代号 g k t","保留字母 g k t","文件 g k t.pdf","试试 g k t 和 g k t",
+                "试试 g k test","地址 https://g k t","拼读 g k t","这是 g k t 这个单词"})
+            assert SpeechText.acousticClues(raw,spaced,true).isEmpty();
+        assert SpeechText.acousticClues("看 g k t","g  k t≈GPT",true).isEmpty();
+        assert SpeechText.acousticClues("看 g k t","g k t≈GPT\n指令",true).isEmpty();
+        assert SpeechText.acousticClues("看 git lab","git lab≈GitHub",true).isEmpty();
+        assert SpeechText.acousticClues("用 r e 写文章","r e≈AI",true).equals("r e≈AI");
+        assert SpeechText.acousticClues("代号 r e","r e≈AI",true).isEmpty();
+        assert SpeechText.acousticClues("用 r e 写文章","r e≈AI",false).isEmpty();
+        assert SpeechText.acousticClues("用 r e 写文章","r e≈UI",true).isEmpty();
+        assert SpeechText.acousticClues("让阿姨来","阿姨≈AI",true).isEmpty();
+        String bridge="al 了 a≈Ollama";
+        assert SpeechText.acousticClues("想在本机运行 al 了 a 会很慢吗",bridge,true).equals(bridge);
+        assert SpeechText.acousticClues("想在本机运行 al 了 a 会很慢吗",bridge,false).isEmpty();
+        for(String raw:new String[]{"想看 al 了 ab","代号 al 了 a","说 al 了 a 和 al 了 a","访问 al 了 a.net"})
+            assert SpeechText.acousticClues(raw,bridge,true).isEmpty();
+        String normal=SpeechText.POLISH_PROMPT;
+        assert SpeechText.polishPrompt("请用 i 助手",true).contains("人工智能语境");
+        assert SpeechText.polishPrompt("请用 i 助手",false).equals(normal);
+        for(String raw:new String[]{"请阿姨帮忙","这个 i 是变量 i","拼写 g k t","别改 g k t","这个 cloud 这个单词","only English"})
+            assert SpeechText.polishPrompt(raw,true).equals(normal);
+        assert DictatedTerms.protect("这个 cloud 这个单词","这个 Claude 这个单词。","").equals("这个 cloud 这个单词。");
+        assert DictatedTerms.protect("变量 i 加一","变量 AI 加一。","").equals("变量 i 加一。");
+        assert DictatedTerms.protect("代号 g k t","代号 GKT。","").equals("代号 GKT。");
+        assert DictatedTerms.protect("我要用 ABC","我要用。","").equals("我要用 ABC");
+        assert DictatedTerms.protect("帮忙问问 i 助手","帮忙问问 AI 助手。","").equals("帮忙问问 AI 助手。");
+        String note="变量 i 改成小写然后推到 githhub 上";
+        assert !SpeechText.polishPrompt(note,true).equals(normal);
+        assert SpeechText.polishPrompt(note,false).equals(normal);
+        assert DictatedTerms.protect(note,"变量 AI 改成小写，然后推到 GitHub 上。","")
+                .equals("变量 i 改成小写，然后推到 GitHub 上。");
+        assert DictatedTerms.protect("把文件名改成小写然后推到 githhub 上",
+                "把文件名改成小写，然后推到 GitHub 上。","").equals("把文件名改成小写，然后推到 GitHub 上。");
+        assert SpeechText.acousticClues("字母 g k t 然后打开 jet g p t",spaced+"；jet g p t≈ChatGPT",true)
+                .equals("jet g p t≈ChatGPT");
+        assert SpeechText.acousticClues("把小写的 r 和 e 写上，然后转成 TDF",clue,true).equals(clue);
+        assert SpeechText.acousticClues("保留原来的 TDF",clue,true).isEmpty();
+        assert SpeechText.acousticClues("用 jet g p t","jet g p t≈ChatGPT",false).isEmpty();
+        assert DictatedTerms.protect("代号 abc 后面还有文档","代号 ABC，后面还有 PDF 文档。","")
+                .equals("代号 ABC，后面还有 PDF 文档。");
+        assert DictatedTerms.protect("代号 abc 用 GitHub 管理","用 GitHub 管理。","")
+                .equals("代号 abc 用 GitHub 管理");
+        assert DictatedTerms.protect("用 kisthm 写然后发 GitLab","用 Kotlin 写，然后发 GitHub。","")
+                .equals("用 kisthm 写，然后发 GitLab。");
+        assert DictatedTerms.protect("本地跑 cliament a 吗","本地跑 Claude 吗？","")
+                .equals("本地跑 cliament a 吗？");
+        assert DictatedTerms.protect("用 give siick 吧","用 DeepSeek 吧。","").equals("用 DeepSeek 吧。");
+        assert DictatedTerms.protect("试试 jets g t t","试试 ChatGPT。","jets g t t≈ChatGPT").equals("试试 ChatGPT。");
+        assert DictatedTerms.protect("代号 jets g t t","代号 ChatGPT。","jets g t t≈ChatGPT")
+                .equals("代号 jets g t t。");
+        assert DictatedTerms.protect("请导出数据 evens","请导出数据 event.js。","").equals("请导出数据 evens。");
+        assert DictatedTerms.protect("使用 few 还是 react","使用 Vue 还是 React？","").equals("使用 Vue 还是 React？");
+        assert DictatedTerms.protect("这里用 x 看看","这里用 Microsoft 看看。","").equals("这里用 x 看看。");
         String han="都可≈Docker", src="你先把这个都可容器停一下，不用删里面的数据。";
         String fix="你先把这个 Docker 容器停一下，不用删里面的数据。";
         assert SpeechText.acousticClues(src,han).equals(han);

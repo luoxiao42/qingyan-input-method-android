@@ -56,6 +56,9 @@ def check(sanitize):
     run(os.environ.get("CXX","c++"),*compile_options,*args,"engine/decoder.cpp","engine/lexicon.cpp","tests/reopen.cpp","-o",reopen)
     run(reopen,dest/"ink.qyd")
     run(sys.executable, "tests/modules.py")
+    bias = dest / "para-bias-test"
+    run(os.environ.get("CXX", "c++"), *compile_options, *args, "tests/para_bias.cpp", "-o", bias)
+    run(bias)
     if not sanitize:
         run(sys.executable, "tests/download.py")
         run(sys.executable, "tests/composition.py")
@@ -74,6 +77,24 @@ def voice_readings():
                 code = codes.setdefault(reading, len(codes)+1)
                 table[offset:offset+2] = code.to_bytes(2, "big")
     return table
+
+
+def para_table(vocabulary, output):
+    # Pinned vocabulary order. Zero excludes unknown readings and sensitive tokens.
+    table = voice_readings()
+    sounds = [0] * 8404
+    ids = {}
+    for line in vocabulary.read_text().splitlines():
+        token, idx = line.rsplit(" ", 1)
+        ids[token] = int(idx)
+        if len(token) != 1 or not "一" <= token <= "鿿" or token in "零〇一二两三四五六七八九十百千万亿不无别没未否他她它你我您":
+            continue
+        off = (ord(token)-0x4e00)*2
+        sounds[int(idx)] = int.from_bytes(table[off:off+2], "big")
+    builtin = [ids[c] for c in "轻言输入法"]
+    output.write_text("static constexpr uint16_t paraSounds[]={" + ",".join(map(str,sounds)) + "};\n"
+                      "static constexpr int paraName[]={" + ",".join(map(str,[len(builtin),*builtin])) + "};\n"
+                      "static constexpr int paraDe=" + str(ids["的"]) + ";\n")
 
 
 QWEN_LIBS = {
@@ -115,6 +136,7 @@ def apk(with_model, qwen=False):
     run(bt/"d8", "--min-api", "26", "--lib", jar, "--output", work/"dex", work/"java.jar")
     asr = voice.prepare(with_model)
     voice.terms(root)
+    para_table(asr/"para-tokens.txt",work/"para.inc")
     libs = asr/"jni"/"arm64-v8a"
     run(sys.executable,"offline-asr/words.py",asr/"tokens.txt",work/"vocabulary.inc")
     run(tools/"aarch64-linux-android26-clang++","-std=c++17","-O3","-fPIC","-shared","-static-libstdc++",

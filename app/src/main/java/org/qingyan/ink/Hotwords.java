@@ -14,11 +14,14 @@ final class Hotwords {
         for(String item:input.split("[,，、\r\n]+")) {
             String w=item.trim();
             if(w.isEmpty() || w.equals("轻言输入法"))continue;
-            if(!w.matches("[一-鿿]{3,10}") || (words.size()>=20 && !words.contains(w)))
-                throw new IllegalArgumentException("最多 20 个词，每个 3–10 个汉字");
+            if(words.stream().anyMatch(w::equalsIgnoreCase))continue;
+            if(!w.matches("[一-鿿]{3,10}|[a-zA-Z]{3,16}") || words.size()>=20)
+                throw new IllegalArgumentException("最多 20 个词，每个 3–10 个汉字或 3–16 个英文字母");
             words.add(w);
         }
-        return String.join(",",words);
+        String joined=String.join(",",words);
+        if(joined.length()>219)throw new IllegalArgumentException("热词和分隔符合计不能超过 219 个字符");
+        return joined;
     }
 
     static String normalize(String input,boolean strict) {

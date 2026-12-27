@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #include "../features.h"
 #include "../hotwords.h"
+#include "../para_bias.h"
+#include "para.inc"
 #include <android/asset_manager_jni.h>
 #include <jni.h>
 #include <onnxruntime_cxx_api.h>
@@ -84,6 +86,9 @@ struct Decoder {
             if(n<0 || n>dims[1])throw std::runtime_error("Paraformer count");
             const float* scores=result[0].GetTensorData<float>();
             std::vector<int> ids;
+            const bool biased=boost || count>0;
+            std::vector<const float*> rows;
+            if(biased)rows.reserve(n);
             for(int t=0;t<n;t++,scores+=8404) {
                 int id=int(std::max_element(scores,scores+8404)-scores);
                 if(id==2)break;
@@ -95,6 +100,16 @@ struct Decoder {
                     qy::alternatives(scores,8404,id,choices->data()+pos);
                 }
                 ids.push_back(id);
+                if(biased)rows.push_back(scores);
+            }
+            if(biased) {
+                const auto original=choices?ids:std::vector<int>{};
+                qy::ParaBias{paraSounds,paraDe}.apply(ids,rows,terms,count,boost?paraName:nullptr);
+                // Do not suggest respellings over a locally resolved name.
+                if(choices)for(size_t i=0;i<ids.size();++i) {
+                    if(ids[i]!=original[i])
+                        std::fill_n(choices->begin()+i*qy::fanout,qy::fanout,0);
+                }
             }
             return ids;
         }

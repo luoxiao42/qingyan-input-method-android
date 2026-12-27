@@ -9,7 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/luoxiaomac/qingyan-android/releases/tag/v0.3.6-preview">0.3.6 预览版</a> ·
+  <a href="https://github.com/luoxiaomac/qingyan-android/releases/tag/v0.3.7-preview">0.3.7 预览版</a> ·
+  <a href="#语音输入">听写怎么选</a> ·
   <a href="GUIDE.md">使用手册</a> ·
   <a href="AGENTS.md">让 AI 帮你改</a> ·
   <a href="docs/hello.md">为什么重写</a> ·
@@ -22,27 +23,29 @@
 
 **Android 8.0 及以上，ARM64。两版选一个即可。** 安装后可直接用全拼、九键、英文补全和本机学习，无需账号或 API Key。
 
-| 下载 0.3.6 | 适合谁 |
+| 下载 0.3.7 | 适合谁 |
 | --- | --- |
-| [**完整版 APK · 44.3 MiB**](https://github.com/luoxiaomac/qingyan-android/releases/download/v0.3.6-preview/qingyan-qwen-arm64-preview.apk) | 想用 Qwen 在手机上听写中英混说的长句。包含轻量版的全部功能，另带 Qwen 推理引擎。 |
-| [**轻量版 APK · 42.0 MiB**](https://github.com/luoxiaomac/qingyan-android/releases/download/v0.3.6-preview/qingyan-arm64-preview.apk) | 日常打字、翻译、云端听写或使用 Paraformer。也能完全离线听写。 |
+| [**完整版 APK**](https://github.com/luoxiaomac/qingyan-android/releases/download/v0.3.7-preview/qingyan-qwen-arm64-preview.apk) | 想用 Qwen 在手机上听写中英混说的长句。包含轻量版的全部功能，另带 Qwen 推理引擎。 |
+| [**轻量版 APK**](https://github.com/luoxiaomac/qingyan-android/releases/download/v0.3.7-preview/qingyan-arm64-preview.apk) | 日常打字、翻译、云端听写或使用 Paraformer。也能完全离线听写。 |
 
 两版使用相同包名和签名，可以相互覆盖安装。语音模型按需下载，**只打字不用下载模型**。两版均内置大词典 v8，共 160,519 条词语与读音记录。旧版已启用的外部词典会继续优先使用。想换成 v8，在「词典与增强」点「恢复内置词典」。如果是自己的词典，请先保留原文件。
 
 1. 打开轻言，点「去系统设置开启」，在系统列表打开轻言的开关。
 2. 回到轻言，点「选择轻言输入法」。首页可切全拼或九键，试打 `nihao` 或 `64426`。想调震动、换皮肤、删掉学错的词，在右上角点「找设置」。
 
-[本版更新与校验方法](docs/release.md) · [配套源码和 SHA-256 清单](https://github.com/luoxiaomac/qingyan-android/releases/tag/v0.3.6-preview)
+[本版更新与校验方法](docs/release.md) · [配套源码和 SHA-256 清单](https://github.com/luoxiaomac/qingyan-android/releases/tag/v0.3.7-preview)
 
 ## 语音输入
 
-打开「语音输入」，按你愿意交给云端处理的内容选择。只点开查看或取消，不会切换当前方式。
+在首页点「语音输入」。想边说边看文字，选实时听写。经常口述长消息、夹杂英文，推荐智能整理。希望录音和文字都留在手机，选完全离线。
 
-| 方式 | 怎么用 | 听写时发送什么 |
+| 方式 | 从说话到上屏 | 需要准备 |
 | --- | --- | --- |
-| **实时听写** | 腾讯混元 Hy-ASR 或豆包 Seed-ASR，填服务凭据，边说边出字 | 录音发给所选语音服务，配置的热词一并发送 |
-| **智能整理 · 推荐** | 下载 Paraformer（约 232 MiB），填 DeepSeek Key。也能选 Gemini、OpenAI 或兼容服务 | 录音留在手机。需要整理时发送识别文字、整理热词，DeepSeek 还可参考少量英文备选 |
-| **完全离线** | 无需密钥。完整版在支持的设备上可用 Qwen，轻量版和不支持 Qwen 的设备可用 Paraformer | 模型装好后，听写不上传录音或文字，失败也不会自动转云端 |
+| **实时听写** | 录音和已配置的热词发给语音服务，识别结果实时显示。需要语音直译时选这档 | [腾讯混元 Hy-ASR](https://cloud.tencent.com/document/product/1093/48982) 或 [豆包 Seed-ASR](https://www.volcengine.com/docs/6561/1354869) 的凭据 |
+| **智能整理** | Paraformer 在手机上识别并预览。松手后按需把原稿和整理热词交给大模型，补标点、断句、整理数字和英文，再一次上屏。录音留在手机 | 两版都支持。[Paraformer INT8](https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-2023-09-14/tree/def027084691107096b5ebba69785756d63de6c5) 约 232 MiB，推荐填 [DeepSeek Key](https://platform.deepseek.com/api_keys)，也可选 [Gemini](https://ai.google.dev/gemini-api/docs/api-key)、[OpenAI](https://platform.openai.com/api-keys) 或兼容接口 |
+| **完全离线** | 手机本地预览和定稿。模型装好后可断网听写，无需密钥，失败也不会转到云端 | 完整版在兼容设备上可选 [Qwen3-ASR 0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B)。轻量版或不支持 Qwen 的设备可直接用 Paraformer 原稿 |
+
+**中英混说怎么调？** 在「智能整理 → 整理偏好与热词」填常用人名和英文产品名。Paraformer 可在本机优先识别中文热词。选 DeepSeek 时，最多 6 组英文备选随文字一起发送，供模型核对拼写。前文默认不发送。说到变量名或拼读的字母时，轻言会尽量保留原词，让句子其他部分照常整理。[热词、数据发送与原稿恢复](GUIDE.md#语音输入的三种方式)
 
 <p align="center">
   <img src="docs/images/settings-home.png" width="30%" alt="首页试打区、全拼和九键切换、找设置">
@@ -52,7 +55,7 @@
 
 - **说一句**，没有待选拼音时按住空格，震动后开始说，松手结束，上滑松手取消。默认「按下即预录」会提前开启麦克风，短按、滑动移光标时丢弃预录，不上传。可在「按键手感」关闭。
 - **说一长段**，从键盘切换菜单打开语音面板，点一下开始，再点一下停止。最长 60 秒。智能整理时可点「用原稿」，整理失败也会保留原稿。光标前文辅助整理默认关闭。
-- **下载 Qwen** 需要 Android 9 及以上和支持 FP16、dotprod 等指令的处理器。下载约 803 MiB，手机校验并精简至约 719 MiB。支持 Hugging Face、Sufy 和 HF Mirror，失败自动换线路。也可[下载指定原件并本地导入](offline-asr/qwen/README.md#备用下载)。连续听写可能增加耗电和发热。
+- **下载 Qwen** 需要 Android 9 及以上和支持 FP16、dotprod 等指令的处理器。完整版只内置引擎。在「完全离线」点「下载并启用离线听写」，获取约 803 MiB 的 Q8 模型，手机校验后将词表和对应权重精简至约 719 MiB。支持 Hugging Face、Sufy 和 HF Mirror，失败自动换线路。也可[下载指定原件并本地导入](offline-asr/qwen/README.md#备用下载)。连续听写可能增加耗电和发热。
 
 ## 文A 翻译与回复
 

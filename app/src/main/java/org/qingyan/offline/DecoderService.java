@@ -88,7 +88,7 @@ public final class DecoderService extends Service {
                     int sep=line.lastIndexOf(' ');
                     String word=line.substring(0,sep);
                     int index=Integer.parseInt(line.substring(sep+1));
-                    if(!para && word.length()==1)idsByChar[word.charAt(0)]=index;
+                    if(word.length()==1)idsByChar[word.charAt(0)]=index;
                     tokens[index]=word.startsWith("<|") || index<=2 ? "" : word.replace('▁',' ');
                 }
             }
@@ -97,18 +97,24 @@ public final class DecoderService extends Service {
             if(handle!=0)loaded=model;
         } catch(Exception | LinkageError failed){handle=0;}
     }
-    private int[] encode(String terms) {
+    static int[] encode(String terms,int[] idsByChar) {
         if(terms==null || terms.isEmpty() || terms.length()>219)return new int[0];
         int[] ids=new int[220];
         int pos=0;
         for(String word:terms.split(",")){
-            if(!word.matches("[一-鿿]{3,10}") || pos+1+word.length()>ids.length)continue;
+            if(word.length()<3 || word.length()>10 || pos+1+word.length()>ids.length)continue;
+            boolean known=true;
+            for(int i=0;i<word.length();i++){
+                char c=word.charAt(i);
+                if(c<'一' || c>'鿿' || idsByChar[c]<=2){known=false;break;}
+            }
+            if(!known)continue;
             ids[pos++]=word.length();
             for(int i=0;i<word.length();i++)ids[pos++]=idsByChar[word.charAt(i)];
         }
         return java.util.Arrays.copyOf(ids,pos);
     }
-    private String alternatives(int[] ids,int[] choices) {
+    private String alternatives(int[] ids,int[] choices,String terms) {
         try {
             if(spellings==null) {
                 try(BufferedReader in=new BufferedReader(new InputStreamReader(
@@ -123,7 +129,7 @@ public final class DecoderService extends Service {
                     spellings=table;
                 }
             }
-            return spellings.collect(ids,choices);
+            return spellings.collect(ids,choices,loaded==VoiceModel.PARA?terms:"");
         } catch(IOException | RuntimeException unavailable){return "";}
     }
     private void recognize(VoiceModel model,ParcelFileDescriptor pipe,int n,boolean boost,String terms,boolean itn,boolean suggest,boolean preview,Messenger dest) {
@@ -138,7 +144,7 @@ public final class DecoderService extends Service {
                 int[] ids;
                 if(para && preview) {
                     synchronized(running) { livePreview=dest; interrupted=false; }
-                    try { ids=decode(handle,data,false,null,false,choices); }
+                    try { ids=decode(handle,data,boost,encode(terms,idsByChar),false,choices); }
                     finally {
                         synchronized(running) {
                             livePreview=null;
@@ -147,10 +153,10 @@ public final class DecoderService extends Service {
                         }
                     }
                     if(interrupted)ids=null;
-                } else ids=decode(handle,data,boost,para?null:encode(terms),itn,choices);
+                } else ids=decode(handle,data,boost,encode(terms,idsByChar),itn,choices);
                 if(ids!=null){
                     text=VoiceModel.text(tokens,ids,para);
-                    if(choices!=null && !text.isEmpty())extra=alternatives(ids,choices);
+                    if(choices!=null && !text.isEmpty())extra=alternatives(ids,choices,terms);
                 }
             }
         } catch(Exception failure){text=null;}
