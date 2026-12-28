@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/show-typing.png" width="31%" alt="浅色全拼，输入 luying 首选露营">
-  <img src="docs/images/show-nine.png" width="31%" alt="深色九键，输入 52334 出现咖啡和咖啡表情">
-  <img src="docs/images/show-pink.png" width="31%" alt="马卡龙主题，连打 wifimima 得到 WiFi密码">
+  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-typing.png" width="31%" alt="浅色全拼，输入 luying 首选露营">
+  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-nine.png" width="31%" alt="深色九键，输入 52334 出现咖啡和咖啡表情">
+  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-pink.png" width="31%" alt="马卡龙主题，连打 wifimima 得到 WiFi密码">
 </p>
 <p align="center"><sub>全拼 · 今天去露营　 / 　九键 · 我想喝咖啡　 / 　中英混输 · WiFi 密码</sub></p>
 
@@ -62,9 +62,9 @@
 在输入法里就能生成、预览和保存配色。也能让 AI 帮你做快捷短语和翻译风格。平时还可以自己调按键回弹、震动、字号和工具栏，折叠屏展开后支持左右分体。
 
 <p align="center">
-  <img src="docs/images/show-speech.png" width="31%" alt="实时听写、智能整理和完全离线">
-  <img src="docs/images/show-styles.png" width="31%" alt="文A 翻译语气，从好友聊天到自定义">
-  <img src="docs/images/show-theme.png" width="31%" alt="键盘配色与用 AI 设计皮肤入口">
+  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-speech.png" width="31%" alt="实时听写、智能整理和完全离线">
+  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-styles.png" width="31%" alt="文A 翻译语气，从好友聊天到自定义">
+  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-theme.png" width="31%" alt="键盘配色与用 AI 设计皮肤入口">
 </p>
 <p align="center"><sub>三种听写方式　 / 　自选翻译语气　 / 　键盘主题与 AI 定制</sub></p>
 
