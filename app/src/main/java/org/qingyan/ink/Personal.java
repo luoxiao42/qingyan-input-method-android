@@ -303,6 +303,85 @@ final class Personal {
         return "";
     }
 
+    private static boolean inFront(String[] items,String word) {
+        return word.equals(items[0]) || word.equals(items[2]) || word.equals(items[4]);
+    }
+
+    // A confirmed choice may be a runner-up for the current context, even
+    // when several words share a code. Never read trials or infer a spelling
+    // for a name learned on another layout.
+    private String companion(String before,String key,String[] items,String[] common) {
+        if(pairs.isEmpty()) return null;
+        for(int start=0;start<before.length();start++) {
+            Slot[] group=pairs.get(">"+before.substring(start));
+            if(group==null) continue;
+            Slot best=null;
+            for(Slot slot:group) {
+                if(slot.count<2 || (best!=null && slot.count<=best.count) ||
+                        slot.word.length()!=2 || inFront(items,slot.word)) continue;
+                if(exactOffset(key,items,6,slot.word)>=0 || exactOffset(key,common,0,slot.word)>=0)
+                    best=slot;
+            }
+            if(best!=null) return best.word;
+        }
+        return null;
+    }
+    private static int exactOffset(String key,String[] words,int from,String word) {
+        for(int i=from;i<words.length;i+=2)
+            if(word.equals(words[i]) && Revision.exactPair(key,words,i)) return i;
+        return -1;
+    }
+
+    // Last display step, after pins, learned choices and model ranking. Only
+    // move complete words into slots 4 and 5. The original list and its score
+    // offsets must remain intact for a later neural result.
+    static String[] fillContext(Session.Request ranked,String[] items,Personal learner,String before) {
+        String key=ranked.raw;
+        String[] common=ranked.alternatives;
+        if(common==null || before.isEmpty() || items.length<6 || !Revision.exactPair(key,items,0))
+            return items;
+        String preferred=learner==null?null:learner.companion(before,key,items,common);
+        if(preferred==null && common.length==0) return items;
+        String[] out=items;
+        int at=6;
+        if(preferred!=null) {
+            int i=exactOffset(key,items,6,preferred);
+            String py=i>=0?items[i+1]:common[exactOffset(key,common,0,preferred)+1];
+            out=place(items,out,at,preferred,py);
+            at+=2;
+        }
+        // The model, personal pins and emoji may all have moved entries.
+        // Test membership against the original beam rather than indexing
+        // its bit mask with a display position.
+        for(int i=6;i<Math.min(10,items.length) && at<10;i+=2) {
+            if(!items[i].equals(preferred) && Revision.exactPair(key,items,i) &&
+                    ranked.wholeWord(items[i])) {
+                out=place(items,out,at,items[i],items[i+1]);
+                at+=2;
+            }
+        }
+        for(int i=0;i<common.length && at<10;i+=2) {
+            String word=common[i];
+            if(inFront(items,word) || (at==8 && word.equals(out[6]))) continue;
+            out=place(items,out,at,word,common[i+1]);
+            at+=2;
+        }
+        return out;
+    }
+
+    private static String[] place(String[] original,String[] out,int at,String word,String py) {
+        int pos=at;
+        while(pos<out.length && !word.equals(out[pos])) pos+=2;
+        if(pos==at && pos<out.length && py.equals(out[pos+1])) return out;
+        int size=pos==out.length?Math.min(32,out.length+2):out.length;
+        if(out==original || size>out.length) out=java.util.Arrays.copyOf(out,size);
+        int end=Math.min(size-2,pos);
+        if(end>at) System.arraycopy(out,at,out,at+2,end-at);
+        out[at]=word;
+        out[at+1]=py;
+        return out;
+    }
+
     String[] promote(String key,String[] items,String before) {
         String word=pins.get(key);
         if(word==null) word=paired(before,key,items);

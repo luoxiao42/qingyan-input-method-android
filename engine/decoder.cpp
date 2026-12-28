@@ -24,11 +24,14 @@ struct Keyboard {
     }
 };
 constexpr Keyboard qwerty;
-bool adjacent(char a, char b) {
-    if (a < 'a' || a > 'z' || b < 'a' || b > 'z') return false;
+int proximity(char a, char b) {
+    if (a < 'a' || a > 'z' || b < 'a' || b > 'z' || a==b) return 0;
     auto p = qwerty.centers[a-'a'], q = qwerty.centers[b-'a'];
     int dx = p.x-q.x, dy = p.y-q.y;
-    return a != b && dx*dx + 3*dy*dy <= 4;
+    if(dx*dx+3*dy*dy<=4) return 4;
+    // A and Z rows are offset by a full key. Allow a diagonal
+    // in either direction, behind keys sharing an edge.
+    return dy*dy==1 && dx*dx==4 ? 12 : 0;
 }
 
 bool valid(Layout layout, char ch) {
@@ -37,6 +40,7 @@ bool valid(Layout layout, char ch) {
 }
 
 void Decoder::clear(Layout l) {
+    fallbackCount=-1;
     layout = l;
     model = primary && primary->keypad && l==Layout::Digits ? primary->keypad : primary;
     length = locked = 0;
@@ -162,13 +166,24 @@ void Decoder::extend(Frame& dst,int start,unsigned id,const Word& w,const Source
     if(!prefix.count) return;
     const bool bounded=contextual && model->maxGain>=0 && model->maxGain<1000000;
     int floor=bounded ? dst.floor() : -2147483647;
-    const int ceiling=gain+(join?ranking::maxJoin:0)+(bounded?model->maxGain:0);
+    const bool byReading=layout==Layout::Digits && model && primary->keypad;
+    const History state=byReading ? (History(w.syllables[w.count-1])<<1)|category : 0;
+    // A path through this word can replace only its own reading's reserve.
+    // The reserve may still have empty slots for other readings.
+    if(bounded && byReading && dst.count==dst.limit) {
+        for(int i=0;i<dst.active;i++) if(dst.states[i]==state) {
+            int reserved=dst.paths[beam+i].score;
+            int visible=dst.paths[dst.limit-1].score;
+            floor=reserved<visible ? reserved : visible;
+            break;
+        }
+    }
+    const int ceiling=gain+(join && src.joins ? ranking::maxJoin:0)+(bounded?model->maxGain:0);
     // No retained winner can exceed the best visible score.
     if(bounded && prefix.paths[0].score+ceiling<=floor) return;
     uint64_t suffix=0,scale=1;
     int scores[repairSlot];
     uint64_t computed=0;
-    const bool byReading=layout==Layout::Digits && model && primary->keypad;
     Path best{-2147483647,id,static_cast<int16_t>(start),0};
     auto take=[&](int i) {
         int rank=src.rank[i];
@@ -179,6 +194,7 @@ void Decoder::extend(Frame& dst,int start,unsigned id,const Word& w,const Source
         if(prior) {
             int at=src.same[i];
             if(!(computed&(1ULL<<at))) {
+                if(src.capped && w.count==1 && value+src.limits[at]<=floor) return;
                 scores[at]=model->score(model->data,prior,w);
                 computed|=1ULL<<at;
             }
@@ -211,11 +227,12 @@ void Decoder::extend(Frame& dst,int start,unsigned id,const Word& w,const Source
     // All paths through this word share a last reading. Keep its best
     // backpointer once, so homophones cannot fill the reserve. The path
     // still carries the original context for the next transition.
-    if(byReading) dst.retain((History(w.syllables[w.count-1])<<1)|category,best);
+    if(byReading) dst.retain(state,best);
     else if(!model && layout==Layout::Digits) dst.retain(category,best);
 }
 
 bool Decoder::push(char key) {
+    fallbackCount=-1;
     if (length == kLimit || !words.ready()) return false;
     if (key == '\'') {
         if (!length || keys[length-1] == '\'') return false;
@@ -264,6 +281,13 @@ bool Decoder::push(char key) {
                     if(tail.categories&1) src.joins|=1ULL<<i;
                     if(weakCut && !words.syllable(tail.syllables[tail.count-1])[1]) src.penalized|=1ULL<<i;
                 }
+            }
+            // Compute one exact upper bound per distinct history, only for
+            // homophone sets large enough to amortize the prefix probes.
+            if(contextual && model->singleBound && n.exact>=8 && length-start<=6) {
+                src.capped=true;
+                for(int i=0;i<src.end;i++) if(src.same[i]==i)
+                    src.limits[i]=model->singleBound(model->data,prefix.paths[src.rank[i]].context);
             }
             // QYD1 does not require sorted ids. Only use the outer bound if
             // validation proved monotonicity including the keypad bias.
@@ -334,6 +358,8 @@ bool Decoder::push(char key) {
         // Only carry one fallback, and do not chain speculative repairs.
         abbreviate(repaired);
         repairs(repaired);
+        fallbackCount=repaired.count;
+        for(int i=0;i<fallbackCount;i++) fallback[i]=repaired.paths[i];
         if(repaired.count && (!frame.carried || repaired.paths[0].score>frame.paths[repairSlot].score)) {
             frame.paths[repairSlot]=repaired.paths[0];
             frame.carried=true;
@@ -343,6 +369,7 @@ bool Decoder::push(char key) {
 }
 
 bool Decoder::pop() {
+    fallbackCount=-1;
     if (!length) return false;
     if (length == locked) {
         char saved[kLimit+1];
@@ -394,6 +421,7 @@ int Decoder::syllables(const char **dest, int capacity,bool segmentOnly) const {
 // A page can reach every single character, independent of sentence pruning.
 int Decoder::segments(Results& output,int offset,const char* sound) const {
     output.count=0;
+    output.anchored=output.common=false;
     if(!length || offset<0) return -1;
     const Trie& trie=words.dictionary(layout);
     bool ok[kLimit+1];
@@ -466,6 +494,7 @@ bool Decoder::sync(Layout l, const char *s, const char *reading, History seed, u
 
 void Decoder::emit(Path path, Results& out) const {
     if (out.count == kChoices) return;
+    const bool whole=!path.prev;
     int origScore = path.score;
     unsigned sequence[kLimit];
     int size = 0;
@@ -501,14 +530,28 @@ void Decoder::emit(Path path, Results& out) const {
     for (int i = 0; i < out.count; ++i) {
         if (strcmp(item.text, out.items[i].text) == 0) return;
     }
+    if(whole) out.whole|=1u<<out.count;
     ++out.count;
 }
 
-void Decoder::suggest(Results& out) const {
+void Decoder::suggest(Results& out, bool standalone) const {
+    out.anchored=out.common=false;
+    out.whole=0;
     out.count = 0;
     if (!length) return;
     const auto& index = words.dictionary(layout);
     const Frame& frame = frames[length];
+    // Test the actual trie entries, before neural and UI reordering.
+    // Only a direct spelling with three common words earns protected slots.
+    if(layout==Layout::Letters && length>=4 && !locked && frame.node(length)) {
+        const Node& node=index.nodes[frame.node(length)];
+        if(node.exact>=3) {
+            out.common=true;
+            for(int i=0;i<3;i++)
+                if(words.entry(index.ids[node.ids+i]).weight<65) out.common=false;
+        }
+    }
+    bool standalonePair=false;
     // Whole dictionary matches are stable anchors. Rebuilding them from
     // smaller words must not win just because it collects more join bonuses.
     // This is a display preference only. All paths can extend on the next key.
@@ -516,10 +559,43 @@ void Decoder::suggest(Results& out) const {
         const Node& whole=index.nodes[frame.node(length)];
         for(unsigned k=0;k<whole.exact;++k) {
             unsigned id=index.ids[whole.ids+k];
-            const Word& w=words.entry(id);
+            Word w=words.entry(id);
             if(!matches(0,w)) continue;
             if(w.count>1) {
-                emit({ranking::exact(w,layout),id,0,0},out);
+                // Resolve only collisions between complete pairs. Never move a
+                // single-character or longer anchor, or scan a very large bucket.
+                standalonePair=standalone && layout==Layout::Digits && !locked && w.count==2 &&
+                        whole.exact>=2 && whole.exact<=80 && !strchr(keys,39);
+                int score=ranking::exact(w,layout);
+                bool tied=false;
+                if(standalonePair) {
+                    score+=ranking::standaloneLift(w);
+                    for(unsigned i=k+1;i<whole.exact;++i) {
+                        unsigned other=index.ids[whole.ids+i];
+                        Word next=words.entry(other);
+                        int lift=ranking::standaloneLift(next);
+                        if(!lift) continue;
+                        int value=ranking::exact(next,layout)+lift;
+                        if(value==score) tied=true;
+                        if(value<=score) continue;
+                        tied=false;
+                        id=other;
+                        w=next;
+                        score=value;
+                    }
+                }
+                emit({score,id,0,0},out);
+                // Compare isolated words on the same scale. The later beam
+                // also includes the grammar's initial-word bonus, which the
+                // emitted anchor does not have. A genuine tie stays open.
+                bool supportedPair=model && standalonePair && !tied &&
+                        out.count==1 && ranking::standaloneLift(w)>0;
+                // An explicit whole word, distinct from a completion or a
+                // phrase stitched together from several readings.
+                // On the full keyboard let the reranker resolve near-tied
+                // homophones. A distinct exact winner needs no 4M pass.
+                out.anchored=supportedPair || (w.count>=3 && out.count>0 && (layout==Layout::Digits ||
+                        whole.exact==1 || w.weight>=words.entry(index.ids[whole.ids+1]).weight+8));
                 // Reserve one slot for a frequent continuation of the exact
                 // text AND reading. Never promote unrelated T9 collisions.
                 if(!locked && !strchr(keys,39)) {
@@ -545,6 +621,9 @@ void Decoder::suggest(Results& out) const {
     ranked.count = 0;
     for (int i = 0; i < frame.count; ++i) {
         Path p = frame.paths[i];
+        // Match the anchor's prior on the other complete pair candidates.
+        // Only modify the copy, so typing another digit discards the lift.
+        if(standalonePair && !p.prev) p.score+=ranking::standaloneLift(words.entry(p.word));
         if (layout == Layout::Digits && p.prev && keys[p.prev-1] != 39) p.score += ranking::terminal(words.entry(p.word));
         if(model && model->ending && (!p.prev || keys[p.prev-1]!=39)) {
             History prior=frames[p.prev].paths[p.rank].context;
@@ -586,9 +665,15 @@ void Decoder::suggest(Results& out) const {
         }
     }
 
-    // Recompute shorthand on every suggest so pop/replay cannot reuse a stale fallback.
-    abbreviate(ranked);
-    repairs(ranked);
+    // Only reuse the current key's fallback beam. It contains zero-hash
+    // alternatives in stable order, so merging its best normalBeam paths
+    // after the completions preserves their priority on ties.
+    if(fallbackCount>=0) {
+        for(int i=0;i<fallbackCount;++i) ranked.insert(fallback[i]);
+    } else {
+        abbreviate(ranked);
+        repairs(ranked);
+    }
     const bool covered = layout==Layout::Letters && graph.fullCover(length) && frame.count;
     // Full-pinyin coverage keeps the exact Top-3 intact. Mixed paths may follow.
     int floorScore = ranked.count ? ranked.paths[0].score : -2147483647;
@@ -607,6 +692,25 @@ void Decoder::suggest(Results& out) const {
             if(p.word==extra.word && p.prev==extra.prev && p.rank==extra.rank) { seen=true; break; }
         }
         if(!seen) ranked.insert(extra);
+    }
+    // At a whole-word anchor, keep exact short dictionary alternatives in
+    // model order before unrelated keypad splits. Leave explicit selections,
+    // seeded input and an already pinned extension intact.
+    if(layout==Layout::Digits && !locked && !frames[0].paths[0].context && out.count==1 &&
+            length>=4 && length<=24 && ranked.count>2 && frame.node(length)) {
+        const Node& whole=index.nodes[frame.node(length)];
+        if(whole.exact>=2 && whole.exact<=32) {
+            for(int i=0;i<ranked.count && out.count<3;++i) {
+                const Path& p=ranked.paths[i];
+                if(p.prev || p.score<ranked.paths[2].score-20) continue;
+                Word w=words.entry(p.word);
+                if(w.count<2 || w.count>4 || w.length!=length) continue;
+                for(unsigned j=0;j<whole.exact;j++) if(index.ids[whole.ids+j]==p.word) {
+                    emit(p,out);
+                    break;
+                }
+            }
+        }
     }
     for (int i = 0; i < ranked.count; ++i) emit(ranked.paths[i], out);
 }
@@ -933,6 +1037,12 @@ void Decoder::repairs(Frame& ranked) const {
     // A repair consumes one entire dictionary phrase, optionally after a valid
     // prefix. Never repair across a user decision or a known full-word prefix.
     if (length >= 4 && !frame.node(length)) {
+        // For an unrecognised keypad code, offer one nearby whole word.
+        // Keep the main path intact: a single wrong digit still maps to
+        // many perfectly valid syllables. Never carry this guess forward.
+        const bool keypad=layout==Layout::Digits && (length>=6 || !ranked.count) && length<=18 &&
+                !locked && !strchr(keys,39) && !frames[0].paths[0].context;
+        Path fallback{-1000000,0,0,0};
         auto offer = [&](unsigned node, int start, int penalty) {
             if (!node) return;
             const Node& n = index.nodes[node];
@@ -957,6 +1067,29 @@ void Decoder::repairs(Frame& ranked) const {
                     for (int i=next; node && i<length; ++i) node = index.step(node, keys[i]);
                     offer(node, start, penalty);
                 };
+                if(keypad && !start) {
+                    auto check=[&](unsigned node,int next,int cost) {
+                        for(int i=next;node && i<length;++i) node=index.step(node,keys[i]);
+                        if(!node) return;
+                        const Node& hit=index.nodes[node];
+                        for(unsigned i=0;i<hit.exact && i<4;++i) {
+                            unsigned id=index.ids[hit.ids+i];
+                            Word w=words.entry(id);
+                            if(w.count<2 || w.weight<45) continue;
+                            int score=ranking::repair(w)+w.digitBias-cost;
+                            if(score>fallback.score) fallback={score,id,0,0};
+                        }
+                    };
+                    const Node& n=index.nodes[prefix];
+                    for(unsigned j=n.arcs;j<n.arcs+n.degree;++j) {
+                        const auto& arc=index.arcs[j];
+                        int diff=arc.symbol-c;
+                        if(diff<0) diff=-diff;
+                        if(diff==3 || (diff==1 && (arc.symbol-'1')/3==(c-'1')/3))
+                            check(arc.child,at+1,0);
+                        if(at) check(arc.child,at,8); // missing internal key
+                    }
+                }
                 if (at+1 < length && c == keys[at+1]) {
                     finish(index.step(prefix, c), at+2, 0);
                 } else if (layout == Layout::Letters && at+1 < length) {
@@ -969,12 +1102,35 @@ void Decoder::repairs(Frame& ranked) const {
                     const Node& n = index.nodes[prefix];
                     for (unsigned j=n.arcs; j<n.arcs+n.degree; ++j) {
                         const auto& arc = index.arcs[j];
-                        if (adjacent(c, arc.symbol)) finish(arc.child, at+1, 4);
+                        const int cost=proximity(c,arc.symbol);
+                        if(!cost) continue;
+                        finish(arc.child,at+1,cost);
+                        // A second slip can be several keys later. Follow the
+                        // intervening literal path only while it survives.
+                        // Never chain two speculative words or rescore a
+                        // valid parse, a partial word or a selected segment.
+                        if(start || frame.count || length<6 || length>16 || at+1>=length) continue;
+                        unsigned via=arc.child;
+                        for(int b=at+1;via && b<length;++b) {
+                            const Node& next=index.nodes[via];
+                            for(unsigned k=next.arcs;k<next.arcs+next.degree;++k) {
+                                const auto& second=index.arcs[k];
+                                const int other=proximity(keys[b],second.symbol);
+                                if(other) finish(second.child,b+1,cost+other+(b==at+1?12:18));
+                            }
+                            via=index.step(via,keys[b]);
+                        }
                     }
                 }
                 prefix = index.step(prefix, c);
                 if (!prefix) break;
             }
+        }
+        if(keypad && fallback.score>-1000000) {
+            int keep=frame.count && ranked.count>1 ? 2 : ranked.count ? 1 : 0;
+            if(keep && fallback.score>=ranked.paths[keep-1].score)
+                fallback.score=ranked.paths[keep-1].score-1;
+            ranked.insert(fallback);
         }
     }
 }

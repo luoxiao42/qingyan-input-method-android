@@ -3,6 +3,7 @@
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
+import large
 
 root = Path(__file__).resolve().parents[1]
 patterns = (
@@ -13,7 +14,7 @@ patterns = (
     "app/src/main/java/org/qingyan/ink/*.java", "app/src/main/cpp/*.cpp",
     "app/src/main/java/org/qingyan/offline/*.java", "offline-asr/*.h", "offline-asr/*.cpp",
     "offline-asr/*.py", "offline-asr/pack/*.cpp", "offline-asr/pack/*.xml", "offline-asr/*.java",
-    "tools/*.py", "tests/*.py", "tests/*.cpp", "tests/*.java",
+    "tools/*.py", "tools/spoken_counts.cpp", "tests/*.py", "tests/*.cpp", "tests/*.java",
     "tests/device/*.py", "tests/device/*.txt", "tests/device/*/*.java",
     *(f"tests/device/{kind}_{part}" for kind in ("context", "mixed", "t9")
       for part in ("README.md", "SHA256SUMS", "dev.tsv", "blind.tsv")),
@@ -52,7 +53,7 @@ def snapshot(with_model=False, qwen=False):
         for path in list((root/"data").glob("en_*.tsv")) + [root/"data/zh_s2t.tsv"]:
             if package.read("assets/"+path.name)!=path.read_bytes():
                 raise ValueError("Asset table mismatch: "+path.name)
-        expected_dict = build/"daily/qingyan-large-v8.qyd"
+        expected_dict = build/"daily"/large.FILENAME
         if not expected_dict.is_file():
             raise SystemExit("Missing large dictionary: " + str(expected_dict))
         notices = expected_dict.with_name(expected_dict.stem+"-NOTICES.txt")

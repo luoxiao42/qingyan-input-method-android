@@ -24,13 +24,13 @@ bt = sdk / "build-tools/36.0.0"
 jar = sdk / "platforms/android-35/android.jar"
 app = root / "app/src/main"
 compile_options = ["-std=c++17", "-O2", "-Wall", "-Wextra", "-Werror", "-Iengine", "-Ibuild"]
-LARGE_DICT = dest / "daily" / "qingyan-large-v8.qyd"
-LARGE_SHA = "472f3e4d70a7c38414251dc4b885611384c90d009aa159e744501ec436639332"
+LARGE_DICT = dest / "daily" / large.FILENAME
+LARGE_SHA = "f5d8f4dcec65eb0cc0859613b4aa088320da56df4292b393fa8024307ac72aa6"
 
 
 def apk_dictionary():
     folder = LARGE_DICT.parent
-    base = "https://github.com/luoxiaomac/qingyan-android/releases/download/v0.25.0-preview/"
+    base = "https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.25.0-preview/"
     for name,digest in [("qingyan-large-v4.qyd",large.BASE),("qingyan-large-v4-NOTICES.txt",large.NOTICE)]:
         voice.fetch(name,base+name,digest,folder)
     large.build(folder)

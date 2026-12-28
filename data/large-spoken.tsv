@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: MIT
+# 轻言口语补充，词、读音、QYD 权重。仅用于大词库。
+男神	nan shen	62
+就行了	jiu xing le	60
+来来来	lai lai lai	60
+全是	quan shi	62
+艾特	ai te	62
+这么晚	zhe me wan	60
+吃货	chi huo	62
+好好看	hao hao kan	60
+过得	guo de	62
+带你去	dai ni qu	60
+颜值	yan zhi	62
+网红	wang hong	62
+好羡慕	hao xian mu	60
+老铁	lao tie	62
+带我去	dai wo qu	60
+摸摸头	mo mo tou	60
+没吃过	mei chi guo	60
+闺蜜	gui mi	62
+昨天晚上	zuo tian wan shang	60
+卖萌	mai meng	62
+这辈子	zhe bei zi	60
+过生日	guo sheng ri	60
+老是	lao shi	62
+伤不起	shang bu qi	60
+我姐	wo jie	62
+三观	san guan	62
+秋裤	qiu ku	62
+好巧	hao qiao	62
+剪短	jian duan	62
+我哥	wo ge	62
+很久没	hen jiu mei	60
+别闹	bie nao	62
+第一张	di yi zhang	60
+问下	wen xia	62
+都还没	dou hai mei	60
+没课	mei ke	62
+多吃点	duo chi dian	60
+咋啦	za la	62
+半小时	ban xiao shi	60
+心累	xin lei	62
+美颜	mei yan	62
+考完试	kao wan shi	60
+下学期	xia xue qi	60
+脱单	tuo dan	62
+吐槽	tu cao	62
+留着	liu zhe	62
+天呐	tian na	62
+烦死	fan si	62
+不好玩	bu hao wan	60
+人太多	ren tai duo	60
+睡一觉	shui yi jiao	60
+热死	re si	62
+男主	nan zhu	62
+好多年	hao duo nian	60
+谢谢您	xie xie nin	60
+别忘了	bie wang le	60
+好困	hao kun	62
+吃饺子	chi jiao zi	60
+好了吗	hao le ma	60
+一般般	yi ban ban	60
+我妹	wo mei	62
+去不去	qu bu qu	60
+信不信	xin bu xin	60
+我弟	wo di	62
+瘦下来	shou xia lai	60
+快睡吧	kuai shui ba	60
+给力	gei li	62
+第二张	di er zhang	60
+过段时间	guo duan shi jian	60
+停不下来	ting bu xia lai	60
+认出来	ren chu lai	60
+高冷	gao leng	62
+# 日用、办公和本地服务
+资料夹	zi liao jia	50
+文件架	wen jian jia	50
+按动笔	an dong bi	50
+牛皮纸	niu pi zhi	50
+隐形胶	yin xing jiao	50
+打孔器	da kong qi	50
+备忘贴	bei wang tie	50
+出勤表	chu qin biao	50
+考勤卡	kao qin ka	50
+会议桌	hui yi zhuo	50
+垫脚凳	dian jiao deng	50
+收纳架	shou na jia	50
+鞋套	xie tao	50
+拖把池	tuo ba chi	50
+蒸锅	zheng guo	50
+冰箱贴	bing xiang tie	50
+胶棉拖把	jiao mian tuo ba	50
+雨伞架	yu san jia	50
+除菌剂	chu jun ji	50
+暖水瓶	nuan shui ping	50
+肥皂盒	fei zao he	50
+洗漱包	xi shu bao	50
+空调扇	kong tiao shan	50
+毛巾架	mao jin jia	50
+烤面包机	kao mian bao ji	50
+免洗凝胶	mian xi ning jiao	50
+缝衣针	feng yi zhen	50
+洗衣店	xi yi dian	50
+维修店	wei xiu dian	50
+保洁员	bao jie yuan	50
+开锁费	kai suo fei	50
+代驾费	dai jia fei	50
+打车券	da che quan	50
+缴费单	jiao fei dan	50
+洗车机	xi che ji	50
+寄存柜	ji cun gui	50
+收银台	shou yin tai	50
+进门卡	jin men ka	50
+退货单	tui huo dan	50
+配送单	pei song dan	50
+外卖箱	wai mai xiang	50
+储物柜	chu wu gui	50
+租车点	zu che dian	50
+打印店	da yin dian	50
+资料袋	zi liao dai	50
+分线器	fen xian qi	50
+手写板	shou xie ban	50
+手机架	shou ji jia	50
+拾音器	shi yin qi	50
+取卡针	qu ka zhen	50
+投屏器	tou ping qi	50
+散热架	san re jia	50
+工位牌	gong wei pai	50
+椅背垫	yi bei dian	50
+腰靠	yao kao	50
+体检表	ti jian biao	50
+水杯垫	shui bei dian	50
+审批单	shen pi dan	50
+计划表	ji hua biao	50
+员工卡	yuan gong ka	50
+名片夹	ming pian jia	50
+报销凭证	bao xiao ping zheng	50
+票据夹	piao ju jia	50
+名牌贴	ming pai tie	50
+退货码	tui huo ma	50
+抬头税号	tai tou shui hao	50
+充电盒	chong dian he	50
+转换插头	zhuan huan cha tou	50
+核销码	he xiao ma	50
+门诊号	men zhen hao	50
+停车码	ting che ma	50
+出餐口	chu can kou	50
+寄存处	ji cun chu	50
+临时工位	lin shi gong wei	50
+签到表	qian dao biao	50
+值班表	zhi ban biao	50

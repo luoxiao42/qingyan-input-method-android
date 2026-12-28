@@ -35,9 +35,51 @@ final class Revision {
         return digits.toString();
     }
 
+    // Each bit represents a possible number of keys consumed so far.
+    // Keep both paths when e.g. "zh" can mean a digraph or two initials.
+    static boolean shorthand(String raw,String reading) {
+        if(raw.isEmpty() || raw.length()>48 || reading.indexOf(39)<0) return false;
+        long positions=1;
+        for(int start=0;start<reading.length();) {
+            int end=reading.indexOf(39,start);
+            if(end<0) end=reading.length();
+            if(start==end) return false;
+            char first=reading.charAt(start);
+            boolean digraph=end>start+2 && reading.charAt(start+1)=='h' && "zcs".indexOf(first)>=0;
+            long next=0;
+            for(long bits=positions;bits!=0;bits&=bits-1) {
+                int i=Long.numberOfTrailingZeros(bits);
+                if(i>=raw.length() || raw.charAt(i)!=first) continue;
+                if("aeiouv".indexOf(first)<0) next|=1L<<(i+1);
+                if(digraph && i+1<raw.length() && raw.charAt(i+1)=='h') next|=1L<<(i+2);
+                if(raw.regionMatches(i,reading,start,end-start)) next|=1L<<(i+end-start);
+            }
+            if(next==0) return false;
+            positions=next;
+            start=end+1;
+        }
+        return (positions&(1L<<raw.length()))!=0;
+    }
+
     static boolean editable(boolean nine, String raw, String[] choices) {
         return choices.length >= 2 && choices[0].length() > 1 &&
                 code(nine, choices[1].replace("'", "")).equals(raw.replace("'", ""));
+    }
+
+    // A completion or a shorter spelling must not crowd out prefix selection.
+    // Compare in place, since this runs on every refresh of the candidate strip.
+    static boolean exactPair(String digits, String[] items, int offset) {
+        if(offset+1>=items.length || items[offset].length()!=2) return false;
+        String reading=items[offset+1];
+        if(reading.length()!=digits.length()+1) return false;
+        int split=reading.indexOf(39);
+        if(split<=0 || split==reading.length()-1) return false;
+        for(int i=0;i<reading.length();i++) {
+            if(i==split) continue;
+            char c=reading.charAt(i);
+            if(c<'a' || c>'z' || MAP.charAt(c-'a')!=digits.charAt(i<split?i:i-1)) return false;
+        }
+        return true;
     }
 
     // A missed border tap in the last word should not force retyping the

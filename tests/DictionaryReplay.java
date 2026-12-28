@@ -22,7 +22,7 @@ final class DictionaryReplay {
                 s.suggest(nine,code,null);
                 Session.Request q=s.request();
                 String[] items=s.rank(q);
-                String[] result=net.rerank(items,q.scores,"",code,nine,true);
+                String[] result=q.anchored ? items : net.rerank(items,q.scores,"",code,nine,true,false,q.whole);
                 int rank=0;
                 for(int i=0;i<result.length;i+=2)
                     if(row[2].equals(result[i])) { rank=i/2+1; break; }

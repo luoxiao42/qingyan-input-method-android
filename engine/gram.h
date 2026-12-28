@@ -112,20 +112,17 @@ class Gram {
     struct Evidence {
         int strongest=0;
         unsigned starts=0, ends=0;
-        template<bool digits> void add(int left,int right,int lift) {
+        void add(int left,int right,int lift) {
             if(!lift) return;
-            if(digits) {
-                // Isolated short matches can be much more common than the
-                // surrounding phrase. Limit how much they can decide alone.
-                const int size=left+right;
-                if(size==2 && lift>22) lift=22;
-                if(size==3 && lift>40) lift=40;
-                starts|=1u<<left;
-                ends|=1u<<right;
-            }
+            // A common bigram alone is weak evidence for splitting a word.
+            const int size=left+right;
+            if(size==2 && lift>22) lift=22;
+            if(size==3 && lift>40) lift=40;
+            starts|=1u<<left;
+            ends|=1u<<right;
             if(lift>strongest) strongest=lift;
         }
-        int keypad(int characters) const {
+        int combined(int characters) const {
             if(!strongest) return 0;
             // Count distinct start and end points, not every overlapping
             // n-gram. A lone long hit with no shorter support is less reliable.
@@ -159,13 +156,16 @@ class Gram {
         for(unsigned bits=t.mask;bits;bits&=bits-1) {
             int left=__builtin_ctz(bits);
             uint32_t node=follow(t.nodes[left-1],first);
-            hits.add<digits>(left,1,weight(node,80000));
+            hits.add(left,1,weight(node,80000));
             for(int j=1;j<w.count && left+j<6 && node!=absent;j++) {
                 node=follow(node,han(w,j));
-                hits.add<digits>(left,j+1,weight(node,80000));
+                hits.add(left,j+1,weight(node,80000));
             }
         }
-        const int best=digits ? hits.keypad(w.count) : hits.strongest;
+        int best=hits.combined(w.count);
+        // Preserve the full-keyboard pruning bound of 80 - 17.
+        if(digits) best=best*4/5;
+        else if(best>80) best=80;
         if(final) return rear>best ? rear-best : 0;
         // Charge for each additional split. Recombining common single
         // characters should need evidence stronger than a whole word.
@@ -186,15 +186,41 @@ class Gram {
         for(int i=0;i<w.count && node!=absent;i++) node=g->follow(node,han(w,i));
         return g->weight(node,80000)/3;
     }
-    // 64 strongest + 16 widths + 7 complete - 26 minimum split cost.
-    LanguageModel keypad{this,extend,score<true,false>,score<true,true>,nullptr,61,initial};
-    LanguageModel adapter{this,extend,score<false,false>,score<false,true>,&keypad,63};
+    // For a one-character word every possible hit ends on this character.
+    // Fill each live left width with the largest allowed lift. Removing any
+    // hit cannot increase the support or the score. No right-side probe here.
+    template<bool digits> static int singleLimit(void* data, History prior) {
+        if(!prior) return 0;
+        auto* g=static_cast<Gram*>(data);
+        unsigned mask=g->suffixes(prior&0x0fffffffffffffffULL).mask;
+        Evidence hits;
+        for(;mask;mask&=mask-1) hits.add(__builtin_ctz(mask),1,80);
+        int best=hits.combined(1);
+        if(!digits) return best-17;
+        best=best*4/5;
+        return best ? best-26 : -30;
+    }
+    // Overlapping keypad joins repeat evidence. Use the same discount in
+    // singleLimit, and bound the gain by (64 + 16 + 7) * 4 / 5 - 26 = 43.
+    LanguageModel keypad{this,extend,score<true,false>,score<true,true>,nullptr,43,initial,singleLimit<true>};
+    LanguageModel adapter{this,extend,score<false,false>,score<false,true>,&keypad,63,nullptr,singleLimit<false>};
 public:
     Gram()=default;
     Gram(const Gram&)=delete;
     Gram& operator=(const Gram&)=delete;
     ~Gram() { if(mapping!=MAP_FAILED) munmap(mapping,bytes); }
     const LanguageModel* model() const { return table ? &adapter : nullptr; }
+    // Require a match spanning two or more preceding characters and BOTH
+    // characters of this candidate. A frequent boundary bigram is not enough.
+    bool supportsPair(History prior,uint16_t first,uint16_t last) const {
+        if(!table || !(prior>>15)) return false;
+        const auto& tail=suffixes(prior);
+        for(unsigned bits=tail.mask&~(1u<<1);bits;bits&=bits-1) {
+            uint32_t node=follow(tail.nodes[__builtin_ctz(bits)-1],first);
+            if(node!=absent && weight(follow(node,last),80000)>0) return true;
+        }
+        return false;
+    }
     // Fast, allocation-free next-word association from the Rime::Grammar/1.0 trie.
     // Enumerates 2-3 char Han continuations that are also valid independent words at root.
     int predict(const uint16_t* tail,int tailLen,uint16_t out[][3],uint8_t outLen[],int maxOut,

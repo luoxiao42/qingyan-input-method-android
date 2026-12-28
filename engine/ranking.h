@@ -7,6 +7,11 @@ namespace ink::ranking {
 inline int exact(const Word& w, Layout layout) {
     return w.weight - 124 + (layout == Layout::Digits ? w.digitBias : 0);
 }
+// QYD1 bits 3..7 are zero in older dictionaries. This evidence belongs to
+// the display of an isolated two-syllable word, never the cached path.
+inline int standaloneLift(const Word& w) {
+    return w.count==2 ? w.categories>>3 : 0;
+}
 // Weak grammatical evidence applies only to adjacent tokens in the same span.
 // A standalone key and an explicit separator must keep their normal order.
 constexpr int maxJoin = 12;

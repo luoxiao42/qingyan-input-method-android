@@ -1,13 +1,21 @@
 # SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Exercise the actual Java preedit and JNI layer without UI or Android."""
 from pathlib import Path
+from collections import Counter
 import os, platform, subprocess, tempfile, sys, struct
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 sys.path.insert(0,str(root/"tools"))
 import binary, builtin
-import pack
+import pack, shortwords
+
+brief, particle = Counter(), Counter()
+for text in ("桃子吗？", "吃桃子", "今天你吃桃子了吗", "梨子啊"):
+    shortwords.short_counts(text, {"桃子"}, brief, particle)
+assert brief == {"桃子": 2} and particle == {"桃子": 1}
+assert shortwords.calibrated_lift(0, 40) == shortwords.calibrated_lift(.05, 40) == 0
+assert shortwords.calibrated_lift(100, 48) == 31
 osname = platform.system()
 app = root/"app/src/main"
 package = app/"java/org/qingyan/ink"
@@ -25,7 +33,7 @@ with tempfile.TemporaryDirectory() as folder:
         "-I"+str(jdk/"include"),"-I"+str(jdk/"include"/osname.lower()),"engine/decoder.cpp",
         "engine/lexicon.cpp",app/"cpp/session.cpp","-o",lib)
     run(jdk/"bin/javac","-encoding","UTF-8","-d",folder,"tests/CompositionTest.java",
-        *(package/(n+".java") for n in ("Session","Readings","Revision","Composition")))
+        *(package/(n+".java") for n in ("Session","Readings","Revision","Composition","SentenceRanker")))
     sample=Path(folder)/"sample.qyd"
     pack.write(pack.normalize({("米好","mi'hao"):100}),sample,{})
     # An artificial one-entry grammar. Exercises the adapter and history
@@ -62,6 +70,24 @@ with tempfile.TemporaryDirectory() as folder:
     java=[jdk/"bin/java","-ea","-Xcheck:jni","-Djava.library.path="+folder,"-cp",folder,
           "org.qingyan.ink.CompositionTest"]
     run(*java,"--builtin")
+    isolated=Path(folder)/"standalone.qyd"
+    fixture=pack.normalize({("陶子","tao'zi"):500,("套子","tao'zi"):2000,("桃子","tao'zi"):1000,
+                            ("好","hao"):1000, ("果汁","guo'zhi"):2000,
+                            ("国志","guo'zhi"):1000, ("故事","gu'shi"):1000, ("古诗","gu'shi"):1000})
+    pack.write(fixture,isolated,{},keypad_lifts={("桃子","tao'zi"):16,
+                                                     ("故事","gu'shi"):8, ("古诗","gu'shi"):8})
+    run(*java,"--standalone",isolated,grammar)
+    # A competing initial-word bonus in the path beam must not reopen
+    # a settled standalone vote or erase a real tie.
+    rival=Path(folder)/"rival.gram"
+    write_gram(rival,"套子",225000)
+    run(*java,"--standalone",isolated,rival)
+    for bad in ({("好","hao"):5},{("桃子","tao'zi"):32},{("桃子","tao'zi"):-1}):
+        try:
+            binary.pack(fixture,keypad_lifts=bad)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid standalone lift accepted")
     # Small branching XOR trie. The high-scoring out-of-vocabulary continuation
     # must lose to a verified triple, and the original two-character lead stays.
     tree={}

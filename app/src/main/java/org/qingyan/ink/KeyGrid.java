@@ -41,7 +41,7 @@ final class KeyGrid extends android.widget.FrameLayout {
         int deltaMs;
         float normDx, normDy;
         final Rect tile;
-        final long start=android.os.SystemClock.uptimeMillis();
+        long start;
 
         Press(int id, View key, Rect bounds) {
             this.id = id;
@@ -119,6 +119,12 @@ final class KeyGrid extends android.widget.FrameLayout {
     };
 
     private void finish(int index, boolean fire) {
+        finish(index,fire,android.os.SystemClock.uptimeMillis());
+    }
+
+    // Delivery can lag behind both pointer events during a slow frame.
+    // Use the actual touch duration for hold symbols and inter-key timing.
+    private void finish(int index, boolean fire,long releasedAt) {
         Press p = down.remove(index);
         if(p==preview) {
             preview=null;
@@ -149,7 +155,7 @@ final class KeyGrid extends android.widget.FrameLayout {
         }
         if(fire && !p.repeated && !p.sliding) {
             if((letter(p.key) || (t9 && digit(p.key))) && !p.symbol && !p.trackingSwipe)
-                lastLetter=lastTap=android.os.SystemClock.uptimeMillis();
+                lastLetter=lastTap=releasedAt;
             else lastTap=0;
             if(p.clear) { if(ime.hasPending()) ime.key("cancel"); return; }
             if(p.symbol) {
@@ -161,7 +167,7 @@ final class KeyGrid extends android.widget.FrameLayout {
                 return;
             }
             if(p.trackingSwipe) return;
-            if(!p.chord && p.key.isLongClickable() && android.os.SystemClock.uptimeMillis()-p.start>=ViewConfiguration.getLongPressTimeout()
+            if(!p.chord && p.key.isLongClickable() && releasedAt-p.start>=ViewConfiguration.getLongPressTimeout()
                     && p.key.performLongClick()) return;
             if(p.adjacent!=0 || p.deltaMs>0) ime.edge(p.adjacent,p.deltaMs);
             if(alpha && letter(p.key) && p.adjacent==0) {
@@ -328,8 +334,9 @@ final class KeyGrid extends android.widget.FrameLayout {
         return null;
     }
 
-    private void press(Press next) {
+    private void press(Press next,long time) {
         if (next == null) return;
+        next.start=time;
         ime.beforeKey((String)next.key.getTag());
         next.deltaMs=lastTap>0 ? (int)Math.min(1000L,Math.max(0L,next.start-lastTap)) : 0;
         next.quick=lastTap>0 && next.start-lastTap<115;
@@ -352,7 +359,7 @@ final class KeyGrid extends android.widget.FrameLayout {
         if("space".equals(next.key.getTag())) ime.spaceDown();
         else if("enter".equals(next.key.getTag())) ime.freezeRanking();
         if ("delete".equals(next.key.getTag())) {
-            while (!down.isEmpty()) finish(0, true);
+            while (!down.isEmpty()) finish(0,true,time);
             heldDelete = next;
             postDelayed(repeat,390);
         }
@@ -509,13 +516,13 @@ final class KeyGrid extends android.widget.FrameLayout {
         int index = e.getActionIndex();
         int id = e.getPointerId(index);
         if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
-            press(hit(id,e.getX(index),e.getY(index)));
+            press(hit(id,e.getX(index),e.getY(index)),e.getEventTime());
         } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP) {
             for (int i = 0; i < down.size(); ++i) {
                 if (down.get(i).id != id) continue;
                 // Two thumbs can lift in reverse order, even on the same key.
                 int count = i+1;
-                while (count-- > 0 && !down.isEmpty()) finish(0,true);
+                while (count-- > 0 && !down.isEmpty()) finish(0,true,e.getEventTime());
                 break;
             }
             if (action == MotionEvent.ACTION_UP) cancelPresses();

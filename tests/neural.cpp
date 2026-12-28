@@ -69,10 +69,16 @@ int main(int argc,char** argv) {
     // Full-sentence N-best rerank safety & consistency checks.
     int candTokens[]={4,55,248,  4,55,1376};
     int equalScores[]={100,100};
-    int bestA=net.rerank(nullptr,0,candTokens,equalScores,2,3,0.7f);
+    int second=-1;
+    int bestA=net.rerank(nullptr,0,candTokens,equalScores,2,3,0.7f,28,nullptr,&second);
+    assert(second==1);
     assert(bestA==0); // delta(2,4,55,248,1376) == -4.3895 < 0, so first candidate wins.
     int swappedTokens[]={4,55,1376,  4,55,248};
-    int bestB=net.rerank(nullptr,0,swappedTokens,equalScores,2,3,0.7f);
+    int bestB=net.rerank(nullptr,0,swappedTokens,equalScores,2,3,0.7f,28,nullptr,&second);
+    assert(second==0);
+    int tiedTokens[]={4,55,248, 4,55,1376, 4,55,248};
+    int tiedScores[]={100,100,100};
+    assert(net.rerank(nullptr,0,tiedTokens,tiedScores,3,3,.7f,28,nullptr,&second)==0 && second==2);
     assert(bestB==1); // reversed order must promote index 1.
     int strongLead[]={200,100};
     assert(net.rerank(nullptr,0,swappedTokens,strongLead,2,3,0.7f)==0); // strong decoder lead protects rank 0.

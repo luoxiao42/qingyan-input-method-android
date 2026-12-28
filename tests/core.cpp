@@ -177,6 +177,7 @@ int main(int argc, char** argv) {
     test(d,"nh","你好");
     test(d,"nhao","你好");
     test(d,"zsyh","招商银行");
+    test(d,"zhaoajangyinhang","招商银行"); // two consecutive slips, s->a and h->j
     test(d,"zhaosyh","招商银行");
     test(d,"zhsyh","招商银行");
     test(d,"zhaoshyh","招商银行");

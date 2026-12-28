@@ -293,8 +293,8 @@ final class EmojiSuggest {
         int extraCount = (e1 != null ? 1 : 0) + (e2 != null ? 1 : 0);
         if (extraCount == 0) return items;
 
-        // Place right after top 2 text candidates (index 4), or at end if fewer.
-        int insertAt = Math.min(4, items.length);
+        // Keep the first three text choices available for homophones.
+        int insertAt = Math.min(6, items.length);
         int maxPairs = 32;
         int total = Math.min(maxPairs, items.length + extraCount * 2);
         String[] out = new String[total];

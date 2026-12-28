@@ -26,11 +26,12 @@ final class PairReplay {
         if(alt==null) alt=s.repairSentence(nine,code,hints,dt);
         if(alt==null && code.length()>=7) alt=Revision.tailRepair(s,nine,code,hints,items);
         if(q!=null) {
+            if(alt==null) q.considerNeighbors(items,hints);
             items=s.rank(q);
             s.rankRepair(q,alt);
             if(q.corrected!=null) alt=q.corrected;
         }
-        return RepairPolicy.merge(nine,code,hints,items,alt,q==null?0:q.margin);
+        return RepairPolicy.merge(nine,code,hints,items,alt,q==null?0:q.margin,s.commonReadings());
     }
     public static void main(String[] args) throws Exception {
         Mixed.load(new FileInputStream("data/en_mixed.tsv"));

@@ -16,6 +16,23 @@ final class SemanticReplay {
         assert !SentenceRanker.dropsParticle("今天去玩吧","今天去玩呀");
         assert !SentenceRanker.dropsParticle("今天去玩吧","明天去玩把");
         assert !SentenceRanker.dropsParticle("去玩吧","去玩把");
+        // The neural shortlist can skip candidates of another length.
+        String[] original={"甲","jia","乙","yi","丙","bing","丁","ding","戊","wu"};
+        int[] offsets={0,4,6,8};
+        String[] ranked=SentenceRanker.orderCandidates(original,offsets,4,3|(2<<4),0,false);
+        assert Arrays.equals(ranked,new String[]{"戊","wu","甲","jia","丙","bing","乙","yi","丁","ding"});
+        assert original[0].equals("甲") && original[4].equals("丙");
+        assert SentenceRanker.orderCandidates(original,offsets,4,0,0,false)==original;
+        String[] spans={"见","jian","件","jian","吉安","ji'an","建","jian"};
+        assert SentenceRanker.orderCandidates(spans,new int[]{0,2,6},3,3<<4,0,false)==spans;
+        String[] terms={"公示","gong'shi","工时","gong'shi","公式","gong'shi","弓是","gong'shi"};
+        int[] places={0,2,4,6};
+        assert SentenceRanker.orderCandidates(terms,places,4,4<<4,7,true)==terms;
+        assert SentenceRanker.orderCandidates(terms,places,4,4<<4,15,true)[4].equals("弓是");
+        int[] shortlist={0,4,6};
+        assert SentenceRanker.orderCandidates(terms,shortlist,3,2,7,true)==terms;
+        assert SentenceRanker.orderCandidates(terms,shortlist,3,2,7,false)[0].equals("弓是");
+        assert SentenceRanker.orderCandidates(terms,shortlist,3,1,7,true)[0].equals("公式");
         short[] ids=new short[65536];
         ByteBuffer.wrap(Files.readAllBytes(Path.of(args[0]))).order(ByteOrder.LITTLE_ENDIAN)
                 .asShortBuffer().get(ids);
@@ -39,17 +56,21 @@ final class SemanticReplay {
             String code=Revision.code(nine,row[1]);
             String[] items=s.suggest(nine,code,null);
             int[] scores=s.scores();
+            boolean anchored=s.anchored();
+            int whole=s.wholeMask();
             if(s.request()!=null) {
                 items=s.rank(s.request());
                 scores=s.request().scores;
+                anchored=s.request().anchored;
+                whole=s.request().whole;
             }
             String[] before=items.clone();
             int[] saved=scores.clone();
             long start=System.nanoTime();
-            String[] result=net.rerank(items,scores,"",code,nine,s.hasModel());
+            String[] result=anchored?items:net.rerank(items,scores,"",code,nine,s.hasModel(),false,whole);
             if(seen==timing.length) timing=Arrays.copyOf(timing,seen*2);
             timing[seen++]=(System.nanoTime()-start)/1000;
-            assert Arrays.equals(result,net.rerank(items,scores,"",code,nine,s.hasModel(),true));
+            assert anchored || Arrays.equals(result,net.rerank(items,scores,"",code,nine,s.hasModel(),true,whole));
             assert Arrays.equals(saved,scores) && Arrays.equals(before,items);
             assert result==items || Revision.editable(nine,code,result);
             boolean a=items.length>0 && items[0].equals(row[2]);

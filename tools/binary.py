@@ -4,7 +4,7 @@ from pathlib import Path
 import struct
 import lexicon
 
-def pack(words):
+def pack(words, *, keypad_lifts=None):
     sections = []
     pool = bytearray()
     offsets = {}
@@ -30,7 +30,15 @@ def pack(words):
             parts = py.split("'")
             start = len(sequence)
             sequence.extend(ids[s] for s in parts)
-            yield (string(text),string(py),start,w,bias,lexicon.categories(text),len(parts))
+            flags=lexicon.categories(text)
+            if keypad_lifts:
+                # Low three bits retain the original grammatical flags.
+                # Only the display of a standalone T9 pair uses bits 3..7.
+                lift=keypad_lifts.get((text,py),0)
+                if flags>7 or not 0<=lift<=31 or (lift and len(parts)!=2):
+                    raise ValueError("Invalid keypad lift or overlapping categories")
+                flags|=lift<<3
+            yield (string(text),string(py),start,w,bias,flags,len(parts))
     table('IIIBbBB', records())
     table('I', ((string(s),) for s in sounds))
     table('H', ((i,) for i in sequence))

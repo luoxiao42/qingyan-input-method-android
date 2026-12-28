@@ -4,7 +4,7 @@
 
 ## 从哪里改
 
-APK 的中文拼音词典来自 `tools/large.py` 和 `data/large-*.tsv`，构建会核对 v4 基线和声明。改动增量词条后核对生成的 SHA-256 和条数，同步更新 `tools/build.py`、版本及说明。已公开的版本号不可复用。`build/ink.qyd` 是基础回归词典，不能代替 APK 实际内置的 v8 做验收。
+APK 的中文拼音词典来自 `tools/large.py` 和 `data/large-*.tsv`，构建会核对 v4 基线和声明。改动增量词条后核对生成的 SHA-256 和条数，同步更新 `tools/build.py`、版本及说明。已公开的版本号不可复用。`build/ink.qyd` 是基础回归词典，不能代替 APK 实际内置的 v15 做验收。v12、v13 的口语表只追加，候选挖掘与审批分开，见 [口语词库](docs/spoken.md)。词频调整仅使用训练集，不能从验证集或模拟器错题回填词条。
 
 下表的 Java 文件都在 [org.qingyan.ink](app/src/main/java/org/qingyan/ink)。
 

@@ -215,6 +215,18 @@ final class CompositionTest {
             for(char k:"zhaosyh".toCharArray()) c.append(k);
             assert c.update(false,s)[0].equals("招商银行");
             assert s.rank(s.request())[0].equals("招商银行");
+            String broken="nohaowansjang"; // i -> o and h -> j, in separate words
+            String[] direct=s.suggest(false,broken,null);
+            Session.Request q=s.request();
+            q.considerNeighbors(direct,".".repeat(broken.length()));
+            assert q.tryNeighbors;
+            s.rank(q);
+            s.rankRepair(q,null);
+            assert q.corrected!=null && q.corrected[0].equals("你好晚上");
+            direct=s.suggest(false,"nihaowanshang",null);
+            q=s.request();
+            q.considerNeighbors(direct,".............");
+            assert !q.tryNeighbors;
         }
         System.out.println("Grammar scoring, lock, explicit cut, reset and mixed initials OK");
     }
@@ -225,6 +237,47 @@ final class CompositionTest {
             String prefix=code("ni'hao'ni'hao");
             String same=code("zao'shang");
             assert same.equals(code("wan'shang"));
+            s.context("你好你好","");
+            s.suggest(true,same,null);
+            Session.Request q=s.request();
+            String[] ranked=s.rankForRerank(q);
+            assert ranked[0].equals("晚上") && q.pairSupport==1 && (q.whole&3)==3;
+            assert Arrays.equals(ranked,s.rank(q)) && q.pairSupport==0;
+            s.context("你好你好","");
+            s.suggest(true,same,"wan'shang");
+            q=s.request(); s.rankForRerank(q); assert q.pairSupport==0;
+            s.context("你好你好","");
+            s.suggest(false,"wanshang",null);
+            q=s.request(); s.rankForRerank(q); assert q.pairSupport==0;
+            s.context("你好你好","");
+            s.suggest(true,code("wan")+"'"+code("shang"),null);
+            q=s.request(); s.rankForRerank(q); assert q.pairSupport==0;
+            s.context("你好","");
+            s.suggest(true,same,null);
+            q=s.request(); s.rankForRerank(q); assert q.pairSupport==0;
+            s.context("","");
+            String[] beam={"晚上","wan'shang","早上","zao'shang","完上","wan'shang","弯上","wan'shang"};
+            int[] offsets={0,2,4,6};
+            String[] otherReading=SentenceRanker.orderCandidates(beam,offsets,4,1,0,false);
+            assert otherReading[0].equals("早上");
+            SentenceRanker.keepSupportedLeader(otherReading,offsets,4,1,7,1,same);
+            assert Arrays.equals(beam,otherReading);
+            int order=2|(4<<4);
+            String[] promoted=SentenceRanker.orderCandidates(beam,offsets,4,order,0,false);
+            assert promoted[0].equals("完上") && promoted[4].equals("弯上");
+            for(int[] flags:new int[][]{{3,1},{7,5},{7,0},{6,1}}) {
+                String[] copy=promoted.clone();
+                SentenceRanker.keepSupportedLeader(copy,offsets,4,order,flags[0],flags[1],same);
+                assert Arrays.equals(copy,promoted);
+            }
+            String[] copy=promoted.clone();
+            SentenceRanker.keepSupportedLeader(copy,offsets,4,order,7,1,same+"2");
+            SentenceRanker.keepSupportedLeader(copy,new int[]{2,4,6},3,order,7,1,same);
+            assert Arrays.equals(copy,promoted);
+            SentenceRanker.keepSupportedLeader(copy,offsets,4,order,7,1,same);
+            assert Arrays.equals(copy,new String[]{"晚上","wan'shang","完上","wan'shang",
+                    "弯上","wan'shang","早上","zao'shang"});
+            assert beam[0].equals("晚上") && beam[2].equals("早上");
             for(int i=0;i<2;i++) {
                 assert s.suggest(true,prefix+same,null)[0].equals("你好你好晚上");
                 assert s.rank(s.request())[0].equals("你好你好晚上");
@@ -278,6 +331,61 @@ final class CompositionTest {
     }
 
     public static void main(String[] args) throws Exception {
+        if(args.length==3 && args[0].equals("--standalone")) {
+            String pair=code("tao'zi");
+            String[] words={"桃子","tao'zi","套子","tao'zi","桃子","tao'z","桃","tao"};
+            assert Revision.exactPair(pair,words,0) && Revision.exactPair(pair,words,2);
+            assert !Revision.exactPair(pair+"2",words,0) && !Revision.exactPair(pair,words,4);
+            assert !Revision.exactPair(pair,words,6) && !Revision.exactPair(pair,words,8);
+            assert !Revision.exactPair("22222",words,0);
+            assert !Revision.exactPair(pair,new String[]{"桃子","tao''i"},0);
+            for(String model:new String[]{null,args[2]}) try(Session s=new Session(args[1],model)) {
+                assert s.suggest(false,"taozi",null)[0].equals("套子");
+                assert s.suggest(true,pair,null)[0].equals("桃子");
+                assert s.anchored()==(model!=null); // foreground shares the loaded grammar
+                if(model!=null) {
+                    Session.Request ranked=s.request();
+                    assert s.rank(ranked)[0].equals("桃子") && ranked.anchored;
+                    assert ranked.alternatives==null;
+                    // Neither an unsupported leader nor a tie may block 4M.
+                    for(String reading:new String[]{"guo'zhi","gu'shi"}) {
+                        s.suggest(true,code(reading),null);
+                        ranked=s.request();
+                        assert s.rank(ranked).length>=4 && !ranked.anchored;
+                    }
+                    s.suggest(true,pair,null);
+                }
+                // Continuing and then deleting must not carry the display lift.
+                assert s.suggest(true,pair+code("hao"),null)[0].equals("套子好");
+                if(model!=null) assert s.rank(s.request())[0].equals("套子好");
+                assert s.suggest(true,pair,null)[0].equals("桃子");
+                assert s.suggest(true,pair,"tao'zi")[0].equals("套子");
+                if(model!=null) {
+                    s.suggest(true,code("hao"),null);
+                    Session.Request q=s.request();
+                    s.rank(q);
+                    s.rankRepair(q,new String[]{"桃子","tao'zi"});
+                    assert q.corrected!=null && q.corrected[0].equals("套子");
+                    s.context("你好","");
+                    assert s.suggest(true,pair,null)[0].equals("套子");
+                    assert s.rank(s.request())[0].equals("套子");
+                    String[] common=s.request().alternatives;
+                    assert common!=null && common.length==6 && common[0].equals("桃子")
+                            && common[1].equals("tao'zi") && common[2].equals("套子");
+                    s.context("你好","");
+                    s.suggest(true,pair,"tao'zi");
+                    s.rank(s.request());
+                    assert s.request().alternatives==null;
+                    s.context("你好","");
+                    s.suggest(false,"taozi",null);
+                    s.rank(s.request());
+                    assert s.request().alternatives==null;
+                }
+                assert s.suggest(false,"taozi",null)[0].equals("套子");
+            }
+            System.out.println("Standalone T9 score, lock, continuation, undo and layout isolation OK");
+            return;
+        }
         if(args.length==2 && args[0].equals("--association")) {
             try(Session s=new Session(null,args[1])) {
                 assert s.hasModel();
@@ -291,6 +399,15 @@ final class CompositionTest {
         if(args.length==1 && args[0].equals("--builtin")) {
             try(Session s=new Session()) {
                 assert s.size()>81000;
+                s.suggest(true,code("kuai'di'gui"),null);
+                assert s.anchored() && !s.commonReadings();
+                s.suggest(false,"xian",null);
+                assert !s.anchored() && s.commonReadings();
+                s.suggest(false,"nihao",null);
+                assert !s.commonReadings();
+                String[] nearby=s.suggest(true,"846424324364",null);
+                assert has(nearby,"停车场") && !nearby[0].equals("停车场");
+                assert s.suggest(false,"zhapshangyinhzng",null)[0].equals("招商银行");
                 for(String[] pair:new String[][]{{"nihao","你好"},{"64426","你好"},
                         {"huankuan","还款"},{"kuaidigui","快递柜"},{"79773","轻言输入法"}}) {
                     assert s.suggest(Character.isDigit(pair[0].charAt(0)),pair[0],null)[0].equals(pair[1]);

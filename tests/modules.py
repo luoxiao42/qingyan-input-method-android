@@ -13,6 +13,81 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root / "tools"))
 from lexicon import read_words, index
 import pack
+import large
+import shortwords
+
+
+class StandalonePairs(unittest.TestCase):
+    def test_alternatives(self):
+        words = ('公式', '公示', '共识', '工时', '攻势', '公事', '工事')
+        rows = [(w, "gong'shi", 70 if i == 0 else 49, 0) for i, w in enumerate(words)]
+        # Equal evidence for the challengers leaves the original winner
+        # untouched. Only the first four supported readings can close the gap.
+        stats = ({}, {}, dict.fromkeys(words[1:], 100), {}, {}, {})
+        lifts = shortwords.competitive_lifts(rows, stats, alternatives=True)
+        self.assertEqual(list(lifts), [row[:2] for row in rows[1:5]])
+        self.assertEqual(list(lifts.values()), [20, 19, 18, 17])
+        self.assertEqual(shortwords.competitive_lifts(rows, stats), {})
+        self.assertFalse(shortwords.competitive_lifts(rows, ({},)*6, alternatives=True))
+        # A reading with strong evidence can already have won in v14.
+        # Adding alternatives must preserve its score and strict lead.
+        stats[2][words[2]] = 10000
+        old = shortwords.competitive_lifts(rows, stats)
+        new = shortwords.competitive_lifts(rows, stats, alternatives=True)
+        winner = rows[2][:2]
+        self.assertEqual(old[winner], new[winner])
+        for w, p, v, bias in rows:
+            if (w, p) != winner:
+                self.assertLess(v + bias + new.get((w, p), 0), 49 + old[winner])
+
+    def test_competition(self):
+        # All three spellings map to the same digits. A fourth word, despite
+        # overwhelming support, has no exact competitor.
+        rows = [('公园', "gong'yuan", 69, 1), ('公元', "gong'yuan", 60, 0),
+                ('贡院', "gong'yuan", 50, 0), ('西安', "xi'an", 60, 0)]
+
+        def lifts(replies, source=rows):
+            return shortwords.competitive_lifts(source, ({}, {}, replies, {}, {}, {}))
+
+        self.assertFalse(lifts({'公元': 2, '西安': 5000}))
+        self.assertFalse(lifts({'公元': 50, '公园': 50}, [(*s[:2], 50, 0) for s in rows]))
+        result = lifts({'公元': 500, '公园': 60, '贡院': 15, '西安': 5000})
+        self.assertNotIn(rows[3][:2], result)
+        self.assertTrue(all(1 <= value <= 31 for value in result.values()))
+        points = [v + b + result.get((w, p), 0) for w, p, v, b in rows[:3]]
+        self.assertIn(points[1] - max(points[0], points[2]), range(4, 13))
+        self.assertGreater(points[2], 50)
+        # Cannot clear the leader by four points even with the full five bits.
+        self.assertFalse(lifts({'公元': 500}, [('公园', "gong'yuan", 88, 0), rows[1]]))
+        # Text-only statistics cannot justify the alternate reading in a collision.
+        self.assertFalse(lifts({'还钱': 500}, [('还钱', "huan'qian", 66, 0),
+                          ('海前', "hai'qian", 60, 0), ('还钱', "hai'qian", 55, 0)]))
+        self.assertFalse(lifts({'公元': 500}, [('工院', "gong'yuan", 39, 0),
+                          ('公元', "gong'yuan", 38, 0)]))
+
+
+class SpokenOverlay(unittest.TestCase):
+    def test_guardrails(self):
+        base = [('西安',"xi'an",40,-1), ('露','lou',30,0), ('面','mian',30,0),
+                ('露','lu',28,0), ('安','an',25,0), ('长','chang',25,0),
+                ('人','ren',24,0), ('西','xi',20,0), ('岸','an',20,0),
+                ('安溪',"an'xi",19,0), ('昂','ang',16,0), ('溪','xi',10,0)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'spoken.tsv'
+            for invalid in ('西岸\txi an\t39', '西岸\txi ang\t10',
+                            '西安\txi an\t20', '长安\tchang an\t61',
+                            '西岸\txi an\t10\n西岸\txi an\t20',
+                            '西安人\txi an ren\t57', '长安西岸\tchang an xi an\t53'):
+                rows = base.copy()
+                path.write_text(invalid+'\n')
+                with self.assertRaises(ValueError):
+                    large.append_spoken(rows, path)
+                self.assertEqual(rows, base)
+            path.write_text('西岸\txi an\t38\n露面\tlou mian\t30\n露面\tlu mian\t28\n')
+            rows = base.copy()
+            self.assertEqual(len(large.append_spoken(rows,path)),3)
+            self.assertEqual([r for r in rows if r[0] not in ('西岸','露面')],base)
+            self.assertEqual([r[0] for r in rows if r[2]==30], ['露','面','露面'])
 
 
 class DataContract(unittest.TestCase):

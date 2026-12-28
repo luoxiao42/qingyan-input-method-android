@@ -214,7 +214,7 @@ public:
     // Deduplicates shared 4-char context windows and skips softmax when all
     // candidates share the exact same context at a position.
     int rerank(const int* prefix,int prefixLen,const int* tokens,const int* decScores,
-               int count,int seqLen,float lambda,int maxEvals=28,unsigned char* recent=nullptr) const {
+               int count,int seqLen,float lambda,int maxEvals=28,unsigned char* recent=nullptr,int* runner=nullptr) const {
         if(count<2 || count>8 || seqLen<1 || seqLen>48 || prefixLen<0 || prefixLen>4) return 0;
         if(prefixLen && (!prefix || !valid(prefix,prefixLen))) return 0;
         if(!tokens || !decScores || !valid(tokens,count*seqLen)) return 0;
@@ -383,12 +383,18 @@ public:
         }
         free(previous);
         free(cache);
-        int best=0;
-        float bestVal=totals[0]+lambda*(float(decScores[0])/5.5f);
+        int best=0,second=-1;
+        float bestVal=totals[0]+lambda*(float(decScores[0])/5.5f),nextVal=0;
         for(int k=1;k<count;k++) {
             float val=totals[k]+lambda*(float(decScores[k])/5.5f);
-            if(val>bestVal) { bestVal=val; best=k; }
+            if(val>bestVal) {
+                second=best; nextVal=bestVal;
+                bestVal=val; best=k;
+            } else if(second<0 || val>nextVal) {
+                second=k; nextVal=val;
+            }
         }
+        if(runner) *runner=second;
         return best;
     }
 };

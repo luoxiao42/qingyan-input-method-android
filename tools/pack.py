@@ -53,7 +53,7 @@ def normalize(records):
     rows.extend((c,s,1,0) for c,s in sorted(singles-records.keys()))
     return rows
 
-def write(rows,path,metadata):
+def write(rows,path,metadata,*,keypad_lifts=None):
     path=Path(path).resolve()
     path.parent.mkdir(parents=True,exist_ok=True)
     if path.suffix!='.qyd' or path==lexicon.ROOT/'build'/'ink.qyd':
@@ -68,7 +68,7 @@ def write(rows,path,metadata):
     if not rows or len(sounds)>65535 or max(codes.values())>4096:
         raise ValueError('Empty table, too many syllables or too many matches for one code')
     del codes
-    payload=binary.pack(rows)
+    payload=binary.pack(rows,keypad_lifts=keypad_lifts)
     if len(payload)>128*1024**2: raise ValueError('Pack exceeds 128 MiB')
     result=dict(metadata,format='QYD1',records=len(rows),singles=sum(len(w)==1 for w,*_ in rows),
                 size=len(payload),sha256=sha256(payload).hexdigest())

@@ -976,8 +976,7 @@ final class Keyboard extends LinearLayout {
             candidates[i] = v;
             strip.addView(v,-2,-1);
         }
-        // Two stable whole-sentence slots, then direct access to a prefix.
-        // The full picker remains available for all other readings and pages.
+        // Prefix positions adapt to complete keypad pairs and long sentences.
         for(int i=0;i<shortcuts.length;i++) {
             TextView v=text("",candidateSp,ink);
             v.setBackground(new InsetDrawable(pillState(0,accentSoft,10,0),dp(1),dp(4),dp(1),dp(4)));
@@ -990,7 +989,7 @@ final class Keyboard extends LinearLayout {
                 ime.segment(quickPage,shortcutIndex[index]);
             });
             shortcuts[i]=v;
-            strip.addView(v,2+i,new LayoutParams(-2,-1));
+            strip.addView(v,3+i,new LayoutParams(-2,-1));
         }
         scroll.addView(strip,-2,-1);
         LinearLayout words=line();
@@ -1337,25 +1336,34 @@ final class Keyboard extends LinearLayout {
         for(TextView chip:shortcuts) chip.setVisibility(GONE);
     }
 
-    private void prefixes(String code) {
+    private void prefixes(String code, boolean nine, String[] items) {
         if(code.length()<4 || !ime.pending.canSegment() || ime.pending.moving()) return;
         Session.Page page=ime.segments(0,null);
         if(page==null) return;
         int n=0;
-        CharSequence top0=candidates[0].getVisibility()==VISIBLE ? candidates[0].getText() : null;
-        CharSequence top1=candidates[1].getVisibility()==VISIBLE ? candidates[1].getText() : null;
+        int slots=3;
+        if(nine && !ime.readings.locked() && ime.pending.fixed().isEmpty()
+                && Revision.exactPair(code,items,0)) {
+            while(slots<5 && Revision.exactPair(code,items,slots*2)) slots++;
+        }
         for(int i=0;i<page.count() && n<shortcuts.length;i++) {
             if(page.length(i)>=code.length()) continue;
             String word=page.word(i);
-            if(word.length()>4 || (top0!=null && word.contentEquals(top0))
-                    || (top1!=null && word.contentEquals(top1))
-                    || (n>0 && word.contentEquals(shortcuts[0].getText()))) continue;
+            if(word.length()>4 || (n>0 && word.contentEquals(shortcuts[0].getText()))) continue;
+            boolean duplicate=false;
+            for(int j=0;j<slots*2 && j<items.length;j+=2) {
+                if(word.equals(items[j])) { duplicate=true; break; }
+            }
+            if(duplicate) continue;
             if(n>0 && word.length()==1) break;
             if(n==0) {
-                int wantIdx=(top0!=null && top0.length()>=4 && word.length()>=2) ? 1 : 2;
-                if(strip.indexOfChild(shortcuts[0])!=wantIdx) {
-                    strip.removeView(shortcuts[0]);
-                    strip.addView(shortcuts[0],wantIdx);
+                // Keep the first prefix beside a long sentence. Both shortcuts
+                // must move together when protecting the fourth or fifth pair.
+                int first=(items.length>0 && items[0].length()>=4 && word.length()>=2) ? 1 : slots;
+                if(strip.indexOfChild(shortcuts[0])!=first) {
+                    for(TextView chip:shortcuts) strip.removeView(chip);
+                    strip.addView(shortcuts[0],first);
+                    strip.addView(shortcuts[1],slots+1);
                 }
             }
             quickPage=page;
@@ -1514,7 +1522,7 @@ final class Keyboard extends LinearLayout {
                 if(!word.contentEquals(candidates[i].getText())) candidates[i].setText(word);
             }
         }
-        prefixes(code);
+        prefixes(code,nine,items);
         if(ime.pending.length()==Composition.LIMIT && !ime.pending.moving()) limitReached();
         if(scroll.getScrollX()!=0) scroll.scrollTo(0,0);
     }

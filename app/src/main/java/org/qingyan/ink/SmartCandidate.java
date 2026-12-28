@@ -14,7 +14,7 @@ import java.util.Locale;
 final class SmartCandidate {
     private static final String[] WEEKDAYS = {"日", "一", "二", "三", "四", "五", "六"};
 
-    /** Injects dynamic date/time/weekday candidates after top-1 when matching rq/sj/xq or top word. */
+    /** Keep explicit shortcuts quick and complete spellings available. */
     static String[] injectDateTime(String raw, String[] items) {
         if (items == null) items = new String[0];
         String top = items.length >= 2 ? items[0] : "";
@@ -48,8 +48,8 @@ final class SmartCandidate {
         }
         if (extras.isEmpty()) return items;
 
-        // Place dynamic candidates right after the top-1 candidate so normal typing is never hijacked.
-        int insertPairs = Math.min(1, items.length / 2);
+        boolean shortcut = "rq".equals(raw) || "sj".equals(raw) || "xq".equals(raw);
+        int insertPairs = Math.min(shortcut ? 1 : 3, items.length / 2);
         List<String> out = new ArrayList<>(items.length + extras.size() * 2);
         for (int i = 0; i < insertPairs * 2; i++) out.add(items[i]);
         for (String val : extras) {

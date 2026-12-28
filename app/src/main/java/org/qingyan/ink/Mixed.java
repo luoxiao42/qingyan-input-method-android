@@ -109,7 +109,9 @@ final class Mixed {
                     if (after != null) {
                         word = before + term + after;
                         ambiguous = book.ambiguous.contains(sub) || fullHan;
-                        insertAt = ambiguous && pairs.length > 0 ? 2 : 0;
+                        // A short English substring inside an exact Han input
+                        // is weaker evidence than a typed standalone term.
+                        insertAt = fullHan ? 6 : ambiguous && pairs.length > 0 ? 2 : 0;
                         break;
                     }
                 }

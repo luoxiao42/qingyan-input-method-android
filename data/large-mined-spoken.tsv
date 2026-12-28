@@ -1,0 +1,1602 @@
+# v12 · reviewed spoken expressions. Source attribution in docs/spoken.md and the pack notices.
+# Text, space-separated syllables, score. No keypad-specific boost.
+人呢	ren ne	60
+你走	ni zou	60
+冷吗	leng ma	60
+冷啊	leng a	60
+吃吧	chi ba	60
+在呢	zai ne	60
+心塞	xin sai	60
+快啦	kuai la	60
+快睡	kuai shui	60
+我呢	wo ne	60
+我懂	wo dong	60
+我服	wo fu	60
+暖心	nuan xin	60
+没了	mei le	60
+热啊	re a	60
+肿了	zhong le	60
+谁呀	shei ya	60
+谁啊	shei a	60
+超爱	chao ai	60
+蹭饭	ceng fan	60
+退了	tui le	60
+雾霾	wu mai	60
+买吧	mai ba	59
+二胎	er tai	59
+是么	shi me	59
+等吧	deng ba	59
+装嫩	zhuang nen	59
+呆萌	dai meng	58
+困啊	kun a	58
+对呢	dui ne	58
+对啦	dui la	58
+忍忍	ren ren	58
+来呗	lai bei	58
+来嘛	lai ma	58
+酷炫	ku xuan	58
+回啦	hui la	57
+尬聊	ga liao	57
+我穷	wo qiong	57
+水逆	shui ni	57
+痘印	dou yin	57
+走着	zou zhe	57
+一起啊	yi qi a	56
+上瘾了	shang yin le	56
+下次见	xia ci jian	56
+不回了	bu hui le	56
+不多啊	bu duo a	56
+不敢了	bu gan le	56
+不早了	bu zao le	56
+不早说	bu zao shuo	56
+不是么	bu shi me	56
+不是嘛	bu shi ma	56
+不来了	bu lai le	56
+不爱了	bu ai le	56
+不玩了	bu wan le	56
+不理你	bu li ni	56
+不看了	bu kan le	56
+不说了	bu shuo le	56
+不错嘛	bu cuo ma	56
+为啥子	wei sha zi	56
+举报了	ju bao le	56
+也快了	ye kuai le	56
+也许吧	ye xu ba	56
+什么嘛	shen me ma	56
+什么鬼	shen me gui	56
+伤心啊	shang xin a	56
+低调点	di diao dian	56
+你去哪	ni qu na	56
+你又来	ni you lai	56
+你变了	ni bian le	56
+你多大	ni duo da	56
+你多高	ni duo gao	56
+你猜猜	ni cai cai	56
+你等着	ni deng zhe	56
+你管我	ni guan wo	56
+你赢了	ni ying le	56
+你还小	ni hai xiao	56
+便宜啊	pian yi a	56
+保重啊	bao zhong a	56
+修好了	xiu hao le	56
+冷不冷	leng bu leng	56
+冷吧	leng ba	56
+冷死了	leng si le	56
+出去耍	chu qu shua	56
+刚考完	gang kao wan	56
+别想了	bie xiang le	56
+别难过	bie nan guo	56
+升级了	sheng ji le	56
+去哪啊	qu na a	56
+去玩啊	qu wan a	56
+去过了	qu guo le	56
+又来了	you lai le	56
+又走了	you zou le	56
+又饿了	you e le	56
+发烧了	fa shao le	56
+可以嘛	ke yi ma	56
+可怜啊	ke lian a	56
+可惜了	ke xi le	56
+吃不饱	chi bu bao	56
+吃大餐	chi da can	56
+吃撑了	chi cheng le	56
+吃泡面	chi pao mian	56
+吓到了	xia dao le	56
+吓死了	xia si le	56
+呆几天	dai ji tian	56
+哪个区	na ge qu	56
+哪里啊	na li a	56
+哭吧	ku ba	56
+啥玩意	sha wan yi	56
+喝喜酒	he xi jiu	56
+四年了	si nian le	56
+回来嘛	hui lai ma	56
+回笼觉	hui long jiao	56
+在哪呢	zai na ne	56
+多少斤	duo shao jin	56
+太惨了	tai can le	56
+太慢了	tai man le	56
+太懒了	tai lan le	56
+太早了	tai zao le	56
+太高了	tai gao le	56
+夫妻相	fu qi xiang	56
+好冷啊	hao leng a	56
+好可怜	hao ke lian	56
+好吃么	hao chi me	56
+好安逸	hao an yi	56
+好快啊	hao kuai a	56
+好烦啊	hao fan a	56
+好看么	hao kan me	56
+好眼力	hao yan li	56
+好饿啊	hao e a	56
+完蛋了	wan dan le	56
+少喝点	shao he dian	56
+少熬夜	shao ao ye	56
+尽力了	jin li le	56
+广场舞	guang chang wu	56
+开始了	kai shi le	56
+开心啊	kai xin a	56
+异地恋	yi di lian	56
+很强势	hen qiang shi	56
+快了吧	kuai le ba	56
+快去吃	kuai qu chi	56
+快去睡	kuai qu shui	56
+悠着点	you zhe dian	56
+想家了	xiang jia le	56
+想我吗	xiang wo ma	56
+感谢你	gan xie ni	56
+慢慢等	man man deng	56
+我不听	wo bu ting	56
+我不敢	wo bu gan	56
+我信了	wo xin le	56
+我冷	wo leng	56
+我好饿	wo hao e	56
+我教你	wo jiao ni	56
+我笑了	wo xiao le	56
+我等着	wo deng zhe	56
+我老了	wo lao le	56
+扎心了	zha xin le	56
+打耳洞	da er dong	56
+打错了	da cuo le	56
+找对象	zhao dui xiang	56
+找我玩	zhao wo wan	56
+抱抱你	bao bao ni	56
+换发型	huan fa xing	56
+搞事情	gao shi qing	56
+搬家了	ban jia le	56
+敷面膜	fu mian mo	56
+无语了	wu yu le	56
+早安啊	zao an a	56
+早着呢	zao zhe ne	56
+暖男	nuan nan	56
+有品味	you pin wei	56
+欢迎您	huan ying nin	56
+没中过	mei zhong guo	56
+没睡好	mei shui hao	56
+熊孩子	xiong hai zi	56
+特别棒	te bie bang	56
+理科生	li ke sheng	56
+画面感	hua mian gan	56
+留长发	liu chang fa	56
+疼吗	teng ma	56
+看哭了	kan ku le	56
+看饿了	kan e le	56
+真巧	zhen qiao	56
+真的么	zhen de me	56
+真的美	zhen de mei	56
+睡多了	shui duo le	56
+知足吧	zhi zu ba	56
+祝好运	zhu hao yun	56
+笑出声	xiao chu sheng	56
+等着吧	deng zhe ba	56
+等着呢	deng zhe ne	56
+等着我	deng zhe wo	56
+算啊	suan a	56
+累死了	lei si le	56
+结婚啦	jie hun la	56
+美不美	mei bu mei	56
+美滋滋	mei zi zi	56
+考完了	kao wan le	56
+考试啊	kao shi a	56
+考驾照	kao jia zhao	56
+肚子饿	du zi e	56
+要哭了	yao ku le	56
+要疯了	yao feng le	56
+要睡了	yao shui le	56
+说我吗	shuo wo ma	56
+请假了	qing jia le	56
+调皮了	tiao pi le	56
+超可爱	chao ke ai	56
+超好吃	chao hao chi	56
+超好听	chao hao ting	56
+超开心	chao kai xin	56
+超级棒	chao ji bang	56
+超级美	chao ji mei	56
+跟我走	gen wo zou	56
+过奖了	guo jiang le	56
+这个梗	zhe ge geng	56
+那不行	na bu xing	56
+那当然	na dang ran	56
+都走了	dou zou le	56
+长啥样	zhang sha yang	56
+随我	sui wo	56
+下雨吗	xia yu ma	55
+下雨啊	xia yu a	55
+不行么	bu xing me	55
+中暑了	zhong shu le	55
+别啊	bie a	55
+去睡吧	qu shui ba	55
+发财了	fa cai le	55
+吃呗	chi bei	55
+咬一口	yao yi kou	55
+喝可乐	he ke le	55
+嘴甜	zui tian	55
+复活了	fu huo le	55
+够啦	gou la	55
+大三了	da san le	55
+大四了	da si le	55
+太棒啦	tai bang la	55
+太闲了	tai xian le	55
+好乖	hao guai	55
+好看嘛	hao kan ma	55
+好着呢	hao zhe ne	55
+好难啊	hao nan a	55
+差远了	cha yuan le	55
+带我走	dai wo zou	55
+开心嘛	kai xin ma	55
+很欣慰	hen xin wei	55
+心好痛	xin hao tong	55
+快哭了	kuai ku le	55
+快好了	kuai hao le	55
+快疯了	kuai feng le	55
+恭喜啊	gong xi a	55
+我乐意	wo le yi	55
+我找找	wo zhao zhao	55
+抑郁了	yi yu le	55
+抱一下	bao yi xia	55
+无奈啊	wu nai a	55
+明天走	ming tian zou	55
+有毅力	you yi li	55
+来一杯	lai yi bei	55
+没戏了	mei xi le	55
+没有嘛	mei you ma	55
+没错啊	mei cuo a	55
+消消气	xiao xiao qi	55
+玩呗	wan bei	55
+真爱啊	zhen ai a	55
+知足了	zhi zu le	55
+礼物呢	li wu ne	55
+科目二	ke mu er	55
+穷啊	qiong a	55
+穿毛衣	chuan mao yi	55
+管住嘴	guan zhu zui	55
+翻白眼	fan bai yan	55
+考研了	kao yan le	55
+聊什么	liao shen me	55
+要吐了	yao tu le	55
+该睡了	gai shui le	55
+说啥呢	shuo sha ne	55
+贼好看	zei hao kan	55
+走了吗	zou le ma	55
+走啦	zou la	55
+过山车	guo shan che	55
+还好了	hai hao le	55
+遗憾了	yi han le	55
+风太大	feng tai da	55
+魔性	mo xing	55
+不在啊	bu zai a	54
+不好笑	bu hao xiao	54
+不干了	bu gan le	54
+不稀罕	bu xi han	54
+不要停	bu yao ting	54
+不要嘛	bu yao ma	54
+不骗你	bu pian ni	54
+人品好	ren pin hao	54
+什么剧	shen me ju	54
+众筹	zhong chou	54
+你骗人	ni pian ren	54
+几十块	ji shi kuai	54
+别理他	bie li ta	54
+剪刀手	jian dao shou	54
+十几度	shi ji du	54
+厚脸皮	hou lian pi	54
+又失眠	you shi mian	54
+又熬夜	you ao ye	54
+发福了	fa fu le	54
+变美了	bian mei le	54
+哪个啊	na ge a	54
+喝酸奶	he suan nai	54
+好吃嘛	hao chi ma	54
+好玩么	hao wan me	54
+妇女节	fu nv jie	54
+宅在家	zhai zai jia	54
+完事了	wan shi le	54
+开心么	kai xin me	54
+快吗	kuai ma	54
+我刚醒	wo gang xing	54
+抱一个	bao yi ge	54
+抱团	bao tuan	54
+捡起来	jian qi lai	54
+撸串	lu chuan	54
+早起了	zao qi le	54
+明年见	ming nian jian	54
+有意境	you yi jing	54
+来一碗	lai yi wan	54
+爬楼	pa lou	54
+瓜子脸	gua zi lian	54
+盖被子	gai bei zi	54
+着凉了	zhao liang le	54
+祝贺你	zhu he ni	54
+穷游	qiong you	54
+笑什么	xiao shen me	54
+管饱	guan bao	54
+肚腩	du nan	54
+要嘛	yao ma	54
+词穷	ci qiong	54
+超级冷	chao ji leng	54
+跟你走	gen ni zou	54
+这么凶	zhe me xiong	54
+这么狠	zhe me hen	54
+送人了	song ren le	54
+逛超市	guang chao shi	54
+遭不住	zao bu zhu	54
+鬼知道	gui zhi dao	54
+一起嘛	yi qi ma	53
+下雨呢	xia yu ne	53
+不要啦	bu yao la	53
+丧尸	sang shi	53
+伤感情	shang gan qing	53
+养猫了	yang mao le	53
+又咋了	you za le	53
+又醒了	you xing le	53
+叫啥名	jiao sha ming	53
+吸一口	xi yi kou	53
+哪家店	na jia dian	53
+哪张	na zhang	53
+唱起来	chang qi lai	53
+喝点酒	he dian jiu	53
+嘴馋	zui chan	53
+太困了	tai kun le	53
+太坑了	tai keng le	53
+好伤感	hao shang gan	53
+好贵啊	hao gui a	53
+好高啊	hao gao a	53
+巨好吃	ju hao chi	53
+弹吉他	tan ji ta	53
+很荣幸	hen rong xing	53
+快去吧	kuai qu ba	53
+悠哉	you zai	53
+情商低	qing shang di	53
+想哭了	xiang ku le	53
+想啥呢	xiang sha ne	53
+想我不	xiang wo bu	53
+愁死了	chou si le	53
+成精了	cheng jing le	53
+我养你	wo yang ni	53
+我疯了	wo feng le	53
+抱一抱	bao yi bao	53
+抱不动	bao bu dong	53
+握个手	wo ge shou	53
+摊手	tan shou	53
+散了吧	san le ba	53
+晚上见	wan shang jian	53
+晚点了	wan dian le	53
+暴脾气	bao pi qi	53
+梦里见	meng li jian	53
+没钱啊	mei qian a	53
+没食欲	mei shi yu	53
+烦不烦	fan bu fan	53
+疯了吧	feng le ba	53
+瘦十斤	shou shi jin	53
+真的冷	zhen de leng	53
+秒懂	miao dong	53
+立夏	li xia	53
+管够	guan gou	53
+累吧	lei ba	53
+结婚吗	jie hun ma	53
+脸盲	lian mang	53
+见笑了	jian xiao le	53
+谁信	shei xin	53
+贵不贵	gui bu gui	53
+走心了	zou xin le	53
+超幸福	chao xing fu	53
+跟你混	gen ni hun	53
+过来拿	guo lai na	53
+这么嗨	zhe me hai	53
+这么牛	zhe me niu	53
+这就睡	zhe jiu shui	53
+送吗	song ma	53
+送啊	song a	53
+醒醒吧	xing xing ba	53
+问吧	wen ba	53
+随便挑	sui bian tiao	53
+骑单车	qi dan che	53
+一个拥抱	yi ge yong bao	52
+一切安好	yi qie an hao	52
+一笑而过	yi xiao er guo	52
+一级棒	yi ji bang	52
+下次一起	xia ci yi qi	52
+不像啊	bu xiang a	52
+不告诉你	bu gao su ni	52
+不喝了	bu he le	52
+不回去了	bu hui qu le	52
+不忍直视	bu ren zhi shi	52
+不忘初心	bu wang chu xin	52
+不想长大	bu xiang zhang da	52
+不打了	bu da le	52
+不敢出门	bu gan chu men	52
+不敢想象	bu gan xiang xiang	52
+不理你了	bu li ni le	52
+不要吓我	bu yao xia wo	52
+不要骗我	bu yao pian wo	52
+不见不散	bu jian bu san	52
+两节课	liang jie ke	52
+习惯就好	xi guan jiu hao	52
+买一送一	mai yi song yi	52
+买不到票	mai bu dao piao	52
+五一快乐	wu yi kuai le	52
+交个朋友	jiao ge peng you	52
+人生苦短	ren sheng ku duan	52
+什么事啊	shen me shi a	52
+什么时候约	shen me shi hou yue	52
+什么时候走	shen me shi hou zou	52
+什么玩意	shen me wan yi	52
+今天好冷	jin tian hao leng	52
+今晚继续	jin wan ji xu	52
+伙食不错	huo shi bu cuo	52
+你不早说	ni bu zao shuo	52
+你几号回	ni ji hao hui	52
+你又不来	ni you bu lai	52
+你回学校了	ni hui xue xiao le	52
+你在说我	ni zai shuo wo	52
+你想去哪	ni xiang qu na	52
+你想我了	ni xiang wo le	52
+你要去哪	ni yao qu na	52
+你要啥	ni yao sha	52
+你饿了	ni e le	52
+做个好梦	zuo ge hao meng	52
+健健康康	jian jian kang kang	52
+催泪	cui lei	52
+像你一样	xiang ni yi yang	52
+像我一样	xiang wo yi yang	52
+元宵快乐	yuan xiao kuai le	52
+六一快乐	liu yi kuai le	52
+养不活	yang bu huo	52
+养狗了	yang gou le	52
+再也不见	zai ye bu jian	52
+写小说	xie xiao shuo	52
+准备去哪	zhun bei qu na	52
+准备考试	zhun bei kao shi	52
+凑个热闹	cou ge re nao	52
+别去了	bie qu le	52
+刮胡子	gua hu zi	52
+剁手了	duo shou le	52
+剪掉了	jian diao le	52
+加入我们	jia ru wo men	52
+包吃住	bao chi zhu	52
+化了妆	hua le zhuang	52
+压力好大	ya li hao da	52
+又回家了	you hui jia le	52
+反思一下	fan si yi xia	52
+发现了什么	fa xian le shen me	52
+发生什么事	fa sheng shen me shi	52
+受教了	shou jiao le	52
+变白了	bian bai le	52
+可不嘛	ke bu ma	52
+可不是么	ke bu shi me	52
+吃好喝好	chi hao he hao	52
+各自安好	ge zi an hao	52
+后知后觉	hou zhi hou jue	52
+吓我一跳	xia wo yi tiao	52
+告诉我吧	gao su wo ba	52
+哎呀妈呀	ai ya ma ya	52
+哪个位置	na ge wei zhi	52
+哪个城市	na ge cheng shi	52
+哪个学校	na ge xue xiao	52
+哭啥	ku sha	52
+唱出来了	chang chu lai le	52
+善良的人	shan liang de ren	52
+喜欢么	xi huan me	52
+四季如春	si ji ru chun	52
+回不了家	hui bu liao jia	52
+回家了么	hui jia le me	52
+回来了么	hui lai le me	52
+回来就好	hui lai jiu hao	52
+圣诞礼物	sheng dan li wu	52
+在忙什么	zai mang shen me	52
+在这呢	zai zhe ne	52
+坐大巴	zuo da ba	52
+坚强点	jian qiang dian	52
+多着呢	duo zhe ne	52
+天天下雨	tian tian xia yu	52
+天好蓝	tian hao lan	52
+太乖了	tai guai le	52
+太苦了	tai ku le	52
+失忆了	shi yi le	52
+头发剪了	tou fa jian le	52
+夸你呢	kua ni ne	52
+夸我吗	kua wo ma	52
+奔三了	ben san le	52
+好喜欢啊	hao xi huan a	52
+好好上课	hao hao shang ke	52
+好快呀	hao kuai ya	52
+好感人	hao gan ren	52
+好犀利	hao xi li	52
+好的谢谢	hao de xie xie	52
+对呗	dui bei	52
+少喝酒	shao he jiu	52
+岁月静好	sui yue jing hao	52
+已经走了	yi jing zou le	52
+希望如此	xi wang ru ci	52
+带口罩	dai kou zhao	52
+干得漂亮	gan de piao liang	52
+平安健康	ping an jian kang	52
+平安喜乐	ping an xi le	52
+年纪大了	nian ji da le	52
+底子好	di zi hao	52
+开不开心	kai bu kai xin	52
+忙呢	mang ne	52
+恭喜发财	gong xi fa cai	52
+惊不惊喜	jing bu jing xi	52
+想我了吗	xiang wo le ma	52
+想看雪	xiang kan xue	52
+想睡了	xiang shui le	52
+感慨一下	gan kai yi xia	52
+懒啊	lan a	52
+我们等你	wo men deng ni	52
+我又来了	wo you lai le	52
+我发现了	wo fa xian le	52
+我失恋了	wo shi lian le	52
+我是好人	wo shi hao ren	52
+我比你大	wo bi ni da	52
+我要举报	wo yao ju bao	52
+我输了	wo shu le	52
+我还没起	wo hai mei qi	52
+打球啊	da qiu a	52
+打算去哪	da suan qu na	52
+打脸了	da lian le	52
+打鸡血	da ji xue	52
+找存在感	zhao cun zai gan	52
+抓到了	zhua dao le	52
+抱住你	bao zhu ni	52
+换发型了	huan fa xing le	52
+掐指一算	qia zhi yi suan	52
+改天约	gai tian yue	52
+放下手机	fang xia shou ji	52
+文艺青年	wen yi qing nian	52
+无法直视	wu fa zhi shi	52
+早生贵子	zao sheng gui zi	52
+早说啊	zao shuo a	52
+时间好快	shi jian hao kuai	52
+明天就回	ming tian jiu hui	52
+明天考试	ming tian kao shi	52
+是男是女	shi nan shi nv	52
+显脸小	xian lian xiao	52
+晚上好呀	wan shang hao ya	52
+晚上好啊	wan shang hao a	52
+最近好吗	zui jin hao ma	52
+有关系吗	you guan xi ma	52
+有夫妻相	you fu qi xiang	52
+有没有想我	you mei you xiang wo	52
+有资源吗	you zi yuan ma	52
+未来可期	wei lai ke qi	52
+来一首	lai yi shou	52
+来喽	lai lou	52
+来我家玩	lai wo jia wan	52
+来找我玩	lai zhao wo wan	52
+来找我耍	lai zhao wo shua	52
+来迟了	lai chi le	52
+榨汁	zha zhi	52
+歌很好听	ge hen hao ting	52
+没有么	mei you me	52
+没有的事	mei you de shi	52
+沾沾喜气	zhan zhan xi qi	52
+活在当下	huo zai dang xia	52
+活在梦里	huo zai meng li	52
+添衣	tian yi	52
+清醒一点	qing xing yi dian	52
+照照镜子	zhao zhao jing zi	52
+猜不出	cai bu chu	52
+猜猜看	cai cai kan	52
+环游世界	huan you shi jie	52
+甚好	shen hao	52
+百度一下	bai du yi xia	52
+相爱相杀	xiang ai xiang sha	52
+看破不说破	kan po bu shuo po	52
+真的好难	zhen de hao nan	52
+眼神不好	yan shen bu hao	52
+睡了一觉	shui le yi jiao	52
+睡过了	shui guo le	52
+睡那么晚	shui na me wan	52
+离得近	li de jin	52
+秒回啊	miao hui a	52
+笑不出来	xiao bu chu lai	52
+笑而不语	xiao er bu yu	52
+简单粗暴	jian dan cu bao	52
+练瑜伽	lian yu jia	52
+细思极恐	xi si ji kong	52
+结婚生子	jie hun sheng zi	52
+给你抱抱	gei ni bao bao	52
+给我来一打	gei wo lai yi da	52
+给我留点	gei wo liu dian	52
+美好的回忆	mei hao de hui yi	52
+美容觉	mei rong jiao	52
+羡慕死了	xian mu si le	52
+翘班	qiao ban	52
+老实交代	lao shi jiao dai	52
+考啥	kao sha	52
+肚子饿了	du zi e le	52
+能吃是福	neng chi shi fu	52
+要去哪里	yao qu na li	52
+要高考了	yao gao kao le	52
+见过啊	jian guo a	52
+讲个笑话	jiang ge xiao hua	52
+讲笑话	jiang xiao hua	52
+该减肥了	gai jian fei le	52
+说说而已	shuo shuo er yi	52
+说走就走	shuo zou jiu zou	52
+谈个恋爱	tan ge lian ai	52
+谢谢你们	xie xie ni men	52
+谢谢关心	xie xie guan xin	52
+谢谢夸奖	xie xie kua jiang	52
+谢谢支持	xie xie zhi chi	52
+谢谢祝福	xie xie zhu fu	52
+谢谢老师	xie xie lao shi	52
+谢谢鼓励	xie xie gu li	52
+贼好吃	zei hao chi	52
+赶作业	gan zuo ye	52
+起这么早	qi zhe me zao	52
+超厉害	chao li hai	52
+蹭吃蹭喝	ceng chi ceng he	52
+躺尸	tang shi	52
+还在加班	hai zai jia ban	52
+还在呢	hai zai ne	52
+还没看完	hai mei kan wan	52
+这么直白	zhe me zhi bai	52
+这样不好	zhe yang bu hao	52
+这样好吗	zhe yang hao ma	52
+迟到的祝福	chi dao de zhu fu	52
+逆生长	ni sheng zhang	52
+那么晚睡	na me wan shui	52
+那又怎样	na you zen yang	52
+那咋办	na za ban	52
+那没办法	na mei ban fa	52
+醒来了	xing lai le	52
+长痘了	zhang dou le	52
+长记性	zhang ji xing	52
+除夕快乐	chu xi kuai le	52
+随叫随到	sui jiao sui dao	52
+面对现实	mian dui xian shi	52
+顺顺利利	shun shun li li	52
+马上就睡	ma shang jiu shui	52
+黑历史	hei li shi	52
+一般啦	yi ban la	51
+一起跨年	yi qi kua nian	51
+三缺一	san que yi	51
+不借	bu jie	51
+不敢啊	bu gan a	51
+不知道嘛	bu zhi dao ma	51
+不约	bu yue	51
+不要这样嘛	bu yao zhe yang ma	51
+不醉不归	bu zui bu gui	51
+人挤人	ren ji ren	51
+今晚见	jin wan jian	51
+体力活	ti li huo	51
+你哪位	ni na wei	51
+你失恋了	ni shi lian le	51
+你来嘛	ni lai ma	51
+六月底	liu yue di	51
+再看吧	zai kan ba	51
+冒个泡	mao ge pao	51
+冤枉啊	yuan wang a	51
+凉快啊	liang kuai a	51
+出了吗	chu le ma	51
+刚打完	gang da wan	51
+删好友	shan hao you	51
+别装了	bie zhuang le	51
+刷存在感	shua cun zai gan	51
+前程似锦	qian cheng si jin	51
+割双眼皮	ge shuang yan pi	51
+包治百病	bao zhi bai bing	51
+北京见	bei jing jian	51
+单身久了	dan shen jiu le	51
+又感冒了	you gan mao le	51
+又老了一岁	you lao le yi sui	51
+反省一下	fan xing yi xia	51
+发吧	fa ba	51
+可遇不可求	ke yu bu ke qiu	51
+吓醒了	xia xing le	51
+咽口水	yan kou shui	51
+哪天有空	na tian you kong	51
+哭不出来	ku bu chu lai	51
+哭出声	ku chu sheng	51
+唱首歌	chang shou ge	51
+啥子意思	sha zi yi si	51
+善待自己	shan dai zi ji	51
+喝中药	he zhong yao	51
+喝白开水	he bai kai shui	51
+嗑瓜子	ke gua zi	51
+坐稳了	zuo wen le	51
+大胃王	da wei wang	51
+太乱了	tai luan le	51
+太好笑了	tai hao xiao le	51
+太烦了	tai fan le	51
+太贪心	tai tan xin	51
+太饿了	tai e le	51
+失踪人口	shi zong ren kou	51
+好乖哦	hao guai o	51
+好喝啊	hao he a	51
+好惨啊	hao can a	51
+好想法	hao xiang fa	51
+好早呀	hao zao ya	51
+好玩嘛	hao wan ma	51
+娶回家	qu hui jia	51
+学日语	xue ri yu	51
+彩铅	cai qian	51
+快去吃饭	kuai qu chi fan	51
+怎么了嘛	zen me le ma	51
+您早	nin zao	51
+情商高	qing shang gao	51
+想看啊	xiang kan a	51
+愁人	chou ren	51
+感冒啊	gan mao a	51
+慢慢适应	man man shi ying	51
+我不走	wo bu zou	51
+我困了	wo kun le	51
+我要疯了	wo yao feng le	51
+我赢了	wo ying le	51
+抗冻	kang dong	51
+挺早啊	ting zao a	51
+接受现实	jie shou xian shi	51
+放鞭炮	fang bian pao	51
+无力反驳	wu li fan bo	51
+无药可救	wu yao ke jiu	51
+早回来了	zao hui lai le	51
+早就醒了	zao jiu xing le	51
+早说嘛	zao shuo ma	51
+普吉岛	pu ji dao	51
+有志气	you zhi qi	51
+有点慌	you dian huang	51
+有猫了	you mao le	51
+有理有据	you li you ju	51
+服不服	fu bu fu	51
+来找我玩啊	lai zhao wo wan a	51
+榴莲味	liu lian wei	51
+欢迎再来	huan ying zai lai	51
+此话怎讲	ci hua zen jiang	51
+没人约	mei ren yue	51
+没票了	mei piao le	51
+注意防暑	zhu yi fang shu	51
+泪目	lei mu	51
+活过来了	huo guo lai le	51
+消消乐	xiao xiao le	51
+清者自清	qing zhe zi qing	51
+炫富	xuan fu	51
+生二胎	sheng er tai	51
+看书吧	kan shu ba	51
+看书啊	kan shu a	51
+看开了	kan kai le	51
+看着呢	kan zhe ne	51
+真会玩	zhen hui wan	51
+真可惜	zhen ke xi	51
+真惨	zhen can	51
+真早啊	zhen zao a	51
+真的很烦	zhen de hen fan	51
+真的老了	zhen de lao le	51
+睡了一下午	shui le yi xia wu	51
+睡了么	shui le me	51
+磨皮	mo pi	51
+等您	deng nin	51
+等着啊	deng zhe a	51
+绕口令	rao kou ling	51
+美极了	mei ji le	51
+耍朋友了	shua peng you le	51
+肚子好饿	du zi hao e	51
+脸圆了	lian yuan le	51
+艳阳高照	yan yang gao zhao	51
+记性不好	ji xing bu hao	51
+说反了	shuo fan le	51
+贼可爱	zei ke ai	51
+起晚了	qi wan le	51
+躺着呢	tang zhe ne	51
+转圈圈	zhuan quan quan	51
+过来嘛	guo lai ma	51
+还早着呢	hai zao zhe ne	51
+速来	su lai	51
+遗憾啊	yi han a	51
+都是假象	dou shi jia xiang	51
+酸酸甜甜	suan suan tian tian	51
+重蹈复辙	chong dao fu zhe	51
+预言家	yu yan jia	51
+飞不起来	fei bu qi lai	51
+饿不饿	e bu e	51
+饿醒了	e xing le	51
+馋死我了	chan si wo le	51
+一米九	yi mi jiu	50
+一起呗	yi qi bei	50
+一起开黑	yi qi kai hei	50
+不关我事	bu guan wo shi	50
+不客气哈	bu ke qi ha	50
+不带我玩	bu dai wo wan	50
+不考了	bu kao le	50
+不要闹	bu yao nao	50
+五音不全	wu yin bu quan	50
+什么鬼啊	shen me gui a	50
+你不冷吗	ni bu leng ma	50
+你先来	ni xian lai	50
+你又咋了	ni you za le	50
+你又来了	ni you lai le	50
+你喜欢哪个	ni xi huan na ge	50
+你大几	ni da ji	50
+你少来	ni shao lai	50
+你来试试	ni lai shi shi	50
+你醒了	ni xing le	50
+充实自己	chong shi zi ji	50
+养只猫	yang zhi mao	50
+再忍忍	zai ren ren	50
+减什么肥	jian shen me fei	50
+剪刘海了	jian liu hai le	50
+办点事	ban dian shi	50
+加把劲	jia ba jin	50
+可不是吗	ke bu shi ma	50
+可喜可贺	ke xi ke he	50
+吃太饱	chi tai bao	50
+吃饱喝足	chi bao he zu	50
+吸取教训	xi qu jiao xun	50
+味道一般	wei dao yi ban	50
+啤酒肚	pi jiu du	50
+喜欢嘛	xi huan ma	50
+嘴真甜	zui zhen tian	50
+坐汽车	zuo qi che	50
+够不着	gou bu zhao	50
+大众脸	da zhong lian	50
+大意了	da yi le	50
+太嗨了	tai hai le	50
+太感人了	tai gan ren le	50
+太酷了	tai ku le	50
+好人啊	hao ren a	50
+好吃就行	hao chi jiu xing	50
+委屈巴巴	wei qu ba ba	50
+字打错了	zi da cuo le	50
+字面意思	zi mian yi si	50
+学着点	xue zhe dian	50
+巨可爱	ju ke ai	50
+已出	yi chu	50
+帅小伙	shuai xiao huo	50
+带我吗	dai wo ma	50
+带手信	dai shou xin	50
+应该快了	ying gai kuai le	50
+开黑吗	kai hei ma	50
+心地善良	xin di shan liang	50
+心理作用	xin li zuo yong	50
+必须呀	bi xu ya	50
+忍一忍	ren yi ren	50
+忙了一天	mang le yi tian	50
+想他了	xiang ta le	50
+想我了吧	xiang wo le ba	50
+我又来啦	wo you lai la	50
+我好饿啊	wo hao e a	50
+我的锅	wo de guo	50
+戒不掉	jie bu diao	50
+戴手套	dai shou tao	50
+所以嘛	suo yi ma	50
+打起精神	da qi jing shen	50
+拜个早年	bai ge zao nian	50
+换不换	huan bu huan	50
+换啥	huan sha	50
+搞卫生	gao wei sheng	50
+搬宿舍	ban su she	50
+摆拍	bai pai	50
+敷衍我	fu yan wo	50
+无辣不欢	wu la bu huan	50
+明天就走了	ming tian jiu zou le	50
+晚睡早起	wan shui zao qi	50
+替你开心	ti ni kai xin	50
+有用么	you yong me	50
+朝九晚五	zhao jiu wan wu	50
+正有此意	zheng you ci yi	50
+比我还晚	bi wo hai wan	50
+气哭了	qi ku le	50
+没事找事	mei shi zhao shi	50
+没休息好	mei xiu xi hao	50
+没吧	mei ba	50
+没得选	mei de xuan	50
+没脸见人	mei lian jian ren	50
+没骗你	mei pian ni	50
+济州岛	ji zhou dao	50
+深表同情	shen biao tong qing	50
+游泳啊	you yong a	50
+玫红	mei hong	50
+环境不错	huan jing bu cuo	50
+理想型	li xiang xing	50
+痛不痛	tong bu tong	50
+盖好被子	gai hao bei zi	50
+相由心生	xiang you xin sheng	50
+真早	zhen zao	50
+睡个午觉	shui ge wu jiao	50
+睡大觉	shui da jiao	50
+睡好晚	shui hao wan	50
+约会啊	yue hui a	50
+终于到了	zhong yu dao le	50
+经验之谈	jing yan zhi tan	50
+结婚呀	jie hun ya	50
+给我打钱	gei wo da qian	50
+给自己加戏	gei zi ji jia xi	50
+表示羡慕	biao shi xian mu	50
+要睡啦	yao shui la	50
+要自信	yao zi xin	50
+试试呗	shi shi bei	50
+话痨	hua lao	50
+该换了	gai huan le	50
+说得真好	shuo de zhen hao	50
+请我吃饭吗	qing wo chi fan ma	50
+谢谢理解	xie xie li jie	50
+谨记	jin ji	50
+贵吗	gui ma	50
+走远了	zou yuan le	50
+路还长	lu hai chang	50
+踩单车	cai dan che	50
+还不睡呢	hai bu shui ne	50
+还换吗	hai huan ma	50
+迟早的事	chi zao de shi	50
+送我一张	song wo yi zhang	50
+那最好	na zui hao	50
+都是小事	dou shi xiao shi	50
+醒了吗	xing le ma	50
+重色轻友	zhong se qing you	50
+附议	fu yi	50
+难啊	nan a	50
+七夕节	qi xi jie	49
+七月初	qi yue chu	49
+七月底	qi yue di	49
+下午见	xia wu jian	49
+不回啊	bu hui a	49
+不敢直视	bu gan zhi shi	49
+不要理他	bu yao li ta	49
+不许笑	bu xu xiao	49
+人红是非多	ren hong shi fei duo	49
+什么照片	shen me zhao pian	49
+伙食好	huo shi hao	49
+你会吗	ni hui ma	49
+你喜欢她	ni xi huan ta	49
+你在吗	ni zai ma	49
+你输了	ni shu le	49
+倒头就睡	dao tou jiu shui	49
+借您吉言	jie nin ji yan	49
+值得表扬	zhi de biao yang	49
+偶尔一次	ou er yi ci	49
+再坚持一下	zai jian chi yi xia	49
+再猜	zai cai	49
+减不下来	jian bu xia lai	49
+几时回来	ji shi hui lai	49
+分我一半	fen wo yi ban	49
+刚忙完	gang mang wan	49
+别嘛	bie ma	49
+别夸我	bie kua wo	49
+到此一游	dao ci yi you	49
+十六号	shi liu hao	49
+占有欲	zhan you yu	49
+去呀	qu ya	49
+又喝酒	you he jiu	49
+又换手机了	you huan shou ji le	49
+又爱又恨	you ai you hen	49
+又老一岁	you lao yi sui	49
+发来看看	fa lai kan kan	49
+后天见	hou tian jian	49
+哪个医院	na ge yi yuan	49
+四百多	si bai duo	49
+在家呀	zai jia ya	49
+在家躺着	zai jia tang zhe	49
+多喝开水	duo he kai shui	49
+多读点书	duo du dian shu	49
+太巧了	tai qiao le	49
+太晚了吧	tai wan le ba	49
+失恋啦	shi lian la	49
+她是谁	ta shi shei	49
+好呗	hao bei	49
+好好休养	hao hao xiu yang	49
+好好反省	hao hao fan xing	49
+好笑吗	hao xiao ma	49
+差不多嘛	cha bu duo ma	49
+已经发了	yi jing fa le	49
+已经晚了	yi jing wan le	49
+干坏事	gan huai shi	49
+干大事	gan da shi	49
+心情愉悦	xin qing yu yue	49
+心痒痒	xin yang yang	49
+心静自然凉	xin jing zi ran liang	49
+怎么帮	zen me bang	49
+惨兮兮	can xi xi	49
+慢慢来嘛	man man lai ma	49
+我伤心了	wo shang xin le	49
+我太懒了	wo tai lan le	49
+手机自带	shou ji zi dai	49
+打耳洞了	da er dong le	49
+扣工资	kou gong zi	49
+扯犊子	che du zi	49
+找乐子	zhao le zi	49
+挣大钱	zheng da qian	49
+挤一挤	ji yi ji	49
+挺住啊	ting zhu a	49
+搬新家	ban xin jia	49
+放我鸽子	fang wo ge zi	49
+无语啊	wu yu a	49
+早到了	zao dao le	49
+旱鸭子	han ya zi	49
+明天要早起	ming tian yao zao qi	49
+暑假见	shu jia jian	49
+最近好忙	zui jin hao mang	49
+有效果吗	you xiao guo ma	49
+歇会儿	xie hui er	49
+没干嘛	mei gan ma	49
+没钱吃饭	mei qian chi fan	49
+没错儿	mei cuo er	49
+涠洲岛	wei zhou dao	49
+满天星	man tian xing	49
+灯光师	deng guang shi	49
+猜不出来	cai bu chu lai	49
+玩泥巴	wan ni ba	49
+甜甜蜜蜜	tian tian mi mi	49
+瘦脸针	shou lian zhen	49
+相亲啊	xiang qin a	49
+真年轻	zhen nian qing	49
+睡觉了吗	shui jiao le ma	49
+笑点低	xiao dian di	49
+精力旺盛	jing li wang sheng	49
+纪念一下	ji nian yi xia	49
+羡慕啥	xian mu sha	49
+聊啥	liao sha	49
+脑补一下	nao bu yi xia	49
+脸皮薄	lian pi bao	49
+腹黑	fu hei	49
+自己百度	zi ji bai du	49
+莫生气	mo sheng qi	49
+要不要试试	yao bu yao shi shi	49
+要钱吗	yao qian ma	49
+讨厌下雨	tao yan xia yu	49
+许久不见	xu jiu bu jian	49
+说得太对了	shuo de tai dui le	49
+说得很对	shuo de hen dui	49
+说话算话	shuo hua suan hua	49
+谢谢推荐	xie xie tui jian	49
+走走停停	zou zou ting ting	49
+起得真早	qi de zhen zao	49
+越减越肥	yue jian yue fei	49
+越活越年轻	yue huo yue nian qing	49
+跑步吗	pao bu ma	49
+过年见	guo nian jian	49
+还好嘛	hai hao ma	49
+还早啊	hai zao a	49
+这是什么鬼	zhe shi shen me gui	49
+那么晚啊	na me wan a	49
+酒喝多了	jiu he duo le	49
+酷不酷	ku bu ku	49
+钢铁直男	gang tie zhi nan	49
+骗你干嘛	pian ni gan ma	49
+一会就睡	yi hui jiu shui	48
+一年又一年	yi nian you yi nian	48
+一时兴起	yi shi xing qi	48
+一脸懵	yi lian meng	48
+一身正气	yi shen zheng qi	48
+万里挑一	wan li tiao yi	48
+上什么课	shang shen me ke	48
+下不去手	xia bu qu shou	48
+不可能的事	bu ke neng de shi	48
+不和你玩了	bu he ni wan le	48
+不早啦	bu zao la	48
+不要吧	bu yao ba	48
+为什么不敢	wei shen me bu gan	48
+五毛钱	wu mao qian	48
+什么跟什么	shen me gen shen me	48
+何年何月	he nian he yue	48
+你会做饭	ni hui zuo fan	48
+你几号走	ni ji hao zou	48
+你来么	ni lai me	48
+你来晚了	ni lai wan le	48
+你等着吧	ni deng zhe ba	48
+你还没走	ni hai mei zou	48
+全年无休	quan nian wu xiu	48
+写情书	xie qing shu	48
+几时放假	ji shi fang jia	48
+刚醒	gang xing	48
+别这样嘛	bie zhe yang ma	48
+勇敢一点	yong gan yi dian	48
+厉不厉害	li bu li hai	48
+又失恋了	you shi lian le	48
+只想发财	zhi xiang fa cai	48
+吃到撑	chi dao cheng	48
+吃啦	chi la	48
+吃饭了么	chi fan le me	48
+咋了嘛	za le ma	48
+商业互吹	shang ye hu chui	48
+啥呀	sha ya	48
+回家了嘛	hui jia le ma	48
+夕阳红	xi yang hong	48
+多大点事	duo da dian shi	48
+失恋了吗	shi lian le ma	48
+好事将近	hao shi jiang jin	48
+好好养伤	hao hao yang shang	48
+好好听课	hao hao ting ke	48
+如假包换	ru jia bao huan	48
+宝贝晚安	bao bei wan an	48
+寒假见	han jia jian	48
+少吃多餐	shao chi duo can	48
+年少无知	nian shao wu zhi	48
+年少轻狂	nian shao qing kuang	48
+开学见	kai xue jian	48
+开心极了	kai xin ji le	48
+强身健体	qiang shen jian ti	48
+很奇怪吗	hen qi guai ma	48
+忍着	ren zhe	48
+忽略不计	hu lve bu ji	48
+我偏不	wo pian bu	48
+我好冷	wo hao leng	48
+我才醒	wo cai xing	48
+我猜到了	wo cai dao le	48
+打不赢	da bu ying	48
+抄作业	chao zuo ye	48
+拜年啦	bai nian la	48
+换个心情	huan ge xin qing	48
+换车了	huan che le	48
+搬家啦	ban jia la	48
+放几天假	fang ji tian jia	48
+放着我来	fang zhe wo lai	48
+数绵羊	shu mian yang	48
+无聊嘛	wu liao ma	48
+无肉不欢	wu rou bu huan	48
+早些休息	zao xie xiu xi	48
+早些睡	zao xie shui	48
+早晚的事	zao wan de shi	48
+明儿见	ming er jian	48
+是说我吗	shi shuo wo ma	48
+晚上好哦	wan shang hao o	48
+替你高兴	ti ni gao xing	48
+有点小贵	you dian xiao gui	48
+没呀	mei ya	48
+注意保养	zhu yi bao yang	48
+注意形象	zhu yi xing xiang	48
+洗澡睡觉	xi zao shui jiao	48
+涨知识了	zhang zhi shi le	48
+现在才醒	xian zai cai xing	48
+甜不甜	tian bu tian	48
+睡个回笼觉	shui ge hui long jiao	48
+知道了谢谢	zhi dao le xie xie	48
+祝平安	zhu ping an	48
+私聊吧	si liao ba	48
+约什么	yue shen me	48
+约吧	yue ba	48
+练腹肌	lian fu ji	48
+给你个抱抱	gei ni ge bao bao	48
+翘课	qiao ke	48
+翻车了	fan che le	48
+考得怎么样	kao de zen me yang	48
+自导自演	zi dao zi yan	48
+补一补	bu yi bu	48
+言重了	yan zhong le	48
+认清自己	ren qing zi ji	48
+请客吗	qing ke ma	48
+谢谢小可爱	xie xie xiao ke ai	48
+谢谢老板	xie xie lao ban	48
+超级酷	chao ji ku	48
+身心俱疲	shen xin ju pi	48
+过奖啦	guo jiang la	48
+这么早起床	zhe me zao qi chuang	48
+迷之自信	mi zhi zi xin	48
+逢考必过	feng kao bi guo	48
+那当然啦	na dang ran la	48
+酒精过敏	jiu jing guo min	48
+醒那么早	xing na me zao	48
+阖家欢乐	he jia huan le	48
+雨一直下	yu yi zhi xia	48
+静不下来	jing bu xia lai	48
+风生水起	feng sheng shui qi	48
+不关我的事	bu guan wo de shi	47
+不得不服	bu de bu fu	47
+世界好小	shi jie hao xiao	47
+人如其名	ren ru qi ming	47
+今天没课	jin tian mei ke	47
+估计快了	gu ji kuai le	47
+你人呢	ni ren ne	47
+你冷不冷	ni leng bu leng	47
+你又去了	ni you qu le	47
+你又回家了	ni you hui jia le	47
+你想得美	ni xiang de mei	47
+你有酒吗	ni you jiu ma	47
+你长高了	ni zhang gao le	47
+借酒消愁	jie jiu xiao chou	47
+先苦后甜	xian ku hou tian	47
+关你啥事	guan ni sha shi	47
+凤凰古城	feng huang gu cheng	47
+别骗自己了	bie pian zi ji le	47
+剪短发啦	jian duan fa la	47
+包邮不	bao you bu	47
+占我便宜	zhan wo pian yi	47
+去哪里耍	qu na li shua	47
+又剪头发了	you jian tou fa le	47
+可怜兮兮	ke lian xi xi	47
+可爱极了	ke ai ji le	47
+哪哪都有你	na na dou you ni	47
+回忆杀	hui yi sha	47
+夜不归宿	ye bu gui su	47
+天很蓝	tian hen lan	47
+天赋异禀	tian fu yi bing	47
+太秀了	tai xiu le	47
+好乖呀	hao guai ya	47
+好吧你赢了	hao ba ni ying le	47
+好好干	hao hao gan	47
+好有画面感	hao you hua mian gan	47
+好聚好散	hao ju hao san	47
+好饿呀	hao e ya	47
+已经回了	yi jing hui le	47
+干得好	gan de hao	47
+开心啥	kai xin sha	47
+心里有事	xin li you shi	47
+快高考了	kuai gao kao le	47
+想咬一口	xiang yao yi kou	47
+感情淡了	gan qing dan le	47
+戏真多	xi zhen duo	47
+我不猜	wo bu cai	47
+我刚走	wo gang zou	47
+拿去吧	na qu ba	47
+换个环境	huan ge huan jing	47
+换完了	huan wan le	47
+数羊	shu yang	47
+新年大吉	xin nian da ji	47
+日久生情	ri jiu sheng qing	47
+早没了	zao mei le	47
+明天没课	ming tian mei ke	47
+来开黑	lai kai hei	47
+气哭	qi ku	47
+洗个热水澡	xi ge re shui zao	47
+混口饭吃	hun kou fan chi	47
+玩什么游戏	wan shen me you xi	47
+白衣天使	bai yi tian shi	47
+真懂我	zhen dong wo	47
+睡着了吗	shui zhao le ma	47
+知错就改	zhi cuo jiu gai	47
+立刻马上	li ke ma shang	47
+童年回忆	tong nian hui yi	47
+聊不下去了	liao bu xia qu le	47
+自己猜	zi ji cai	47
+至于么	zhi yu me	47
+该吃饭了	gai chi fan le	47
+请自重	qing zi zhong	47
+谁信啊	shei xin a	47
+谢谢大佬	xie xie da lao	47
+越剪越短	yue jian yue duan	47
+路途遥远	lu tu yao yuan	47
+还不睡吗	hai bu shui ma	47
+这么贴心	zhe me tie xin	47
+这就睡了	zhe jiu shui le	47
+迟了	chi le	47
+那不一定	na bu yi ding	47
+那不一样	na bu yi yang	47
+那么晚不睡	na me wan bu shui	47
+酒不好喝	jiu bu hao he	47
+饿着吧	e zhe ba	47
+鹅毛大雪	e mao da xue	47
+黑白颠倒	hei bai dian dao	47
+一向如此	yi xiang ru ci	46
+一起发财	yi qi fa cai	46
+不可以么	bu ke yi me	46
+事实如此	shi shi ru ci	46
+云里雾里	yun li wu li	46
+伙食真好	huo shi zhen hao	46
+你人真好	ni ren zhen hao	46
+你又回去了	ni you hui qu le	46
+你哭什么	ni ku shen me	46
+你好早啊	ni hao zao a	46
+你真早	ni zhen zao	46
+到家了么	dao jia le me	46
+又换头像了	you huan tou xiang le	46
+反了	fan le	46
+可以一试	ke yi yi shi	46
+哪个小区	na ge xiao qu	46
+啥也没干	sha ye mei gan	46
+在吃呢	zai chi ne	46
+太像了	tai xiang le	46
+失恋了啊	shi lian le a	46
+失眠了吗	shi mian le ma	46
+好假	hao jia	46
+好好歇歇	hao hao xie xie	46
+好饭不怕晚	hao fan bu pa wan	46
+害人害己	hai ren hai ji	46
+富态	fu tai	46
+少喝点酒	shao he dian jiu	46
+已到家	yi dao jia	46
+已经好啦	yi jing hao la	46
+想我了么	xiang wo le me	46
+愿一切安好	yuan yi qie an hao	46
+我受伤了	wo shou shang le	46
+我吐了	wo tu le	46
+我好热	wo hao re	46
+我是直男	wo shi zhi nan	46
+搞起来	gao qi lai	46
+新年吉祥	xin nian ji xiang	46
+时好时坏	shi hao shi huai	46
+有喜了	you xi le	46
+有山有水	you shan you shui	46
+橘色	ju se	46
+欢迎入坑	huan ying ru keng	46
+没懂	mei dong	46
+烛光晚餐	zhu guang wan can	46
+玩开心点	wan kai xin dian	46
+真假啊	zhen jia a	46
+真悠闲	zhen you xian	46
+真调皮	zhen tiao pi	46
+稳了	wen le	46
+童年的回忆	tong nian de hui yi	46
+绝了	jue le	46
+缘分未到	yuan fen wei dao	46
+自嗨	zi hai	46
+自己骗自己	zi ji pian zi ji	46
+表示理解	biao shi li jie	46
+认清现实	ren qing xian shi	46
+试衣间	shi yi jian	46
+该换手机了	gai huan shou ji le	46
+语言不通	yu yan bu tong	46
+说得太好了	shuo de tai hao le	46
+请坐	qing zuo	46
+谈钱伤感情	tan qian shang gan qing	46
+转了吗	zhuan le ma	46
+还有嘛	hai you ma	46
+还有票吗	hai you piao ma	46
+那你怎么办	na ni zen me ban	46
+那咋整	na za zheng	46
+不准笑	bu zhun xiao	45
+不回啦	bu hui la	45
+不在啦	bu zai la	45
+不止吧	bu zhi ba	45
+不现实	bu xian shi	45
+买呀	mai ya	45
+买啦	mai la	45
+你养猫了	ni yang mao le	45
+你好搞笑	ni hao gao xiao	45
+你搬家了	ni ban jia le	45
+你迟到了	ni chi dao le	45
+包邮么	bao you me	45
+啰嗦	luo suo	45
+好可爱的猫	hao ke ai de mao	45
+幼稚鬼	you zhi gui	45
+很快了	hen kuai le	45
+总结到位	zong jie dao wei	45
+恭喜啥	gong xi sha	45
+恭喜啦	gong xi la	45
+感冒了么	gan mao le me	45
+憋住	bie zhu	45
+我介意	wo jie yi	45
+我已经走了	wo yi jing zou le	45
+我很饿	wo hen e	45
+我肚子饿了	wo du zi e le	45
+承你吉言	cheng ni ji yan	45
+搬砖	ban zhuan	45
+撤了	che le	45
+早换了	zao huan le	45
+春天的气息	chun tian de qi xi	45
+有可能吧	you ke neng ba	45
+留点给我	liu dian gei wo	45
+神奇吧	shen qi ba	45
+羡慕么	xian mu me	45
+肯定嘛	ken ding ma	45
+节日同乐	jie ri tong le	45
+莫慌	mo huang	45
+表示赞同	biao shi zan tong	45
+讲得好	jiang de hao	45
+说得没错	shuo de mei cuo	45
+谢谢安慰	xie xie an wei	45
+这是个秘密	zhe shi ge mi mi	45
+那又如何	na you ru he	45
+那现在呢	na xian zai ne	45
+不信算了	bu xin suan le	44
+不像吗	bu xiang ma	44
+今天满课	jin tian man ke	44
+伙食这么好	huo shi zhe me hao	44
+你养狗了	ni yang gou le	44
+你去现场了	ni qu xian chang le	44
+你又不回来	ni you bu hui lai	44
+你又咋啦	ni you za la	44
+你有猫了	ni you mao le	44
+你热不热	ni re bu re	44
+你走啦	ni zou la	44
+你醒啦	ni xing la	44
+冷呀	leng ya	44
+别谢我	bie xie wo	44
+剁手	duo shou	44
+哪有嘛	na you ma	44
+哪里像了	na li xiang le	44
+喝起来	he qi lai	44
+头发剪啦	tou fa jian la	44
+常来常往	chang lai chang wang	44
+愿你安好	yuan ni an hao	44
+愿闻其详	yuan wen qi xiang	44
+我缺钱	wo que qian	44
+新春大吉	xin chun da ji	44
+有吗	you ma	44
+有嘛	you ma	44
+梦见啥了	meng jian sha le	44
+生活不易啊	sheng huo bu yi a	44
+看着好饿	kan zhe hao e	44
+祝好	zhu hao	44
+补签	bu qian	44
+讨厌鬼	tao yan gui	44
+说吧	shuo ba	44
+赖床	lai chuang	44
+这就对了嘛	zhe jiu dui le ma	44
+鬼才信	gui cai xin	44
+乖了	guai le	43
+今夜无眠	jin ye wu mian	43
+你走了吗	ni zou le ma	43
+值了	zhi le	43
+在呀	zai ya	43
+天冷加衣	tian leng jia yi	43
+天凉好个秋	tian liang hao ge qiu	43
+小心上火	xiao xin shang huo	43
+平安是福	ping an shi fu	43
+恭喜哦	gong xi o	43
+恭喜贺喜	gong xi he xi	43
+杠精	gang jing	43
+祈祷平安	qi dao ping an	43
+端午节安康	duan wu jie an kang	43
+终于下班了	zhong yu xia ban le	43
+给我留一口	gei wo liu yi kou	43
+话糙理不糙	hua cao li bu cao	43
+那必须呀	na bi xu ya	43
+醒啦	xing la	43
+为啥不叫我	wei sha bu jiao wo	42
+你真善良	ni zhen shan liang	42
+吃得饱吗	chi de bao ma	42
+我又醒了	wo you xing le	42
+拒绝无效	ju jue wu xiao	42
+有心事	you xin shi	42
+熊抱	xiong bao	42
+纹眉	wen mei	42
+走嘛	zou ma	42
+跨年快乐	kua nian kuai le	42
+那是什么鬼	na shi shen me gui	42
+难道不是嘛	nan dao bu shi ma	42
+不猜	bu cai	41
+先睡个午觉	xian shui ge wu jiao	41
+哪里下雪了	na li xia xue le	41
+妥了	tuo le	41
+宠溺	chong ni	41
+惊了	jing le	41
+飘了	piao le	41
+已买	yi mai	40
+换吗	huan ma	40
+换嘛	huan ma	40
+炫酷	xuan ku	40
+超甜	chao tian	40
+我晕	wo yun	37
+稍安勿躁	shao an wu zao	37
+长膘	zhang biao	37
+也对	ye dui	34
+买啊	mai a	34
+傲娇	ao jiao	34
+到啦	dao la	34
+好呢	hao ne	34
+好哦	hao o	34
+好早	hao zao	34
+忙啊	mang a	34
+想啊	xiang a	34
+懂我	dong wo	34
+我信	wo xin	34
+我呀	wo ya	34
+我啊	wo a	34
+扔了	reng le	34
+明天下雨	ming tian xia yu	34
+晕了	yun le	34
+有么	you me	34
+来呀	lai ya	34
+比心	bi xin	34
+累啊	lei a	34
+超棒	chao bang	34
+醉了	zui le	34
+醒了	xing le	34
+饿了	e le	34
+会呀	hui ya	33
+美吗	mei ma	33
+没啦	mei la	32
+去呗	qu bei	31
+发炎了	fa yan le	31
+回呀	hui ya	31
+惨啊	can a	31
+绝育	jue yu	31
+不去啊	bu qu a	30
+习惯了	xi guan le	30
+佛系	fo xi	30
+你信吗	ni xin ma	30
+你够了	ni gou le	30
+你干嘛	ni gan ma	30
+剪短了	jian duan le	30
+努力啊	nu li a	30
+卖完了	mai wan le	30
+回吧	hui ba	30
+太甜了	tai tian le	30
+失眠了	shi mian le	30
+好可惜	hao ke xi	30
+好早啊	hao zao a	30
+想我了	xiang wo le	30
+我还小	wo hai xiao	30
+我醒了	wo xing le	30
+换吧	huan ba	30
+来一打	lai yi da	30
+来晚了	lai wan le	30
+没吃完	mei chi wan	30
+结婚啊	jie hun a	30
+虎牙	hu ya	30
+行嘛	xing ma	30
+起得早	qi de zao	30
+超好看	chao hao kan	30
+路痴	lu chi	30
+还早呢	hai zao ne	30
+这么惨	zhe me can	30
+这呢	zhe ne	30
+迟到了	chi dao le	30
+那完了	na wan le	30
+馋了	chan le	30
+你呗	ni bei	29
+刚洗完	gang xi wan	29
+呆多久	dai duo jiu	29
+回来见	hui lai jian	29
+开啦	kai la	29
+打吧	da ba	29
+放啦	fang la	29
+走一个	zou yi ge	29
+酷啊	ku a	29
+一米七	yi mi qi	28
+你敢吗	ni gan ma	28
+偏不	pian bu	28
+别呀	bie ya	28
+喝酒啊	he jiu a	28
+好气啊	hao qi a	28
+早安呀	zao an ya	28
+碰瓷	peng ci	28
+累呀	lei ya	28
+要呀	yao ya	28
+走呀	zou ya	28
+免了	mian le	27
+可惜啊	ke xi a	27
+在家吗	zai jia ma	27
+来玩吧	lai wan ba	27
+玩啥	wan sha	27
+西北风	xi bei feng	27
+你这么早	ni zhe me zao	26
+包吃包住	bao chi bao zhu	26
+参加婚礼	can jia hun li	26
+在家呆着	zai jia dai zhe	26
+干啥啊	gan sha a	26
+感受一下	gan shou yi xia	26
+我来晚了	wo lai wan le	26
+饿吗	e ma	26
+下午没课	xia wu mei ke	25
+不行嘛	bu xing ma	25
+关我什么事	guan wo shen me shi	25
+好小啊	hao xiao a	25
+好晚啊	hao wan a	25
+戏精	xi jing	25
+我信你	wo xin ni	25
+眼花了	yan hua le	25
+笑啥	xiao sha	25
+这样子啊	zhe yang zi a	25
+那么巧	na me qiao	25
+冲啊	chong a	24
+妙啊	miao a	24
+找个伴	zhao ge ban	24
+换啊	huan a	24
+百看不厌	bai kan bu yan	24
+能呀	neng ya	24
+自动屏蔽	zi dong ping bi	24
+下次叫你	xia ci jiao ni	23
+像吗	xiang ma	23
+好可惜啊	hao ke xi a	23
+捂脸	wu lian	23
+下次叫我	xia ci jiao wo	22
+你来拿	ni lai na	22
+你醉了	ni zui le	22
+哪个呀	na ge ya	22
+戒了	jie le	22
+去吧	qu ba	20
+欢迎归来	huan ying gui lai	19
+拼吗	pin ma	15
+嘚瑟	de se	8
+回啊	hui a	4

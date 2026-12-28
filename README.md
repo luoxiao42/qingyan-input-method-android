@@ -5,11 +5,11 @@
 <h1 align="center">轻言输入法 · Qingyan</h1>
 
 <p align="center">
-  <strong>用中文打字或说话，用对方习惯的语言聊天。</strong>
+  <strong>中文打字，跨语言聊天。想说就说，想离线也行。</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/luoxiaomac/qingyan-android/releases/tag/v0.3.7-preview">0.3.7 预览版</a> ·
+  <a href="https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.3.8-preview">0.3.8 预览版</a> ·
   <a href="#语音输入">听写怎么选</a> ·
   <a href="GUIDE.md">使用手册</a> ·
   <a href="AGENTS.md">让 AI 帮你改</a> ·
@@ -19,21 +19,29 @@
 
 在 X 上回一条日文评论，点「文A」，用中文写草稿。稍停一下，日文就会填进当前输入框，检查后再发送。也可以长按空格说一段中英夹杂的话，让轻言帮你补好标点、理顺长句。
 
+**0.3.8 把功夫花在了每天要敲上千次的键盘上。**
+
+- **九键更懂上下文。** 「明天早上」后面打 `22694`，你可能想要「包子」。打开万象和 4M，轻言会参考前面几个字，给搭得上的整词留住首选。你常点的搭配也有机会回到第一屏。
+- **全拼手滑两次也能救。** 一串拼音切不开时，轻言会尝试修正连续或隔开的两次邻键误触。先显示候选，后台结果赶不上就按你看到的上屏。
+- **翻译可以有自己的口吻。** 给日语聊天和墨西哥西班牙语选好语气，或自己写提示词。想进一步改键盘，可以把[开发说明](AGENTS.md)交给你的 AI。
+
+九键专项实测中，90 道有上文的同码题，双模型有 **89 道在前五找到目标词，65 道首选命中**。[测试条件、单模型对比与延迟](docs/spoken.md#九键实测)
+
 ## 下载与安装
 
 **Android 8.0 及以上，ARM64。两版选一个即可。** 安装后可直接用全拼、九键、英文补全和本机学习，无需账号或 API Key。
 
-| 下载 0.3.7 | 适合谁 |
+| 下载 0.3.8 | 适合谁 |
 | --- | --- |
-| [**完整版 APK**](https://github.com/luoxiaomac/qingyan-android/releases/download/v0.3.7-preview/qingyan-qwen-arm64-preview.apk) | 想用 Qwen 在手机上听写中英混说的长句。包含轻量版的全部功能，另带 Qwen 推理引擎。 |
-| [**轻量版 APK**](https://github.com/luoxiaomac/qingyan-android/releases/download/v0.3.7-preview/qingyan-arm64-preview.apk) | 日常打字、翻译、云端听写或使用 Paraformer。也能完全离线听写。 |
+| [**完整版 APK**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.8-preview/qingyan-qwen-arm64-preview.apk) | 想用 Qwen 在手机上听写中英混说的长句。包含轻量版的全部功能，另带 Qwen 推理引擎。 |
+| [**轻量版 APK**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.8-preview/qingyan-arm64-preview.apk) | 日常打字、翻译、云端听写或使用 Paraformer。也能完全离线听写。 |
 
-两版使用相同包名和签名，可以相互覆盖安装。语音模型按需下载，**只打字不用下载模型**。两版均内置大词典 v8，共 160,519 条词语与读音记录。旧版已启用的外部词典会继续优先使用。想换成 v8，在「词典与增强」点「恢复内置词典」。如果是自己的词典，请先保留原文件。
+两版使用相同包名和签名，可以相互覆盖安装。语音模型按需下载，**只打字不用下载模型**。0.3.8 发布包均内置大词典 v15，共 163,886 条词语与读音记录。旧版已启用的外部词典会继续优先使用。想换成 v15，在「词典与增强」点「恢复内置词典」。如果是自己的词典，请先保留原文件。
 
 1. 打开轻言，点「去系统设置开启」，在系统列表打开轻言的开关。
 2. 回到轻言，点「选择轻言输入法」。首页可切全拼或九键，试打 `nihao` 或 `64426`。想调震动、换皮肤、删掉学错的词，在右上角点「找设置」。
 
-[本版更新与校验方法](docs/release.md) · [配套源码和 SHA-256 清单](https://github.com/luoxiaomac/qingyan-android/releases/tag/v0.3.7-preview)
+[本版更新与校验方法](docs/release.md) · [配套源码和 SHA-256 清单](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.3.8-preview)
 
 ## 语音输入
 

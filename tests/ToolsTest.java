@@ -2,7 +2,54 @@
 package org.qingyan.ink;
 
 public final class ToolsTest {
+    private static void contextPairs() {
+        String key="426426", before="大家叫";
+        String[] items={"好好","hao'hao","憨憨","han'han","干干","gan'gan",
+                "汗汗","han'han","浩浩","hao'hao","涵涵","han'han"};
+        String[] saved=items.clone();
+        Session.Request q=new Session.Request(true,key,null,1,0);
+        q.completed=new String[]{"浩浩","hao'hao","干干","gan'gan","好好","hao'hao"};
+        q.whole=1; // the beam's first word moved to fifth during reranking
+        assert Personal.fillContext(q,items,null,before)==items;
+        q.alternatives=new String[]{"憨憨","han'han","好好","hao'hao","皓皓","hao'hao"};
+        assert Personal.fillContext(q,items,null,"")==items;
+        String[] common=Personal.fillContext(q,items,null,before);
+        assert common[6].equals("浩浩") && common[8].equals("皓皓");
+        assert common[10].equals("汗汗") && common.length==items.length+2;
+        Personal p=new Personal();
+        assert p.pin(key,"好好");
+        assert p.select(key,"涵涵","叫");
+        assert java.util.Arrays.equals(common,Personal.fillContext(q,items,p,before));
+        assert p.select(key,"涵涵","叫");
+        String snapshot=p.save();
+        String[] result=Personal.fillContext(q,p.promote(key,items,before),p,before);
+        assert result[6].equals("涵涵") && result[7].equals("han'han") && result[8].equals("浩浩");
+        assert result.length==items.length && snapshot.equals(p.save());
+        for(int i=0;i<6;i++) assert result[i].equals(items[i]);
+        assert java.util.Arrays.equals(common,Personal.fillContext(q,items,p,"大家说"));
+        assert p.undo() && java.util.Arrays.equals(common,Personal.fillContext(q,items,p,before));
+        p.load(snapshot);
+        assert java.util.Arrays.equals(result,Personal.fillContext(q,items,p,before));
+        assert p.forgetWord("涵涵");
+        assert java.util.Arrays.equals(common,Personal.fillContext(q,items,p,before));
+        assert java.util.Arrays.equals(items,saved);
+        // No invented pronunciation, even with an established association.
+        p.load(">叫 4:小陈\n");
+        assert java.util.Arrays.equals(common,Personal.fillContext(q,items,p,before));
+        q.alternatives=Session.Request.EMPTY;
+        assert Personal.fillContext(q,items,p,before)==items;
+        p.load(snapshot);
+        assert Personal.fillContext(q,items,p,before)[6].equals("涵涵");
+        q.alternatives=new String[]{"皓皓","hao'hao","瀚瀚","han'han"};
+        q.whole=0;
+        String[] full=java.util.Arrays.copyOf(items,32);
+        for(int i=items.length;i<32;i+=2) { full[i]="extra"+i; full[i+1]=""; }
+        String[] filled=Personal.fillContext(q,full,null,before);
+        assert filled.length==32 && filled[6].equals("皓皓") && filled[8].equals("瀚瀚");
+        assert filled[30].equals(full[26]) && full[30].equals("extra30");
+    }
     public static void main(String[] args) throws Exception {
+        contextPairs();
         // While recording canSpeak() is false. UP must still reach the stop logic.
         assert SpaceHold.silent(new byte[32000*60]);
         assert SpaceHold.silent(new byte[]{31,0,-31,-1});
@@ -273,6 +320,22 @@ public final class ToolsTest {
         assert Mixed.addNine("24",chinese)[4].equals("AI");
         assert Mixed.addNine("9434",chinese)[4].equals("WiFi");
         assert Mixed.addNine("24",chinese)[0].equals("爱");
+        String[] homophones={"先","xian","县","xian","现","xian"};
+        String[] nearby={"西南","xi'nan"};
+        String[] stable=RepairPolicy.merge(false,"xian","....",homophones,nearby,0,true);
+        assert stable[4].equals("现") && stable[6].equals("西南");
+        assert RepairPolicy.merge(false,"xian","....",homophones,nearby,0,false)[2].equals("西南");
+        assert Revision.shorthand("zhh","zhong'hua");
+        assert Revision.shorthand("zh","zhong'hua");
+        assert Revision.shorthand("shanghaih","shang'hai'hua");
+        assert !Revision.shorthand("shangj","shang'hai'hua");
+        assert !Revision.shorthand("niha","ni'hao");
+        String[] times={"时间","shi'jian","事件","shi'jian","实践","shi'jian"};
+        String[] clock=SmartCandidate.injectDateTime("shijian",times);
+        assert clock[2].equals("事件") && clock[4].equals("实践") && clock[6].contains(":");
+        assert SmartCandidate.injectDateTime("sj",times)[2].contains(":");
+        String[] reactions=EmojiSuggest.inject(new String[]{"哈哈","ha'ha","蛤蛤","ha'ha","哈啊","ha'a"},true,false);
+        assert reactions[4].equals("哈啊") && reactions[6].equals("😄");
         String[] hello={"你好","ni'hao"};
         assert RepairPolicy.merge(false,"nihoa",".....",new String[]{"你","ni"},hello)[0].equals("你好");
         assert RepairPolicy.swapped("woxinagni","woxiangni");

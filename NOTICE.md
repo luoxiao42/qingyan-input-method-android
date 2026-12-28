@@ -14,7 +14,17 @@ Android 框架、字体和系统输入服务由设备提供。构建使用 JDK�
 
 轻言支持从本地导入或按用户指令通过 HTTPS 下载外部 QYD1 词典和 Rime::Grammar/1.0 语法模型。外部文件在应用私有目录独立保存，不参与源码归档或构建，也不因导入而改用本项目的许可。
 
-句内模型适配器按公开的 [Octagram 文件格式](https://github.com/lotem/librime-octagram/tree/57d18b9f58e5284bd891d559f6bdd16cf60341e9/src)独立实现，采用轻言自有的搜索和计分规则。外部模型示例为 amzxyz 的[万象 LTS](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)，可查阅[作者授权答复](https://github.com/amzxyz/rime-wanxiang/discussions/1318)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。应用预设了万象简体 LTS 的上游下载地址及 SHA-256 校验值，用户主动确认下载后才获取文件。模型本体未随 APK 或源码包分发。0.3.7 两版 APK 均内置轻言大词典 v8，基于 v4 及四份轻言增量词表构建，保留原始许可和署名，详见 APK 中的 assets/legal/dictionary/LARGE-NOTICES.txt 及 [构建说明](GUIDE.md#构建与验证)。另行托管或分发时请核对所选版本的数据许可、署名与分发要求。
+句内模型适配器按公开的 [Octagram 文件格式](https://github.com/lotem/librime-octagram/tree/57d18b9f58e5284bd891d559f6bdd16cf60341e9/src)独立实现，采用轻言自有的搜索和计分规则。外部模型示例为 amzxyz 的[万象 LTS](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)，可查阅[作者授权答复](https://github.com/amzxyz/rime-wanxiang/discussions/1318)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。应用预设了万象简体 LTS 的上游下载地址及 SHA-256 校验值，用户主动确认下载后才获取文件。模型本体未随 APK 或源码包分发。0.3.8 两版 APK 均内置轻言大词典 v15，基于 v4、轻言增量词表与下述排序数据构建，保留原始许可和署名，详见 APK 中的 assets/legal/dictionary/LARGE-NOTICES.txt 及 [构建说明](GUIDE.md#构建与验证)。另行托管或分发时请核对所选版本的数据许可、署名与分发要求。
+
+v9 在 v8 上新增口语词和读音，并用 [LCCC-base](https://github.com/thu-coai/CDial-GPT) 训练集的分词计数校准部分词频。仓库只附[校准后的权重](data/large-dialogue.tsv)、[生成脚本](tools/dialogue.py)与 [MIT 声明](data/licenses/LCCC-MIT.txt)，不附原始对话。轻言的词条与读音保留各自的授权。
+
+v10 沿用 v9 的词条、读音和基础权重。[九键双字词排序数据](data/large-keypad.tsv)由[生成脚本](tools/shortwords.py)根据同一 LCCC-base 训练集的分词、句首和独立回复计数，结合已有日常词表中较长短语的首尾读音生成。随包保留上述声明，不含对话原文。
+
+v11 的[九键双字词排序数据](data/large-keypad-v11.tsv)沿用 v10 的来源与声明，增加短消息内相邻字对和语气词前双字词的统计。只分发已有词条、读音和派生加分。
+
+v12 的[口语审校表](data/large-mined-spoken.tsv)使用 LCCC-base、[CrossWOZ](https://github.com/thu-coai/CrossWOZ) 和 [KdConv](https://github.com/thu-coai/KdConv) 训练集的汇总统计。后两者随附 [Apache-2.0](data/licenses/Apache-2.0.txt)。读音参考 [phrase-pinyin-data](data/licenses/mozillazg-phrase-pinyin-data.txt) 和 [Unihan](data/licenses/Unicode-3.0.txt)，经轻言按口语语境校对。v13 的[现代口语表](data/large-modern-spoken.tsv)由轻言编辑整理，沿用[轻言数据许可](data/licenses/Qingyan-MIT.txt)，统计部分沿用上述来源。两版均沿用 v11 的九键加分表。仅分发审校后的词条、读音与派生分值，未打包原始语料。详见[口语词库](docs/spoken.md)。
+
+[v14](data/large-keypad-v14.tsv) 和 [v15](data/large-keypad-v15.tsv) 的九键同码排序表使用 v13 已有词条、读音和 LCCC-base 训练集的派生统计，沿用各词条原有许可与 [LCCC 许可](data/licenses/LCCC-MIT.txt)。不含对话原文或其他输入法的候选数据。
 
 翻译及语音通道使用 Android 平台和 Java 标准接口独立实现，按服务商的 API 协议通信。未捆绑云端服务密钥或旧项目源码。服务由使用者自行选择和授权。
 
@@ -22,7 +32,7 @@ Android 框架、字体和系统输入服务由设备提供。构建使用 JDK�
 
 ## 测试数据
 
-tests/device/ 中的 context、mixed、t9 三组评测样本来自 [LCCC 验证集](https://github.com/thu-coai/CDial-GPT)。脚本抽取短句、部分上文及按键编码，供回放评测。上游 [MIT 声明](tests/device/LCCC-LICENSE.txt) 随源码保留。评测文件不进入 APK，也不作为 v8 词典的来源。
+tests/device/ 中的 context、mixed、t9 三组评测样本来自 [LCCC 验证集](https://github.com/thu-coai/CDial-GPT)。脚本抽取短句、部分上文及按键编码，供回放评测。上游 [MIT 声明](tests/device/LCCC-LICENSE.txt) 随源码保留。评测文件不进入 APK，也不作为词频校准和词典增量的来源。
 
 ## 离线语音
 

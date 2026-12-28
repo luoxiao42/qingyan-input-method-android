@@ -47,7 +47,8 @@ final class Session implements AutoCloseable {
         finally { lock.readLock().unlock(); }
     }
     private static native void release(long handle);
-    private static native String[] decode(long handle, boolean digits, String raw, String pinned, boolean contextual,long history,int[] scores,int fuzzy);
+    private static native String[] decode(long handle, boolean digits, String raw, String pinned,
+                                          boolean contextual,long history,int[] scores,int fuzzy,boolean standalone);
 
     private static native String[] syllables(long handle,boolean segmentOnly);
     private static native String[] repair(long handle,String raw,String edges,boolean fuzzy);
@@ -72,6 +73,7 @@ final class Session implements AutoCloseable {
         } finally { lock.readLock().unlock(); }
     }
     private static native String[] lookup(long handle,boolean digits,String raw);
+    private static native String[] commonPairs(long handle,String raw);
     private static native String[] predict(long handle,String tail);
     String[] predictNext(String tail) {
         if(tail==null || tail.isEmpty()) return null;
@@ -107,9 +109,38 @@ final class Session implements AutoCloseable {
         final long history;
         final int fuzzy;
         volatile String[] completed;
+        // null disables context filling. An empty set still allows confirmed
+        // personal alternatives that already have a matching reading in the beam.
+        static final String[] EMPTY=new String[0];
+        String[] alternatives;
+        boolean wholeWord(String word) {
+            String[] beam=completed;
+            if(beam!=null) for(int i=0;i<beam.length;i+=2)
+                if((whole & (1<<(i/2)))!=0 && word.equals(beam[i])) return true;
+            return false;
+        }
         String[] corrected;
         int margin;
         volatile int[] scores;
+        boolean anchored,tryNeighbors;
+        int whole, pairSupport;
+        // Only the grammar worker runs the extra search. A valid Pinyin
+        // spelling, an intentional abbreviation and edge hints take priority.
+        void considerNeighbors(String[] items,String hints) {
+            if(digits || raw.length()<9 || raw.length()>24 || fuzzy!=0 ||
+                    (pinned!=null && !pinned.isEmpty()) || raw.indexOf(39)>=0) return;
+            for(int i=0;i<hints.length();i++)
+                if(hints.charAt(i)>='a' && hints.charAt(i)<='z') return;
+            if(items.length>=2) {
+                if(items[1].replace("'","").startsWith(raw)) return;
+                // Broken full spelling can also be expanded into a chain
+                // of initials. Leave compact abbreviations alone.
+                int vowels=0;
+                for(int i=0;i<raw.length();i++) if("aeiouv".indexOf(raw.charAt(i))>=0) vowels++;
+                if(vowels*4<raw.length() && Revision.shorthand(raw,items[1])) return;
+            }
+            tryNeighbors=true;
+        }
         Request(boolean digits,String raw,String pinned,long history,int fuzzy) {
             this.digits=digits;
             this.raw=raw;
@@ -125,6 +156,13 @@ final class Session implements AutoCloseable {
     void setFuzzy(int mask) { fuzzyMask=mask; }
     private long context;
     private Request request;
+    // Session_decode appends flags after the candidate scores.
+    private static final int ANCHOR=1, COMMON=2;
+    private boolean anchored,common;
+    private int whole;
+    int wholeMask() { return whole; }
+    boolean commonReadings() { return common; }
+    boolean anchored() { return anchored; }
     private int[] latestScores=new int[0];
     Request request() { return request; }
     int[] scores() { return latestScores; }
@@ -157,12 +195,24 @@ final class Session implements AutoCloseable {
     }
     // Called on the same serial worker as rank(). The alternate spelling must
     // remain a complete match. Never replace it with a prefix or completion.
+    private static native String neighborSpelling(long handle,String input);
     void rankRepair(Request original,String[] repair) {
-        if(repair==null || repair.length<2 || repair[1].isEmpty()) return;
-        String fixed=Revision.code(original.digits,repair[1].replace("'",""));
+        String fixed;
+        if(repair==null) {
+            if(!original.tryNeighbors) return;
+            lock.readLock().lock();
+            try { fixed=handle==0 ? null : neighborSpelling(handle,original.raw); }
+            finally { lock.readLock().unlock(); }
+            if(fixed==null) return;
+        } else {
+            if(repair.length<2 || repair[1].isEmpty()) return;
+            fixed=Revision.code(original.digits,repair[1].replace("'",""));
+        }
         if(fixed.equals(original.raw)) return;
         Request other=new Request(original.digits,fixed,null,original.history,original.fuzzy);
-        String[] ranked=rank(other);
+        // A high standalone frequency must not inflate the repair margin
+        // of a different digit sequence against the user's literal input.
+        String[] ranked=rank(other,false,false);
         if(ranked!=null && Revision.editable(original.digits,fixed,ranked)) {
             original.corrected=new String[]{ranked[0],ranked[1]};
             if(original.scores!=null && original.scores.length>0)
@@ -170,12 +220,30 @@ final class Session implements AutoCloseable {
         }
     }
     String[] rank(Request r) {
+        return rank(r,true,false);
+    }
+    String[] rankForRerank(Request r) {
+        return rank(r,true,true);
+    }
+    private String[] rank(Request r,boolean standalone,boolean neural) {
         lock.readLock().lock();
         try {
             if(handle==0) return null;
-            int[] values=new int[16];
-            String[] items=decode(handle,r.digits,r.raw,r.pinned,true,r.history,values,r.fuzzy);
+            boolean contextualPair=standalone && r.digits && r.history!=0 &&
+                    (r.pinned==null || r.pinned.isEmpty()) && r.raw.length()>=4 &&
+                    r.raw.length()<=12 && r.raw.indexOf(39)<0;
+            // 16 scores, flags after the last result, optional support mask at index 17.
+            int[] values=new int[neural && contextualPair?18:17];
+            String[] items=decode(handle,r.digits,r.raw,r.pinned,true,r.history,values,r.fuzzy,standalone);
+            r.pairSupport=values.length==18 ? values[17] : 0;
+            int flags=items==null ? 0 : values[items.length/2];
+            r.anchored=(flags&ANCHOR)!=0;
+            r.whole=flags>>>2;
             r.scores=items==null ? null : java.util.Arrays.copyOf(values,items.length/2);
+            if(contextualPair && items!=null && items.length>=6 && Revision.exactPair(r.raw,items,0)) {
+                String[] common=commonPairs(handle,r.raw);
+                r.alternatives=common==null?Request.EMPTY:common;
+            }
             return items;
         } finally { lock.readLock().unlock(); }
     }
@@ -186,8 +254,12 @@ final class Session implements AutoCloseable {
         context=0;
         lock.readLock().lock();
         try {
-            int[] values=new int[16];
-            String[] items = handle==0 ? null : decode(handle, digits, raw, pinned,false,model?seed:0,values,fuzzy);
+            int[] values=new int[17]; // 16 scores and one flags field
+            String[] items = handle==0 ? null : decode(handle, digits, raw, pinned,false,model?seed:0,values,fuzzy,true);
+            int flags=items==null ? 0 : values[items.length/2];
+            anchored=(flags&ANCHOR)!=0;
+            common=(flags&COMMON)!=0;
+            whole=flags>>>2;
             latestScores=items==null ? new int[0] : java.util.Arrays.copyOf(values,items.length/2);
             return items == null ? new String[0] : items;
         } finally { lock.readLock().unlock(); }

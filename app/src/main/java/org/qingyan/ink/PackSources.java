@@ -19,7 +19,7 @@ final class PackSources {
     };
 
     // Convention: chinaUrls come first (ordered by reliability), officialUrl is the canonical upstream.
-    // The 160k large dictionary v8 is now bundled directly inside the APK (assets/ink.qyd).
+    // The current large dictionary is bundled directly inside the APK (assets/ink.qyd).
     static final PackSources NEURAL = new PackSources(
         "neural",
         "句子排序 · 约 4.3 MiB",

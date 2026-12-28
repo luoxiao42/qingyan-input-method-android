@@ -42,6 +42,34 @@ final class RepairPolicy {
                 && a.regionMatches(i+2,b,i+2,a.length()-i-2);
     }
 
+    private static boolean oneSubstitution(String raw,String reading) {
+        int pos=0,changes=0;
+        for(int i=0;i<reading.length();i++) {
+            char ch=reading.charAt(i);
+            if(ch==39) continue;
+            if(pos>=raw.length()) return false;
+            if(raw.charAt(pos++)!=ch && ++changes>1) return false;
+        }
+        return changes==1 && pos==raw.length();
+    }
+
+    private static boolean supported(String raw,String hints,String proposed) {
+        if(hints.length()!=raw.length()) return false;
+        int i=0;
+        boolean changed=false;
+        for(int p=0;p<proposed.length();p++) {
+            char c=proposed.charAt(p);
+            if(c==39) continue;
+            if(i>=raw.length()) return false;
+            if(raw.charAt(i)!=c) {
+                if(hints.charAt(i)!=c) return false;
+                changed=true;
+            }
+            i++;
+        }
+        return changed && i==raw.length();
+    }
+
     static String[] front(String[] items,String phrase) {
         if(items.length>0 && items[0].equals(phrase)) return items;
         String[] out=new String[Math.min(32,items.length+2)];
@@ -77,6 +105,11 @@ final class RepairPolicy {
         return changes==2;
     }
     static String[] merge(boolean nine,String raw,String hints,String[] items,String[] repair,int margin) {
+        return merge(nine,raw,hints,items,repair,margin,false);
+    }
+
+    static String[] merge(boolean nine,String raw,String hints,String[] items,String[] repair,int margin,
+                          boolean common) {
         if(repair==null) return items;
         if(items.length==0) return repair;
         if(items[0].equals(repair[0])) return items;
@@ -88,9 +121,20 @@ final class RepairPolicy {
         if(!first && (nine || !Mixed.exactTerm(raw)))
             first=strongPair(nine,raw,hints,repair[1],adjusted);
         int target=first?0:2;
-        int i=target;
+        if(!nine && !supported(raw,hints,repair[1])) {
+            // Avoid replacing a better native neighbor correction with a
+            // speculative insertion/deletion rejected by the grammar model.
+            // A skipped vowel can fan out into several stray initials.
+            // Don't protect that oversegmentation as intentional shorthand.
+            if(first && margin<=0 && ((items[0].length()<=repair[0].length()+1 && Revision.shorthand(raw,items[1])) ||
+                    (margin<0 && oneSubstitution(raw,items[1])))) target=2;
+            // Weak edits must not evict homophones when the user typed a
+            // complete reading. Keep the proposal nearby for deliberate taps.
+            if(target==2 && common && items.length>=6 && raw.equals(items[1].replace("'",""))) target=6;
+        }
+        int i=0;
         while(i<items.length && !items[i].equals(repair[0])) i+=2;
-        if(i==target && i<items.length) return items;
+        if(i<=target && i<items.length) return items;
         String[] result=java.util.Arrays.copyOf(items,Math.min(32,items.length+(i==items.length?2:0)));
         if(i>target) System.arraycopy(items,target,result,target+2,Math.min(i,result.length-2)-target);
         result[target]=repair[0]; result[target+1]=repair[1];

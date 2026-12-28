@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include "decoder.h"
 #include "lexicon.h"
+#include "ranking.h"
 #include "gram.h"
 #include "utf8.h"
 #include <string.h>
@@ -158,9 +159,25 @@ Java_org_qingyan_ink_Session_release(JNIEnv*, jclass, jlong handle) {
     dispose(reinterpret_cast<Local*>(handle));
 }
 
+// Original beam indices, before 4M, personal choices or UI reordering.
+// Stop after the leader unless it has independent multi-character support.
+static jint pairSupport(const Gram& gram,History seed,const Results& out) {
+    if(!(seed>>15) || !(out.whole&1u) || out.count<2) return 0;
+    unsigned mask=0;
+    for(int i=0;i<out.count && i<8;++i) {
+        if(!(out.whole&(1u<<i))) continue;
+        const char* text=out.items[i].text;
+        uint16_t pair[2];
+        if(strlen(text)==6 && utf16(text,6,pair,2)==2 &&
+                gram.supportsPair(seed,pair[0],pair[1])) mask|=1u<<i;
+        if(!mask) return 0;
+    }
+    return static_cast<jint>(mask);
+}
+
 extern "C" JNIEXPORT jobjectArray JNICALL
 Java_org_qingyan_ink_Session_decode(JNIEnv* env, jclass, jlong handle, jboolean digits, jstring raw, jstring pinned,
-                                    jboolean contextual, jlong seed, jintArray scores, jint fuzzy) {
+                                    jboolean contextual, jlong seed, jintArray scores, jint fuzzy, jboolean standalone) {
     auto* session = contextual && handle ? reinterpret_cast<Local*>(handle)->background : get(handle);
     if (!session || !raw || !session->words.ready()) return nullptr;
     const char* code = env->GetStringUTFChars(raw, nullptr);
@@ -171,11 +188,20 @@ Java_org_qingyan_ink_Session_decode(JNIEnv* env, jclass, jlong handle, jboolean 
     env->ReleaseStringUTFChars(raw, code);
     if (!ok) return nullptr;
     Results output;
-    session->suggest(output);
-    if (scores && env->GetArrayLength(scores) >= output.count) {
-        jint values[kChoices];
+    session->suggest(output,standalone);
+    // Ranking flags follow the scores if the caller requested space for them.
+    const int capacity=scores ? env->GetArrayLength(scores) : 0;
+    if (scores && capacity >= output.count) {
+        jint values[kChoices+1];
         for (int i = 0; i < output.count; ++i) values[i] = output.items[i].score;
-        env->SetIntArrayRegion(scores, 0, output.count, values);
+        values[output.count] = (output.anchored ? 1 : 0) | (output.common ? 2 : 0) | (output.whole<<2);
+        env->SetIntArrayRegion(scores, 0, output.count+(capacity>output.count), values);
+        // Only the background 4M path requests a separate metadata slot.
+        if(capacity>=kChoices+2 && contextual && digits && standalone && seed && !env->ExceptionCheck()) {
+            const auto& gram=reinterpret_cast<Local*>(handle)->gram;
+            jint support=pairSupport(gram,static_cast<History>(seed),output);
+            if(support) env->SetIntArrayRegion(scores,kChoices+1,1,&support);
+        }
     }
     return candidates(env,output);
 }
@@ -193,6 +219,58 @@ Java_org_qingyan_ink_Session_syllables(JNIEnv* env, jclass, jlong handle, jboole
     for (int i=0;i<count;++i)
         if(!putText<7>(env,items,i,readings[i])) return nullptr;
     return items;
+}
+
+// The grammar can crowd entire readings out of the beam. Fetch just enough
+// exact alternatives to fill slots 4/5 after deduplication, without another
+// model pass or touching the decoder frames. The caller holds the pack lock.
+extern "C" JNIEXPORT jobjectArray JNICALL
+Java_org_qingyan_ink_Session_commonPairs(JNIEnv* env,jclass,jlong handle,jstring raw) {
+    const auto* session=get(handle);
+    if(!session || !raw || !session->words.ready()) return nullptr;
+    const int size=env->GetStringLength(raw);
+    if(size<4 || size>12) return nullptr;
+    jchar digits[12];
+    env->GetStringRegion(raw,0,size,digits);
+    if(env->ExceptionCheck()) return nullptr;
+    const auto& dict=session->words;
+    const auto& trie=dict.dictionary(Layout::Digits);
+    unsigned node=0;
+    for(int i=0;i<size;i++) {
+        if(digits[i]<'2' || digits[i]>'9') return nullptr;
+        node=trie.step(node,char(digits[i]));
+        if(!node) return nullptr;
+    }
+    const auto& bucket=trie.nodes[node];
+    if(!bucket.exact || bucket.exact>80) return nullptr;
+    struct Option { const char *text,*reading; int score; };
+    constexpr int limit=5, minimum=55;
+    Option top[limit];
+    int count=0;
+    for(unsigned i=0;i<bucket.exact;i++) {
+        const auto w=dict.entry(trie.ids[bucket.ids+i]);
+        if(w.count!=2) continue;
+        int score=w.weight+w.digitBias+ranking::standaloneLift(w);
+        if(score<minimum || (count==limit && score<=top[limit-1].score)) continue;
+        int at=0;
+        while(at<count && strcmp(top[at].text,w.text)) at++;
+        if(at<count && top[at].score>=score) continue;
+        if(at==count && count<limit) count++;
+        if(at==limit) at--;
+        while(at>0 && score>top[at-1].score) {
+            top[at]=top[at-1];
+            at--;
+        }
+        top[at]={w.text,w.reading,score};
+    }
+    if(!count) return nullptr;
+    auto list=env->NewObjectArray(2*count,strings,nullptr);
+    if(!list) return nullptr;
+    for(int i=0;i<count;i++) {
+        if(!putText<9>(env,list,2*i,top[i].text) ||
+           !putText<14>(env,list,2*i+1,top[i].reading)) return nullptr;
+    }
+    return list;
 }
 
 // Only requested when the user opens the character picker. This lookup is
@@ -505,6 +583,82 @@ static void swappedPair(const Dictionary& words,const char* base,int size,
     offer(buf,digits ? keypadSwapCost : 85);
 }
 
+// No touch evidence. Only consider a broken spelling. Find the best
+// segmentation with at most one substitution per word and two overall.
+// Each surviving prefix is walked once, not once per alternative sentence.
+extern "C" JNIEXPORT jstring JNICALL
+Java_org_qingyan_ink_Session_neighborSpelling(JNIEnv* env,jclass,jlong handle,jstring input) {
+    auto* decoder=get(handle);
+    if(!decoder || !decoder->words.ready() || !input) return nullptr;
+    int size=env->GetStringLength(input);
+    if(size<9 || size>24) return nullptr;
+    jchar raw[24];
+    env->GetStringRegion(input,0,size,raw);
+    for(int i=0;i<size;i++) if(raw[i]<'a' || raw[i]>'z') return nullptr;
+    const Dictionary& words=decoder->words;
+    const Trie& trie=words.dictionary(Layout::Letters);
+    struct State { int score=RepairScreen::absent; unsigned word=0; int prev=0,edits=0; };
+    State best[25][3];
+    best[0][0].score=0;
+    for(int start=0;start<size;++start) {
+        State* src=best[start];
+        if(src[0].score==RepairScreen::absent && src[1].score==RepairScreen::absent &&
+                src[2].score==RepairScreen::absent) continue;
+        auto take=[&](unsigned node,int end,int change) {
+            const Node& n=trie.nodes[node];
+            if(!n.exact) return;
+            unsigned id=trie.ids[n.ids];
+            Word w=words.entry(id);
+            if(w.length==1 && (change || *w.reading=='n' || *w.reading=='m')) return;
+            if(change && w.weight<45) return;
+            for(int e=0;e+change<=2;e++) {
+                if(src[e].score==RepairScreen::absent) continue;
+                int score=src[e].score+w.weight-124-change*28;
+                auto& dst=best[end][e+change];
+                if(score>dst.score) dst={score,id,start,e};
+            }
+        };
+        unsigned pre=0;
+        for(int i=start;i<size;++i) {
+            if(src[0].score!=RepairScreen::absent || src[1].score!=RepairScreen::absent) {
+                const Node& n=trie.nodes[pre];
+                for(unsigned a=n.arcs;a<n.arcs+n.degree;a++) {
+                    auto arc=trie.arcs[a];
+                    if(!qwertyNeighbor(raw[i],arc.symbol)) continue;
+                    unsigned next=arc.child;
+                    for(int j=i+1;next;j++) {
+                        take(next,j,1);
+                        if(j==size) break;
+                        next=trie.step(next,raw[j]);
+                    }
+                }
+            }
+            pre=trie.step(pre,raw[i]);
+            if(!pre) break;
+            take(pre,i+1,0);
+        }
+    }
+    int e=best[size][1].score>=best[size][2].score?1:2;
+    if(best[size][0].score!=RepairScreen::absent || best[size][e].score==RepairScreen::absent ||
+            best[size][e].prev==0) return nullptr;
+    // Reconstruct only the corrected ASCII keys. The normal worker then
+    // scores this spelling with the same history and installed grammar.
+    for(int end=size;end;) {
+        const auto& b=best[end][e];
+        const Word& w=words.entry(b.word);
+        int p=b.prev;
+        for(const char* c=w.reading;*c;++c) {
+            if(*c==39) continue;
+            if(p>=end) return nullptr;
+            raw[p++]=static_cast<jchar>(*c);
+        }
+        if(p!=end) return nullptr;
+        end=b.prev;
+        e=b.edits;
+    }
+    return env->NewString(raw,size);
+}
+
 // Stateless whole-sentence spatial repair using a heap-allocated temporary Decoder.
 // Handles multi-word sentences with 1-2 neighbor edits or fast neighbor grazes.
 extern "C" JNIEXPORT jobjectArray JNICALL
@@ -641,7 +795,7 @@ Java_org_qingyan_ink_Session_repairSentence(JNIEnv* env,jclass,jlong handle,jboo
     int rawScore=-1000000;
     bool rawFull=false;
     if(probe->sync(layout, base, "", 0)) {
-        probe->suggest(res);
+        probe->suggest(res,false);
         if(res.count>0) {
             rawScore=res.items[0].score;
             rawFull=isFullParse(res.items[0], base, size);
@@ -654,7 +808,7 @@ Java_org_qingyan_ink_Session_repairSentence(JNIEnv* env,jclass,jlong handle,jboo
     for(int c=0;c<candCount;c++) {
         int len=int(strlen(cands[c]));
         if(!probe->sync(layout, cands[c], "", 0)) continue;
-        probe->suggest(res);
+        probe->suggest(res,false);
         if(res.count==0 || !isFullParse(res.items[0], cands[c], len)) continue;
         int adjusted=res.items[0].score - candPenalty[c];
         // A full parse is possible even after two wrong keys. Admit a
@@ -739,5 +893,7 @@ Java_org_qingyan_ink_SentenceRanker_best(JNIEnv* env,jclass,jobject weights,jint
     env->GetIntArrayRegion(decScores,0,count,scores);
     auto cache=windows && env->GetDirectBufferCapacity(windows)==NextChar::cacheBytes ?
         static_cast<unsigned char*>(env->GetDirectBufferAddress(windows)) : nullptr;
-    return NextChar(base).rerank(prefixLen?pre:nullptr,prefixLen,flat,scores,count,seqLen,lambda,28,cache);
+    int second=-1;
+    int best=NextChar(base).rerank(prefixLen?pre:nullptr,prefixLen,flat,scores,count,seqLen,lambda,28,cache,&second);
+    return best | ((second+1)<<4);
 }

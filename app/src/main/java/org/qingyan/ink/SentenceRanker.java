@@ -41,12 +41,28 @@ class SentenceRanker {
     // Full-sentence N-best rerank fused with QYD decoder scores. Never synthesize
     // candidates or promote an incomplete spelling, even when a short prefix scores well.
     String[] rerank(String[] pairs,int[] decScores,String previous,String raw,boolean nine,boolean hasGram) {
-        return rerank(pairs,decScores,previous,raw,nine,hasGram,false);
+        return rerank(pairs,decScores,previous,raw,nine,hasGram,false,0);
     }
 
     String[] rerank(String[] pairs,int[] decScores,String previous,String raw,boolean nine,boolean hasGram,
-                    boolean reuse) {
-        if(pairs.length<4 || !Revision.editable(nine,raw,pairs)) return pairs;
+                    boolean reuse,int whole) {
+        return rerank(pairs,decScores,previous,raw,nine,hasGram,reuse,whole,0);
+    }
+    String[] rerank(String[] pairs,int[] decScores,String previous,String raw,boolean nine,boolean hasGram,
+                    boolean reuse,int whole,int pairSupport) {
+        if(pairs.length<4) return pairs;
+        boolean single=pairs[0].length()==1;
+        boolean abbreviated=false;
+        // Editing a phrase still requires multiple syllables. Ranking a
+        // single exact character is useful only with a real left context.
+        if(single) {
+            if(previous.isEmpty() || decScores==null || decScores.length<pairs.length/2 ||
+                    !Revision.code(nine,pairs[1]).equals(raw)) return pairs;
+        } else if(!Revision.editable(nine,raw,pairs)) {
+            if(nine || decScores==null || decScores.length<pairs.length/2 ||
+                    !Revision.shorthand(raw,pairs[1])) return pairs;
+            abbreviated=true;
+        }
         if(decScores!=null && decScores.length>=pairs.length/2) {
             String first=pairs[0];
             int length=first.length();
@@ -58,7 +74,7 @@ class SentenceRanker {
                 int[] candScores=new int[capacity];
                 int maxLen=length;
                 int limit=Math.min(capacity*2,pairs.length);
-                if(nine) {
+                if(nine && !single) {
                     for(int i=2;i+1<limit;i+=2) {
                         int idx=i/2;
                         if(baseScore-decScores[idx]>margin) continue;
@@ -74,9 +90,15 @@ class SentenceRanker {
                     if(idx>0 && baseScore-decScores[idx]>margin) continue;
                     String cand=pairs[i];
                     int cl=cand.length();
-                    if(cl!=length && (!nine || Math.abs(cl-length)>1 || cl>maxLen)) continue;
-                    if(idx>0 && !pairs[i+1].equals(pairs[1]) &&
-                            !Revision.editable(nine,raw,new String[]{cand,pairs[i+1]})) continue;
+                    if(single) {
+                        if(cl!=1 || !Revision.code(nine,pairs[i+1]).equals(raw)) continue;
+                    } else if(abbreviated) {
+                        if(cl!=length || !Revision.shorthand(raw,pairs[i+1])) continue;
+                    } else {
+                        if(cl!=length && (!nine || Math.abs(cl-length)>1 || cl>maxLen)) continue;
+                        if(idx>0 && !pairs[i+1].equals(pairs[1]) &&
+                                !Revision.editable(nine,raw,new String[]{cand,pairs[i+1]})) continue;
+                    }
                     boolean ok=true;
                     for(int j=0;j<cl;j++) {
                         int tok=ids[cand.charAt(j)];
@@ -99,30 +121,82 @@ class SentenceRanker {
                         if(tok==0) { preOk=false; break; }
                         pre[j]=tok;
                     }
+                    if(single && !preOk) return pairs;
                     float decoderWeight=.70f;
+                    boolean pair=nine && hasGram && length==2 && previous.isEmpty() && (whole&1)!=0;
                     if(nine && hasGram) {
                         // Short fragments have many near ties. Require clear
                         // neural evidence before changing the original winner.
                         // Longer sentences accumulate more grammar joins.
-                        decoderWeight=length<=4 ? .30f : length<8 ? .80f : .40f;
+                        // With no left context the network sees just one
+                        // transition. Give a complete keypad pair more say.
+                        decoderWeight=pair ? .55f : length<=4 ? .30f : length<8 ? .80f : .40f;
                         candScores[0]+=length<=4 ? 18 : length<8 ? 3 : 6;
                     }
                     if(reuse && windows==null) windows=ByteBuffer.allocateDirect(WINDOW_BYTES);
-                    int winner=best(weights,preOk?pre:null,flat,candScores,count,maxLen,decoderWeight,
+                    int order=best(weights,preOk?pre:null,flat,candScores,count,maxLen,decoderWeight,
                             reuse?windows:null);
-                    if(winner>0 && winner<count) {
-                        int winPos=origIdx[winner];
-                        String[] improved=pairs.clone();
-                        System.arraycopy(pairs,0,improved,2,winPos);
-                        improved[0]=pairs[winPos];
-                        improved[1]=pairs[winPos+1];
-                        return improved;
-                    }
+                    String[] ranked=orderCandidates(pairs,origIdx,count,order,previous.isEmpty()?whole:0,pair);
+                    if(nine && hasGram && length==2 && preLen>=2 && preOk && (pairSupport&1)!=0)
+                        keepSupportedLeader(ranked,origIdx,count,order,whole,pairSupport,raw);
+                    return ranked;
                 }
                 return pairs;
             }
         }
         return rerankPair(pairs,previous,raw,nine);
+    }
+
+    // orderCandidates clones when it promotes a challenger. Only swap the
+    // first two positions of that copy. Preserve every split, unknown word,
+    // completion and the neural runner-up. Masks refer to the original beam.
+    static void keepSupportedLeader(String[] ranked,int[] offsets,int count,int order,
+                                            int whole,int support,String digits) {
+        int winner=order&15;
+        if((support&1)==0 || winner==0 || winner>=count || offsets[0]!=0) return;
+        int challenger=1<<(offsets[winner]/2);
+        if((whole&1)==0 || (whole&challenger)==0 || (support&challenger)!=0 ||
+                !Revision.exactPair(digits,ranked,0) || !Revision.exactPair(digits,ranked,2)) return;
+        String word=ranked[0], reading=ranked[1];
+        ranked[0]=ranked[2]; ranked[1]=ranked[3];
+        ranked[2]=word; ranked[3]=reading;
+    }
+
+    // JNI returns the winner in the low nibble and runner-up + 1 in the next.
+    // Offsets address (word, reading) pairs before the first promotion.
+    static String[] orderCandidates(String[] pairs,int[] offsets,int count,int order,int whole,
+                                    boolean protectPair) {
+        int winner=order&15, second=(order>>4)-1;
+        if(winner>=count) return pairs;
+        // One transition is weak evidence for replacing a standalone word
+        // with a split. Keep the split selectable in the original list.
+        if(protectPair && (whole&(1<<(offsets[winner]/2)))==0) return pairs;
+        String[] improved=pairs;
+        if(winner>0) {
+            int pos=offsets[winner];
+            improved=pairs.clone();
+            System.arraycopy(pairs,0,improved,2,pos);
+            improved[0]=pairs[pos];
+            improved[1]=pairs[pos+1];
+        }
+        // Keep the original leader in the first two slots. For contextual
+        // single-character input, don't evict the only multi-character option.
+        if(second<0 || second>=count || second==winner) return improved;
+        int from=offsets[second];
+        int pos=from+(second<winner?2:0);
+        if(pos<6) return improved;
+        // With no context, keep a real short word or its completion ahead
+        // of a phrase assembled from separate dictionary records.
+        int third=offsets[winner]>=4?1:2;
+        if(pairs[0].length()<=4 && (whole&(1<<third))!=0 && (whole&(1<<(from/2)))==0)
+            return improved;
+        if(pairs[0].length()==1 && improved[2].length()==1 && improved[4].length()>1)
+            return improved;
+        if(improved==pairs) improved=pairs.clone();
+        System.arraycopy(improved,4,improved,6,pos-4);
+        improved[4]=pairs[from];
+        improved[5]=pairs[from+1];
+        return improved;
     }
 
     private String[] rerankPair(String[] pairs,String previous,String raw,boolean nine) {

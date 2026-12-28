@@ -18,7 +18,13 @@ struct Candidate {
     int consumed;
     int score;
 };
-struct Results { int count; Candidate items[kChoices]; };
+struct Results {
+    int count;
+    Candidate items[kChoices];
+    bool anchored=false;
+    bool common=false;
+    unsigned whole=0; // one bit per entry produced from a single dictionary record
+};
 
 // A scoring state summarizes all history relevant to the next transition.
 // States are independent of candidate ranks. Host context arrives only as a packed seed.
@@ -32,6 +38,8 @@ struct LanguageModel {
     // Negative means an arbitrary model with no proven upper bound.
     int maxGain=-1;
     int (*initial)(void*,const Word&)=nullptr;
+    // Optional upper bound on score() for any one-character continuation.
+    int (*singleBound)(void*,History)=nullptr;
 };
 
 class Decoder {
@@ -45,7 +53,8 @@ public:
     bool pop();
     bool sync(Layout l,const char* s,const char* reading="",History seed=0,unsigned fuzzy=0);
     int syllables(const char** dest, int capacity,bool segmentOnly=false) const;
-    void suggest(Results& output) const;
+    // A proposed replacement is not an explicitly typed standalone word.
+    void suggest(Results& output, bool standalone=true) const;
     // Offset counts dictionary hits, not screen slots. A negative next means end.
     int segments(Results& output,int offset,const char* sound=nullptr) const;
     const char* code() const { return keys; }
@@ -85,10 +94,15 @@ private:
         int end;
         int rank[repairSlot],same[repairSlot];
         uint64_t penalized=0,joins=0;
+        int limits[repairSlot];
+        bool capped=false;
         Sources(const Frame& prefix,bool contextual);
     };
     SyllableGraph graph;
     Frame frames[kLimit+1];
+    // One beam per decoder, invalidated by every edit or reset.
+    Path fallback[normalBeam];
+    int fallbackCount=-1;
     const LanguageModel* primary;
     const LanguageModel* model;
     unsigned fuzzyMask=0;

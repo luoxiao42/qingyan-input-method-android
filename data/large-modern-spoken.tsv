@@ -1,0 +1,1598 @@
+# v13 · Qingyan editorial additions (MIT). See docs/spoken.md.
+# Text, space-separated syllables, score. No keypad-specific boost.
+在的	zai de	60
+急了	ji le	60
+点啥	dian sha	60
+热评	re ping	60
+糊了	hu le	59
+下次约	xia ci yue	56
+不好使	bu hao shi	56
+不好吧	bu hao ba	56
+做好了	zuo hao le	56
+先睡了	xian shui le	56
+别吓我	bie xia wo	56
+去接你	qu jie ni	56
+取关了	qu guan le	56
+吃不完	chi bu wan	56
+哪有啊	na you a	56
+困死了	kun si le	56
+在不在	zai bu zai	56
+太远了	tai yuan le	56
+就是嘛	jiu shi ma	56
+想好了	xiang hao le	56
+我同意	wo tong yi	56
+打错字	da cuo zi	56
+挺好吃	ting hao chi	56
+挺好啊	ting hao a	56
+搜一下	sou yi xia	56
+有用吗	you yong ma	56
+来接我	lai jie wo	56
+求原图	qiu yuan tu	56
+求推荐	qiu tui jian	56
+没人看	mei ren kan	56
+没啥事	mei sha shi	56
+没忍住	mei ren zhu	56
+没抢到	mei qiang dao	56
+没赶上	mei gan shang	56
+算是吧	suan shi ba	56
+累不累	lei bu lei	56
+试试吧	shi shi ba	56
+试过了	shi guo le	56
+误会了	wu hui le	56
+谢谢哈	xie xie ha	56
+过期了	guo qi le	56
+还在吗	hai zai ma	56
+这么贵	zhe me gui	56
+进去了	jin qu le	56
+那倒是	na dao shi	56
+那可不	na ke bu	56
+那可以	na ke yi	56
+那好吧	na hao ba	56
+交给我	jiao gei wo	55
+关机了	guan ji le	55
+就说嘛	jiu shuo ma	55
+忙完了	mang wan le	55
+搞错了	gao cuo le	55
+没看清	mei kan qing	55
+行行行	xing xing xing	55
+上一版	shang yi ban	54
+下单没	xia dan mei	54
+下回吧	xia hui ba	54
+下课没	xia ke mei	54
+不加葱	bu jia cong	54
+不露脸	bu lou lian	54
+代拿	dai na	54
+会后聊	hui hou liao	54
+传好了	chuan hao le	54
+传网盘	chuan wang pan	54
+你扫我	ni sao wo	54
+倒也是	dao ye shi	54
+候机呢	hou ji ne	54
+停哪了	ting na le	54
+催餐	cui can	54
+先不急	xian bu ji	54
+先关麦	xian guan mai	54
+先别买	xian bie mai	54
+先别发	xian bie fa	54
+先别慌	xian bie huang	54
+先别扔	xian bie reng	54
+先别拆	xian bie chai	54
+先别挂	xian bie gua	54
+先忙了	xian mang le	54
+先领券	xian ling quan	54
+关下灯	guan xia deng	54
+关下麦	guan xia mai	54
+凑个单	cou ge dan	54
+凑满减	cou man jian	54
+几单元	ji dan yuan	54
+几号口	ji hao kou	54
+几号桌	ji hao zhuo	54
+几号门	ji hao men	54
+出发没	chu fa mei	54
+出餐慢	chu can man	54
+分开付	fen kai fu	54
+刚出站	gang chu zhan	54
+刚哄睡	gang hong shui	54
+刚想说	gang xiang shuo	54
+删错了	shan cuo le	54
+别乱买	bie luan mai	54
+别乱点	bie luan dian	54
+别信啊	bie xin a	54
+别催了	bie cui le	54
+别删了	bie shan le	54
+别慌啊	bie huang a	54
+别撤回	bie che hui	54
+别放辣	bie fang la	54
+别敲门	bie qiao men	54
+到付吗	dao fu ma	54
+到货没	dao huo mei	54
+原件呢	yuan jian ne	54
+去接娃	qu jie wa	54
+参会人	can hui ren	54
+发哪儿	fa na er	54
+取走了	qu zou le	54
+哄睡了	hong shui le	54
+哪栋楼	na dong lou	54
+唉没事	ai mei shi	54
+喝奶了	he nai le	54
+困了没	kun le mei	54
+在哄睡	zai hong shui	54
+在忙呀	zai mang ya	54
+塞包里	sai bao li	54
+填一下	tian yi xia	54
+填个表	tian ge biao	54
+填好了	tian hao le	54
+好用不	hao yong bu	54
+实付	shi fu	54
+寄哪里	ji na li	54
+寄错了	ji cuo le	54
+对下账	dui xia zhang	54
+工位上	gong wei shang	54
+差几块	cha ji kuai	54
+已退款	yi tui kuan	54
+带娃呢	dai wa ne	54
+带早饭	dai zao fan	54
+带齐了	dai qi le	54
+开下门	kai xia men	54
+开下麦	kai xia mai	54
+开静音	kai jing yin	54
+弄完没	nong wan mei	54
+往右拐	wang you guai	54
+往左拐	wang zuo guai	54
+忘回了	wang hui le	54
+忙完吗	mang wan ma	54
+忙完没	mang wan mei	54
+快到没	kuai dao mei	54
+急死了	ji si le	54
+急用吗	ji yong ma	54
+悬着呢	xuan zhe ne	54
+想岔了	xiang cha le	54
+我先忙	wo xian mang	54
+我扫你	wo sao ni	54
+我来弄	wo lai nong	54
+我重进	wo chong jin	54
+打一份	da yi fen	54
+打卡没	da ka mei	54
+扫一眼	sao yi yan	54
+扫不了	sao bu liao	54
+扫个码	sao ge ma	54
+批一下	pi yi xia	54
+找人修	zhao ren xiu	54
+折后价	zhe hou jia	54
+报个价	bao ge jia	54
+拍错了	pai cuo le	54
+拼个单	pin ge dan	54
+拼单吗	pin dan ma	54
+拽一下	zhuai yi xia	54
+拿瓶水	na ping shui	54
+拿走了	na zou le	54
+挂了啊	gua le a	54
+挂门上	gua men shang	54
+按门铃	an men ling	54
+挪一下	nuo yi xia	54
+换一天	huan yi tian	54
+排不开	pai bu kai	54
+搭个车	da ge che	54
+擦一下	ca yi xia	54
+擦干净	ca gan jing	54
+收到啦	shou dao la	54
+收货了	shou huo le	54
+收钱啊	shou qian a	54
+改线上	gai xian shang	54
+放冷冻	fang leng dong	54
+放后面	fang hou mian	54
+最终版	zui zhong ban	54
+有事没	you shi mei	54
+有货没	you huo mei	54
+检票了	jian piao le	54
+正在弄	zheng zai nong	54
+正在查	zheng zai cha	54
+没午休	mei wu xiu	54
+没开麦	mei kai mai	54
+没权限	mei quan xian	54
+没白来	mei bai lai	54
+洗个菜	xi ge cai	54
+洗碗去	xi wan qu	54
+清晰版	qing xi ban	54
+漏看了	lou kan le	54
+漏送了	lou song le	54
+炒个菜	chao ge cai	54
+烧水了	shao shui le	54
+煮点面	zhu dian mian	54
+留饭吗	liu fan ma	54
+私聊我	si liao wo	54
+等会聊	deng hui liao	54
+等位吗	deng wei ma	54
+签个字	qian ge zi	54
+红包呢	hong bao ne	54
+约几点	yue ji dian	54
+约满了	yue man le	54
+约饭不	yue fan bu	54
+线上开	xian shang kai	54
+缺货了	que huo le	54
+群文件	qun wen jian	54
+能出吗	neng chu ma	54
+自提吗	zi ti ma	54
+要喝啥	yao he sha	54
+要餐具	yao can ju	54
+说慢点	shuo man dian	54
+赖会床	lai hui chuang	54
+走平台	zou ping tai	54
+赶上了	gan shang le	54
+输错了	shu cuo le	54
+过号了	guo hao le	54
+还困吗	hai kun ma	54
+还挺值	hai ting zhi	54
+还挺巧	hai ting qiao	54
+还真行	hai zhen xing	54
+这一版	zhe yi ban	54
+进站了	jin zhan le	54
+进货价	jin huo jia	54
+送错了	song cuo le	54
+送餐号	song can hao	54
+钱退了	qian tui le	54
+附件呢	fu jian ne	54
+靠谱吗	kao pu ma	54
+饭后见	fan hou jian	54
+马上弄	ma shang nong	54
+麦没开	mai mei kai	54
+值不值	zhi bu zhi	53
+再想想	zai xiang xiang	53
+删掉了	shan diao le	53
+咋办啊	za ban a	53
+太会了	tai hui le	53
+好困啊	hao kun a	53
+拿给你	na gei ni	53
+没拿到	mei na dao	53
+用不上	yong bu shang	53
+留着吧	liu zhe ba	53
+聚一下	ju yi xia	53
+赞一下	zan yi xia	53
+那就行	na jiu xing	53
+那挺好	na ting hao	53
+一点都不想	yi dian dou bu xiang	52
+万万没想到	wan wan mei xiang dao	52
+下雨了吗	xia yu le ma	52
+不容易啊	bu rong yi a	52
+不急不急	bu ji bu ji	52
+不是那个	bu shi na ge	52
+什么时候发	shen me shi hou fa	52
+什么时候回	shen me shi hou hui	52
+什么时候考	shen me shi hou kao	52
+休息几天	xiu xi ji tian	52
+你咋知道	ni za zhi dao	52
+你是认真的	ni shi ren zhen de	52
+你看着办	ni kan zhe ban	52
+几点睡的	ji dian shui de	52
+出去走走	chu qu zou zou	52
+到哪里了	dao na li le	52
+加我一个	jia wo yi ge	52
+去哪啦	qu na la	52
+吓死我了	xia si wo le	52
+回来找我	hui lai zhao wo	52
+多买点	duo mai dian	52
+太可惜了	tai ke xi le	52
+太客气了	tai ke qi le	52
+好啊好啊	hao a hao a	52
+好好吃饭	hao hao chi fan	52
+好想回家	hao xiang hui jia	52
+客气啥	ke qi sha	52
+我也不懂	wo ye bu dong	52
+我就说嘛	wo jiu shuo ma	52
+我来找你	wo lai zhao ni	52
+我没懂	wo mei dong	52
+我的天哪	wo de tian na	52
+我认真的	wo ren zhen de	52
+我请你吃饭	wo qing ni chi fan	52
+我跟你讲	wo gen ni jiang	52
+打错字了	da cuo zi le	52
+找个地方	zhao ge di fang	52
+拿过来	na guo lai	52
+挺好的呀	ting hao de ya	52
+换个地方	huan ge di fang	52
+有啥好吃的	you sha hao chi de	52
+有水印	you shui yin	52
+有点烦	you dian fan	52
+气死我了	qi si wo le	52
+没注意到	mei zhu yi dao	52
+看着不错	kan zhe bu cuo	52
+睡个好觉	shui ge hao jiao	52
+等通知	deng tong zhi	52
+算我一个	suan wo yi ge	52
+累死我了	lei si wo le	52
+约个时间	yue ge shi jian	52
+约好了	yue hao le	52
+认真的吗	ren zhen de ma	52
+过去找你	guo qu zhao ni	52
+还在不在	hai zai bu zai	52
+还挺喜欢	hai ting xi huan	52
+退单	tui dan	52
+那就算了	na jiu suan le	52
+什么意思呢	shen me yi si ne	51
+你再说一遍	ni zai shuo yi bian	51
+写好了	xie hao le	51
+别太累了	bie tai lei le	51
+别当真	bie dang zhen	51
+到了嘛	dao le ma	51
+听不清	ting bu qing	51
+哪里呀	na li ya	51
+哪里见	na li jian	51
+国行	guo hang	51
+开会员	kai hui yuan	51
+搞不定	gao bu ding	51
+放过自己	fang guo zi ji	51
+是这么回事	shi zhe me hui shi	51
+有啥事	you sha shi	51
+服了你了	fu le ni le	51
+添饭	tian fan	51
+点不开	dian bu kai	51
+点了没	dian le mei	51
+睡过头了	shui guo tou le	51
+订好了	ding hao le	51
+走不开	zou bu kai	51
+还是老样子	hai shi lao yang zi	51
+还没醒	hai mei xing	51
+这样就好	zhe yang jiu hao	51
+那也好	na ye hao	51
+一会回你	yi hui hui ni	50
+一块去吗	yi kuai qu ma	50
+一起点吗	yi qi dian ma	50
+上错车了	shang cuo che le	50
+下周再约	xia zhou zai yue	50
+下次聊啊	xia ci liao a	50
+下错单了	xia cuo dan le	50
+不会弄	bu hui nong	50
+不急慢点	bu ji man dian	50
+不急着回	bu ji zhe hui	50
+不用做饭	bu yong zuo fan	50
+不用接了	bu yong jie le	50
+不用敲门	bu yong qiao men	50
+不用餐具	bu yong can ju	50
+不聊了啊	bu liao le a	50
+不能用了	bu neng yong le	50
+东西拿好	dong xi na hao	50
+丢个链接	diu ge lian jie	50
+书包带好	shu bao dai hao	50
+买点牛奶	mai dian niu nai	50
+云同步	yun tong bu	50
+人都傻了	ren dou sha le	50
+什么意思呀	shen me yi si ya	50
+今天开吗	jin tian kai ma	50
+今天有会	jin tian you hui	50
+付过钱了	fu guo qian le	50
+代付	dai fu	50
+会几点开	hui ji dian kai	50
+会后发群	hui hou fa qun	50
+会开完没	hui kai wan mei	50
+会掉色吗	hui diao se ma	50
+会议密码	hui yi mi ma	50
+会议改期	hui yi gai qi	50
+估个时间	gu ge shi jian	50
+余额够吗	yu e gou ma	50
+你先坐会	ni xian zuo hui	50
+你先看下	ni xian kan xia	50
+你再试下	ni zai shi xia	50
+你回一下	ni hui yi xia	50
+你定地方	ni ding di fang	50
+你拿着	ni na zhe	50
+你敲下门	ni qiao xia men	50
+你睡醒没	ni shui xing mei	50
+你翻一下	ni fan yi xia	50
+你要哪杯	ni yao na bei	50
+你误会了	ni wu hui le	50
+便宜点呗	pian yi dian bei	50
+便携屏	bian xie ping	50
+保修多久	bao xiu duo jiu	50
+借我一下	jie wo yi xia	50
+借我用下	jie wo yong xia	50
+值得试试	zhi de shi shi	50
+做好了没	zuo hao le mei	50
+停楼下了	ting lou xia le	50
+先不去了	xian bu qu le	50
+先别打了	xian bie da le	50
+先别更新	xian bie geng xin	50
+先占个座	xian zhan ge zuo	50
+先同步下	xian tong bu xia	50
+先垫一下	xian dian yi xia	50
+先对一下	xian dui yi xia	50
+先挂了啊	xian gua le a	50
+先排个号	xian pai ge hao	50
+先放我这	xian fang wo zhe	50
+先用旧版	xian yong jiu ban	50
+先用这个	xian yong zhe ge	50
+先看看吧	xian kan kan ba	50
+先试试吧	xian shi shi ba	50
+先躺会儿	xian tang hui er	50
+具体点呢	ju ti dian ne	50
+再传一次	zai chuan yi ci	50
+再想想吧	zai xiang xiang ba	50
+再核对下	zai he dui xia	50
+再确认下	zai que ren xia	50
+再给一份	zai gei yi fen	50
+再试一下	zai shi yi xia	50
+再跑一遍	zai pao yi bian	50
+再进一次	zai jin yi ci	50
+冰一下吧	bing yi xia ba	50
+几点合适	ji dian he shi	50
+出哪个口	chu na ge kou	50
+切点水果	qie dian shui guo	50
+刚到楼下	gang dao lou xia	50
+刚拖完地	gang tuo wan di	50
+刚进公司	gang jin gong si	50
+初稿好了	chu gao hao le	50
+删了吧	shan le ba	50
+别吓自己	bie xia zi ji	50
+别吵醒他	bie chao xing ta	50
+别弄丢了	bie nong diu le	50
+别忘了拿	bie wang le na	50
+别急着走	bie ji zhe zou	50
+别误会啊	bie wu hui a	50
+到了喊我	dao le han wo	50
+到店了吗	dao dian le ma	50
+到手了吗	dao shou le ma	50
+到手多少	dao shou duo shao	50
+到时喊我	dao shi han wo	50
+到账了吗	dao zhang le ma	50
+到货了吗	dao huo le ma	50
+到齐了吗	dao qi le ma	50
+券用不了	quan yong bu liao	50
+加我一下	jia wo yi xia	50
+加辣	jia la	50
+午休了吗	wu xiu le ma	50
+单独发我	dan du fa wo	50
+原价多少	yuan jia duo shao	50
+原版发我	yuan ban fa wo	50
+去会议室	qu hui yi shi	50
+去哪吃啊	qu na chi a	50
+去拿外卖	qu na wai mai	50
+发下定位	fa xia ding wei	50
+发下纪要	fa xia ji yao	50
+发下链接	fa xia lian jie	50
+发个位置	fa ge wei zhi	50
+发个原图	fa ge yuan tu	50
+发个截图	fa ge jie tu	50
+发个新版	fa ge xin ban	50
+发个邀请	fa ge yao qing	50
+发动态	fa dong tai	50
+发我微信	fa wo wei xin	50
+发票发我	fa piao fa wo	50
+发错群了	fa cuo qun le	50
+发顺丰吧	fa shun feng ba	50
+取件码呢	qu jian ma ne	50
+可以退吗	ke yi tui ma	50
+可能晚点	ke neng wan dian	50
+吃完饭弄	chi wan fan nong	50
+各付各的	ge fu ge de	50
+同城自提	tong cheng zi ti	50
+同款链接	tong kuan lian jie	50
+名片推我	ming pian tui wo	50
+听得清楚	ting de qing chu	50
+听清了吗	ting qing le ma	50
+听着不错	ting zhe bu cuo	50
+喝点什么	he dian shen me	50
+回个话呀	hui ge hua ya	50
+回到家了	hui dao jia le	50
+回去再弄	hui qu zai nong	50
+回放链接	hui fang lian jie	50
+回来再聊	hui lai zai liao	50
+囤菜	tun cai	50
+国内版	guo nei ban	50
+在工位吗	zai gong wei ma	50
+在店里吃	zai dian li chi	50
+在附近吗	zai fu jin ma	50
+地铁站见	di tie zhan jian	50
+复现不了	fu xian bu liao	50
+多久发货	duo jiu fa huo	50
+多久能好	duo jiu neng hao	50
+多加点醋	duo jia dian cu	50
+多少包邮	duo shao bao you	50
+多放点辣	duo fang dian la	50
+大冤种	da yuan zhong	50
+天热了	tian re le	50
+好了叫我	hao le jiao wo	50
+好了回我	hao le hui wo	50
+好停车吗	hao ting che ma	50
+安检完了	an jian wan le	50
+完全同意	wan quan tong yi	50
+审批一下	shen pi yi xia	50
+家里没人	jia li mei ren	50
+寄到家里	ji dao jia li	50
+对下需求	dui xia xu qiu	50
+对个时间	dui ge shi jian	50
+对个进度	dui ge jin du	50
+导航过来	dao hang guo lai	50
+少了一份	shao le yi fen	50
+少放点盐	shao fang dian yan	50
+少放点辣	shao fang dian la	50
+尺码偏大	chi ma pian da	50
+尺码偏小	chi ma pian xiao	50
+已经付了	yi jing fu le	50
+已经到账	yi jing dao zhang	50
+师傅来了	shi fu lai le	50
+帮忙改下	bang mang gai xia	50
+帮我个忙	bang wo ge mang	50
+帮我付下	bang wo fu xia	50
+帮我取下	bang wo qu xia	50
+帮我收着	bang wo shou zhe	50
+帮我选下	bang wo xuan xia	50
+帮看一下	bang kan yi xia	50
+常温就行	chang wen jiu xing	50
+平摊一下	ping tan yi xia	50
+幸好没事	xing hao mei shi	50
+店名发我	dian ming fa wo	50
+延后一点	yan hou yi dian	50
+开下权限	kai xia quan xian	50
+开下空调	kai xia kong tiao	50
+开个权限	kai ge quan xian	50
+开个短会	kai ge duan hui	50
+开票了吗	kai piao le ma	50
+弄好给你	nong hao gei ni	50
+弄错了	nong cuo le	50
+录屏了吗	lu ping le ma	50
+往下翻翻	wang xia fan fan	50
+往前走点	wang qian zou dian	50
+往回走点	wang hui zou dian	50
+待会儿聊	dai hui er liao	50
+待会回你	dai hui hui ni	50
+微信发我	wei xin fa wo	50
+微辣就行	wei la jiu xing	50
+忙完回你	mang wan hui ni	50
+忙完找你	mang wan zhao ni	50
+忙完联系	mang wan lian xi	50
+忙死我了	mang si wo le	50
+快登机了	kuai deng ji le	50
+快递寄出	kuai di ji chu	50
+快递放哪	kuai di fang na	50
+慢慢就好	man man jiu hao	50
+我不信啊	wo bu xin a	50
+我不太信	wo bu tai xin	50
+我先说下	wo xian shuo xia	50
+我去一趟	wo qu yi tang	50
+我带着呢	wo dai zhe ne	50
+我拿一下	wo na yi xia	50
+我改完了	wo gai wan le	50
+我晚点回	wo wan dian hui	50
+我晚点打	wo wan dian da	50
+我来做饭	wo lai zuo fan	50
+我正想问	wo zheng xiang wen	50
+我没催你	wo mei cui ni	50
+我私发你	wo si fa ni	50
+我稍后看	wo shao hou kan	50
+我转给你	wo zhuan gei ni	50
+我过一遍	wo guo yi bian	50
+打印一下	da yin yi xia	50
+打开试试	da kai shi shi	50
+打款了没	da kuan le mei	50
+打过去了	da guo qu le	50
+扔个垃圾	reng ge la ji	50
+扫停车码	sao ting che ma	50
+扫描一下	sao miao yi xia	50
+找一下吧	zhao yi xia ba	50
+找我吗	zhao wo ma	50
+找我啥事	zhao wo sha shi	50
+找着了吗	zhao zhao le ma	50
+找谁对接	zhao shei dui jie	50
+报销了吗	bao xiao le ma	50
+抽不开身	chou bu kai shen	50
+拉你进群	la ni jin qun	50
+拍个实物	pai ge shi wu	50
+招一下手	zhao yi xia shou	50
+拿一下呗	na yi xia bei	50
+挂门把手	gua men ba shou	50
+按错键了	an cuo jian le	50
+换新的吧	huan xin de ba	50
+排期了吗	pai qi le ma	50
+接到人了	jie dao ren le	50
+接娃去了	jie wa qu le	50
+提早一点	ti zao yi dian	50
+提现了吗	ti xian le ma	50
+搞钱	gao qian	50
+改下名字	gai xia ming zi	50
+改下时间	gai xia shi jian	50
+改个时间	gai ge shi jian	50
+改到明天	gai dao ming tian	50
+改周末吧	gai zhou mo ba	50
+改天聚聚	gai tian ju ju	50
+改时间吧	gai shi jian ba	50
+放冰箱吧	fang bing xiang ba	50
+放哪都行	fang na dou xing	50
+放在哪了	fang zai na le	50
+放柜子里	fang gui zi li	50
+放这儿吧	fang zhe er ba	50
+断了一下	duan le yi xia	50
+新建个群	xin jian ge qun	50
+方便接吗	fang bian jie ma	50
+方便讲吗	fang bian jiang ma	50
+明早见啊	ming zao jian a	50
+明牌	ming pai	50
+是哪一版	shi na yi ban	50
+晚上做饭	wan shang zuo fan	50
+晚上见吗	wan shang jian ma	50
+晚点再弄	wan dian zai nong	50
+晚点开会	wan dian kai hui	50
+晚点找你	wan dian zhao ni	50
+更新好了	geng xin hao le	50
+替我问好	ti wo wen hao	50
+最晚几点	zui wan ji dian	50
+有事再说	you shi zai shuo	50
+有事喊我	you shi han wo	50
+有事微信	you shi wei xin	50
+有事问你	you shi wen ni	50
+有啥想吃	you sha xiang chi	50
+有实拍吗	you shi pai ma	50
+有报错吗	you bao cuo ma	50
+有权限吗	you quan xian ma	50
+有点降温	you dian jiang wen	50
+有空再弄	you kong zai nong	50
+有空再打	you kong zai da	50
+有空回我	you kong hui wo	50
+有结果吗	you jie guo ma	50
+有进展吗	you jin zhan ma	50
+有链接吗	you lian jie ma	50
+权限开了	quan xian kai le	50
+来一下嘛	lai yi xia ma	50
+来接一下	lai jie yi xia	50
+查下物流	cha xia wu liu	50
+查下记录	cha xia ji lu	50
+查下邮箱	cha xia you xiang	50
+查到账没	cha dao zhang mei	50
+欢迎来玩	huan ying lai wan	50
+正好问下	zheng hao wen xia	50
+水压太小	shui ya tai xiao	50
+求个链接	qiu ge lian jie	50
+没人在家	mei ren zai jia	50
+没别的意思	mei bie de yi si	50
+没拿到啊	mei na dao a	50
+没拿错吧	mei na cuo ba	50
+没接电话	mei jie dian hua	50
+没绷住	mei beng zhu	50
+洗完了没	xi wan le mei	50
+活人感	huo ren gan	50
+满多少减	man duo shao jian	50
+物流没动	wu liu mei dong	50
+生视频	sheng shi pin	50
+用一下嘛	yong yi xia ma	50
+用的哪版	yong de na ban	50
+申请权限	shen qing quan xian	50
+白嫖	bai piao	50
+直接发吧	zhi jie fa ba	50
+看一下嘛	kan yi xia ma	50
+看下细节	kan xia xi jie	50
+看下附件	kan xia fu jian	50
+看回放	kan hui fang	50
+看完回我	kan wan hui wo	50
+看得清吗	kan de qing ma	50
+看清了吗	kan qing le ma	50
+看见回我	kan jian hui wo	50
+睡醒找我	shui xing zhao wo	50
+社死	she si	50
+离你近吗	li ni jin ma	50
+离得远吗	li de yuan ma	50
+稍微晚点	shao wei wan dian	50
+空了回我	kong le hui wo	50
+空了找我	kong le zhao wo	50
+等会再弄	deng hui zai nong	50
+等我回你	deng wo hui ni	50
+等我弄完	deng wo nong wan	50
+签收了吗	qian shou le ma	50
+算我一份	suan wo yi fen	50
+算我没说	suan wo mei shuo	50
+约好了吗	yue hao le ma	50
+约明天吧	yue ming tian ba	50
+终于到啦	zhong yu dao la	50
+终于等到了	zhong yu deng dao le	50
+给我回电	gei wo hui dian	50
+缓过来没	huan guo lai mei	50
+置顶一下	zhi ding yi xia	50
+群号发我	qun hao fa wo	50
+翻到下页	fan dao xia ye	50
+老地方见	lao di fang jian	50
+老样子吧	lao yang zi ba	50
+能发哪儿	neng fa na er	50
+能叠券吗	neng die quan ma	50
+能早点吗	neng zao dian ma	50
+能补发吗	neng bu fa ma	50
+能订位吗	neng ding wei ma	50
+能试穿吗	neng shi chuan ma	50
+能退票吗	neng tui piao ma	50
+能退货吗	neng tui huo ma	50
+腾个时间	teng ge shi jian	50
+补发一下	bu fa yi xia	50
+被删了	bei shan le	50
+要喝水吗	yao he shui ma	50
+要收钱吗	yao shou qian ma	50
+订哪家了	ding na jia le	50
+订好了吗	ding hao le ma	50
+让他进群	rang ta jin qun	50
+记得关窗	ji de guan chuang	50
+记得喝水	ji de he shui	50
+记得回我	ji de hui wo	50
+记得拿走	ji de na zou	50
+记得签字	ji de qian zi	50
+讲到哪了	jiang dao na le	50
+说来也巧	shuo lai ye qiao	50
+调低一点	tiao di yi dian	50
+调高一点	tiao gao yi dian	50
+账单发我	zhang dan fa wo	50
+走到哪了	zou dao na le	50
+走哪个门	zou na ge men	50
+赶得上吗	gan de shang ma	50
+车停哪了	che ting na le	50
+车牌发我	che pai fa wo	50
+转不过去	zhuan bu guo qu	50
+转给你了	zhuan gei ni le	50
+轮到我了	lun dao wo le	50
+轻量	qing liang	50
+过得怎么样	guo de zen me yang	50
+还上课吗	hai shang ke ma	50
+还剩几天	hai sheng ji tian	50
+还有位吗	hai you wei ma	50
+还有几站	hai you ji zhan	50
+还有号吗	hai you hao ma	50
+还没出餐	hai mei chu can	50
+还没发货	hai mei fa huo	50
+还没试呢	hai mei shi ne	50
+还没轮到	hai mei lun dao	50
+还没送到	hai mei song dao	50
+还缺什么	hai que shen me	50
+还能修吗	hai neng xiu ma	50
+还能退吗	hai neng tui ma	50
+还营业吗	hai ying ye ma	50
+这个要改	zhe ge yao gai	50
+这版可以	zhe ban ke yi	50
+这能行吗	zhe neng xing ma	50
+这顿我请	zhe dun wo qing	50
+进哪个门	jin na ge men	50
+进群了吗	jin qun le ma	50
+退不出来	tui bu chu lai	50
+退到哪了	tui dao na le	50
+退烧了没	tui shao le mei	50
+通过一下	tong guo yi xia	50
+遣散费	qian san fei	50
+那也行	na ye xing	50
+那先这样	na xian zhe yang	50
+那就算啦	na jiu suan la	50
+邪修	xie xiu	50
+邮件发了	you jian fa le	50
+邮箱发我	you xiang fa wo	50
+都到齐了	dou dao qi le	50
+酱料分开	jiang liao fen kai	50
+醒了再说	xing le zai shuo	50
+重新发下	chong xin fa xia	50
+重新发你	chong xin fa ni	50
+重进一下	chong jin yi xia	50
+钱收一下	qian shou yi xia	50
+链接发我	lian jie fa wo	50
+链接失效	lian jie shi xiao	50
+长文本	chang wen ben	50
+门口就好	men kou jiu hao	50
+门口有水	men kou you shui	50
+门怎么开	men zen me kai	50
+门牌号呢	men pai hao ne	50
+门锁了吗	men suo le ma	50
+问你件事	wen ni jian shi	50
+问到了吗	wen dao le ma	50
+闹钟没响	nao zhong mei xiang	50
+降价了吗	jiang jia le ma	50
+难绷	nan beng	50
+需求有变	xu qiu you bian	50
+顺手买点	shun shou mai dian	50
+顺手的事	shun shou de shi	50
+顺路带点	shun lu dai dian	50
+顺路捎我	shun lu shao wo	50
+领券了吗	ling quan le ma	50
+餐好了没	can hao le mei	50
+饭快好了	fan kuai hao le	50
+饭煮好了	fan zhu hao le	50
+首购	shou gou	50
+骑手到了	qi shou dao le	50
+麻烦再发	ma fan zai fa	50
+不合适吧	bu he shi ba	49
+不对吧	bu dui ba	49
+你先睡	ni xian shui	49
+你先走	ni xian zou	49
+你再看看	ni zai kan kan	49
+先挂了	xian gua le	49
+卖光了	mai guang le	49
+又好了	you hao le	49
+大份	da fen	49
+好些了吗	hao xie le ma	49
+好玩吗	hao wan ma	49
+好适合你	hao shi he ni	49
+差一点点	cha yi dian dian	49
+帮个忙	bang ge mang	49
+打包一份	da bao yi fen	49
+捎上	shao shang	49
+换号了	huan hao le	49
+放下吧	fang xia ba	49
+有点想你	you dian xiang ni	49
+没买到票	mei mai dao piao	49
+没货了	mei huo le	49
+漏餐	lou can	49
+玩得开心点	wan de kai xin dian	49
+确实可以	que shi ke yi	49
+缓一缓	huan yi huan	49
+网页版	wang ye ban	49
+记得吃药	ji de chi yao	49
+请个假	qing ge jia	49
+走了没	zou le mei	49
+运气真好	yun qi zhen hao	49
+逗你的	dou ni de	49
+不熬夜了	bu ao ye le	48
+不舒服吗	bu shu fu ma	48
+买到票了	mai dao piao le	48
+几点走	ji dian zou	48
+别买了	bie mai le	48
+刷手机	shua shou ji	48
+各有各的好	ge you ge de hao	48
+哪天回来	na tian hui lai	48
+回关	hui guan	48
+好些没	hao xie mei	48
+小事儿	xiao shi er	48
+我去拿	wo qu na	48
+挺有道理	ting you dao li	48
+挺适合你	ting shi he ni	48
+改签了	gai qian le	48
+有票吗	you piao ma	48
+没把握	mei ba wo	48
+点单	dian dan	48
+留个言	liu ge yan	48
+真服了	zhen fu le	48
+睡醒啦	shui xing la	48
+私聊你	si liao ni	48
+给你留了	gei ni liu le	48
+给我留一个	gei wo liu yi ge	48
+网不好	wang bu hao	48
+翻篇	fan pian	48
+行呗	xing bei	48
+被吵醒了	bei chao xing le	48
+装好了	zhuang hao le	48
+要迟到了	yao chi dao le	48
+这就好	zhe jiu hao	48
+一宿没睡	yi xiu mei shui	47
+不会啊	bu hui a	47
+不吃香菜	bu chi xiang cai	47
+不必了	bu bi le	47
+不想动了	bu xiang dong le	47
+不气了	bu qi le	47
+书包里	shu bao li	47
+修复了	xiu fu le	47
+刷掉	shua diao	47
+去哪玩啊	qu na wan a	47
+去葱	qu cong	47
+右手边	you shou bian	47
+吃过没	chi guo mei	47
+回来一趟	hui lai yi tang	47
+大概率	da gai lv	47
+开一下	kai yi xia	47
+开语音	kai yu yin	47
+忙着呢	mang zhe ne	47
+打扰一下	da rao yi xia	47
+放回去	fang hui qu	47
+有事去不了	you shi qu bu liao	47
+求教程	qiu jiao cheng	47
+没回你	mei hui ni	47
+没睡够	mei shui gou	47
+画饼	hua bing	47
+离我太远	li wo tai yuan	47
+群里发	qun li fa	47
+车来了	che lai le	47
+还没做完	hai mei zuo wan	47
+追完了	zhui wan le	47
+那好啊	na hao a	47
+那行吧	na xing ba	47
+一人一半	yi ren yi ban	46
+一会儿就醒	yi hui er jiu xing	46
+一会打给你	yi hui da gei ni	46
+一共几个人	yi gong ji ge ren	46
+一切都好吗	yi qie dou hao ma	46
+一直转圈	yi zhi zhuan quan	46
+一路顺利啊	yi lu shun li a	46
+下楼拿外卖	xia lou na wai mai	46
+下次再聊吧	xia ci zai liao ba	46
+下载不了	xia zai bu liao	46
+下雨收衣服	xia yu shou yi fu	46
+不剧透	bu ju tou	46
+不合适就退	bu he shi jiu tui	46
+不用等我吃	bu yong deng wo chi	46
+不露脸	bu lu lian	46
+不靠谱	bu kao pu	46
+临时有个会	lin shi you ge hui	46
+临时有事	lin shi you shi	46
+举手之劳嘛	ju shou zhi lao ma	46
+今天先不去	jin tian xian bu qu	46
+今天搞不完	jin tian gao bu wan	46
+今天放学早	jin tian fang xue zao	46
+今天能做完	jin tian neng zuo wan	46
+今天能出吗	jin tian neng chu ma	46
+代取	dai qu	46
+以这个为准	yi zhe ge wei zhun	46
+休息会儿	xiu xi hui er	46
+传不上去	chuan bu shang qu	46
+余额不足	yu e bu zu	46
+你先过一遍	ni xian guo yi bian	46
+你到了找我	ni dao le zhao wo	46
+你哪天方便	ni na tian fang bian	46
+你在哪个门	ni zai na ge men	46
+你忙呢	ni mang ne	46
+你忙完了吗	ni mang wan le ma	46
+你打我电话	ni da wo dian hua	46
+你来找我吗	ni lai zhao wo ma	46
+你猜怎么着	ni cai zen me zhao	46
+你还在吗	ni hai zai ma	46
+你选哪个	ni xuan na ge	46
+你那下雨吗	ni na xia yu ma	46
+你那边远吗	ni na bian yuan ma	46
+信号有点差	xin hao you dian cha	46
+修一下图	xiu yi xia tu	46
+修个图	xiu ge tu	46
+倍速看	bei su kan	46
+停到哪儿了	ting dao na er le	46
+偷个图	tou ge tu	46
+充个电	chong ge dian	46
+先付	xian fu	46
+先发我一版	xian fa wo yi ban	46
+免广告	mian guang gao	46
+关后台	guan hou tai	46
+关掉了	guan diao le	46
+关掉续费	guan diao xu fei	46
+关权限	guan quan xian	46
+内存满了	nei cun man le	46
+内测版	nei ce ban	46
+再等五分钟	zai deng wu fen zhong	46
+写个脚本	xie ge jiao ben	46
+出去透气	chu qu tou qi	46
+出图了	chu tu le	46
+切个号	qie ge hao	46
+切个网	qie ge wang	46
+切后台	qie hou tai	46
+切英文	qie ying wen	46
+别内耗了	bie nei hao le	46
+别急呀	bie ji ya	46
+别睡太晚了	bie shui tai wan le	46
+到了报平安	dao le bao ping an	46
+到了通知我	dao le tong zhi wo	46
+到家记得说	dao jia ji de shuo	46
+到手刀	dao shou dao	46
+刷不出来	shua bu chu lai	46
+刷视频	shua shi pin	46
+剩多少天	sheng duo shao tian	46
+剪个视频	jian ge shi pin	46
+劝退了	quan tui le	46
+加个字幕	jia ge zi mu	46
+加面	jia mian	46
+动图呢	dong tu ne	46
+升级了吗	sheng ji le ma	46
+卡了一下	ka le yi xia	46
+卡帧	ka zhen	46
+原手机号	yuan shou ji hao	46
+原片呢	yuan pian ne	46
+去医院了吗	qu yi yuan le ma	46
+又上头了	you shang tou le	46
+又崩了	you beng le	46
+发个原片	fa ge yuan pian	46
+发个圈	fa ge quan	46
+发个实拍图	fa ge shi pai tu	46
+发个教程	fa ge jiao cheng	46
+发个电子版	fa ge dian zi ban	46
+发个语音	fa ge yu yin	46
+发原片	fa yuan pian	46
+发张截图	fa zhang jie tu	46
+发点照片	fa dian zhao pian	46
+发评论	fa ping lun	46
+发错图了	fa cuo tu le	46
+发验证码	fa yan zheng ma	46
+取一下快递	qu yi xia kuai di	46
+取消续费	qu xiao xu fei	46
+可以问下吗	ke yi wen xia ma	46
+吃了嘛	chi le ma	46
+后续呢	hou xu ne	46
+后置拍的	hou zhi pai de	46
+回家了吗	hui jia le ma	46
+回聊	hui liao	46
+图生图	tu sheng tu	46
+在不	zai bu	46
+在不在呀	zai bu zai ya	46
+在干什么呢	zai gan shen me ne	46
+在摸鱼	zai mo yu	46
+坐电梯上来	zuo dian ti shang lai	46
+堵在路上	du zai lu shang	46
+壁纸呢	bi zhi ne	46
+复刻	fu ke	46
+多拿双筷子	duo na shuang kuai zi	46
+大号上	da hao shang	46
+太上头了	tai shang tou le	46
+太懂了	tai dong le	46
+太真实了	tai zhen shi le	46
+实名了吗	shi ming le ma	46
+客单	ke dan	46
+寄出去了吗	ji chu qu le ma	46
+小号上	xiao hao shang	46
+少了个附件	shao le ge fu jian	46
+少刷手机	shao shua shou ji	46
+就咱俩	jiu zan lia	46
+已经登机了	yi jing deng ji le	46
+带钥匙了吗	dai yao shi le ma	46
+帮我拿一下	bang wo na yi xia	46
+帮我捎一个	bang wo shao yi ge	46
+帮我测一下	bang wo ce yi xia	46
+帮我留一个	bang wo liu yi ge	46
+帮我签收下	bang wo qian shou xia	46
+帮我问声好	bang wo wen sheng hao	46
+年付	nian fu	46
+延迟高	yan chi gao	46
+开下摄像头	kai xia she xiang tou	46
+开下热点	kai xia re dian	46
+开个滤镜	kai ge lv jing	46
+开倍速	kai bei su	46
+开屏广告	kai ping guang gao	46
+开播了	kai bo le	46
+开机了	kai ji le	46
+开源了	kai yuan le	46
+开省电模式	kai sheng dian mo shi	46
+开降噪	kai jiang zao	46
+弄完告诉我	nong wan gao su wo	46
+弹广告	tan guang gao	46
+录一下屏	lu yi xia ping	46
+录个视频	lu ge shi pin	46
+录屏给我	lu ping gei wo	46
+很难评	hen nan ping	46
+微信联系啊	wei xin lian xi a	46
+忘了回	wang le hui	46
+忙完了喊我	mang wan le han wo	46
+快用完了	kuai yong wan le	46
+快递拿了吗	kuai di na le ma	46
+慢点啊	man dian a	46
+我也刷到了	wo ye shua dao le	46
+我先回家了	wo xian hui jia le	46
+我再想想吧	wo zai xiang xiang ba	46
+我到了找你	wo dao le zhao ni	46
+我听不了	wo ting bu liao	46
+我打过去吧	wo da guo qu ba	46
+我找他问下	wo zhao ta wen xia	46
+我排着队呢	wo pai zhe dui ne	46
+我搞错了	wo gao cuo le	46
+我放门口了	wo fang men kou le	46
+我这边卡了	wo zhe bian ka le	46
+截个屏	jie ge ping	46
+手机尾号	shou ji wei hao	46
+手机放下吧	shou ji fang xia ba	46
+打不开链接	da bu kai lian jie	46
+打到车了吗	da dao che le ma	46
+打字吧	da zi ba	46
+打字太慢	da zi tai man	46
+扔了吧	reng le ba	46
+批下来了吗	pi xia lai le ma	46
+找一下记录	zhao yi xia ji lu	46
+找个搭子	zhao ge da zi	46
+投研	tou yan	46
+抽不出时间	chou bu chu shi jian	46
+拉代码	la dai ma	46
+拐个弯就到	guai ge wan jiu dao	46
+拖进度条	tuo jin du tiao	46
+按时下班	an shi xia ban	46
+挺靠谱	ting kao pu	46
+换音色	huan yin se	46
+推后半小时	tui hou ban xiao shi	46
+推荐页	tui jian ye	46
+搞好了	gao hao le	46
+摸会鱼	mo hui yu	46
+摸鱼中	mo yu zhong	46
+攒个局	zan ge ju	46
+收不到码	shou bu dao ma	46
+收到邮件没	shou dao you jian mei	46
+收款码发我	shou kuan ma fa wo	46
+改个密码	gai ge mi ma	46
+改好了发你	gai hao le fa ni	46
+放大看看	fang da kan kan	46
+放心哈	fang xin ha	46
+放门口就行	fang men kou jiu xing	46
+文案改一下	wen an gai yi xia	46
+断联	duan lian	46
+方便发我吗	fang bian fa wo ma	46
+旁白音色	pang bai yin se	46
+无广告	wu guang gao	46
+日结	ri jie	46
+早饭吃了吗	zao fan chi le ma	46
+昨晚睡得晚	zuo wan shui de wan	46
+是不是限流	shi bu shi xian liu	46
+是这意思吗	shi zhe yi si ma	46
+有个事问你	you ge shi wen ni	46
+有停车位吗	you ting che wei ma	46
+有后续吗	you hou xu ma	46
+有安卓版吗	you an zhuo ban ma	46
+有教程吗	you jiao cheng ma	46
+有没有大号	you mei you da hao	46
+有没有小号	you mei you xiao hao	46
+有点上头	you dian shang tou	46
+有点离谱	you dian li pu	46
+有电脑版吗	you dian nao ban ma	46
+有空回个话	you kong hui ge hua	46
+有空来坐坐	you kong lai zuo zuo	46
+有进展说下	you jin zhan shuo xia	46
+未读消息	wei du xiao xi	46
+末班车没了	mo ban che mei le	46
+本地大模型	ben di da mo xing	46
+本地跑	ben di pao	46
+查更新	cha geng xin	46
+求返图	qiu fan tu	46
+没响	mei xiang	46
+没忍住笑了	mei ren zhu xiao le	46
+没打扰你吧	mei da rao ni ba	46
+没跑通	mei pao tong	46
+没问题就发	mei wen ti jiu fa	46
+流量用完了	liu liang yong wan le	46
+海外版	hai wai ban	46
+清一下缓存	qing yi xia huan cun	46
+清缓存	qing huan cun	46
+热一下就行	re yi xia jiu xing	46
+热点密码	re dian mi ma	46
+热门评论	re men ping lun	46
+然后咋办	ran hou za ban	46
+然后怎么走	ran hou zen me zou	46
+玩得怎么样	wan de zen me yang	46
+用新号	yong xin hao	46
+申诉了	shen su le	46
+电脑剪辑	dian nao jian ji	46
+留一下	liu yi xia	46
+登错号	deng cuo hao	46
+直播间里	zhi bo jian li	46
+省心多了	sheng xin duo le	46
+看不清字	kan bu qing zi	46
+看到了回我	kan dao le hui wo	46
+看到回一下	kan dao hui yi xia	46
+看完医生了	kan wan yi sheng le	46
+真的离谱	zhen de li pu	46
+真的香	zhen de xiang	46
+真香了	zhen xiang le	46
+破大防	po da fang	46
+离这儿远吗	li zhe er yuan ma	46
+私信你	si xin ni	46
+私信发你	si xin fa ni	46
+空间满了	kong jian man le	46
+竖屏看	shu ping kan	46
+第一性原理	di yi xing yuan li	46
+等下啊	deng xia a	46
+等下打给你	deng xia da gei ni	46
+等我下哈	deng wo xia ha	46
+算下多少钱	suan xia duo shao qian	46
+算我的	suan wo de	46
+纯提成	chun ti cheng	46
+给你放好了	gei ni fang hao le	46
+给我留个座	gei wo liu ge zuo	46
+给权限	gei quan xian	46
+续会员	xu hui yuan	46
+缓过来了	huan guo lai le	46
+网太慢	wang tai man	46
+网络卡	wang luo ka	46
+美区	mei qu	46
+翻评论	fan ping lun	46
+耳机没电	er ji mei dian	46
+背锅	bei guo	46
+能便宜点吗	neng pian yi dian ma	46
+能改地址吗	neng gai di zhi ma	46
+能省多少	neng sheng duo shao	46
+能说细点吗	neng shuo xi dian ma	46
+自动扣款	zi dong kou kuan	46
+自我内耗	zi wo nei hao	46
+自拍照	zi pai zhao	46
+行的哈	xing de ha	46
+被劝退	bei quan tui	46
+裁一下	cai yi xia	46
+要改时间吗	yao gai shi jian ma	46
+见了面再说	jian le mian zai shuo	46
+记得加衣服	ji de jia yi fu	46
+评论一下	ping lun yi xia	46
+评论关了	ping lun guan le	46
+评论区见	ping lun qu jian	46
+试用一下	shi yong yi xia	46
+误触了	wu chu le	46
+谁懂啊	shei dong a	46
+调用接口	tiao yong jie kou	46
+谢了啊	xie le a	46
+跑起来了	pao qi lai le	46
+跑通了	pao tong le	46
+踩点上班	cai dian shang ban	46
+蹲后续	dun hou xu	46
+转成文字	zhuan cheng wen zi	46
+过期没	guo qi mei	46
+还在路上吗	hai zai lu shang ma	46
+还在那边吗	hai zai na bian ma	46
+还差一点	hai cha yi dian	46
+还挺香	hai ting xiang	46
+还是别了	hai shi bie le	46
+还有事吗	hai you shi ma	46
+还有谁吗	hai you shei ma	46
+还能用就行	hai neng yong jiu xing	46
+这啥呀	zhe sha ya	46
+这版可以吗	zhe ban ke yi ma	46
+连得上吗	lian de shang ma	46
+连热点	lian re dian	46
+连续包月	lian xu bao yue	46
+连蓝牙	lian lan ya	46
+迟到几分钟	chi dao ji fen zhong	46
+退出登录	tui chu deng lu	46
+退订了	tui ding le	46
+送货上门吗	song huo shang men ma	46
+送错地方了	song cuo di fang le	46
+透口气	tou kou qi	46
+避个雷	bi ge lei	46
+那行啊	na xing a	46
+配个音	pei ge yin	46
+重新下载	chong xin xia zai	46
+钱退回来没	qian tui hui lai mei	46
+链接打不开	lian jie da bu kai	46
+链接过期	lian jie guo qi	46
+附件打不开	fu jian da bu kai	46
+降智	jiang zhi	46
+随时可以走	sui shi ke yi zou	46
+靠谱不	kao pu bu	46
+靠谱不靠谱	kao pu bu kao pu	46
+靠谱点	kao pu dian	46
+页面空白	ye mian kong bai	46
+额度用完了	e du yong wan le	46
+高清图	gao qing tu	46
+高清壁纸	gao qing bi zhi	46
+高赞评论	gao zan ping lun	46
+麻烦发我下	ma fan fa wo xia	46
+麻烦大点声	ma fan da dian sheng	46
+麻烦送上楼	ma fan song shang lou	46
+买好票了	mai hao piao le	45
+休几天	xiu ji tian	45
+你太客气了	ni tai ke qi le	45
+你定时间	ni ding shi jian	45
+全熟	quan shu	45
+再发一遍	zai fa yi bian	45
+再看看吧	zai kan kan ba	45
+再问一遍	zai wen yi bian	45
+写代码	xie dai ma	45
+出图	chu tu	45
+刚想问你	gang xiang wen ni	45
+别勉强	bie mian qiang	45
+到时联系	dao shi lian xi	45
+卡不卡	ka bu ka	45
+发不出来	fa bu chu lai	45
+在几楼	zai ji lou	45
+好好笑啊	hao hao xiao a	45
+少买点	shao mai dian	45
+左手边	zuo shou bian	45
+已经退了	yi jing tui le	45
+带点回来	dai dian hui lai	45
+帮我找找	bang wo zhao zhao	45
+开美颜	kai mei yan	45
+忘带了	wang dai le	45
+我再找找	wo zai zhao zhao	45
+手滑了	shou hua le	45
+找不着了	zhao bu zhao le	45
+找家店	zhao jia dian	45
+拿走吧	na zou ba	45
+换个颜色	huan ge yan se	45
+搞混了	gao hun le	45
+放哪了	fang na le	45
+放边上	fang bian shang	45
+洗衣机里	xi yi ji li	45
+灯效	deng xiao	45
+省省吧	sheng sheng ba	45
+真会挑	zhen hui tiao	45
+私发你	si fa ni	45
+等我看完	deng wo kan wan	45
+等红灯	deng hong deng	45
+补个觉	bu ge jiao	45
+说个事	shuo ge shi	45
+跟他说了	gen ta shuo le	45
+还不错嘛	hai bu cuo ma	45
+迟一点	chi yi dian	45
+那怎么办呢	na zen me ban ne	45
+那怎么办啊	na zen me ban a	45
+问你个事	wen ni ge shi	45
+饭好了	fan hao le	45
+鸡娃	ji wa	45
+不急哈	bu ji ha	44
+买早饭	mai zao fan	44
+关了吗	guan le ma	44
+别往心里去	bie wang xin li qu	44
+刷新一下	shua xin yi xia	44
+刷朋友圈	shua peng you quan	44
+发我看看	fa wo kan kan	44
+听劝	ting quan	44
+哪儿见	na er jian	44
+坐一会	zuo yi hui	44
+好久没聊	hao jiu mei liao	44
+好真实	hao zhen shi	44
+尴尬死了	gan ga si le	44
+开个直播	kai ge zhi bo	44
+开慢点	kai man dian	44
+待几天啊	dai ji tian a	44
+慢点开	man dian kai	44
+我也刚到	wo ye gang dao	44
+我洗碗	wo xi wan	44
+我试过了	wo shi guo le	44
+我马上来	wo ma shang lai	44
+拿错了	na cuo le	44
+挺划算	ting hua suan	44
+改回去	gai hui qu	44
+放桌上	fang zhuo shang	44
+放里面	fang li mian	44
+有没有事	you mei you shi	44
+有点糊	you dian hu	44
+有空聊	you kong liao	44
+来了找我	lai le zhao wo	44
+没刷到	mei shua dao	44
+用券	yong quan	44
+电话聊	dian hua liao	44
+离谱了	li pu le	44
+终于好了	zhong yu hao le	44
+续单	xu dan	44
+续杯	xu bei	44
+置顶了	zhi ding le	44
+老用户	lao yong hu	44
+说得也是	shuo de ye shi	44
+说重点	shuo chong dian	44
+连上了	lian shang le	44
+随时找我	sui shi zhao wo	44
+下回见	xia hui jian	43
+不用管我	bu yong guan wo	43
+你别逗我	ni bie dou wo	43
+先上车	xian shang che	43
+先等等	xian deng deng	43
+关了吧	guan le ba	43
+内屏	nei ping	43
+刚睁眼	gang zheng yan	43
+别急啊	bie ji a	43
+十来分钟	shi lai fen zhong	43
+发我一份	fa wo yi fen	43
+另一个号	ling yi ge hao	43
+咋了呀	za le ya	43
+哪一站	na yi zhan	43
+哪个门	na ge men	43
+困不困	kun bu kun	43
+在通话中	zai tong hua zhong	43
+地址发我	di zhi fa wo	43
+坐会儿	zuo hui er	43
+太好用了	tai hao yong le	43
+好使吗	hao shi ma	43
+定稿了	ding gao le	43
+小事小事	xiao shi xiao shi	43
+忙了没	mang le mei	43
+打包吗	da bao ma	43
+打开看看	da kai kan kan	43
+扫我	sao wo	43
+挺好嘛	ting hao ma	43
+换号码了	huan hao ma le	43
+改天见	gai tian jian	43
+没人收	mei ren shou	43
+没提示	mei ti shi	43
+真厉害啊	zhen li hai a	43
+睡得好吗	shui de hao ma	43
+私发我	si fa wo	43
+绕了一圈	rao le yi quan	43
+能换吗	neng huan ma	43
+路上慢点	lu shang man dian	43
+还没回我	hai mei hui wo	43
+退出去	tui chu qu	43
+验证一下	yan zheng yi xia	43
+上头了	shang tou le	42
+下楼拿	xia lou na	42
+中份	zhong fen	42
+他没回	ta mei hui	42
+会员到期	hui yuan dao qi	42
+会错意了	hui cuo yi le	42
+你忙你的	ni mang ni de	42
+修好了吗	xiu hao le ma	42
+先收藏	xian shou cang	42
+兑换码	dui huan ma	42
+几楼啊	ji lou a	42
+卸载重装	xie zai chong zhuang	42
+去找一下	qu zhao yi xia	42
+备注一下	bei zhu yi xia	42
+懂你意思	dong ni yi si	42
+我听不清	wo ting bu qing	42
+打个包	da ge bao	42
+找你有事	zhao ni you shi	42
+换个说法	huan ge shuo fa	42
+掉线了	diao xian le	42
+时间定了	shi jian ding le	42
+服气了	fu qi le	42
+来接我吗	lai jie wo ma	42
+来杯咖啡	lai bei ka fei	42
+没必要吧	mei bi yao ba	42
+没网了	mei wang le	42
+电脑端	dian nao duan	42
+瞅一眼	chou yi yan	42
+等我下课	deng wo xia ke	42
+组个局	zu ge ju	42
+耗电快	hao dian kuai	42
+联系上了	lian ji shang le	42
+要不要喝	yao bu yao he	42
+解封了	jie feng le	42
+试过没	shi guo mei	42
+说到点上了	shuo dao dian shang le	42
+起了没	qi le mei	42
+还没起呢	hai mei qi ne	42
+送过来吧	song guo lai ba	42
+错峰	cuo feng	42
+不用等我	bu yong deng wo	41
+不知道咋说	bu zhi dao za shuo	41
+你别着急	ni bie zhao ji	41
+你在哪边	ni zai na bian	41
+你定吧	ni ding ba	41
+你收到没	ni shou dao mei	41
+借一下	jie yi xia	41
+先别急	xian bie ji	41
+准时下班	zhun shi xia ban	41
+几号楼	ji hao lou	41
+别上当	bie shang dang	41
+加载不出来	jia zai bu chu lai	41
+加饭	jia fan	41
+去蒜	qu suan	41
+发到群里	fa dao qun li	41
+哪个口	na ge kou	41
+喝水吗	he shui ma	41
+在哪等你	zai na deng ni	41
+在的呢	zai de ne	41
+太离谱了	tai li pu le	41
+太糊了	tai hu le	41
+好坑啊	hao keng a	41
+好梦呀	hao meng ya	41
+存一下	cun yi xia	41
+存好了	cun hao le	41
+寄给我吧	ji gei wo ba	41
+就这个意思	jiu zhe ge yi si	41
+弄混了	nong hun le	41
+忙完啦	mang wan la	41
+急死我了	ji si wo le	41
+想吃点啥	xiang chi dian sha	41
+我真服了	wo zhen fu le	41
+找不到车	zhao bu dao che	41
+抱歉哈	bao qian ha	41
+拿到了吗	na dao le ma	41
+拿到手了	na dao shou le	41
+挺顺利的	ting shun li de	41
+排了多久	pai le duo jiu	41
+推给我	tui gei wo	41
+放回去了	fang hui qu le	41
+放好了	fang hao le	41
+有杂音	you za yin	41
+有点好笑	you dian hao xiao	41
+没事就行	mei shi jiu xing	41
+没忍住笑	mei ren zhu xiao	41
+烦透了	fan tou le	41
+着急吗	zhao ji ma	41
+算上我	suan shang wo	41
+还出吗	hai chu ma	41
+还在改	hai zai gai	41
+这就走	zhe jiu zou	41
+这边好热	zhe bian hao re	41
+那好呀	na hao ya	41
+领不了	ling bu liao	41
+马上改	ma shang gai	41
+不催你	bu cui ni	40
+会员到期了	hui yuan dao qi le	40
+催单	cui dan	40
+关不掉	guan bu diao	40
+再睡一会儿	zai shui yi hui er	40
+再试试看	zai shi shi kan	40
+刚洗漱完	gang xi shu wan	40
+别剧透	bie ju tou	40
+加把劲儿	jia ba jin er	40
+发你邮箱	fa ni you xiang	40
+发我下	fa wo xia	40
+吃个瓜	chi ge gua	40
+少辣	shao la	40
+开会去了	kai hui qu le	40
+往后推	wang hou tui	40
+待会见	dai hui jian	40
+得晚点	dei wan dian	40
+忘拿了	wang na le	40
+我拿走了	wo na zou le	40
+担心死了	dan xin si le	40
+拍糊了	pai hu le	40
+拼错了	pin cuo le	40
+换个方向	huan ge fang xiang	40
+放冰箱了	fang bing xiang le	40
+时间冲突	shi jian chong tu	40
+时间有点紧	shi jian you dian jin	40
+明天约吗	ming tian yue ma	40
+有空常来	you kong chang lai	40
+有约吗	you yue ma	40
+松口气	song kou qi	40
+清晰点	qing xi dian	40
+用好了	yong hao le	40
+真有啊	zhen you a	40
+睡醒了没	shui xing le mei	40
+票买了吗	piao mai le ma	40
+约饭吗	yue fan ma	40
+赶不上车	gan bu shang che	40
+跟你说个事	gen ni shuo ge shi	40
+退掉了	tui diao le	40
+送上楼	song shang lou	40
+邮费到付	you fei dao fu	40
+门没锁	men mei suo	40
+限免	xian mian	40
+难道不是吗	nan dao bu shi ma	40
+不值得买	bu zhi de mai	39
+买二送一	mai er song yi	39
+买点菜	mai dian cai	39
+价格合适	jia ge he shi	39
+你打过来	ni da guo lai	39
+免打扰	mian da rao	39
+刚刷到	gang shua dao	39
+刚睡下	gang shui xia	39
+刚进门	gang jin men	39
+别急嘛	bie ji ma	39
+别熬了	bie ao le	39
+发个地址	fa ge di zhi	39
+周末有事	zhou mo you shi	39
+咋说	za shuo	39
+堵着呢	du zhe ne	39
+好友申请	hao you shen qing	39
+对口型	dui kou xing	39
+少给了	shao gei le	39
+帮我买点	bang wo mai dian	39
+帮我留意下	bang wo liu yi xia	39
+开到几点	kai dao ji dian	39
+快去洗澡	kuai qu xi zao	39
+怪难受的	guai nan shou de	39
+拉个群	la ge qun	39
+拿个快递	na ge kuai di	39
+挺意外	ting yi wai	39
+搭把手	da ba shou	39
+改天聊	gai tian liao	39
+放哪儿了	fang na er le	39
+明天再吃	ming tian zai chi	39
+晚点见	wan dian jian	39
+有事找我	you shi zhao wo	39
+朋友圈见	peng you quan jian	39
+没怪你	mei guai ni	39
+盖个章	gai ge zhang	39
+碰个头	peng ge tou	39
+私聊说	si liao shuo	39
+稳住啊	wen zhu a	39
+等车呢	deng che ne	39
+绷不住了	beng bu zhu le	39
+能吃辣吗	neng chi la ma	39
+试过了吗	shi guo le ma	39
+赶不过去	gan bu guo qu	39
+露脸吗	lou lian ma	39
+顺便带点	shun bian dai dian	39
+咋整	za zheng	37
+首月	shou yue	37
+啥啊	sha a	34
+我天	wo tian	34
+拒绝加班	ju jue jia ban	34
+有呢	you ne	33
+那倒没有	na dao mei you	33
+很值	hen zhi	31
+有点坑	you dian keng	31
+有点悬	you dian xuan	31
+哪买的	na mai de	30
+打扰了	da rao le	30
+看直播	kan zhi bo	30
+这么早	zhe me zao	30
+出吗	chu ma	29
+在线等	zai xian deng	29
+下单了	xia dan le	28
+你先点	ni xian dian	28
+你卡了	ni ka le	28
+删一下	shan yi xia	28
+小份	xiao fen	28
+网好了	wang hao le	28
+那你呢	na ni ne	28
+在嘛	zai ma	27
+下单了吗	xia dan le ma	24
+五分钟到	wu fen zhong dao	24
+再打一次	zai da yi ci	24
+好险啊	hao xian a	24
+我发你	wo fa ni	24
+扫不出来	sao bu chu lai	24
+收好了吗	shou hao le ma	24
+不行吗	bu xing ma	23
+发不出去	fa bu chu qu	23
+拿给我	na gei wo	23
+国际版	guo ji ban	22
+在包里	zai bao li	22
+加蛋	jia dan	21
+返图	fan tu	21
+发群里	fa qun li	19
+周边游	zhou bian you	14
+甩锅	shuai guo	5

@@ -1,0 +1,3550 @@
+# v9 calibrated QYD weights. Source readings retain their original licenses.
+# LCCC-base train aggregate frequencies (MIT), see NOTICE.md and tools/dialogue.py.
+了	le	102
+的	de	99
+我	wo	99
+为	wei	89
+年	nian	88
+你	ni	98
+中	zhong	88
+一	yi	89
+都	dou	94
+与	yu	86
+而	er	85
+之	zhi	85
+去	qu	92
+道	dao	85
+以	yi	85
+将	jiang	84
+于	yu	83
+时	shi	83
+好	hao	92
+地	de	83
+并	bing	84
+日	ri	82
+很	hen	89
+想	xiang	89
+看	kan	89
+由	you	82
+或	huo	82
+所	suo	81
+不是	bu shi	86
+向	xiang	81
+已	yi	81
+给	gei	88
+其	qi	81
+使	shi	81
+今天	jin tian	85
+你们	ni men	85
+呢	ne	88
+喜欢	xi huan	85
+时候	shi hou	85
+没	mei	88
+真的	zhen de	85
+觉得	jue de	85
+却	que	81
+如	ru	80
+就是	jiu shi	85
+便	bian	79
+内	nei	79
+这么	zhe me	84
+及	ji	79
+吃	chi	87
+至	zhi	79
+各	ge	79
+两	liang	78
+三	san	79
+元	yuan	78
+此	ci	78
+本	ben	78
+门	men	78
+市	shi	78
+同	tong	79
+哦	o	86
+啊	a	88
+正	zheng	79
+外	wai	77
+找	zhao	84
+米	mi	78
+自	zi	77
+即	ji	77
+区	qu	77
+国	guo	77
+副	fu	77
+则	ze	77
+作	zuo	77
+万	wan	77
+谁	shei	83
+较	jiao	76
+因	yin	76
+省	sheng	76
+第	di	76
+曾	ceng	76
+达	da	76
+不要	bu yao	81
+二	er	77
+军	jun	76
+名	ming	76
+受	shou	76
+山	shan	76
+应	ying	76
+县	xian	76
+属	shu	75
+南	nan	75
+处	chu	75
+口	kou	75
+间	jian	75
+不知道	bu zhi dao	80
+也是	ye shi	80
+你看	ni kan	80
+发	fa	80
+哈哈	ha ha	83
+啥	sha	83
+嘛	ma	83
+怎么样	zen me yang	80
+拍	pai	80
+明天	ming tian	80
+看到	kan dao	80
+占	zhan	75
+子	zi	75
+法	fa	75
+党	dang	75
+真	zhen	82
+称	cheng	75
+者	zhe	75
+今	jin	75
+全	quan	76
+共	gong	75
+段	duan	75
+经	jing	75
+快	kuai	82
+另	ling	76
+均	jun	75
+种	zhong	75
+派	pai	75
+那个	na ge	80
+相	xiang	75
+我觉得	wo jue de	79
+回来	hui lai	80
+马	ma	74
+城	cheng	74
+金	jin	74
+呀	ya	84
+西	xi	74
+王	wang	75
+四	si	74
+入	ru	74
+东	dong	74
+北	bei	74
+据	ju	74
+原	yuan	74
+型	xing	74
+主	zhu	74
+仍	reng	74
+清	qing	74
+明	ming	75
+完	wan	80
+台	tai	73
+任	ren	73
+位	wei	73
+声	sheng	73
+若	ruo	73
+既	ji	73
+爱	ai	82
+未	wei	73
+身	shen	73
+杨	yang	74
+奖	jiang	73
+非	fei	74
+五	wu	73
+兵	bing	73
+直	zhi	74
+州	zhou	73
+设	she	73
+除	chu	73
+部	bu	73
+知	zhi	73
+别	bie	80
+极	ji	73
+为什么	wei shen me	79
+哈哈哈	ha ha ha	81
+啦	la	83
+嗯	en	83
+方	fang	73
+类	lei	74
+甚	shen	73
+早	zao	79
+只是	zhi shi	77
+反	fan	72
+性	xing	72
+朝	chao	72
+虽	sui	72
+意	yi	72
+初	chu	72
+指	zhi	73
+常	chang	72
+乡	xiang	72
+送	song	79
+队	dui	72
+电	dian	73
+镇	zhen	72
+河	he	72
+街	jie	73
+式	shi	72
+湖	hu	72
+命	ming	72
+力	li	72
+府	fu	72
+左	zuo	72
+平	ping	72
+师	shi	72
+制	zhi	72
+望	wang	72
+石	shi	72
+建	jian	72
+剑	jian	71
+仅	jin	71
+官	guan	71
+场	chang	72
+人家	ren jia	76
+届	jie	71
+亲	qin	78
+文	wen	71
+众	zhong	71
+跑	pao	78
+涓	juan	71
+德	de	71
+怕	pa	78
+穿	chuan	79
+座	zuo	71
+海	hai	72
+锛	ben	71
+记	ji	72
+取	qu	71
+别人	bie ren	76
+且	qie	72
+数	shu	72
+桥	qiao	71
+量	liang	72
+寺	si	71
+村	cun	71
+置	zhi	71
+每天	mei tian	76
+龙	long	71
+级	ji	72
+买	mai	81
+体	ti	71
+竟	jing	71
+居	ju	71
+现	xian	71
+传	chuan	72
+通	tong	71
+合	he	71
+罢	ba	71
+首	shou	71
+曰	yue	71
+十	shi	70
+李	li	71
+喝	he	78
+铁	tie	70
+战	zhan	70
+尽	jin	70
+象	xiang	70
+流	liu	70
+林	lin	71
+亦	yi	70
+物	wu	70
+古	gu	70
+汉	han	70
+故	gu	70
+是不是	shi bu shi	76
+民	min	70
+厉害	li hai	75
+回家	hui jia	76
+期待	qi dai	75
+羡慕	xian mu	75
+令	ling	70
+必	bi	70
+右	you	70
+需	xu	70
+言	yan	70
+情	qing	71
+足	zu	70
+群	qun	71
+六	liu	70
+瞧	qiao	70
+九	jiu	70
+机	ji	71
+立	li	70
+须	xu	70
+刀	dao	71
+斯	si	70
+片	pian	71
+产	chan	70
+郡	jun	70
+宽	kuan	70
+挺	ting	78
+靠	kao	70
+不了	bu liao	75
+项	xiang	70
+实	shi	70
+不好	bu hao	76
+藏	cang	71
+呈	cheng	70
+掌	zhang	70
+落	luo	70
+惊	jing	70
+七	qi	70
+院	yuan	70
+京	jing	70
+获	huo	70
+几天	ji tian	75
+八	ba	70
+股	gu	69
+供	gong	69
+克	ke	70
+科	ke	69
+上班	shang ban	75
+下次	xia ci	75
+吃饭	chi fan	75
+呗	bei	76
+咋	za	77
+哈哈哈哈	ha ha ha ha	77
+干嘛	gan ma	74
+史	shi	69
+承	cheng	69
+船	chuan	69
+形	xing	69
+义	yi	69
+馆	guan	69
+余	yu	69
+治	zhi	69
+房	fang	70
+论	lun	69
+英	ying	69
+阿	a	77
+轻	qing	69
+兼	jian	69
+忽	hu	69
+怎	zen	69
+代	dai	69
+喜	xi	69
+领	ling	70
+权	quan	69
+哭	ku	77
+肉	rou	76
+岛	dao	69
+不想	bu xiang	75
+鄂	e	69
+帮	bang	77
+架	jia	69
+底	di	69
+殿	dian	69
+皆	jie	69
+食	shi	69
+洞	dong	69
+求	qiu	77
+解	jie	70
+敌	di	69
+世	shi	69
+归	gui	69
+铺	pu	68
+关注	guan zhu	73
+吴	wu	68
+刺	ci	68
+含	han	68
+工	gong	68
+尔	er	68
+层	ceng	68
+亚	ya	68
+不行	bu xing	73
+骂	ma	75
+复	fu	68
+衣服	yi fu	74
+员	yuan	68
+我要	wo yao	75
+利	li	68
+斗	dou	68
+宫	gong	68
+幸福	xing fu	74
+界	jie	68
+辖	xia	68
+封	feng	69
+华	hua	68
+胜	sheng	68
+田	tian	68
+换	huan	76
+具	ju	68
+驻	zhu	68
+举	ju	69
+电影	dian ying	73
+朱	zhu	68
+估计	gu ji	73
+营	ying	68
+草	cao	68
+诸	zhu	68
+墓	mu	68
+单	dan	69
+紫	zi	68
+公	gong	68
+星	xing	69
+拜	bai	68
+曲	qu	68
+何	he	68
+率	lv	68
+浜	bang	68
+状	zhuang	68
+青	qing	68
+章	zhang	68
+心情	xin qing	73
+根	gen	68
+江	jiang	68
+妈	ma	68
+厂	chang	68
+陈	chen	69
+质	zhi	68
+紧	jin	69
+港	gang	68
+职	zhi	68
+运	yun	68
+布	bu	67
+跟我	gen wo	72
+目	mu	67
+弄	nong	74
+观	guan	67
+列	lie	67
+善	shan	67
+欲	yu	67
+礼	li	67
+武	wu	67
+春	chun	68
+然	ran	67
+业	ye	67
+吨	dun	67
+功	gong	67
+引	yin	67
+园	yuan	67
+铜	tong	67
+守	shou	68
+响	xiang	67
+端	duan	67
+攻	gong	67
+尚	shang	67
+奇	qi	67
+最好	zui hao	72
+批	pi	67
+旁	pang	67
+保	bao	67
+臣	chen	67
+格	ge	67
+玉	yu	67
+族	zu	67
+凡	fan	67
+计	ji	67
+俄	e	67
+枪	qiang	68
+果	guo	67
+势	shi	67
+邦	bang	67
+岗	gang	67
+哥	ge	74
+司	si	67
+夏	xia	67
+巴	ba	67
+答	da	67
+广	guang	67
+甲	jia	67
+颇	po	67
+冷	leng	75
+决	jue	67
+末	mo	67
+恩	en	75
+哥哥	ge ge	72
+忘	wang	74
+依	yi	67
+专	zhuan	67
+腿	tui	75
+志	zhi	67
+板	ban	67
+御	yu	67
+组	zu	68
+支	zhi	67
+结婚	jie hun	73
+社	she	67
+百	bai	67
+虎	hu	68
+微	wei	67
+而已	er yi	72
+坛	tan	67
+射	she	66
+室	shi	66
+没办法	mei ban fa	71
+不够	bu gou	71
+叶	ye	66
+岭	ling	66
+似	shi	66
+差不多	cha bu duo	71
+楚	chu	66
+步	bu	66
+源	yuan	66
+素	su	67
+兴	xing	66
+赴	fu	66
+页	ye	66
+堂	tang	66
+孙	sun	66
+谷	gu	66
+显	xian	67
+逃	tao	67
+客	ke	66
+争	zheng	66
+就要	jiu yao	71
+闻	wen	67
+反正	fan zheng	72
+基	ji	66
+击	ji	66
+庙	miao	66
+怒	nu	66
+唐	tang	66
+轮	lun	66
+政	zheng	66
+千	qian	66
+宋	song	66
+降	jiang	67
+器	qi	66
+始	shi	66
+绣	xiu	66
+稍	shao	66
+夫	fu	66
+乘	cheng	66
+抬	tai	66
+局	ju	67
+每次	mei ci	72
+渐	jian	66
+扑	pu	67
+嘿嘿	hei hei	72
+迎	ying	66
+盐	yan	67
+厅	ting	66
+垸	yuan	66
+环	huan	66
+试试	shi shi	71
+持	chi	66
+奉	feng	66
+倍	bei	66
+横	heng	66
+围	wei	66
+两天	liang tian	71
+鸡	ji	66
+距	ju	66
+娘	niang	66
+耳	er	66
+懂	dong	76
+圣	sheng	66
+告	gao	66
+烟	yan	67
+罪	zui	66
+商	shang	66
+亿	yi	66
+确	que	66
+密	mi	66
+超	chao	74
+骨	gu	65
+梦	meng	73
+核	he	65
+帝	di	65
+户	hu	65
+挥	hui	65
+纵	zong	65
+表情	biao qing	70
+叹	tan	65
+姐姐	jie jie	72
+浠	xi	65
+钟	zhong	66
+招商银行	zhao shang yin hang	70
+伦	lun	65
+松	song	66
+讯	xun	65
+波	bo	65
+竹	zhu	65
+皇	huang	65
+境	jing	65
+赶紧	gan jin	71
+姊	zi	65
+弦	xian	65
+卒	zu	65
+苏	su	65
+奏	zou	65
+献	xian	65
+插	cha	65
+顾	gu	65
+衣	yi	65
+想想	xiang xiang	70
+旗	qi	65
+失	shi	65
+阳	yang	65
+狗	gou	74
+才能	cai neng	70
+寨	zhai	65
+宜	yi	65
+藕	ou	66
+许	xu	66
+养	yang	72
+篇	pian	65
+忌	ji	65
+嘻嘻	xi xi	72
+丁	ding	65
+头发	tou fa	72
+美好	mei hao	70
+遂	sui	65
+陪	pei	73
+尼	ni	66
+哈	ha	75
+致	zhi	65
+辽	liao	65
+抗	kang	65
+祭	ji	65
+什	shen	65
+你家	ni jia	71
+我会	wo hui	71
+我来	wo lai	70
+还好	hai hao	72
+诏	zhao	65
+僭	jian	65
+虫	chong	66
+术	shu	65
+阵	zhen	65
+温	wen	65
+般	ban	65
+思	si	65
+炮	pao	66
+灵	ling	65
+智	zhi	65
+灭	mie	66
+角	jiao	65
+塔	ta	65
+沿	yan	65
+逼	bi	65
+呼	hu	66
+侧	ce	65
+庄	zhuang	65
+遇	yu	66
+箭	jian	65
+托	tuo	66
+联	lian	65
+周末	zhou mo	71
+宗	zong	65
+累	lei	73
+漂亮	piao liang	71
+舰	jian	65
+僧	seng	65
+己	ji	65
+伸	shen	65
+恭	gong	65
+丽	li	65
+蒙	meng	66
+异	yi	64
+暗	an	64
+肯	ken	64
+威	wei	64
+韩	han	65
+瓦	wa	65
+识	shi	64
+登	deng	64
+沙	sha	64
+顿	dun	65
+湘	xiang	64
+还得	hai dei	69
+止	zhi	64
+帐	zhang	64
+兄	xiong	64
+移	yi	64
+展	zhan	64
+孔	kong	64
+成都	cheng du	70
+秋	qiu	65
+载	zai	64
+佛	fu	64
+操	cao	64
+增	zeng	64
+母	mu	64
+不怕	bu pa	69
+洗	xi	71
+票	piao	71
+影	ying	64
+败	bai	64
+父	fu	64
+仗	zhang	64
+寻	xun	64
+洲	zhou	64
+润	run	64
+毕	bi	64
+拱	gong	64
+视	shi	64
+艘	sou	64
+夺	duo	64
+震	zhen	64
+陵	ling	64
+闭	bi	64
+猪	zhu	71
+柄	bing	64
+防	fang	65
+斜	xie	65
+不然	bu ran	70
+棒	bang	72
+天天	tian tian	71
+出门	chu men	70
+杩	ma	64
+士	shi	64
+哼	heng	72
+临	lin	64
+音	yin	65
+襄	xiang	64
+澶	chan	64
+脉	mai	64
+品	pin	64
+雄	xiong	64
+滚	gun	64
+丝	si	65
+护	hu	64
+校	xiao	64
+祝	zhu	73
+泰	tai	64
+柳	liu	64
+注	zhu	64
+案	an	64
+尾	wei	65
+创	chuang	64
+鲜	xian	64
+沟	gou	64
+仪	yi	64
+施	shi	64
+参	can	64
+尤	you	64
+独	du	64
+吉	ji	64
+雕	diao	64
+我家	wo jia	71
+亭	ting	64
+严	yan	64
+呵呵	he he	72
+闯	chuang	64
+幺	yao	64
+醒	xing	71
+例	li	64
+刻	ke	63
+抽	chou	63
+枚	mei	63
+丢	diu	71
+擦	ca	63
+生日	sheng ri	69
+迁	qian	63
+授	shou	63
+俩	lia	71
+亩	mu	63
+珠	zhu	63
+纳	na	63
+鼓	gu	63
+钢	gang	63
+涔	cen	63
+棣	di	63
+瞎	xia	70
+丹	dan	63
+旅	lv	63
+氏	shi	63
+跃	yue	63
+瑞	rui	63
+划	hua	64
+穴	xue	63
+番	fan	63
+候	hou	63
+备	bei	63
+农	nong	63
+庆	qing	63
+屾	shen	63
+嘉	jia	63
+积	ji	63
+统	tong	63
+氨	an	63
+速	su	63
+煤	mei	63
+审	shen	63
+附	fu	63
+峰	feng	63
+景	jing	63
+征	zheng	63
+愈	yu	63
+秦	qin	63
+到时候	dao shi hou	68
+袭	xi	63
+怔	zheng	63
+鸿	hong	63
+袁	yuan	63
+伊	yi	63
+俺	an	70
+彩	cai	63
+颁	ban	63
+程	cheng	63
+辆	liang	63
+济	ji	63
+赤	chi	63
+维	wei	63
+岩	yan	63
+廊	lang	63
+限	xian	63
+猜	cai	72
+恶	e	63
+继	ji	63
+阁	ge	63
+终	zhong	63
+镑	bang	63
+豪	hao	64
+额	e	72
+渡	du	63
+屼	wu	63
+议	yi	63
+徐	xu	64
+粉	fen	63
+可怕	ke pa	68
+佳	jia	63
+资	zi	63
+旨	zhi	63
+脊	ji	63
+探	tan	63
+革	ge	63
+壁	bi	63
+避	bi	63
+规	gui	63
+抵	di	63
+监	jian	63
+历	li	63
+老公	lao gong	69
+税	shui	63
+尸	shi	63
+蜀	shu	63
+阶	jie	63
+饿	e	73
+伏	fu	63
+梁	liang	62
+康	kang	62
+晓得	xiao de	68
+优	you	62
+助	zhu	62
+阴	yin	62
+可怜	ke lian	68
+女孩	nv hai	67
+讨	tao	62
+盗	dao	63
+算了	suan le	67
+安慰	an wei	67
+湾	wan	63
+看过	kan guo	68
+递	di	62
+涌	yong	62
+采	cai	62
+喂	wei	70
+搜	sou	69
+冬天	dong tian	68
+妙	miao	63
+翅	chi	63
+后悔	hou hui	67
+妃	fei	62
+宝贝	bao bei	68
+赢	ying	70
+陆	lu	62
+亡	wang	62
+导	dao	62
+唉	ai	72
+尊	zun	63
+互	hu	63
+徒	tu	62
+测	ce	63
+傻	sha	70
+拨	bo	62
+标	biao	62
+火锅	huo guo	67
+喝酒	he jiu	67
+赐	ci	63
+跌	die	63
+斩	zhan	63
+过年	guo nian	68
+锦	jin	62
+净	jing	63
+沪	hu	62
+缩	suo	63
+甜	tian	70
+白天	bai tian	67
+刷	shua	70
+永	yong	62
+消	xiao	63
+寒	han	63
+抛	pao	63
+谱	pu	62
+曹	cao	63
+上次	shang ci	68
+兽	shou	63
+矣	yi	62
+身材	shen cai	67
+盛	sheng	62
+有钱	you qian	68
+免	mian	63
+璇	xuan	63
+一个月	yi ge yue	68
+洋	yang	61
+驾	jia	62
+撒	sa	70
+奶茶	nai cha	66
+好像是	hao xiang shi	66
+舒服	shu fu	67
+健	jian	61
+猫	mao	71
+误	wu	61
+和谐	he xie	66
+尴尬	gan ga	67
+脑子	nao zi	66
+喵	miao	69
+郎	lang	61
+洪	hong	61
+秀	xiu	69
+悬	xuan	62
+棉	mian	62
+珊	shan	62
+魏	wei	62
+假期	jia qi	66
+哇	wa	71
+明明	ming ming	68
+蛋糕	dan gao	66
+肥	fei	68
+疼	teng	69
+轰	hong	61
+在家	zai jia	69
+童	tong	61
+梅	mei	61
+爆	bao	68
+踏	ta	61
+颈	jing	61
+伤心	shang xin	66
+川	chuan	62
+宁	ning	61
+瘦	shou	71
+葬	zang	61
+姚	yao	61
+险	xian	61
+娃	wa	68
+坊	fang	61
+堡	bao	62
+禁	jin	62
+筋	jin	61
+鲁	lu	61
+真心	zhen xin	67
+邪	xie	62
+上学	shang xue	66
+财	cai	61
+多谢	duo xie	66
+贾	jia	61
+骗	pian	69
+遇见	yu jian	66
+乌	wu	61
+坡	po	61
+垃圾	la ji	66
+忧	you	61
+兰	lan	62
+美的	mei de	66
+醉	zui	68
+偶尔	ou er	66
+是因为	shi yin wei	67
+碳	tan	61
+客气	ke qi	67
+琴	qin	62
+心态	xin tai	66
+潜	qian	61
+辞	ci	62
+铅	qian	61
+心疼	xin teng	68
+哟	yo	71
+勾	gou	62
+捏	nie	68
+凉	liang	67
+颤	chan	60
+叔叔	shu shu	65
+冬	dong	61
+有时候	you shi hou	66
+索	suo	60
+老大	lao da	65
+不着急	bu zhao ji	65
+买房	mai fang	65
+怎么样了	zen me yang le	65
+钉	ding	61
+恐	kong	61
+饶	rao	61
+星期	xing qi	65
+舍	she	61
+墩	dun	60
+鹏	peng	60
+好久不见	hao jiu bu jian	66
+快递	kuai di	66
+朋友圈	peng you quan	65
+没得	mei de	65
+看不到	kan bu dao	65
+睡不着	shui bu zhao	67
+姐	jie	70
+朵	duo	61
+惹	re	68
+默默	mo mo	65
+会员	hui yuan	65
+贺	he	60
+剪	jian	69
+难过	nan guo	67
+胖	pang	70
+腹	fu	60
+孤独	gu du	65
+温柔	wen rou	65
+节奏	jie zou	66
+滴	di	70
+仇	chou	61
+莲	lian	60
+加班	jia ban	66
+织	zhi	61
+婶	shen	60
+桃	tao	61
+小时候	xiao shi hou	66
+讨厌	tao yan	67
+杆	gan	60
+瑜	yu	60
+雅	ya	61
+汇	hui	60
+押	ya	60
+赞	zan	70
+上课	shang ke	67
+跟着	gen zhe	65
+没法	mei fa	65
+哎	ai	70
+钩	gou	60
+敏	min	60
+亲爱	qin ai	67
+坑	keng	68
+晒	shai	68
+受不了	shou bu liao	65
+哇塞	wa sai	65
+一点点	yi dian dian	65
+研	yan	60
+浮	fu	60
+丑	chou	70
+奴	nu	60
+宣	xuan	61
+稀	xi	60
+稿	gao	60
+弃	qi	61
+炕	kang	61
+辣	la	69
+俗	su	61
+裂	lie	60
+莎	sha	61
+彼	bi	60
+催	cui	67
+撑	cheng	66
+宿舍	su she	67
+恋爱	lian ai	65
+唱歌	chang ge	65
+腾	teng	59
+超市	chao shi	64
+食堂	shi tang	64
+疯	feng	68
+续	xu	59
+不吃	bu chi	66
+起床	qi chuang	66
+一周	yi zhou	64
+萨	sa	59
+粑	ba	66
+陷	xian	60
+厕所	ce suo	65
+菊	ju	59
+杰	jie	59
+排队	pai dui	64
+青春	qing chun	65
+开车	kai che	65
+浪	lang	67
+贝	bei	60
+苗	miao	60
+逛	guang	67
+下雪	xia xue	65
+董	dong	60
+善良	shan liang	65
+说好	shuo hao	65
+舌	she	60
+臂	bi	59
+没错	mei cuo	67
+皱	zhou	60
+医	yi	59
+肚	du	60
+妹子	mei zi	67
+晕	yun	67
+烦	fan	66
+谓	wei	60
+毛病	mao bing	65
+窄	zhai	60
+蟹	xie	66
+墨	mo	59
+女孩子	nv hai zi	64
+胆	dan	60
+女朋友	nv peng you	67
+分手	fen shou	67
+筒	tong	59
+惨	can	66
+邀	yao	60
+踩	cai	66
+宴	yan	59
+囊	nang	59
+腔	qiang	59
+熬	ao	66
+悟	wu	60
+荡	dang	59
+棍	gun	59
+蛮	man	68
+半夜	ban ye	65
+女生	nv sheng	67
+粒	li	60
+坟	fen	60
+明年	ming nian	66
+做饭	zuo fan	64
+耍	shua	68
+难受	nan shou	66
+骄傲	jiao ao	64
+悦	yue	59
+兑	dui	59
+竞	jing	59
+拼	pin	66
+说实话	shuo shi hua	64
+杭	hang	59
+漆	qi	60
+怀念	huai nian	64
+好人	hao ren	64
+卧	wo	60
+淮	huai	59
+一路顺风	yi lu shun feng	63
+下班了吗	xia ban le ma	63
+主播	zhu bo	63
+什么时候见	shen me shi hou jian	63
+今天下班	jin tian xia ban	63
+今早	jin zao	63
+你也一样	ni ye yi yang	63
+你也是	ni ye shi	63
+你先忙吧	ni xian mang ba	63
+你在哪儿	ni zai na er	63
+你是谁	ni shi shei	63
+你看一下	ni kan yi xia	63
+借你吉言	jie ni ji yan	63
+假期快乐	jia qi kuai le	63
+充电宝	chong dian bao	63
+先吃饭吧	xian chi fan ba	63
+先这样吧	xian zhe yang ba	63
+共享位置	gong xiang wei zhi	63
+关注一下	guan zhu yi xia	63
+再发一次	zai fa yi ci	63
+再等一下	zai deng yi xia	63
+几点见	ji dian jian	63
+到了吗	dao le ma	63
+剪辑	jian ji	63
+加个好友	jia ge hao you	63
+发个定位	fa ge ding wei	63
+发定位	fa ding wei	63
+可不是嘛	ke bu shi ma	63
+可以了吧	ke yi le ba	63
+周末愉快	zhou mo yu kuai	63
+咱俩	zan lia	64
+回去了吗	hui qu le ma	63
+回头再聊	hui tou zai liao	63
+在干嘛呢	zai gan ma ne	63
+在楼下	zai lou xia	63
+地铁口	di tie kou	63
+好久没见	hao jiu mei jian	63
+好好照顾自己	hao hao zhao gu zi ji	63
+字幕	zi mu	63
+帮我看看	bang wo kan kan	63
+干吗	gan ma	63
+录屏	lu ping	63
+很开心	hen kai xin	63
+得去	dei qu	63
+我不太懂	wo bu tai dong	63
+我也觉得	wo ye jue de	63
+我快到了	wo kuai dao le	63
+我都不知道	wo dou bu zhi dao	63
+手机银行	shou ji yin hang	63
+打个视频	da ge shi pin	63
+抽空看看	chou kong kan kan	63
+收藏一下	shou cang yi xia	63
+新年快乐	xin nian kuai le	67
+新版本	xin ban ben	63
+早点睡吧	zao dian shui ba	63
+明天有空吗	ming tian you kong ma	63
+晚安好梦	wan an hao meng	63
+晚点再说	wan dian zai shuo	63
+更新一下	geng xin yi xia	63
+有点困	you dian kun	63
+有点意思	you dian yi si	63
+有空联系	you kong lian xi	63
+没事儿	mei shi er	63
+没收到吗	mei shou dao ma	63
+没看懂	mei kan dong	63
+注意休息	zhu yi xiu xi	63
+点个赞	dian ge zan	63
+现在方便吗	xian zai fang bian ma	63
+生日快乐	sheng ri kuai le	67
+直播带货	zhi bo dai huo	63
+睡不着了	shui bu zhao le	63
+知道啦	zhi dao la	63
+确认收到	que ren shou dao	63
+祝你好运	zhu ni hao yun	63
+私信我	si xin wo	63
+突然想起	tu ran xiang qi	63
+等下哈	deng xia ha	63
+等会儿见	deng hui er jian	63
+等你消息	deng ni xiao xi	63
+给你发了	gei ni fa le	63
+给我发个	gei wo fa ge	63
+翻译一下	fan yi yi xia	63
+能不能发一下	neng bu neng fa yi xia	63
+节日快乐	jie ri kuai le	63
+见到你	jian dao ni	63
+视频号	shi pin hao	63
+记得吃饭	ji de chi fan	63
+评论区	ping lun qu	63
+谢谢你呀	xie xie ni ya	63
+跟我说一下	gen wo shuo yi xia	63
+转发一下	zhuan fa yi xia	63
+输入法皮肤	shu ru fa pi fu	63
+配音	pei yin	63
+随时联系	sui shi lian xi	63
+偶像	ou xiang	63
+兆	zhao	59
+劫	jie	59
+菲	fei	59
+链	lian	59
+厦门	xia men	64
+洛	luo	58
+钙	gai	59
+训	xun	59
+侯	hou	58
+电视剧	dian shi ju	64
+相机	xiang ji	64
+捡	jian	66
+带上	dai shang	64
+幸	xing	58
+绳	sheng	59
+小米	xiao mi	63
+高铁	gao tie	63
+不理	bu li	64
+绝望	jue wang	63
+健身	jian shen	64
+吵	chao	65
+吼	hou	66
+气质	qi zhi	64
+暖气	nuan qi	63
+袖	xiu	58
+看书	kan shu	64
+出差	chu chai	64
+轩	xuan	58
+下周	xia zhou	64
+棵	ke	59
+鞋子	xie zi	64
+肿	zhong	67
+偷偷	tou tou	64
+聊	liao	67
+耶	ye	67
+后天	hou tian	64
+卿	qing	58
+男朋友	nan peng you	67
+枯	ku	58
+卢	lu	58
+烫	tang	65
+冻	dong	65
+偶	ou	66
+感冒	gan mao	66
+驼	tuo	58
+路过	lu guo	64
+欺	qi	58
+渝	yu	59
+点儿	dian er	63
+博主	bo zhu	63
+得了	de le	62
+滤镜	lv jing	62
+用不了	yong bu liao	62
+线下	xian xia	62
+近视	jin shi	62
+镜头	jing tou	62
+顺丰	shun feng	62
+一脸	yi lian	62
+放下	fang xia	62
+砂	sha	57
+感慨	gan kai	62
+哈尔滨	ha er bin	62
+漫	man	58
+流血	liu xue	62
+下雨	xia yu	65
+回头见	hui tou jian	62
+呜	wu	65
+饺子	jiao zi	63
+帅	shuai	67
+途	tu	58
+好听	hao ting	65
+月底	yue di	62
+乖乖	guai guai	63
+奕	yi	58
+鹤	he	57
+孩	hai	58
+夸张	kua zhang	62
+惊喜	jing xi	63
+从来不	cong lai bu	62
+撕	si	64
+妾	qie	57
+斤	jin	67
+原谅	yuan liang	63
+噢	o	67
+铝	lv	58
+夸	kua	67
+牌子	pai zi	63
+歌词	ge ci	63
+好喝	hao he	63
+萧	xiao	57
+憋	bie	65
+剧情	ju qing	62
+芯	xin	57
+痰	tan	57
+第一天	di yi tian	62
+发型	fa xing	64
+哎哟	ai yo	63
+签名	qian ming	62
+荣耀	rong yao	62
+请假	qing jia	62
+跑步	pao bu	63
+珍惜	zhen xi	64
+友善	you shan	63
+搅	jiao	58
+公交	gong jiao	62
+女神	nv shen	65
+嫣	yan	58
+男生	nan sheng	65
+逸	yi	57
+外套	wai tao	63
+多多	duo duo	62
+兔	tu	64
+快点	kuai dian	65
+好友	hao you	64
+眨	zha	58
+过敏	guo min	62
+陪伴	pei ban	62
+空调	kong tiao	64
+谨	jin	57
+螺	luo	57
+冤	yuan	58
+拣	jian	58
+胎	tai	58
+高三	gao san	62
+纱	sha	58
+摸摸	mo mo	62
+艳	yan	57
+咦	yi	65
+沐	mu	58
+符	fu	58
+裤子	ku zi	64
+机票	ji piao	62
+孟	meng	58
+酸奶	suan nai	62
+婆	po	58
+暴	bao	58
+蓉	rong	57
+请客	qing ke	61
+键盘	jian pan	61
+快递到了	kuai di dao le	61
+拿下来	na xia lai	61
+琳	lin	57
+记得带	ji de dai	61
+被子	bei zi	62
+门票	men piao	61
+阿姨	a yi	64
+假装	jia zhuang	61
+拥抱	yong bao	61
+小朋友	xiao peng you	62
+嘻	xi	64
+多点	duo dian	61
+高端	gao duan	61
+充电	chong dian	61
+打包	da bao	61
+防晒	fang shai	61
+燃	ran	57
+夜宵	ye xiao	61
+桩	zhuang	57
+模特	mo te	61
+无敌	wu di	62
+账	zhang	57
+悔	hui	57
+洗澡	xi zao	63
+做人	zuo ren	61
+敬业	jing ye	64
+默	mo	57
+申	shen	57
+剁	duo	63
+昂	ang	64
+眉毛	mei mao	63
+夸奖	kua jiang	61
+好不容易	hao bu rong yi	61
+柜	gui	57
+指甲	zhi jia	62
+口红	kou hong	62
+安利	an li	61
+痘痘	dou dou	61
+面膜	mian mo	62
+快快	kuai kuai	61
+熊猫	xiong mao	61
+装修	zhuang xiu	61
+酱油	jiang you	61
+错过	cuo guo	63
+巷	xiang	57
+最美	zui mei	64
+果断	guo duan	62
+哗	hua	57
+您好	nin hao	61
+举报	ju bao	62
+祝福	zhu fu	65
+咧	lie	65
+欺负	qi fu	63
+好开心	hao kai xin	62
+打扰	da rao	62
+早日	zao ri	61
+代购	dai gou	61
+太小	tai xiao	61
+耙	ba	57
+改好了	gai hao le	60
+屁	pi	64
+机器人	ji qi ren	60
+歉	qian	56
+潇洒	xiao sa	61
+减肥	jian fei	64
+元旦	yuan dan	61
+一会见	yi hui jian	60
+一键复制	yi jian fu zhi	60
+下单	xia dan	60
+下雨了	xia yu le	60
+不好说	bu hao shuo	60
+不客气啦	bu ke qi la	60
+付款成功	fu kuan cheng gong	60
+你到了吗	ni dao le ma	60
+信用卡	xin yong ka	60
+充电线	chong dian xian	60
+先去忙	xian qu mang	60
+先走了	xian zou le	60
+关机	guan ji	60
+出门了	chu men le	60
+分享链接	fen xiang lian jie	60
+删除好友	shan chu hao you	60
+到公司了	dao gong si le	60
+到哪儿了	dao na er le	60
+到家没	dao jia mei	60
+加个微信	jia ge wei xin	60
+加班费	jia ban fei	60
+卡住了	ka zhu le	60
+发个图	fa ge tu	60
+发张照片	fa zhang zhao pian	60
+发货	fa huo	60
+发邮件	fa you jian	60
+取件码	qu jian ma	60
+取快递	qu kuai di	60
+叫外卖	jiao wai mai	60
+吃完了	chi wan le	60
+吃点	chi dian	60
+听写	ting xie	60
+回个电话	hui ge dian hua	60
+回去再说	hui qu zai shuo	60
+回头聊	hui tou liao	60
+回消息	hui xiao xi	60
+在路上呢	zai lu shang ne	60
+外卖到了	wai mai dao le	60
+好不好呀	hao bu hao ya	60
+客服	ke fu	60
+已发货	yi fa huo	60
+已读	yi du	60
+开会呢	kai hui ne	60
+开热点	kai re dian	60
+微信里	wei xin li	60
+快递员	kuai di yuan	60
+我到家了	wo dao jia le	60
+截个图	jie ge tu	60
+手机号	shou ji hao	60
+手机号码	shou ji hao ma	60
+打个车	da ge che	60
+打卡	da ka	62
+扫一下	sao yi xia	60
+扫一扫	sao yi sao	60
+报销单	bao xiao dan	60
+拉黑	la hei	60
+拿快递	na kuai di	60
+指纹解锁	zhi wen jie suo	60
+换货	huan huo	60
+提取码	ti qu ma	60
+收一下	shou yi xia	60
+收不到	shou bu dao	60
+收到了吗	shou dao le ma	60
+收货	shou huo	60
+收货地址	shou huo di zhi	60
+放门口	fang men kou	60
+方便吗	fang bian ma	60
+早一点	zao yi dian	60
+早饭	zao fan	61
+晚一点	wan yi dian	60
+晚点聊	wan dian liao	60
+有事吗	you shi ma	60
+有时间吗	you shi jian ma	60
+有点忙	you dian mang	60
+有空再聊	you kong zai liao	60
+未读	wei du	60
+机场大巴	ji chang da ba	60
+查收	cha shou	60
+没信号	mei xin hao	60
+没办法了	mei ban fa le	60
+没听清	mei ting qing	60
+没看到	mei kan dao	60
+没睡醒	mei shui xing	60
+没问题吧	mei wen ti ba	60
+消息通知	xiao xi tong zhi	60
+点外卖	dian wai mai	60
+热搜	re sou	60
+照片里	zhao pian li	60
+申请退款	shen qing tui kuan	60
+看一眼	kan yi yan	60
+看完了	kan wan le	60
+看错了	kan cuo le	60
+短信验证码	duan xin yan zheng ma	60
+确认一下	que ren yi xia	60
+私聊	si liao	60
+等一下啊	deng yi xia a	60
+等下	deng xia	60
+等我一下	deng wo yi xia	60
+线上会议	xian shang hui yi	60
+给你打电话	gei ni da dian hua	60
+网上银行	wang shang yin hang	60
+网络不好	wang luo bu hao	60
+群公告	qun gong gao	60
+群消息	qun xiao xi	60
+聊天记录	liao tian ji lu	60
+能看到吗	neng kan dao ma	60
+自动翻译	zi dong fan yi	60
+自提	zi ti	60
+葡萄牙语	pu tao ya yu	60
+蓝牙耳机	lan ya er ji	60
+行程单	xing cheng dan	60
+西班牙语	xi ban ya yu	60
+视频通话	shi pin tong hua	60
+记错了	ji cuo le	60
+语音消息	yu yin xiao xi	60
+说好了	shuo hao le	60
+请假条	qing jia tiao	60
+路上堵车	lu shang du che	60
+转文字	zhuan wen zi	60
+转账	zhuan zhang	60
+输入框	shu ru kuang	60
+还信用卡	huan xin yong ka	60
+还房贷	huan fang dai	60
+还给你	huan gei ni	60
+还给我	huan gei wo	60
+还行吧	hai xing ba	60
+还车贷	huan che dai	60
+送到了	song dao le	60
+送外卖	song wai mai	60
+选词	xuan ci	60
+重启手机	chong qi shou ji	60
+锁屏	suo ping	60
+键盘布局	jian pan bu ju	60
+附件	fu jian	60
+静音模式	jing yin mo shi	60
+韩语	han yu	60
+高铁站	gao tie zhan	60
+滋	zi	56
+啃	ken	63
+富强	fu qiang	62
+做梦	zuo meng	62
+单身	dan shen	64
+上天	shang tian	61
+悲伤	bei shang	61
+有毒	you du	61
+裙子	qun zi	63
+周杰伦	zhou jie lun	60
+彬	bin	56
+恋	lian	63
+搓	cuo	62
+仔	zi	62
+走开	zou kai	61
+演唱会	yan chang hui	62
+拉肚子	la du zi	60
+攻略	gong lve	60
+同感	tong gan	62
+乖	guai	65
+约会	yue hui	61
+懒	lan	64
+吓人	xia ren	61
+暖和	nuan huo	61
+腻	ni	62
+迟到	chi dao	61
+没用	mei yong	62
+立马	li ma	60
+几时	ji shi	61
+生病	sheng bing	62
+芒果	mang guo	61
+惜	xi	56
+囧	jiong	62
+喝茶	he cha	60
+在乎	zai hu	60
+暑假	shu jia	63
+人品	ren pin	61
+但愿	dan yuan	60
+厌	yan	56
+过奖	guo jiang	60
+首歌	shou ge	61
+梗	geng	63
+郁闷	yu men	61
+不得了	bu de liao	60
+凸	tu	56
+就是说	jiu shi shuo	60
+呸	pei	63
+哥们	ge men	59
+老乡	lao xiang	60
+膝盖	xi gai	59
+翘	qiao	61
+流浪	liu lang	59
+道歉	dao qian	60
+还给	huan gei	60
+实话	shi hua	61
+酷	ku	62
+馋	chan	62
+背着	bei zhe	59
+西瓜	xi gua	61
+嫉妒	ji du	63
+智商	zhi shang	62
+杯子	bei zi	60
+演技	yan ji	62
+蛙	wa	61
+烦躁	fan zao	59
+笨	ben	62
+高跟鞋	gao gen xie	59
+合影	he ying	60
+零食	ling shi	60
+心动	xin dong	59
+点点	dian dian	59
+嘿	hei	62
+告白	gao bai	59
+换成	huan cheng	59
+鸡汤	ji tang	60
+骂人	ma ren	61
+某人	mou ren	60
+逗	dou	64
+橙	cheng	61
+满分	man fen	60
+嫌弃	xian qi	62
+反驳	fan bo	60
+会儿	hui er	59
+合肥	he fei	60
+懂事	dong shi	59
+头疼	tou teng	59
+原来如此	yuan lai ru ci	59
+挣钱	zheng qian	60
+攒	zan	61
+梦见	meng jian	60
+围观	wei guan	60
+早起	zao qi	61
+照相	zhao xiang	59
+兔子	tu zi	60
+冰箱	bing xiang	60
+韬	tao	62
+化妆	hua zhuang	61
+被窝	bei wo	60
+要不是	yao bu shi	59
+没意思	mei yi si	59
+有点儿	you dian er	58
+发卡	fa ka	58
+莫名	mo ming	59
+化妆品	hua zhuang pin	58
+咸	xian	60
+握手	wo shou	58
+难看	nan kan	59
+一包	yi bao	58
+去健身	qu jian shen	58
+大雪	da xue	58
+对头	dui tou	58
+发烧	fa shao	59
+帅气	shuai qi	61
+玩耍	wan shua	59
+咳	hai	60
+炖	dun	60
+瞎说	xia shuo	59
+品味	pin wei	58
+珠海	zhu hai	58
+撩	liao	63
+有种	you zhong	60
+满满	man man	59
+明晚	ming wan	58
+大头	da tou	58
+礼拜	li bai	59
+纯洁	chun jie	58
+打折	da zhe	59
+画画	hua hua	59
+炫耀	xuan yao	58
+发财	fa cai	59
+为啥	wei sha	62
+嗨	hai	63
+骗人	pian ren	59
+大衣	da yi	59
+表扬	biao yang	58
+吵架	chao jia	60
+渣	zha	63
+贵阳	gui yang	58
+好气	hao qi	58
+废话	fei hua	59
+学期	xue qi	59
+橘子	ju zi	59
+台风	tai feng	59
+哼哼	heng heng	60
+好笑	hao xiao	59
+懒得	lan de	60
+蹭	ceng	63
+咯	ge	63
+衬衫	chen shan	58
+黄瓜	huang gua	58
+网吧	wang ba	58
+水军	shui jun	58
+小狗	xiao gou	58
+文笔	wen bi	58
+海鲜	hai xian	59
+方便面	fang bian mian	58
+噗	pu	63
+一瓶	yi ping	59
+乱说	luan shuo	58
+摄影师	she ying shi	59
+一大早	yi da zao	58
+中秋	zhong qiu	59
+大叔	da shu	60
+粽子	zong zi	58
+你老	ni lao	58
+骗子	pian zi	58
+樱花	ying hua	58
+清明	qing ming	58
+菠萝	bo luo	57
+可好	ke hao	58
+改天	gai tian	60
+南宁	nan ning	58
+喽	lou	62
+妆	zhuang	61
+军训	jun xun	59
+元宵节	yuan xiao jie	57
+瓶子	ping zi	58
+咪	mi	59
+瑟瑟	se se	58
+冬至	dong zhi	57
+贴心	tie xin	57
+嘎	ga	60
+抑郁	yi yu	57
+呵	he	62
+瑟	se	60
+袜子	wa zi	59
+低调	di diao	61
+别提	bie ti	57
+喝水	he shui	59
+太重	tai zhong	57
+口罩	kou zhao	58
+好用	hao yong	59
+庆幸	qing xing	57
+柚子	you zi	57
+麻将	ma jiang	58
+打招呼	da zhao hu	57
+穿着	chuan zhe	59
+好运	hao yun	60
+诅咒	zu zhou	57
+同乐	tong le	61
+貌似	mao si	61
+前任	qian ren	59
+钱包	qian bao	58
+代言人	dai yan ren	58
+有缘	you yuan	58
+不敢当	bu gan dang	57
+舔	tian	61
+通宵	tong xiao	59
+王者	wang zhe	60
+龙虾	long xia	57
+到家	dao jia	59
+玩儿	wan er	60
+友情	you qing	58
+前天	qian tian	58
+感同身受	gan tong shen shou	56
+长相	zhang xiang	57
+截图发我	jie tu fa wo	56
+谦虚	qian xu	58
+男友	nan you	58
+任性	ren xing	59
+服务员	fu wu yuan	56
+怎么回事	zen me hui shi	58
+团购	tuan gou	56
+执着	zhi zhuo	56
+趴	pa	59
+香菜	xiang cai	57
+好消息	hao xiao xi	57
+丫	ya	61
+凉快	liang kuai	59
+过不去	guo bu qu	56
+收下	shou xia	56
+霸气	ba qi	58
+璐	lu	58
+买好	mai hao	57
+嗒	da	59
+她家	ta jia	56
+搬家	ban jia	57
+文采	wen cai	56
+可耻	ke chi	56
+机智	ji zhi	59
+噩梦	e meng	57
+五天	wu tian	56
+哒	da	61
+掰	bai	58
+蠢	chun	59
+仙女	xian nv	60
+巅峰	dian feng	56
+一款	yi kuan	56
+元气	yuan qi	56
+缘分	yuan fen	59
+蚊子	wen zi	59
+吃素	chi su	56
+反省	fan xing	56
+短袖	duan xiu	59
+打牌	da pai	56
+抠	kou	59
+邪恶	xie e	57
+满满的	man man de	58
+踹	chuai	58
+煎饼	jian bing	56
+下巴	xia ba	58
+失恋	shi lian	59
+交警	jiao jing	55
+吃晚饭	chi wan fan	56
+幼儿园	you er yuan	57
+认错	ren cuo	56
+费劲	fei jin	55
+麻辣烫	ma la tang	56
+玩意儿	wan yi er	56
+鼓掌	gu zhang	55
+卫视	wei shi	56
+大神	da shen	58
+好感	hao gan	56
+祝愿	zhu yuan	55
+鸡腿	ji tui	56
+东莞	dong guan	56
+王道	wang dao	55
+哇哇	wa wa	58
+晴天	qing tian	56
+丽江	li jiang	57
+海报	hai bao	55
+七天	qi tian	55
+米线	mi xian	55
+暴富	bao fu	56
+虚伪	xu wei	55
+调皮	tiao pi	57
+没准	mei zhun	55
+玩家	wan jia	55
+佛山	fo shan	55
+回老家	hui lao jia	56
+车票	che piao	56
+小偷	xiao tou	55
+澳洲	ao zhou	55
+羯	jie	57
+老哥	lao ge	57
+话费	hua fei	55
+洗脸	xi lian	56
+点名	dian ming	55
+大本营	da ben ying	55
+暴躁	bao zao	55
+打工人	da gong ren	60
+时不时	shi bu shi	55
+星巴克	xing ba ke	56
+肯德基	ken de ji	56
+出息	chu xi	55
+本子	ben zi	55
+煎熬	jian ao	55
+家门口	jia men kou	55
+星期六	xing qi liu	56
+歌手	ge shou	57
+虾米	xia mi	55
+嘲讽	chao feng	55
+情人节	qing ren jie	58
+脸皮	lian pi	55
+感触	gan chu	55
+坐坐	zuo zuo	55
+烤箱	kao xiang	55
+过节	guo jie	57
+嘤	ying	60
+正常人	zheng chang ren	55
+忽悠	hu you	56
+老王	lao wang	55
+嘘	xu	59
+想见	xiang jian	56
+玩意	wan yi	57
+男孩子	nan hai zi	58
+主页	zhu ye	55
+唷	yo	57
+嗦	suo	58
+自私	zi si	56
+复试	fu shi	55
+棉袄	mian ao	56
+稀罕	xi han	55
+毅力	yi li	55
+综艺	zong yi	56
+稳住	wen zhu	55
+揍	zou	60
+情绪价值	qing xu jia zhi	60
+拜年	bai nian	55
+起不来	qi bu lai	56
+去掉	qu diao	56
+寝室	qin shi	59
+心酸	xin suan	58
+磨难	mo nan	55
+迷茫	mi mang	57
+恼火	nao huo	55
+长长	chang chang	56
+不要脸	bu yao lian	58
+喝醉	he zui	56
+吃药	chi yao	59
+迷路	mi lu	56
+呦	you	60
+衬衣	chen yi	54
+害羞	hai xiu	58
+发短信	fa duan xin	54
+手套	shou tao	55
+平淡	ping dan	55
+汕头	shan tou	55
+表白	biao bai	58
+开学	kai xue	58
+瘦子	shou zi	56
+祸害	huo hai	54
+完蛋	wan dan	55
+准时	zhun shi	55
+悄悄的	qiao qiao de	54
+枸杞	gou qi	54
+说了算	shuo le suan	54
+降温	jiang wen	57
+叼	diao	58
+那会儿	na hui er	55
+鲜肉	xian rou	56
+放学	fang xue	55
+单车	dan che	55
+初三	chu san	55
+召唤	zhao huan	55
+同一天	tong yi tian	55
+烟花	yan hua	55
+一看	yi kan	58
+不多	bu duo	55
+不贵	bu gui	55
+不起	bu qi	57
+听过	ting guo	55
+啥时候	sha shi hou	58
+多大	duo da	56
+多好	duo hao	57
+多钱	duo qian	54
+多长时间	duo chang shi jian	54
+女主角	nv zhu jue	54
+就行	jiu xing	58
+感兴趣	gan xing qu	55
+找个	zhao ge	58
+松弛感	song chi gan	60
+没看	mei kan	56
+真不知道	zhen bu zhi dao	56
+真是太	zhen shi tai	56
+祝您	zhu nin	55
+这张	zhe zhang	57
+这首	zhe shou	55
+那好	na hao	56
+那家	na jia	55
+香水	xiang shui	55
+套路	tao lu	57
+小宝	xiao bao	55
+忘掉	wang diao	54
+出去玩	chu qu wan	58
+窗帘	chuang lian	54
+鄙视	bi shi	57
+五官	wu guan	54
+保重	bao zhong	57
+妹儿	mei er	55
+拉倒	la dao	55
+没去	mei qu	55
+下回	xia hui	56
+机灵	ji ling	54
+企鹅	qi e	56
+睫毛	jie mao	56
+馅	xian	57
+不配	bu pei	55
+噶	ga	59
+最最	zui zui	54
+求婚	qiu hun	55
+洗衣服	xi yi fu	55
+女主	nv zhu	56
+室友	shi you	58
+很想	hen xiang	55
+长发	chang fa	58
+厨师	chu shi	54
+热干面	re gan mian	54
+预告	yu gao	55
+丢人	diu ren	56
+家教	jia jiao	54
+一首歌	yi shou ge	55
+惊呆	jing dai	54
+羞涩	xiu se	55
+脱发	tuo fa	54
+不高	bu gao	55
+书包	shu bao	55
+很久	hen jiu	56
+圣诞	sheng dan	56
+底线	di xian	54
+很长	hen chang	56
+柜子	gui zi	54
+榴莲	liu lian	58
+澡	zao	59
+丢脸	diu lian	54
+多人	duo ren	57
+忧伤	you shang	57
+宠物	chong wu	56
+沧桑	cang sang	54
+洗衣机	xi yi ji	54
+杰伦	jie lun	55
+气死	qi si	57
+饼干	bing gan	56
+刷新	shua xin	54
+心声	xin sheng	55
+谈恋爱	tan lian ai	58
+离别	li bie	54
+饭搭子	fan da zi	59
+做过	zuo guo	54
+恋情	lian qing	54
+飘飘	piao piao	54
+小伙	xiao huo	54
+小花	xiao hua	55
+很美	hen mei	54
+点开	dian kai	54
+南瓜	nan gua	55
+表姐	biao jie	55
+几岁	ji sui	55
+喔	o	59
+娃儿	wa er	55
+这下	zhe xia	55
+初恋	chu lian	57
+好点	hao dian	58
+没想	mei xiang	57
+真有	zhen you	56
+不上	bu shang	55
+删	shan	58
+单曲	dan qu	54
+吃醋	chi cu	56
+大王	da wang	55
+天涯	tian ya	54
+妞	niu	58
+想当年	xiang dang nian	53
+点到	dian dao	53
+脑壳	nao ke	54
+这周	zhe zhou	55
+一上午	yi shang wu	53
+专业课	zhuan ye ke	53
+倒数	dao shu	54
+假象	jia xiang	54
+别想	bie xiang	55
+包容	bao rong	54
+外婆家	wai po jia	53
+手动	shou dong	54
+大学毕业	da xue bi ye	53
+屏蔽	ping bi	56
+我先	wo xian	54
+水土不服	shui tu bu fu	53
+啾	jiu	58
+太贵	tai gui	56
+我发	wo fa	55
+自卑	zi bei	54
+一说	yi shuo	56
+发过	fa guo	54
+接机	jie ji	53
+无言以对	wu yan yi dui	54
+梦游	meng you	53
+清淡	qing dan	54
+班上	ban shang	53
+五月天	wu yue tian	56
+很强	hen qiang	53
+无话可说	wu hua ke shuo	53
+最爱	zui ai	56
+甄	zhen	56
+直说	zhi shuo	53
+说真的	shuo zhen de	55
+不开	bu kai	54
+哪天	na tian	57
+太大	tai da	56
+崇拜	chong bai	54
+很棒	hen bang	57
+迪士尼	di shi ni	53
+项链	xiang lian	54
+不说	bu shuo	56
+人有	ren you	54
+圣诞节	sheng dan jie	55
+复古	fu gu	53
+太长	tai chang	54
+未成年	wei cheng nian	53
+贴切	tie qie	53
+一年四季	yi nian si ji	53
+不长	bu chang	55
+太晚	tai wan	56
+服气	fu qi	55
+读研	du yan	54
+异地	yi di	56
+淑女	shu nv	55
+暧昧	ai mei	54
+答对	da dui	53
+雅思	ya si	54
+人去	ren qu	56
+恩恩	en en	57
+感恩	gan en	56
+撸	lu	58
+伙食	huo shi	55
+勾引	gou yin	54
+小腿	xiao tui	54
+微薄	wei bo	55
+怂	song	58
+男方	nan fang	53
+理发师	li fa shi	53
+给我发	gei wo fa	55
+一人	yi ren	56
+三亚	san ya	56
+呃	e	58
+家里人	jia li ren	55
+我妈	wo ma	57
+期末	qi mo	54
+看透	kan tou	53
+还会	hai hui	57
+专一	zhuan yi	53
+懵	meng	56
+画风	hua feng	54
+吃个	chi ge	56
+我刚	wo gang	57
+我怕	wo pa	57
+款式	kuan shi	53
+励志	li zhi	55
+很近	hen jin	54
+淘气	tao qi	54
+爷们	ye men	54
+美梦	mei meng	53
+菇	gu	56
+两人	liang ren	54
+完后	wan hou	53
+三口	san kou	53
+写字	xie zi	55
+换个	huan ge	57
+冰雹	bing bao	53
+没能	mei neng	54
+车里	che li	53
+问好	wen hao	53
+不去	bu qu	57
+先去	xian qu	53
+好使	hao shi	53
+嫁人	jia ren	54
+挺大	ting da	53
+要来	yao lai	55
+骑车	qi che	55
+不爱	bu ai	57
+冬眠	dong mian	53
+可乐	ke le	56
+太高	tai gao	56
+一晚	yi wan	54
+不出	bu chu	55
+公交车	gong jiao che	56
+再来	zai lai	55
+已婚	yi hun	54
+打个	da ge	56
+略略	lve lve	53
+白眼	bai yan	53
+红红火火	hong hong huo huo	55
+调理	tiao li	54
+元宵	yuan xiao	54
+鸡翅	ji chi	54
+喜酒	xi jiu	54
+最起码	zui qi ma	54
+萌	meng	58
+记错	ji cuo	55
+顺风	shun feng	54
+一想	yi xiang	53
+巨蟹	ju xie	53
+答辩	da bian	55
+补课	bu ke	54
+那张	na zhang	55
+大蒜	da suan	53
+安好	an hao	56
+新品	xin pin	54
+油菜花	you cai hua	53
+犀利	xi li	55
+穿衣	chuan yi	53
+阴天	yin tian	55
+哆	duo	55
+嚣张	xiao zhang	53
+我带	wo dai	53
+我爸	wo ba	56
+煎饼果子	jian bing guo zi	53
+精辟	jing pi	54
+美人	mei ren	55
+调侃	tiao kan	53
+长袖	chang xiu	54
+体谅	ti liang	54
+大三	da san	56
+煲	bao	56
+相爱	xiang ai	55
+等不及	deng bu ji	53
+要考	yao kao	53
+这条	zhe tiao	56
+人多	ren duo	56
+块钱	kuai qian	56
+段时间	duan shi jian	56
+爸妈	ba ma	57
+这么久	zhe me jiu	57
+黑子	hei zi	54
+鸡爪	ji zhua	53
+人儿	ren er	55
+人来	ren lai	54
+何来	he lai	52
+压根	ya gen	54
+您老	nin lao	53
+最多	zui duo	54
+格子	ge zi	53
+真多	zhen duo	53
+难熬	nan ao	53
+静静的	jing jing de	53
+坏蛋	huai dan	52
+够用	gou yong	52
+太久	tai jiu	56
+熬夜	ao ye	56
+科普	ke pu	55
+上火	shang huo	55
+喜不喜欢	xi bu xi huan	53
+天蝎	tian xie	54
+就够	jiu gou	55
+惆怅	chou chang	53
+旅游搭子	lv you da zi	58
+水瓶	shui ping	53
+油炸	you zha	52
+洗洗	xi xi	55
+活该	huo gai	55
+相思	xiang si	52
+花絮	hua xu	52
+不动	bu dong	55
+亏了	kui le	52
+去逛	qu guang	52
+当心	dang xin	53
+真爱	zhen ai	56
+给钱	gei qian	55
+不像	bu xiang	56
+号线	hao xian	53
+吐血	tu xie	53
+炫	xuan	56
+留言	liu yan	55
+别看	bie kan	53
+哪种	na zhong	53
+太短	tai duan	54
+还用	hai yong	52
+同病相怜	tong bing xiang lian	53
+没说	mei shuo	55
+炒饭	chao fan	53
+相约	xiang yue	53
+锁骨	suo gu	53
+娱乐圈	yu le quan	54
+留个	liu ge	53
+进水	jin shui	53
+买点	mai dian	55
+人能	ren neng	53
+爪子	zhua zi	54
+踢球	ti qiu	53
+二代	er dai	54
+冰淇淋	bing qi lin	55
+妒忌	du ji	52
+更年期	geng nian qi	52
+看不起	kan bu qi	54
+艳遇	yan yu	54
+闭眼	bi yan	53
+不太好	bu tai hao	56
+串串	chuan chuan	54
+吃饱	chi bao	56
+嘞	lei	57
+外地人	wai di ren	53
+太远	tai yuan	56
+帅哥	shuai ge	56
+收视率	shou shi lv	52
+段子	duan zi	55
+痣	zhi	56
+瞌睡	ke shui	54
+酒量	jiu liang	53
+冻死	dong si	56
+口感	kou gan	53
+国庆	guo qing	56
+太有	tai you	54
+很漂亮	hen piao liang	56
+很累	hen lei	55
+柳州	liu zhou	52
+爆满	bao man	53
+玩得	wan de	54
+不看	bu kan	56
+剧组	ju zu	52
+媳妇儿	xi fu er	54
+嫁给	jia gei	55
+快去	kuai qu	55
+一段时间	yi duan shi jian	56
+前段时间	qian duan shi jian	54
+遵命	zun ming	52
+那会	na hui	55
+小雪	xiao xue	52
+真想	zhen xiang	55
+虐	nve	57
+掏钱	tao qian	52
+老板娘	lao ban niang	53
+可悲	ke bei	53
+妞儿	niu er	52
+开个	kai ge	55
+看得	kan de	54
+别太	bie tai	53
+吃火锅	chi huo guo	56
+痘	dou	57
+撒娇	sa jiao	54
+肤浅	fu qian	53
+令人	ling ren	53
+几遍	ji bian	53
+婚纱	hun sha	54
+开奖	kai jiang	52
+没人	mei ren	56
+联系方式	lian xi fang shi	54
+他会	ta hui	55
+寿司	shou si	53
+矜持	jin chi	54
+老实人	lao shi ren	54
+内衣	nei yi	54
+咖	ka	55
+哪能	na neng	54
+善待	shan dai	53
+心烦	xin fan	53
+明信片	ming xin pian	56
+春晚	chun wan	55
+自知之明	zi zhi zhi ming	52
+做个	zuo ge	56
+恩爱	en ai	56
+拍戏	pai xi	55
+搭理	da li	54
+那要	na yao	55
+一集	yi ji	55
+不熟	bu shu	53
+大一	da yi	54
+想过	xiang guo	54
+双鱼	shuang yu	53
+咔	ka	57
+太难	tai nan	55
+好大	hao da	56
+学学	xue xue	54
+甜品	tian pin	54
+肥肉	fei rou	54
+试一试	shi yi shi	53
+难听	nan ting	54
+啥样	sha yang	53
+太冷	tai leng	55
+我该	wo gai	54
+新歌	xin ge	53
+订婚	ding hun	53
+太累	tai lei	55
+恺	kai	56
+牛仔裤	niu zai ku	53
+用过	yong guo	52
+三张	san zhang	52
+劳资	lao zi	53
+太早	tai zao	53
+好滴	hao di	55
+打错	da cuo	54
+放血	fang xue	51
+第二部	di er bu	52
+中秋节	zhong qiu jie	53
+可别	ke bie	52
+小鹿	xiao lu	52
+才行	cai xing	53
+真棒	zhen bang	55
+组团	zu tuan	53
+链子	lian zi	52
+问号	wen hao	51
+阿信	a xin	52
+坚果	jian guo	52
+好长	hao chang	54
+来个	lai ge	54
+没出	mei chu	52
+假货	jia huo	52
+吃喝玩乐	chi he wan le	52
+幂	mi	56
+一言难尽	yi yan nan jin	54
+前排	qian pai	54
+啊哈	a ha	55
+啵	bo	56
+很会	hen hui	52
+看错	kan cuo	53
+矿泉水	kuang quan shui	52
+非要	fei yao	54
+鼓浪屿	gu lang yu	52
+不来	bu lai	55
+买到	mai dao	53
+台词	tai ci	54
+听歌	ting ge	54
+坨	tuo	56
+太强	tai qiang	52
+学生证	xue sheng zheng	51
+小学生	xiao xue sheng	54
+成语	cheng yu	52
+有家	you jia	52
+这歌	zhe ge	52
+内蒙	nei meng	52
+太低	tai di	52
+太少	tai shao	54
+太想	tai xiang	53
+总比	zong bi	52
+薄荷	bo he	52
+世界末日	shi jie mo ri	52
+做作	zuo zuo	53
+怼	dui	56
+歌迷	ge mi	51
+没来	mei lai	55
+河南人	he nan ren	53
+看不出	kan bu chu	53
+蓝莓	lan mei	52
+问过	wen guo	52
+风吹	feng chui	52
+发炎	fa yan	52
+各有	ge you	52
+啥事	sha shi	54
+完结	wan jie	52
+离得	li de	52
+遛	liu	55
+酒窝	jiu wo	52
+一不小心	yi bu xiao xin	54
+专辑	zhuan ji	54
+好意思	hao yi si	55
+那人	na ren	51
+阴历	yin li	53
+千万别	qian wan bie	54
+安康	an kang	53
+小姑娘	xiao gu niang	55
+很帅	hen shuai	55
+本地人	ben di ren	52
+高调	gao diao	52
+亲亲	qin qin	55
+围巾	wei jin	54
+小白	xiao bai	54
+强求	qiang qiu	52
+电影票	dian ying piao	52
+看人	kan ren	52
+端午节	duan wu jie	52
+买不起	mai bu qi	55
+厚道	hou dao	52
+大四	da si	54
+太差	tai cha	52
+很忙	hen mang	52
+流口水	liu kou shui	54
+第二季	di er ji	52
+不愿	bu yuan	53
+带点	dai dian	54
+见过	jian guo	54
+上瘾	shang yin	54
+不回	bu hui	54
+变小	bian xiao	52
+只想	zhi xiang	55
+媛	yuan	53
+安安	an an	53
+小龙虾	xiao long xia	55
+心灵手巧	xin ling shou qiao	52
+租房	zu fang	52
+耳环	er huan	53
+这会	zhe hui	53
+顿饭	dun fan	52
+偶遇	ou yu	55
+吃糖	chi tang	52
+自驾	zi jia	52
+中考	zhong kao	53
+多一点	duo yi dian	53
+太快	tai kuai	55
+揭穿	jie chuan	52
+短裤	duan ku	54
+不差	bu cha	52
+囤	dun	54
+总有	zong you	55
+找人	zhao ren	52
+收钱	shou qian	52
+教程	jiao cheng	53
+有钱人	you qian ren	55
+求教	qiu jiao	52
+灯泡	deng pao	52
+能干	neng gan	52
+下课	xia ke	54
+不分	bu fen	51
+乖巧	guai qiao	53
+优越感	you yue gan	52
+偷懒	tou lan	53
+刚到	gang dao	54
+安逸	an yi	55
+相片	xiang pian	52
+真够	zhen gou	51
+美少女	mei shao nv	54
+这倒	zhe dao	52
+一大堆	yi da dui	53
+不带	bu dai	55
+不敢相信	bu gan xiang xin	52
+交朋友	jiao peng you	52
+刘海	liu hai	55
+吃面	chi mian	53
+宵夜	xiao ye	54
+就别	jiu bie	54
+爱上	ai shang	55
+累死	lei si	55
+风扇	feng shan	53
+一整天	yi zheng tian	53
+十号	shi hao	52
+打雷	da lei	53
+更大	geng da	52
+最贵	zui gui	52
+凌乱	ling luan	53
+分不清	fen bu qing	53
+刷牙	shua ya	53
+恐怖片	kong bu pian	52
+桃子	tao zi	53
+没见	mei jian	55
+潘玮柏	pan wei bo	52
+蛋黄	dan huang	53
+这才	zhe cai	55
+陪陪	pei pei	52
+炸鸡	zha ji	53
+皮皮虾	pi pi xia	52
+披萨	pi sa	53
+坐地铁	zuo di tie	52
+放寒假	fang han jia	52
+躺平	tang ping	59
+摸鱼	mo yu	59
+摆烂	bai lan	59
+社恐	she kong	59
+破防	po fang	59
+踩雷	cai lei	58
+避雷	bi lei	59
+平替	ping ti	58
+吃瓜	chi gua	52
+仪式感	yi shi gan	60
+剧透	ju tou	52
+二次元	er ci yuan	52
+一觉	yi jiao	53
+人要	ren yao	53
+毛衣	mao yi	54
+油腻	you ni	52
+真能	zhen neng	52
+脚踝	jiao huai	51
+走到	zou dao	51
+不接	bu jie	52
+中暑	zhong shu	52
+凑热闹	cou re nao	52
+刚看	gang kan	53
+嗷	ao	55
+大巴	da ba	52
+太热	tai re	54
+抄袭	chao xi	54
+沉迷	chen mi	52
+洗头	xi tou	54
+直视	zhi shi	53
+真要	zhen yao	51
+出个	chu ge	52
+啧啧	ze ze	54
+太过	tai guo	51
+实话实说	shi hua shi shuo	51
+小丸子	xiao wan zi	51
+才刚	cai gang	52
+棒子	bang zi	51
+点半	dian ban	53
+人会	ren hui	53
+喝点	he dian	54
+打过	da guo	52
+昕	xin	55
+歌名	ge ming	51
+比比	bi bi	51
+造谣	zao yao	53
+前两天	qian liang tian	54
+吉他	ji ta	53
+矫情	jiao qing	54
+短发	duan fa	54
+腹肌	fu ji	54
+调戏	tiao xi	53
+下个	xia ge	53
+别急	bie ji	53
+吃海鲜	chi hai xian	51
+大城市	da cheng shi	52
+很胖	hen pang	51
+新剧	xin ju	51
+杨洋	yang yang	51
+汤圆	tang yuan	54
+没出息	mei chu xi	51
+看个	kan ge	53
+纹身	wen shen	54
+美剧	mei ju	51
+花花	hua hua	54
+这事	zhe shi	53
+一到	yi dao	53
+乌镇	wu zhen	51
+乐山	le shan	51
+二号	er hao	51
+五号	wu hao	51
+好贵	hao gui	53
+少来	shao lai	51
+搭讪	da shan	52
+真快	zhen kuai	52
+许愿	xu yuan	52
+非主流	fei zhu liu	53
+不嘛	bu ma	51
+双胞胎	shuang bao tai	52
+听课	ting ke	51
+土豪	tu hao	54
+大餐	da can	54
+盯上	ding shang	51
+花开	hua kai	51
+邮寄	you ji	51
+重播	chong bo	51
+高二	gao er	51
+小气	xiao qi	52
+开机	kai ji	52
+很酷	hen ku	53
+惠州	hui zhou	51
+捧场	peng chang	53
+没变	mei bian	52
+背景音乐	bei jing yin yue	51
+麻花	ma hua	51
+只会	zhi hui	54
+太忙	tai mang	53
+彩排	cai pai	51
+看多	kan duo	52
+不玩	bu wan	52
+不胖	bu pang	53
+太帅	tai shuai	54
+好哇	hao wa	54
+小男孩	xiao nan hai	51
+小胖	xiao pang	53
+下个月	xia ge yue	54
+不信	bu xin	54
+太美	tai mei	54
+崽	zai	55
+招人	zhao ren	51
+棒棒	bang bang	54
+要脸	yao lian	51
+说不出	shuo bu chu	52
+豆子	dou zi	51
+顺眼	shun yan	51
+一季	yi ji	51
+打球	da qiu	54
+指纹	zhi wen	52
+搞错	gao cuo	51
+没买	mei mai	53
+闭口	bi kou	51
+三岁	san sui	52
+做点	zuo dian	52
+小号	xiao hao	54
+很瘦	hen shou	53
+没到	mei dao	54
+烊	yang	55
+看海	kan hai	51
+第一季	di yi ji	51
+花痴	hua chi	53
+韩剧	han ju	53
+买过	mai guo	51
+写错	xie cuo	51
+加一	jia yi	51
+嗑	ke	52
+大点	da dian	51
+小熊	xiao xiong	52
+放暑假	fang shu jia	51
+整容	zheng rong	54
+最棒	zui bang	54
+有点像	you dian xiang	54
+那点	na dian	51
+霾	mai	55
+颓废	tui fei	51
+发到	fa dao	51
+发呆	fa dai	52
+哪来	na lai	54
+好快	hao kuai	52
+我用	wo yong	54
+杨梅	yang mei	51
+顺心	shun xin	51
+代言	dai yan	53
+像素	xiang su	51
+几度	ji du	51
+噜	lu	55
+想学	xiang xue	51
+看电视	kan dian shi	54
+销魂	xiao hun	51
+不怎么样	bu zen me yang	51
+不累	bu lei	53
+从小到大	cong xiao dao da	52
+勺子	shao zi	51
+夜班	ye ban	53
+小哥	xiao ge	54
+无处不在	wu chu bu zai	51
+美图	mei tu	51
+这要	zhe yao	51
+追星	zhui xing	54
+辣条	la tiao	53
+啥子	sha zi	53
+噫	yi	52
+寒假	han jia	53
+管好	guan hao	50
+纠结	jiu jie	53
+练练	lian lian	52
+这款	zhe kuan	52
+这算	zhe suan	50
+不缺	bu que	51
+大佬	da lao	53
+小妞	xiao niu	52
+照镜子	zhao jing zi	51
+班车	ban che	50
+真会	zhen hui	51
+老太太	lao tai tai	50
+豆豆	dou dou	52
+不早	bu zao	51
+大宝	da bao	52
+太狠	tai hen	51
+教教	jiao jiao	52
+文案	wen an	51
+毛线	mao xian	53
+薯片	shu pian	52
+三号	san hao	51
+东东	dong dong	52
+地瓜	di gua	51
+打篮球	da lan qiu	52
+摁	en	54
+梦里	meng li	53
+清纯	qing chun	52
+皮皮	pi pi	50
+膜拜	mo bai	52
+蟑螂	zhang lang	52
+阿迪	a di	51
+一笑	yi xiao	50
+不乖	bu guai	50
+买个	mai ge	53
+二手	er shou	50
+切糕	qie gao	50
+发发	fa fa	51
+嘎嘎	ga ga	53
+嘟嘟	du du	52
+学姐	xue jie	53
+小猪	xiao zhu	52
+打针	da zhen	53
+晕死	yun si	51
+有句	you ju	50
+楼主	lou zhu	52
+没钱	mei qian	53
+浇水	jiao shui	51
+狗狗	gou gou	53
+猪猪	zhu zhu	53
+猫猫	mao mao	53
+马甲	ma jia	52
+不买	bu mai	53
+不帅	bu shuai	52
+不离	bu li	51
+包包	bao bao	53
+吉林	ji lin	50
+甜食	tian shi	51
+脑子里	nao zi li	52
+试过	shi guo	52
+越来越少	yue lai yue shao	50
+七号	qi hao	50
+卡卡	ka ka	51
+发现自己	fa xian zi ji	52
+啊呀	a ya	51
+小明	xiao ming	52
+接电话	jie dian hua	50
+搞不懂	gao bu dong	52
+无语	wu yu	53
+最怕	zui pa	51
+猫咪	mao mi	53
+算不算	suan bu suan	52
+糙	cao	51
+跳楼	tiao lou	51
+一岁	yi sui	53
+原价	yuan jia	51
+大清早	da qing zao	51
+大锅	da guo	50
+太慢	tai man	51
+婷婷	ting ting	50
+心机	xin ji	52
+手感	shou gan	51
+湖南卫视	hu nan wei shi	50
+玩游戏	wan you xi	53
+生物钟	sheng wu zhong	51
+直白	zhi bai	51
+翻出来	fan chu lai	50
+运费	yun fei	50
+这句	zhe ju	53
+买车	mai che	52
+保姆	bao mu	52
+嗝	ge	54
+多不多	duo bu duo	50
+好难	hao nan	53
+想不通	xiang bu tong	50
+愚人节	yu ren jie	52
+没良心	mei liang xin	50
+石家庄	shi jia zhuang	52
+自取	zi qu	50
+萝莉	luo li	50
+这套	zhe tao	51
+两周	liang zhou	52
+保暖	bao nuan	53
+刹车	sha che	50
+唠	lao	53
+家养	jia yang	50
+小样	xiao yang	51
+很差	hen cha	51
+有病	you bing	53
+火车票	huo che piao	51
+理发店	li fa dian	51
+第一眼	di yi yan	52
+网速	wang su	51
+美美	mei mei	53
+胖胖的	pang pang de	51
+能过	neng guo	50
+邮费	you fei	51
+雪糕	xue gao	52
+不干	bu gan	50
+不晚	bu wan	52
+勤快	qin kuai	52
+咋个	za ge	53
+喝喝	he he	51
+弄个	nong ge	50
+新款	xin kuan	50
+旺旺	wang wang	51
+显摆	xian bai	51
+有次	you ci	51
+本本	ben ben	50
+汪汪	wang wang	51
+活下去	huo xia qu	51
+爱死	ai si	51
+相亲	xiang qin	53
+美白	mei bai	51
+默契	mo qi	52
+快来	kuai lai	53
+拍照片	pai zhao pian	50
+猪头	zhu tou	51
+睡醒	shui xing	53
+越狱	yue yu	51
+进不去	jin bu qu	51
+那份	na fen	50
+那句	na ju	52
+靓	jing	52
+一波	yi bo	53
+三生	san sheng	51
+不忙	bu mang	51
+两岁	liang sui	50
+买不到	mai bu dao	53
+十分钟	shi fen zhong	52
+吼吼	hou hou	53
+大吉	da ji	52
+天生丽质	tian sheng li zhi	50
+安全感	an quan gan	53
+心想事成	xin xiang shi cheng	52
+总要	zong yao	52
+抓紧时间	zhua jin shi jian	51
+放飞	fang fei	51
+毕业证	bi ye zheng	50
+毛毛	mao mao	53
+热度	re du	52
+衣柜	yi gui	50
+那一刻	na yi ke	51
+那句话	na ju hua	52
+那多	na duo	50
+会变	hui bian	52
+停下来	ting xia lai	50
+别个	bie ge	52
+加个	jia ge	53
+喝多	he duo	52
+圆脸	yuan lian	51
+大二	da er	53
+奖品	jiang pin	51
+小姨	xiao yi	51
+屋企	wu qi	50
+师姐	shi jie	53
+怕怕	pa pa	52
+洗完	xi wan	53
+球衣	qiu yi	50
+说点	shuo dian	50
+邮箱	you xiang	51
+饱饱	bao bao	50
+一打	yi da	52
+一瞬间	yi shun jian	52
+不谢	bu xie	53
+关掉	guan diao	50
+吓死	xia si	53
+圈圈	quan quan	51
+坐等	zuo deng	53
+娜娜	na na	52
+小家伙	xiao jia huo	50
+小猫	xiao mao	52
+小编	xiao bian	52
+小黑	xiao hei	52
+必有	bi you	51
+戏份	xi fen	50
+挡不住	dang bu zhu	50
+新年好	xin nian hao	53
+活得	huo de	50
+狗头	gou tou	52
+看不清	kan bu qing	52
+看清楚	kan qing chu	52
+真美	zhen mei	52
+花都	hua du	51
+蛋蛋	dan dan	53
+一切都是	yi qie dou shi	51
+一盒	yi he	52
+不怪	bu guai	51
+六级	liu ji	52
+发际	fa ji	52
+咋办	za ban	53
+妞妞	niu niu	51
+学车	xue che	52
+牵手	qian shou	50
+瘦身	shou shen	50
+看球	kan qiu	52
+睡得	shui de	53
+考完	kao wan	53
+身体健康	shen ti jian kang	53
+那件	na jian	50
+靓女	liang nv	51
+飘过	piao guo	53
+社牛	she niu	58
+智商税	zhi shang shui	60
+显眼包	xian yan bao	59
+班味	ban wei	57
+精神内耗	jing shen nei hao	60
+拉满	la man	59
+边界感	bian jie gan	60
+分寸感	fen cun gan	59
+断舍离	duan she li	60
+互关	hu guan	50
+取关	qu guan	53
+走心	zou xin	52
+体验感	ti yan gan	60
+一米	yi mi	52
+不卖	bu mai	50
+不哭	bu ku	51
+不放	bu fang	50
+人少	ren shao	51
+出声	chu sheng	51
+另一半	ling yi ban	51
+右下角	you xia jiao	50
+四天	si tian	51
+多想	duo xiang	49
+大结局	da jie ju	50
+帅帅	shuai shuai	51
+惊艳	jing yan	51
+拉拉	la la	51
+摩托	mo tuo	50
+放个	fang ge	50
+敢不敢	gan bu gan	52
+斗地主	dou di zhu	50
+杨幂	yang mi	52
+水里	shui li	50
+没电	mei dian	51
+绵阳	mian yang	51
+胡萝卜	hu luo bo	51
+记着	ji zhe	50
+说句	shuo ju	50
+零下	ling xia	52
+一路平安	yi lu ping an	51
+五分钟	wu fen zhong	51
+刷屏	shua ping	51
+单反	dan fan	52
+卸妆	xie zhuang	51
+喂奶	wei nai	49
+好远	hao yuan	51
+寄给	ji gei	51
+快到	kuai dao	52
+我见	wo jian	51
+掉下来	diao xia lai	51
+氪	ke	52
+泡面	pao mian	52
+爬起来	pa qi lai	51
+爱过	ai guo	51
+睡前	shui qian	52
+补考	bu kao	51
+诋毁	di hui	50
+一天天	yi tian tian	51
+下周一	xia zhou yi	50
+傻傻	sha sha	50
+兔兔	tu tu	50
+冰冰	bing bing	51
+喜气	xi qi	50
+大饼	da bing	50
+小伙伴	xiao huo ban	52
+弱智	ruo zhi	51
+忍住	ren zhu	52
+慢点	man dian	51
+打游戏	da you xi	52
+打麻将	da ma jiang	52
+梦到	meng dao	52
+每天晚上	mei tian wan shang	51
+洗碗	xi wan	51
+聚聚	ju ju	52
+跟团	gen tuan	51
+送人	song ren	49
+那才	na cai	50
+下辈子	xia bei zi	51
+仨	sa	53
+先来	xian lai	50
+六一	liu yi	51
+刚买	gang mai	51
+刚刚开始	gang gang kai shi	49
+听不见	ting bu jian	50
+呱	gu	50
+大爱	da ai	51
+太瘦	tai shou	51
+好几年	hao ji nian	52
+好过	hao guo	50
+妈咪	ma mi	51
+妥妥	tuo tuo	52
+宝贝儿	bao bei er	52
+富婆	fu po	51
+带个	dai ge	52
+很烦	hen fan	51
+放不下	fang bu xia	52
+没睡	mei shui	52
+老姐	lao jie	51
+酱紫	jiang zi	52
+一秒	yi miao	52
+不发	bu fa	52
+不热	bu re	51
+不饿	bu e	50
+两分钟	liang fen zhong	50
+佳佳	jia jia	51
+别问	bie wen	51
+发工资	fa gong zi	51
+吵醒	chao xing	51
+咳咳	ke ke	52
+小宝宝	xiao bao bao	50
+总有一天	zong you yi tian	51
+拿个	na ge	50
+暴击	bao ji	51
+没带	mei dai	52
+没敢	mei gan	51
+甜甜	tian tian	51
+眼霜	yan shuang	50
+第一集	di yi ji	49
+缺钱	que qian	51
+考得	kao de	50
+超大	chao da	51
+雨天	yu tian	50
+高中生	gao zhong sheng	50
+黑幕	hei mu	50
+黑眼圈	hei yan quan	52
+不舍	bu she	50
+作息	zuo xi	51
+出不来	chu bu lai	50
+包里	bao li	50
+午休	wu xiu	50
+发了	fa le	52
+回不去	hui bu qu	52
+坐火车	zuo huo che	51
+太爱	tai ai	50
+开开心心	kai kai xin xin	52
+往前走	wang qian zou	50
+攒钱	zan qian	51
+浪费时间	lang fei shi jian	51
+浮云	fu yun	51
+淡定	dan ding	52
+看不下去	kan bu xia qu	52
+穿衣服	chuan yi fu	52
+肉肉	rou rou	52
+肉麻	rou ma	50
+裤衩	ku cha	50
+解锁	jie suo	51
+说事	shuo shi	50
+还敢	hai gan	50
+长腿	chang tui	50
+闭嘴	bi zui	52
+随缘	sui yuan	51
+难吃	nan chi	52
+一袋	yi dai	50
+两遍	liang bian	51
+养狗	yang gou	51
+几把	ji ba	51
+喝完	he wan	52
+太深	tai shen	51
+小新	xiao xin	49
+屁屁	pi pi	51
+懒人	lan ren	50
+手链	shou lian	50
+抢到	qiang dao	51
+挺快	ting kuai	50
+早说	zao shuo	51
+明后天	ming hou tian	50
+来接	lai jie	51
+洗脑	xi nao	51
+洗面奶	xi mian nai	51
+球球	qiu qiu	50
+留点	liu dian	51
+白开水	bai kai shui	50
+看不上	kan bu shang	50
+眼影	yan ying	52
+管住	guan zhu	50
+糖糖	tang tang	50
+说些	shuo xie	49
+赶不上	gan bu shang	51
+过冬	guo dong	51
+这段话	zhe duan hua	50
+难不成	nan bu cheng	51
+高数	gao shu	51
+一箱	yi xiang	51
+七七	qi qi	50
+下星期	xia xing qi	50
+不换	bu huan	50
+不疼	bu teng	51
+合照	he zhao	52
+喝咖啡	he ka fei	51
+垃圾桶	la ji tong	51
+好烦	hao fan	52
+早睡	zao shui	52
+生日礼物	sheng ri li wu	51
+私奔	si ben	50
+考过	kao guo	50
+说得好	shuo de hao	52
+贴纸	tie zhi	50
+贴膜	tie mo	50
+这车	zhe che	50
+锻炼身体	duan lian shen ti	51
+马赛克	ma sai ke	52
+一块钱	yi kuai qian	51
+不送	bu song	51
+两三天	liang san tian	49
+两瓶	liang ping	50
+二姐	er jie	50
+会来	hui lai	50
+坐飞机	zuo fei ji	51
+多喝水	duo he shui	52
+小王子	xiao wang zi	51
+带回家	dai hui jia	51
+怎么弄	zen me nong	51
+戴眼镜	dai yan jing	52
+扯淡	che dan	50
+本命年	ben ming nian	52
+汉服	han fu	50
+没上	mei shang	51
+睁眼	zheng yan	51
+神器	shen qi	51
+粽	zong	52
+羽绒服	yu rong fu	52
+翻到	fan dao	50
+要学	yao xue	51
+谢娜	xie na	49
+露脸	lou lian	51
+一下下	yi xia xia	51
+交个	jiao ge	50
+做作业	zuo zuo ye	50
+前男友	qian nan you	52
+卖完	mai wan	50
+好样	hao yang	51
+婚纱照	hun sha zhao	51
+学弟	xue di	52
+实体店	shi ti dian	51
+想家	xiang jia	51
+换衣服	huan yi fu	50
+棉裤	mian ku	51
+棒棒糖	bang bang tang	50
+没话说	mei hua shuo	50
+流星雨	liu xing yu	50
+臭美	chou mei	51
+讲道理	jiang dao li	52
+防晒霜	fang shai shuang	50
+阳历	yang li	51
+一节课	yi jie ke	50
+下架	xia jia	51
+下雨天	xia yu tian	52
+不痛	bu tong	49
+体育课	ti yu ke	50
+冒泡	mao pao	50
+几集	ji ji	50
+别哭	bie ku	51
+剪掉	jian diao	50
+加点	jia dian	51
+南方人	nan fang ren	52
+双休	shuang xiu	51
+发胖	fa pang	50
+吃不下	chi bu xia	52
+同桌	tong zhuo	52
+喝汤	he tang	50
+夜猫子	ye mao zi	52
+好惨	hao can	51
+小宝贝	xiao bao bei	51
+平安夜	ping an ye	52
+幸福感	xing fu gan	50
+情敌	qing di	51
+想不开	xiang bu kai	51
+慢慢来	man man lai	52
+拼图	pin tu	50
+新手	xin shou	51
+新欢	xin huan	51
+有课	you ke	50
+注意安全	zhu yi an quan	52
+泳衣	yong yi	49
+潮汕	chao shan	50
+烦人	fan ren	51
+看着办	kan zhe ban	50
+蚊香	wen xiang	50
+蜜汁	mi zhi	50
+跪求	gui qiu	51
+路费	lu fei	50
+酷酷	ku ku	50
+释怀	shi huai	50
+长高	zhang gao	51
+闹心	nao xin	51
+领证	ling zheng	51
+三遍	san bian	51
+前女友	qian nv you	51
+勾搭	gou da	52
+双眼皮	shuang yan pi	52
+吃水果	chi shui guo	51
+喝牛奶	he niu nai	50
+增肥	zeng fei	52
+大姨妈	da yi ma	52
+太假	tai jia	50
+奥特曼	ao te man	50
+好怕	hao pa	51
+姗姗	shan shan	52
+学妹	xue mei	52
+小屁孩	xiao pi hai	51
+山东人	shan dong ren	50
+排位	pai wei	51
+撑死	cheng si	50
+晒晒	shai shai	50
+期末考试	qi mo kao shi	50
+没回	mei hui	51
+淋雨	lin yu	50
+签到	qian dao	51
+超多	chao duo	50
+逃课	tao ke	51
+醒醒	xing xing	52
+长胖	zhang pang	52
+预产期	yu chan qi	50
+一毛	yi mao	51
+不介意	bu jie yi	52
+不冷	bu leng	52
+两杯	liang bei	50
+份子	fen zi	50
+偷吃	tou chi	50
+别怕	bie pa	51
+别来	bie lai	51
+发福	fa fu	51
+唇膏	chun gao	50
+喃	nan	53
+喜糖	xi tang	50
+喝一杯	he yi bei	50
+困死	kun si	51
+威武	wei wu	51
+彼此彼此	bi ci bi ci	51
+很丑	hen chou	51
+想太多	xiang tai duo	52
+抱紧	bao jin	52
+押韵	ya yun	51
+最帅	zui shuai	52
+求求	qiu qiu	52
+没心没肺	mei xin mei fei	50
+洗个	xi ge	51
+熬过	ao guo	50
+真心话	zhen xin hua	50
+睡个	shui ge	51
+睡懒觉	shui lan jiao	51
+腰疼	yao teng	50
+舍友	she you	52
+萌萌	meng meng	52
+蚝	hao	52
+认不出	ren bu chu	50
+贤惠	xian hui	52
+购物车	gou wu che	51
+资格证	zi ge zheng	49
+金毛	jin mao	51
+阳光明媚	yang guang ming mei	50
+高中同学	gao zhong tong xue	50
+买手机	mai shou ji	49
+养好	yang hao	49
+到哪去	dao na qu	49
+剪头发	jian tou fa	51
+变好	bian hao	50
+变老	bian lao	49
+圣诞快乐	sheng dan kuai le	51
+够呛	gou qiang	49
+天冷	tian leng	50
+太丑	tai chou	51
+太坏	tai huai	50
+带带	dai dai	50
+强迫症	qiang po zheng	60
+心有灵犀	xin you ling xi	49
+挺住	ting zhu	51
+改名字	gai ming zi	50
+早日康复	zao ri kang fu	51
+更美	geng mei	50
+睁不开	zheng bu kai	49
+练车	lian che	51
+美得	mei de	49
+跟风	gen feng	50
+这层	zhe ceng	50
+飙	biao	49
+鸭血汤	ya xue tang	47
+龙哥	long ge	50
+上辈子	shang bei zi	49
+不下雨	bu xia yu	50
+两集	liang ji	49
+凉凉	liang liang	49
+发春	fa chun	49
+哪样	na yang	50
+喝粥	he zhou	50
+嗲	die	52
+好丑	hao chou	51
+学医	xue yi	50
+小可爱	xiao ke ai	51
+小帅哥	xiao shuai ge	50
+小日子	xiao ri zi	51
+怕冷	pa leng	50
+指甲油	zhi jia you	50
+搜到	sou dao	49
+早睡早起	zao shui zao qi	51
+晚睡	wan shui	51
+来晚	lai wan	51
+没救	mei jiu	51
+流鼻血	liu bi xue	49
+爱不爱	ai bu ai	50
+猪脚	zhu jiao	49
+硬伤	ying shang	50
+补补	bu bu	50
+贪心	tan xin	50
+逆天	ni tian	49
+配不上	pei bu shang	49
+飞起	fei qi	50
+二叔	er shu	51
+伤身	shang shen	49
+兜风	dou feng	49
+几斤	ji jin	50
+变白	bian bai	49
+喝杯	he bei	49
+回校	hui xiao	49
+好酷	hao ku	50
+嫁出去	jia chu qu	49
+小天使	xiao tian shi	50
+晒黑	shai hei	51
+晨晨	chen chen	51
+智齿	zhi chi	51
+组队	zu dui	50
+貂蝉	diao chan	50
+起得	qi de	49
+车费	che fei	49
+仓鼠	cang shu	50
+关注点	guan zhu dian	50
+发质	fa zhi	49
+吃零食	chi ling shi	50
+同喜	tong xi	50
+哈士奇	ha shi qi	49
+多愁善感	duo chou shan gan	50
+天天向上	tian tian xiang shang	49
+对滴	dui di	50
+打理	da li	50
+挑食	tiao shi	50
+新手机	xin shou ji	50
+有感而发	you gan er fa	49
+没点	mei dian	50
+流浪狗	liu lang gou	49
+睡睡	shui shui	50
+粉色	fen se	51
+腮红	sai hong	49
+节目组	jie mu zu	49
+苦瓜	ku gua	49
+豆沙	dou sha	49
+迟来	chi lai	49
+遛狗	liu gou	50
+长肉	zhang rou	51
+风大	feng da	49
+麻麻	ma ma	51
+不美	bu mei	50
+井盖	jing gai	49
+午睡	wu shui	50
+啧	ze	52
+太懒	tai lan	50
+底裤	di ku	49
+很甜	hen tian	50
+恐惧症	kong ju zheng	50
+早茶	zao cha	49
+最酷	zui ku	49
+洋气	yang qi	51
+狗子	gou zi	51
+睡午觉	shui wu jiao	49
+耳钉	er ding	50
+脸皮厚	lian pi hou	49
+太胖	tai pang	51
+崴	wai	50
+端午	duan wu	51
+唠嗑	lao ke	50
+顺其自然	shun qi zi ran	51
+鸡皮疙瘩	ji pi ge da	49
+午觉	wu jiao	49
+发色	fa se	51
+夸夸	kua kua	50
+晞	xi	50
+肉松	rou song	49
+脏话	zang hua	51
+超赞	chao zan	50
+造孽	zao nie	50
+学长	xue zhang	51
+情话	qing hua	50
+懒觉	lan jiao	49
+长裤	chang ku	50
+嗷嗷	ao ao	51
+情商	qing shang	51
+盒饭	he fan	49
+节食	jie shi	50
+解忧	jie you	50
+过来人	guo lai ren	50
+涠	wei	49
+芋头	yu tou	50
+错别字	cuo bie zi	50
+抢票	qiang piao	50
+挂科	gua ke	50
+钝感力	dun gan li	58
+自洽	zi qia	58
+吃土	chi tu	49
+备注	bei zhu	50
+大半夜	da ban ye	50
+恍恍惚惚	huang huang hu hu	50
+膘	biao	51
+跶	da	48
+回放	hui fang	48
+摄像头	she xiang tou	50
+柒	qi	49
+没劲	mei jin	49
+猥琐	wei suo	50
+甜甜的	tian tian de	50
+绝交	jue jiao	50
+花心	hua xin	49
+专柜	zhuan gui	49
+呲	ci	51
+孬	nao	48
+屁事	pi shi	50
+心碎	xin sui	50
+护肤品	hu fu pin	50
+时差	shi cha	50
+小年	xiao nian	49
+终老	zhong lao	49
+好心人	hao xin ren	49
+姥爷	lao ye	49
+拆穿	chai chuan	49
+杠杠	gang gang	49
+点个	dian ge	50
+看得出来	kan de chu lai	49
+眼熟	yan shu	50
+蚊帐	wen zhang	49
+饭量	fan liang	49
+琊	ya	51
+疯狗	feng gou	49
+好久好久	hao jiu hao jiu	49
+你们好	ni men hao	50
+出轨	chu gui	50
+咿	yi	48
+目测	mu ce	50
+女装	nv zhuang	49
+护肤	hu fu	49
+相册	xiang ce	50
+领养	ling yang	50
+咸鱼	xian yu	49
+我生	wo sheng	48
+内卷	nei juan	59
+眼线	yan xian	49
+考了	kao le	49
+鸡血	ji xie	48
+大长	da zhang	49
+学霸	xue ba	49
+芈	mi	50
+修好	xiu hao	49
+橙子	cheng zi	49
+思密达	si mi da	49
+奇葩	qi pa	49
+暗恋	an lian	49
+樾	yue	50
+没戏	mei xi	48
+贺电	he dian	48
+删掉	shan diao	49
+大仙	da xian	49
+校服	xiao fu	49
+卫衣	wei yi	49
+掉色	diao se	48
+炒鸡	chao ji	49
+天猫	tian mao	48
+同款	tong kuan	49
+色号	se hao	48
+素颜	su yan	49
+备胎	bei tai	49
+午安	wu an	48
+买回来	mai hui lai	48
+假发	jia fa	48
+公举	gong ju	48
+出圈	chu quan	58
+刚回来	gang hui lai	48
+困了	kun le	47
+碾压	nian ya	47
+供暖	gong nuan	48
+壁纸	bi zhi	48
+复读	fu du	48
+存钱	cun qian	48
+机子	ji zi	47
+自恋	zi lian	48
+薅	hao	47
+补水	bu shui	47
+嚯	huo	49
+晕车	yun che	48
+湉	tian	47
+烨	ye	49
+自习	zi xi	47
+铂金	bo jin	47
+人妖	ren yao	48
+腚	ding	48
+蒽	en	49
+风衣	feng yi	48
+卷发	juan fa	48
+放毒	fang du	48
+莪	e	47
+养眼	yang yan	47
+胖胖	pang pang	47
+驾照	jia zhao	47
+卅	sa	48
+打伞	da san	46
+脸型	lian xing	47
+想开	xiang kai	47
+早恋	zao lian	47
+水印	shui yin	47
+痨	lao	46
+看穿	kan chuan	47
+优酷	you ku	47
+呜呜	wu wu	47
+厨艺	chu yi	47
+眼袋	yan dai	47
+网恋	wang lian	47
+搭子	da zi	58
+代入感	dai ru gan	60
+原生家庭	yuan sheng jia ting	60
+科技感	ke ji gan	60
+违和感	wei he gan	60
+完成度	wan cheng du	60
+既视感	ji shi gan	60
+可玩性	ke wan xing	59
+还原度	huan yuan du	59
+信息茧房	xin xi jian fang	59
+双向奔赴	shuang xiang ben fu	59
+反差感	fan cha gan	59
+画大饼	hua da bing	59
+适配度	shi pei du	59
+力量感	li liang gan	59
+少年感	shao nian gan	59
+信念感	xin nian gan	58
+呼吸感	hu xi gan	58
+宿命感	su ming gan	58
+秩序感	zhi xu gan	58
+颗粒感	ke li gan	58
+破碎感	po sui gan	58
+卷王	juan wang	58
+即视感	ji shi gan	56

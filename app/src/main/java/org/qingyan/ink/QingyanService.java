@@ -46,7 +46,7 @@ public final class QingyanService extends InputMethodService {
         });
     }
     void freezeRanking() { waiting=null; generation++; }
-    private void consider(String[] pairs,int[] scores,boolean hasGram) {
+    private void consider(String[] pairs,int[] scores,boolean hasGram,boolean anchored,int whole,Session.Request ranked) {
         Neural network=neural;
         if(network==null || pairs.length<4 || !plainField() || !pending.canSegment() ||
                 readings.locked() || !pending.fixed().isEmpty() || pending.moving() ||
@@ -59,18 +59,20 @@ public final class QingyanService extends InputMethodService {
             if(ticket!=generation || network!=neural || !plainField() || scoring) return;
             boolean digits=nine, reuse=learning();
             String raw=pending.tail(),previous=localTail();
+            if(anchored && previous.isEmpty()) return;
             scoring=true;
             scorer.execute(()->{
                 String[] result=pairs;
                 try {
-                    if(generation==ticket) result=network.rerank(pairs,scores,previous,raw,digits,hasGram,reuse);
+                    if(generation==ticket) result=network.rerank(pairs,scores,previous,raw,digits,hasGram,reuse,
+                            whole,ranked==null?0:ranked.pairSupport);
                 } finally {
                     String[] finalResult=result;
                     ui.post(()->{
                         scoring=false;
                         if(finalResult==pairs || ticket!=generation || network!=neural || !plainField() ||
                                 board==null || android.os.SystemClock.uptimeMillis()-start>180) return;
-                        choices=mixed(pending.refine(finalResult));
+                        choices=mixed(pending.refine(finalResult),ranked);
                         if(nine) syncInline();
                         render();
                     });
@@ -91,7 +93,7 @@ public final class QingyanService extends InputMethodService {
         freezeRanking();
         if(result!=null) {
             if(request.corrected!=null) { repair=request.corrected; repairMargin=request.margin; }
-            choices=mixed(pending.refine(result));
+            choices=mixed(pending.refine(result),request);
         }
     }
     private void retire(Session old) {
@@ -103,13 +105,13 @@ public final class QingyanService extends InputMethodService {
         if(request==null || restricted || board==null) return;
         // 26-key foreground and background share the same beam width and grammar seed;
         // only run background rank when 9-key needs the wider beam or a repair needs scoring.
-        if(!request.digits && repair==null) return;
+        if(!request.digits && repair==null && !request.tryNeighbors) return;
         lastSearch=android.os.SystemClock.uptimeMillis();
         waiting=request;
         String[] alternate=repair;
         ranker.execute(() -> {
             if(waiting!=request) return;
-            String[] result=source.rank(request);
+            String[] result=neural==null ? source.rank(request) : source.rankForRerank(request);
             if(waiting!=request || result==null) return;
             source.rankRepair(request,alternate);
             if(waiting!=request || (result.length==0 && request.corrected==null)) return;
@@ -118,8 +120,8 @@ public final class QingyanService extends InputMethodService {
                 if(waiting!=request || source!=session || board==null) return;
                 waiting=null;
                 if(request.corrected!=null) { repair=request.corrected; repairMargin=request.margin; }
-                String[] improved=mixed(pending.refine(result));
-                consider(result,request.scores,true);
+                String[] improved=mixed(pending.refine(result),request);
+                consider(result,request.scores,true,request.anchored,request.whole,request);
                 if(!java.util.Arrays.equals(choices,improved)) {
                     choices=improved;
                     if(nine) syncInline();
@@ -1292,12 +1294,12 @@ public final class QingyanService extends InputMethodService {
     void edge(char key,int deltaMs) { edge=key; keyDelta=deltaMs; }
     private String[] repair;
     private int repairMargin;
-    private String[] mixed(String[] items) {
+    private String[] mixed(String[] items,Session.Request ranked) {
         if(restricted || english || !pending.fixed().isEmpty() || !pending.canSegment()) return items;
         String raw=pending.tail();
         if(!nine) items=Mixed.add(py->session.lookupTop(false,py),dictionary,raw,items);
         if(!readings.locked()) {
-            if(repair!=null) items=RepairPolicy.merge(nine,raw,pending.hints(),items,repair,repairMargin);
+            if(repair!=null) items=RepairPolicy.merge(nine,raw,pending.hints(),items,repair,repairMargin,session.commonReadings());
             if(nine && !pending.moving()) items=Mixed.addNine(raw,items);
         }
         if(!readings.locked() && learning())
@@ -1314,6 +1316,9 @@ public final class QingyanService extends InputMethodService {
                     prefs.getBoolean("emojiSuggest",true),
                     prefs.getBoolean("emoticonSuggest",true));
         }
+        if(ranked!=null && ranked.alternatives!=null && nine && plainField() && !readings.locked() && !pending.moving()
+                && prefs.getBoolean("cursorContext",true))
+            items=Personal.fillContext(ranked,items,learning()?personal:null,localTail());
         if(traditional()) items=Traditional.convertCandidates(items);
         return items;
     }
@@ -1358,11 +1363,12 @@ public final class QingyanService extends InputMethodService {
                 try { repair=Revision.tailRepair(session,nine,raw,hints,direct); }
                 finally { if(trace) android.os.Trace.endSection(); }
             }
+            if(repair==null && session.request()!=null) session.request().considerNeighbors(direct,hints);
         }
         improve();
-        choices=mixed(direct);
+        choices=mixed(direct,null);
         syncInline();
-        if(waiting==null) consider(direct,session.scores(),session.hasModel());
+        if(waiting==null) consider(direct,session.scores(),session.hasModel(),session.anchored(),session.wholeMask(),null);
         render();
     }
 

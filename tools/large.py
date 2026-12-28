@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LicenseRef-MITNC-1.0
-"""Extend the pinned public v4 without renormalizing existing scores or ties."""
+"""Extend the pinned public v4 with versioned, reproducible local overlays."""
 from pathlib import Path
 import hashlib
 import struct
@@ -23,7 +23,41 @@ def records(data):
     for w,p,_,weight,bias,_,_ in struct.iter_unpack('<IIIBbBB',data[offset:offset+16*count]):
         yield text(w),text(p),weight,bias
 
-def build(folder, version=8):
+SPOKEN = ('large-mined-spoken.tsv', 'large-modern-spoken.tsv')
+VERSION = 15
+FILENAME = f'qingyan-large-v{VERSION}.qyd'
+
+def append_spoken(rows, path):
+    """Protect prior spellings and tie order. Multiple readings can enter together."""
+    additions = pack.load(path)
+    lines = path.read_text(encoding='utf8').splitlines()
+    if len(additions) != sum(bool(line.strip()) and not line.startswith('#') for line in lines):
+        raise ValueError(f'Duplicate word/reading in {path.name}')
+    words = set()
+    singles = set()
+    best = {}
+    for word, py, score, _ in rows:
+        words.add(word)
+        if len(word) == 1:
+            singles.add((word,py))
+        # Full pinyin is typed without syllable separators.
+        code = py.replace("'", "")
+        best[code] = max(best.get(code, 0), score)
+    for (word, py), score in additions.items():
+        limit = {2:60, 3:56, 4:52, 5:52}.get(len(word), 0)
+        previous = best.get(py.replace("'", ""))
+        if previous is not None:
+            limit = min(limit, previous - 2)
+        if (word in words or not 1 <= score <= limit or
+                any(pair not in singles for pair in zip(word, py.split("'")))):
+            raise ValueError(f'Invalid spoken entry in {path.name}: {word} {py} {score}')
+    rows.extend((w,p,score,0) for (w,p),score in additions.items())
+    rows.sort(key=lambda r:-r[2])
+    return additions
+
+def build(folder, version=VERSION):
+    if not 5 <= version <= VERSION:
+        raise ValueError(f'Unknown dictionary version {version}')
     base = list(records(checked(folder/'qingyan-large-v4.qyd',BASE)))
     notices = checked(folder/'qingyan-large-v4-NOTICES.txt',NOTICE).decode()
     extra = pack.load(lexicon.ROOT/'data/large-daily.tsv')
@@ -50,13 +84,61 @@ def build(folder, version=8):
             rows.append((w,p,weight,0))
         rows.sort(key=lambda r:-r[2])
         extra.update(life)
+    if version>=9:
+        # The base stays immutable. Only reviewed (word, reading) pairs can
+        # change. Keep the original order of ties and all keypad biases.
+        current = {(w,p) for w,p,_,_ in rows}
+        weights = pack.load(lexicon.ROOT/'data/large-dialogue.tsv')
+        spoken = pack.load(lexicon.ROOT/'data/large-spoken.tsv')
+        if set(spoken).intersection(current) or set(spoken).intersection(weights):
+            raise ValueError('Duplicate spoken entry')
+        weights.update(spoken)
+        for (w,p),score in weights.items():
+            if not 1 <= score <= 109 or any((c,s) not in current for c,s in zip(w,p.split("'"))):
+                raise ValueError((w,p,score))
+        rows = [(w,p,weights.pop((w,p),score),bias) for w,p,score,bias in rows]
+        rows.extend((w,p,score,0) for (w,p),score in weights.items())
+        rows.sort(key=lambda r:-r[2])
+        extra.update(weights)
+    prior_added = len(extra)
+    for name in SPOKEN[:max(0, version-11)]:
+        extra.update(append_spoken(rows, lexicon.ROOT/'data'/name))
+    lifts = None
+    if version>=10:
+        table = 'large-keypad-v11.tsv' if version>=11 else 'large-keypad.tsv'
+        if version>=14:
+            table = f'large-keypad-v{version}.tsv'
+        lifts = pack.load(lexicon.ROOT/'data'/table)
+        if not lifts.keys() <= {(w,p) for w,p,_,_ in rows}:
+            raise ValueError('Keypad lift without matching word and reading')
     target = folder/f'qingyan-large-v{version}.qyd'
-    info = pack.write(rows,target,dict(base=BASE,added=len(extra)))
+    info = pack.write(rows,target,dict(base=BASE,added=len(extra)),keypad_lifts=lifts)
     if list(records(target.read_bytes())) != rows:
         raise ValueError('QYD round trip failed')
     header = (f"Qingyan large v{version} · {info['records']} records · SHA-256 {info['sha256']}\n"
-              f"Added {len(extra)} original Qingyan food and everyday readings (MIT).\n"
-              "Existing scores and keypad biases preserved. Original notices follow.\n\n")
+              f"Added {prior_added} original Qingyan food and everyday readings (MIT).\n")
+    if version >= 12:
+        header += (f"Added {len(extra)-prior_added} reviewed conversational readings.\n"
+                   "Dialogue statistics: LCCC-base train (MIT), CrossWOZ and KdConv training splits "
+                   "(Apache-2.0, https://github.com/thu-coai/CrossWOZ and https://github.com/thu-coai/KdConv).\n"
+                   "Readings checked against mozillazg/phrase-pinyin-data and Unicode Unihan. "
+                   "No dialogue transcripts included.\n")
+        if version >= 13:
+            header += "Qingyan modern spoken editorial additions (MIT).\n"
+        for name in ('Apache-2.0.txt','mozillazg-phrase-pinyin-data.txt','Unicode-3.0.txt'):
+            text = (lexicon.ROOT/'data/licenses'/name).read_text()
+            if text.strip() not in notices:
+                header += text + '\n'
+    if version>=14:
+        header += 'Standalone keypad pair ranking uses LCCC-base train counts within each digit code.\n'
+    elif lifts:
+        header += 'Standalone keypad lifts use LCCC-base training counts and Qingyan phrase boundaries.\n'
+    if version>=9:
+        header += ('Conversational scores use LCCC-base train aggregate counts (MIT). '
+                   'Keypad biases preserved. Original notices follow.\n\n')
+        header += (lexicon.ROOT/'data/licenses/LCCC-MIT.txt').read_text()+'\n'
+    else:
+        header += "Existing scores and keypad biases preserved. Original notices follow.\n\n"
     license_text = (lexicon.ROOT/'data/licenses/Qingyan-MIT.txt').read_text()
     target.with_name(target.stem+'-NOTICES.txt').write_text(header+notices+'\n'+license_text)
 
@@ -64,6 +146,6 @@ if __name__=='__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder',type=Path)
-    parser.add_argument('--version',type=int,choices=[5,6,7,8],default=8)
+    parser.add_argument('--version',type=int,choices=range(5,VERSION+1),default=VERSION)
     args = parser.parse_args()
     build(args.folder,args.version)
