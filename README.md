@@ -13,21 +13,22 @@
   <a href="#下载与安装">下载轻言</a> · <a href="GUIDE.md">使用手册</a> · <a href="docs/hello.md">为什么自己做输入法</a>
 </p>
 
+<p align="center">
+  <img src="docs/images/show-typing.png" width="31%" alt="浅色全拼，输入 luying 首选露营">
+  <img src="docs/images/show-nine.png" width="31%" alt="深色九键，输入 52334 出现咖啡和咖啡表情">
+  <img src="docs/images/show-pink.png" width="31%" alt="马卡龙主题，连打 wifimima 得到 WiFi密码">
+</p>
+<p align="center"><sub>全拼 · 今天去露营　 / 　九键 · 我想喝咖啡　 / 　中英混输 · WiFi 密码</sub></p>
+
 我做轻言，最早是想去 X 的日文区跟人聊天。翻译得让人看懂还不够，我希望它读起来像当地人随手回的一句话，还得保留我自己的语气。
 
 后来我越来越常用语音跟 AI 聊天，又希望能一口气说完一大段，中间夹着英文、数字和产品名，松手就能发。现在，想要快就开实时听写，想要一段整理好的文字就用 DeepSeek，想全程离线就选 Qwen。
 
 至于每天用得最多的中文打字，**我的标准是，从大厂输入法换过来，手感不能打折。** 为了这个目标，从拇指落在键缝时算哪个字母，到空格多长、删除键多高、按下去震几分，我们都来回试过。
 
-<p align="center">
-  <img src="docs/images/voice.png" width="31%" alt="长按空格开始听写，上滑取消">
-  <img src="docs/images/mixed.png" width="31%" alt="中文模式输入 claudemoxing，候选显示 Claude模型">
-  <img src="docs/images/keyboard.png" width="31%" alt="全拼键盘和试打区">
-</p>
-
 ## 放心打快一点
 
-- **全拼打偏了，先别急着删。** 轻言会慢慢适应你拇指的落点。连着按偏两次，或者隔几个字母又按偏了，拼音切不开时也会尝试纠正。中文里夹英文，直接打 `claudemoxing` 就能选「Claude模型」。
+- **全拼打偏了，先别急着删。** 轻言会慢慢适应你拇指的落点。连着按偏两次，或者隔几个字母又按偏了，拼音切不开时也会尝试纠正。中文里夹英文，直接打 `wifimima` 就能选「WiFi密码」。
 - **九键少翻几页。** 同一串数字可以是好几个词。比如打完「明天早上」再按 `22694`，装好可选的语言模型，前面的字就能帮「包子」往前排。想自己定读音，左边直接选。
 - **记得住，也忘得掉。** 两到四个字的生僻人名，逐字选出来一次就能记住。学错了，长按候选点「忘记这个词」。
 - **删多了，滑回来。** 全拼和英文没有待选内容时，左滑删除键预选文字，松手删除。误删了，3 秒内上滑删除键撤销。横滑空格还能微调光标。
@@ -59,6 +60,13 @@
 > 给我一套雨天的键盘。雾灰色底，按键像白瓷，回车键用偏深的松绿色，字要清楚。
 
 在输入法里就能生成、预览和保存配色。也能让 AI 帮你做快捷短语和翻译风格。平时还可以自己调按键回弹、震动、字号和工具栏，折叠屏展开后支持左右分体。
+
+<p align="center">
+  <img src="docs/images/show-speech.png" width="31%" alt="实时听写、智能整理和完全离线">
+  <img src="docs/images/show-styles.png" width="31%" alt="文A 翻译语气，从好友聊天到自定义">
+  <img src="docs/images/show-theme.png" width="31%" alt="键盘配色与用 AI 设计皮肤入口">
+</p>
+<p align="center"><sub>三种听写方式　 / 　自选翻译语气　 / 　键盘主题与 AI 定制</sub></p>
 
 ## 隐私
 
