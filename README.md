@@ -35,13 +35,15 @@
 
 ## 语音输入
 
+**想体验轻言最完整的语音功能，我推荐先用实时 ASR。** 在「语音输入 → 实时听写」里选腾讯混元 Hy-ASR 或豆包 Seed-ASR。边说边出字，常用的人名可以加进热词。再配好「文A」，左右滑动切换语言，说中文就能直接打出英文或日文。两版都支持。
+
 **短句按住空格，震一下就说，松手结束。** 想说一长段，切到语音键盘，点一下开始，再点一下停止。
 
 | 你想怎么说 | 推荐方式 | 录音去哪儿 |
 | --- | --- | --- |
 | 回消息，边说边出字，尽量少等 | **实时听写** · 腾讯混元 Hy-ASR 或豆包 Seed-ASR，还能接翻译 | 发给所选语音服务 |
 | 给 AI 讲需求，一口气说完再断句 | **智能整理** · 手机上的 Paraformer 先听写，DeepSeek 再补标点、理数字、校对英文。随时可选「用原稿」 | 录音留在手机，整理时发送文字和相关提示 |
-| 飞行模式下记灵感，或者不想把话发给任何服务 | **完全离线** · 推荐完整版的 Qwen3-ASR，也可用轻量版的 Paraformer | 模型装好后，录音和文字都留在手机，失败也不转云端 |
+| 飞行模式下记灵感，或者不想把话发给任何服务 | **完全离线** · 选 Qwen 离线版，或用标准版的 Paraformer | 模型装好后，录音和文字都留在手机，失败也不转云端 |
 
 ## 你说中文，输入框里直接出英文
 
@@ -80,8 +82,8 @@
 
 **0.3.8 预览版 · Android 8.0 及以上 · ARM64**　[更新日志与文件校验](docs/release.md)
 
-- [**下载轻量版**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.8-preview/qingyan-arm64-preview.apk)　日常推荐。打字、翻译、实时听写、DeepSeek 整理和 Paraformer 离线听写都有。
-- [**下载完整版**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.8-preview/qingyan-qwen-arm64-preview.apk)　另含 Qwen 引擎。Qwen 需要 Android 9 及以上和兼容处理器，模型另下约 803 MiB。[设备要求与备用下载](offline-asr/qwen/README.md#备用下载)
+- [**下载标准版（推荐）**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.8-preview/qingyan-arm64-preview.apk)　日常打字、实时 ASR、语音直译、DeepSeek 整理都选这版。断网也能用 Paraformer 听写。
+- [**下载 Qwen 离线版**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.8-preview/qingyan-qwen-arm64-preview.apk)　保留标准版全部功能，额外支持 Qwen 本机听写。Qwen 需要 Android 9 及以上和兼容处理器，模型另下约 803 MiB。[设备要求与备用下载](offline-asr/qwen/README.md#备用下载)
 
 安装后打开轻言，点「去系统设置开启」，再回来点「选择轻言输入法」。两版可互相覆盖安装，打字无需下载模型。之前装过外挂词典的用户，想用新版内置词典，请先留好自己的原文件，再到「词典与增强」点「恢复内置词典」。
 
@@ -123,7 +125,7 @@ python3 tools/build.py test
 python3 tools/build.py apk
 ```
 
-上面生成轻量版。带 Qwen 引擎的三档完整版请按 [Qwen 构建说明](offline-asr/qwen/README.md) 准备引擎，再执行 `python3 tools/build.py release`。
+上面生成标准版。带 Qwen 引擎的离线版请按 [Qwen 构建说明](offline-asr/qwen/README.md) 准备引擎，再执行 `python3 tools/build.py release`。
 
 [构建环境与校验](GUIDE.md#构建与验证) · [解码引擎](engine) · [Android 端](app/src/main/java/org/qingyan/ink) · [解码设计记录](RIME-BOUNDARIES.md)
 
