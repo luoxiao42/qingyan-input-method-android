@@ -47,7 +47,7 @@
 
 ## 你说中文，输入框里直接出英文
 
-在「文A」选英语，配好实时听写和翻译，说一句「我快到了，你们先点，不用等我」，聊天框里就能直接填入英文。发之前还可以自己改。
+在「文A」选英语，配好实时听写和翻译，说一句「我快到了，你们先点，不用等我」，聊天框里就能直接填入英文。译文上屏后，中文原稿会留在键盘上。把「我快到了」改成「我还有十分钟到」，轻言会更新刚才那段英文。点「完成」退出，消息由你自己发送。
 
 不方便说话，就在键盘上方的小框里打中文。想回日本网友、跟墨西哥朋友开玩笑，切一下目标语言就好。**连翻译的脾气都可以自己写。**
 
@@ -80,10 +80,10 @@
 
 ## 下载与安装
 
-**0.3.8 预览版 · Android 8.0 及以上 · ARM64**　[更新日志与文件校验](docs/release.md)
+**0.3.9 预览版 · Android 8.0 及以上 · ARM64**　[更新日志与文件校验](docs/release.md)
 
-- [**下载标准版（推荐）**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.8-preview/qingyan-arm64-preview.apk)　日常打字、实时 ASR、语音直译、DeepSeek 整理都选这版。断网也能用 Paraformer 听写。
-- [**下载 Qwen 离线版**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.8-preview/qingyan-qwen-arm64-preview.apk)　保留标准版全部功能，额外支持 Qwen 本机听写。Qwen 需要 Android 9 及以上和兼容处理器，模型另下约 803 MiB。[设备要求与备用下载](offline-asr/qwen/README.md#备用下载)
+- [**下载标准版（推荐）**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.9-preview/qingyan-arm64-preview.apk)　日常打字、实时 ASR、语音直译、DeepSeek 整理都选这版。断网也能用 Paraformer 听写。
+- [**下载 Qwen 离线版**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.9-preview/qingyan-qwen-arm64-preview.apk)　保留标准版全部功能，额外支持 Qwen 本机听写。Qwen 需要 Android 9 及以上和兼容处理器，模型另下约 803 MiB。[设备要求与备用下载](offline-asr/qwen/README.md#备用下载)
 
 安装后打开轻言，点「去系统设置开启」，再回来点「选择轻言输入法」。两版可互相覆盖安装，打字无需下载模型。之前装过外挂词典的用户，想用新版内置词典，请先留好自己的原文件，再到「词典与增强」点「恢复内置词典」。
 

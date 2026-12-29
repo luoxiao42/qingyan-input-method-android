@@ -14,7 +14,7 @@ Android 框架、字体和系统输入服务由设备提供。构建使用 JDK�
 
 轻言支持从本地导入或按用户指令通过 HTTPS 下载外部 QYD1 词典和 Rime::Grammar/1.0 语法模型。外部文件在应用私有目录独立保存，不参与源码归档或构建，也不因导入而改用本项目的许可。
 
-句内模型适配器按公开的 [Octagram 文件格式](https://github.com/lotem/librime-octagram/tree/57d18b9f58e5284bd891d559f6bdd16cf60341e9/src)独立实现，采用轻言自有的搜索和计分规则。外部模型示例为 amzxyz 的[万象 LTS](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)，可查阅[作者授权答复](https://github.com/amzxyz/rime-wanxiang/discussions/1318)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。应用预设了万象简体 LTS 的上游下载地址及 SHA-256 校验值，用户主动确认下载后才获取文件。模型本体未随 APK 或源码包分发。0.3.8 两版 APK 均内置轻言大词典 v15，基于 v4、轻言增量词表与下述排序数据构建，保留原始许可和署名，详见 APK 中的 assets/legal/dictionary/LARGE-NOTICES.txt 及 [构建说明](GUIDE.md#构建与验证)。另行托管或分发时请核对所选版本的数据许可、署名与分发要求。
+句内模型适配器按公开的 [Octagram 文件格式](https://github.com/lotem/librime-octagram/tree/57d18b9f58e5284bd891d559f6bdd16cf60341e9/src)独立实现，采用轻言自有的搜索和计分规则。外部模型示例为 amzxyz 的[万象 LTS](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)，可查阅[作者授权答复](https://github.com/amzxyz/rime-wanxiang/discussions/1318)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。应用预设了万象简体 LTS 的上游下载地址及 SHA-256 校验值，用户主动确认下载后才获取文件。模型本体未随 APK 或源码包分发。0.3.9 两版 APK 均内置轻言大词典 v15，基于 v4、轻言增量词表与下述排序数据构建，保留原始许可和署名，详见 APK 中的 assets/legal/dictionary/LARGE-NOTICES.txt 及 [构建说明](GUIDE.md#构建与验证)。另行托管或分发时请核对所选版本的数据许可、署名与分发要求。
 
 v9 在 v8 上新增口语词和读音，并用 [LCCC-base](https://github.com/thu-coai/CDial-GPT) 训练集的分词计数校准部分词频。仓库只附[校准后的权重](data/large-dialogue.tsv)、[生成脚本](tools/dialogue.py)与 [MIT 声明](data/licenses/LCCC-MIT.txt)，不附原始对话。轻言的词条与读音保留各自的授权。
 

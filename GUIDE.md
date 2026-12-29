@@ -1,13 +1,13 @@
-# 轻言使用与构建手册 · 0.3.8 预览版
+# 轻言使用与构建手册 · 0.3.9 预览版
 
-[下载 0.3.8](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.3.8-preview) · [版本变化与文件校验](docs/release.md)
+[下载 0.3.9](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.3.9-preview) · [版本变化与文件校验](docs/release.md)
 
-Android 8.0 及以上，ARM64。两版均支持全拼、九键、英文、翻译、云端听写、Paraformer 和 AI 整理，0.3.8 发布包内置轻言大词典 v15，首次打字无需下载。日常推荐标准版，语音优先试实时 ASR。Qwen 离线版保留标准版全部功能，另含 Qwen 引擎。语音模型按需下载。
+Android 8.0 及以上，ARM64。两版均支持全拼、九键、英文、翻译、云端听写、Paraformer 和 AI 整理，0.3.9 发布包内置轻言大词典 v15，首次打字无需下载。日常推荐标准版，语音优先试实时 ASR。Qwen 离线版保留标准版全部功能，另含 Qwen 引擎。语音模型按需下载。
 
 | 安装包 | 系统显示的版本 | 离线听写 |
 | --- | --- | --- |
-| 离线版 `qingyan-qwen-arm64-preview.apk` | `0.3.8-qwen-incremental` | 兼容设备可选 Qwen3-ASR |
-| 标准版 `qingyan-arm64-preview.apk` | `0.3.8-preview` | Paraformer |
+| 离线版 `qingyan-qwen-arm64-preview.apk` | `0.3.9-qwen-incremental` | 兼容设备可选 Qwen3-ASR |
+| 标准版 `qingyan-arm64-preview.apk` | `0.3.9-preview` | Paraformer |
 
 包名均为 `org.qingyan.ink`。来自本次发布的两版可相互覆盖，无法同时安装。覆盖通常保留原有配置。若从离线版换到标准版，原先使用 Qwen 的用户请在「语音输入」选择可用方式。仅切换安装包不会移除已下载的模型。
 
@@ -157,7 +157,7 @@ Paraformer 默认在本机优先识别这些中文词，预览和原稿都会用
 
 **在线下载**在「词典与增强」中一键下载 4M 神经重排或万象简体 LTS 模型；离线语音包请在「语音输入」中单独下载和管理。也可在「词典与增强 → 下载线路、本地导入与链接」中切换下载线路、导入本地 `.qyd` / `.gram` / `.safetensors` 文件，或粘贴 HTTPS 直链（建议填写 64 位 SHA-256 校验值）。手动直链一次下载一个文件，不支持断点续传，进程退出后不会自行重试。
 
-**内置大词典**　0.3.8 内置 `qingyan-large-v15.qyd`（163,886 条），更新安装包即同步升级。后台首次校验后缓存派生索引，复用前核对 APK 文件身份、词典偏移和长度，更新或缓存损坏时重建。若之前安装过旧版外部词典，「词典与增强」页会显示「恢复内置词典」按钮。
+**内置大词典**　0.3.9 内置 `qingyan-large-v15.qyd`（163,886 条），更新安装包即同步升级。后台首次校验后缓存派生索引，复用前核对 APK 文件身份、词典偏移和长度，更新或缓存损坏时重建。若之前安装过旧版外部词典，「词典与增强」页会显示「恢复内置词典」按钮。
 
 **预设源**在 [PackSources.java](app/src/main/java/org/qingyan/ink/PackSources.java) 中配置，全部固定 64 位 SHA-256 校验值并支持**官方源 / 国内加速源**切换：「词典与增强」页包含**4M 神经重排（约 4.3 MiB，HuggingFace / `hf-mirror.com`）**与**[万象简体 LTS 模型](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)（约 366 MiB，GitHub / 腾讯 CNB 国内直连 / 加速镜像）**；Paraformer 与 Qwen 只在「语音输入」页按需下载。首次打开应用或键盘不会弹出模型下载窗口。在「词典与增强」可以分别下载，也可以点「一起下载」查看体积再确认。
 
