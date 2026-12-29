@@ -13,8 +13,9 @@ public class OfflineStreamTest {
         int interrupts;
         List<StringBuilder> choices=new ArrayList<>();
         Test() { this(false); }
-        Test(boolean itn) { this(itn,null); }
-        Test(boolean itn,StringBuilder hints) {
+        Test(boolean itn) { this(itn,false,null); }
+        Test(boolean itn,StringBuilder hints) { this(itn,false,hints); }
+        Test(boolean itn,boolean strictGate,StringBuilder hints) {
             stream=new OfflineStream((pcm,format,finalPart,clues,callback)->{
                 choices.add(clues);
                 finals.add(finalPart);
@@ -23,7 +24,7 @@ public class OfflineStreamTest {
                 assert pcm.length>=3840 && pcm.length<=480000;
                 inputs.add(pcm);
                 callbacks.add(callback);
-            },itn,hints,hints==null?null:()->interrupts++,shown::add,result::add);
+            },itn,strictGate,hints,hints==null?null:()->interrupts++,shown::add,result::add);
         }
         void feed(byte[] data) {
             for(int i=0;i<data.length;i+=1280)
@@ -266,6 +267,117 @@ public class OfflineStreamTest {
         t.stream.finish();
         t.reply("");
         assert t.result.equals(Collections.singletonList(""));
+        // Strict Paraformer gate: suppress digital silence, steady noise, and short tap spikes.
+        byte[] digitalZero=new byte[25600];
+        byte[] bedroom=pcmWithFrameEnergy(80,45,0,0,0,7);
+        byte[] acNoise=pcmWithFrameEnergy(80,170,0,0,0,13);
+        byte[] loudHum=pcmWithFrameEnergy(1600,1300,0,0,0,19);
+        byte[] tapSpikes=pcmWithFrameEnergy(80,40,650,2,5,23);
+        byte[] rattles=new byte[160*320];
+        Random noiseSource=new Random(729);
+        for(int i=0;i<rattles.length;i+=2) {
+            double env=6000*Math.exp(-(i%8000)/650.0);
+            int sample=(int)(noiseSource.nextGaussian()*env);
+            rattles[i]=(byte)sample;
+            rattles[i+1]=(byte)(sample>>8);
+        }
+        for(byte[] noise:new byte[][]{rattles,digitalZero,bedroom,acNoise,loudHum,tapSpikes,new byte[16*32000],
+                pcmWithFrameEnergy(180,0,1000,40,180,1)}) {
+            Test g=new Test(false,true,null);
+            g.feed(noise);
+            assert g.inputs.isEmpty();
+            g.stream.finish();
+            assert g.inputs.isEmpty() && g.shown.isEmpty() && g.result.equals(Collections.singletonList(""));
+        }
+        // Quiet close-mic single-char utterance (150ms with a soft envelope over a low floor):
+        // skips speculative preview, still decodes cleanly in final.
+        Test quietWord=new Test(false,true,null);
+        quietWord.feed(syllables(80,6,45,30,45));
+        assert quietWord.inputs.isEmpty();
+        quietWord.stream.finish();
+        assert quietWord.inputs.size()==1 && quietWord.finals.equals(Collections.singletonList(true));
+        quietWord.reply("好");
+        assert quietWord.result.equals(Collections.singletonList("好"));
+        // Soft close-mic single-char utterance (150ms @ ~150 over ~35 floor): caught immediately.
+        Test softWord=new Test(false,true,null);
+        softWord.feed(syllables(80,35,150,30,45));
+        assert softWord.inputs.size()==1 && !softWord.finals.get(0);
+        softWord.reply("好");
+        assert softWord.shown.isEmpty(); // 1st single-char preview still held back
+        softWord.stream.finish();
+        softWord.reply("好");
+        assert softWord.result.equals(Collections.singletonList("好"));
+        // Immediate continuous speech triggers both preview and final cleanly.
+        byte[] speech=syllables(80,0,900,0,80);
+        Test immediate=new Test(false,true,null);
+        immediate.feed(speech);
+        assert immediate.inputs.size()==1 && !immediate.finals.get(0);
+        immediate.reply("啊");
+        assert immediate.shown.isEmpty(); // 1st single-char preview held back
+        immediate.feed(pcmWithFrameEnergy(64,900,0,0,0,41));
+        assert immediate.inputs.size()==2;
+        immediate.reply("啊");
+        assert immediate.shown.equals(Collections.singletonList("啊")); // 2nd matching pass shows
+        immediate.stream.finish();
+        immediate.reply("啊");
+        assert immediate.result.equals(Collections.singletonList("啊"));
+        // 2-char preview shows tentative prefix on first pass.
+        Test twoChar=new Test(false,true,null);
+        twoChar.feed(speech);
+        assert twoChar.inputs.size()==1;
+        twoChar.reply("你好");
+        assert twoChar.shown.equals(Collections.singletonList("你"));
+        twoChar.stream.finish();
+        twoChar.reply("你好");
+        assert twoChar.result.equals(Collections.singletonList("你好"));
+        // Long speech + seal() + silent trailing buffer drops trailing silence cleanly.
+        Test trail=new Test(false,true,null);
+        trail.feed(syllables(600,0,900,0,600));
+        trail.feed(pcmWithFrameEnergy(200,10,0,0,0,47)); // triggers seal() with silent tail
+        trail.reply("过期预览");
+        assert trail.finals.get(1);
+        trail.reply("前段");
+        trail.feed(pcmWithFrameEnergy(120,10,0,0,0,53));
+        trail.stream.finish();
+        assert trail.result.equals(Collections.singletonList("前段"));
+        Test tail=new Test(false,true,null);
+        tail.feed(syllables(680,0,900,0,680));
+        tail.feed(new byte[60*320]);
+        tail.reply("旧预览");
+        tail.reply("开头");
+        tail.feed(syllables(35,3,40,4,32));
+        tail.stream.finish();
+        assert tail.finals.equals(Arrays.asList(false,true,true));
+        tail.reply("轻声收尾");
+        assert tail.result.equals(Collections.singletonList("开头轻声收尾"));
         System.out.println("offline streaming OK");
+    }
+    // A fixed-level synthetic tone is noise, not a speech fixture.
+    private static byte[] syllables(int frames,int base,int peak,int from,int to) {
+        byte[] data=pcmWithFrameEnergy(frames,base,peak,from,to,33);
+        for(int f=from;f<to;f++) {
+            double scale=.65+.35*Math.sin((f-from)*.5);
+            for(int i=f*320;i<(f+1)*320;i+=2) {
+                int v=(int)(1.57*peak*scale*Math.sin(Math.PI*i/80));
+                data[i]=(byte)v;
+                data[i+1]=(byte)(v>>8);
+            }
+        }
+        return data;
+    }
+    private static byte[] pcmWithFrameEnergy(int frames,int base,int burst,int from,int to,long seed) {
+        Random rng=new Random(seed);
+        byte[] pcm=new byte[frames*320];
+        for(int f=0;f<frames;f++) {
+            int amp=(f>=from && f<to)?burst:base;
+            for(int s=0;s<160;s++) {
+                int v=((s&1)==0?1:-1)*Math.max(0,amp+(amp>0?rng.nextInt(Math.max(1,amp/10))-amp/20:0));
+                if(v>32767) v=32767; else if(v<-32768) v=-32768;
+                int off=(f*160+s)*2;
+                pcm[off]=(byte)(v&255);
+                pcm[off+1]=(byte)((v>>8)&255);
+            }
+        }
+        return pcm;
     }
 }

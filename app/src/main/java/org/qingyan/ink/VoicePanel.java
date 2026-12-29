@@ -20,6 +20,10 @@ final class VoicePanel extends LinearLayout {
     private android.app.AlertDialog langMenu;
     private boolean armed, active, busy, second, pressing, setupPress;
     private float x,y;
+    private boolean holding;
+    private final Runnable markHold=()->{
+        if(pressing && active && !second) { holding=true; refresh(); }
+    };
     private float wavePhase, waveEnergy, waveAlpha, cancelMix;
     private final Paint wavePaint=new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path waveBack=new Path(), waveFront=new Path();
@@ -204,6 +208,7 @@ final class VoicePanel extends LinearLayout {
                 v.animate().scaleX(target).scaleY(target).setDuration(target==1f?90:48).start();
             else { v.setScaleX(1); v.setScaleY(1); }
         }
+        if(a!=ACTION_DOWN && a!=ACTION_MOVE) removeCallbacks(markHold);
         if(busy) return true;
         if(a==ACTION_DOWN) setupPress=SpaceHold.needsSetup(active,ime.canSpeak());
         if(setupPress) {
@@ -213,16 +218,19 @@ final class VoicePanel extends LinearLayout {
         }
         if(a!=ACTION_DOWN && !pressing) return true;
         if(a==ACTION_DOWN) {
-            second=active; armed=false; pressing=true; y=e.getRawY();
+            second=active; holding=false; armed=false; pressing=true; y=e.getRawY();
             KeyGrid.feedback(v);
             orb.syncAnimation();
-            if(!second) ime.voice(true,false);
+            if(!second) {
+                ime.voice(true,false);
+                if(active) postDelayed(markHold,SpaceHold.PANEL_HOLD_MS);
+            }
             if(active) refresh();
         } else if(a==ACTION_CANCEL || a==ACTION_POINTER_DOWN
                 || (a==ACTION_UP && android.os.Build.VERSION.SDK_INT>=33
                     && (e.getFlags()&MotionEvent.FLAG_CANCELED)!=0)) {
             pressing=false;
-            if(active) ime.cancelVoice();
+            if(active) ime.interruptVoice();
             orb.syncAnimation();
         } else if(active && (a==ACTION_MOVE || a==ACTION_UP)) {
             float dy=y-e.getRawY();
@@ -230,7 +238,7 @@ final class VoicePanel extends LinearLayout {
             if(armed!=next){ armed=next; KeyGrid.feedback(v); refresh(); }
             if(a==ACTION_UP) {
                 pressing=false;
-                if(SpaceHold.finishPanel(armed,second)) {
+                if(SpaceHold.finishPanel(armed,second,e.getEventTime()-e.getDownTime())) {
                     ime.tap(v,true); ime.voice(false,armed);
                 } else refresh();
                 orb.syncAnimation();
@@ -242,7 +250,7 @@ final class VoicePanel extends LinearLayout {
         return true;
     }
     void transcript(String text) {
-        if(!ime.hybridRecording() && !ime.polishingVoice()) return;
+        if(!ime.panelSpeech() && !ime.polishingVoice()) return;
         preview.setText(text);
         preview.setVisibility(text.isEmpty()?GONE:VISIBLE);
     }
@@ -312,7 +320,7 @@ final class VoicePanel extends LinearLayout {
         boolean polish=ime.polishingVoice();
         cancel.setText(polish?"原稿":"");
         cancel.setContentDescription(polish?"停止整理，使用听写原稿":"取消听写");
-        hint.setText(polish?"AI 整理中":busy?"处理中…":armed?"松开取消":active?(pressing && !second?"松手继续":"点击停止"):"轻点或按住说话");
+        hint.setText(polish?"AI 整理中":busy?"处理中…":armed?"松开取消":active?(pressing && !second?(holding?"松手结束":"按住说话"):"点击停止"):"轻点或按住说话");
         hint.setTextColor(armed?0xffd14343:theme.muted);
         orb.setContentDescription(idle?(ime.canSpeak()?"开始录音":"设置语音"):hint.getText());
         orb.invalidate();
@@ -321,7 +329,7 @@ final class VoicePanel extends LinearLayout {
         if(langMenu!=null) { langMenu.dismiss(); langMenu=null; }
         orb.animate().cancel();
         orb.setScaleX(1); orb.setScaleY(1);
-        removeCallbacks(repeat);super.onDetachedFromWindow();
+        removeCallbacks(markHold); removeCallbacks(repeat);super.onDetachedFromWindow();
     }
     private final class Orb extends View {
         int level;

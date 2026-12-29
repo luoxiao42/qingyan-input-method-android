@@ -41,6 +41,51 @@ class NextChar {
 #endif
     }
 #ifdef __ARM_NEON
+    static void dot4(const float* x,const int8_t* r0,const int8_t* r1,
+                     const int8_t* r2,const int8_t* r3,int n,float out[4]) {
+        float32x4_t a0=vdupq_n_f32(0),a1=vdupq_n_f32(0),a2=vdupq_n_f32(0),a3=vdupq_n_f32(0);
+        float32x4_t b0=vdupq_n_f32(0),b1=vdupq_n_f32(0),b2=vdupq_n_f32(0),b3=vdupq_n_f32(0);
+        float32x4_t c0=vdupq_n_f32(0),c1=vdupq_n_f32(0),c2=vdupq_n_f32(0),c3=vdupq_n_f32(0);
+        float32x4_t d0=vdupq_n_f32(0),d1=vdupq_n_f32(0),d2=vdupq_n_f32(0),d3=vdupq_n_f32(0);
+        for(int i=0;i<n;i+=16) {
+            float32x4_t x0=vld1q_f32(x+i);
+            float32x4_t x1=vld1q_f32(x+i+4);
+            float32x4_t x2=vld1q_f32(x+i+8);
+            float32x4_t x3=vld1q_f32(x+i+12);
+
+            int8x16_t v0=vld1q_s8(r0+i);
+            int16x8_t lo0=vmovl_s8(vget_low_s8(v0)),hi0=vmovl_s8(vget_high_s8(v0));
+            a0=vfmaq_f32(a0,x0,vcvtq_f32_s32(vmovl_s16(vget_low_s16(lo0))));
+            a1=vfmaq_f32(a1,x1,vcvtq_f32_s32(vmovl_s16(vget_high_s16(lo0))));
+            a2=vfmaq_f32(a2,x2,vcvtq_f32_s32(vmovl_s16(vget_low_s16(hi0))));
+            a3=vfmaq_f32(a3,x3,vcvtq_f32_s32(vmovl_s16(vget_high_s16(hi0))));
+
+            int8x16_t v1=vld1q_s8(r1+i);
+            int16x8_t lo1=vmovl_s8(vget_low_s8(v1)),hi1=vmovl_s8(vget_high_s8(v1));
+            b0=vfmaq_f32(b0,x0,vcvtq_f32_s32(vmovl_s16(vget_low_s16(lo1))));
+            b1=vfmaq_f32(b1,x1,vcvtq_f32_s32(vmovl_s16(vget_high_s16(lo1))));
+            b2=vfmaq_f32(b2,x2,vcvtq_f32_s32(vmovl_s16(vget_low_s16(hi1))));
+            b3=vfmaq_f32(b3,x3,vcvtq_f32_s32(vmovl_s16(vget_high_s16(hi1))));
+
+            int8x16_t v2=vld1q_s8(r2+i);
+            int16x8_t lo2=vmovl_s8(vget_low_s8(v2)),hi2=vmovl_s8(vget_high_s8(v2));
+            c0=vfmaq_f32(c0,x0,vcvtq_f32_s32(vmovl_s16(vget_low_s16(lo2))));
+            c1=vfmaq_f32(c1,x1,vcvtq_f32_s32(vmovl_s16(vget_high_s16(lo2))));
+            c2=vfmaq_f32(c2,x2,vcvtq_f32_s32(vmovl_s16(vget_low_s16(hi2))));
+            c3=vfmaq_f32(c3,x3,vcvtq_f32_s32(vmovl_s16(vget_high_s16(hi2))));
+
+            int8x16_t v3=vld1q_s8(r3+i);
+            int16x8_t lo3=vmovl_s8(vget_low_s8(v3)),hi3=vmovl_s8(vget_high_s8(v3));
+            d0=vfmaq_f32(d0,x0,vcvtq_f32_s32(vmovl_s16(vget_low_s16(lo3))));
+            d1=vfmaq_f32(d1,x1,vcvtq_f32_s32(vmovl_s16(vget_high_s16(lo3))));
+            d2=vfmaq_f32(d2,x2,vcvtq_f32_s32(vmovl_s16(vget_low_s16(hi3))));
+            d3=vfmaq_f32(d3,x3,vcvtq_f32_s32(vmovl_s16(vget_high_s16(hi3))));
+        }
+        out[0]=vaddvq_f32(vaddq_f32(vaddq_f32(a0,a1),vaddq_f32(a2,a3)));
+        out[1]=vaddvq_f32(vaddq_f32(vaddq_f32(b0,b1),vaddq_f32(b2,b3)));
+        out[2]=vaddvq_f32(vaddq_f32(vaddq_f32(c0,c1),vaddq_f32(c2,c3)));
+        out[3]=vaddvq_f32(vaddq_f32(vaddq_f32(d0,d1),vaddq_f32(d2,d3)));
+    }
     // exp on nonpositive arguments only (Gaussian and shifted logits).
     static float32x4_t negExp(float32x4_t x) {
         x=vmaxq_f32(x,vdupq_n_f32(-87.f));
@@ -77,7 +122,19 @@ class NextChar {
         for(int j=0;j<D;j++) x[j]=b[j]+b[D+j]*x[j]*scale;
     }
     static void linear(const float* x,int in,float* out,int count,const int8_t* w,const float* b) {
-        for(int i=0;i<count;i++) out[i]=b[i]+b[count+i]*dot(x,w+i*in,in);
+        int i=0;
+#ifdef __ARM_NEON
+        for(;i+3<count;i+=4) {
+            float d[4];
+            const int8_t* p=w+i*in;
+            dot4(x,p,p+in,p+2*in,p+3*in,in,d);
+            out[i]  =b[i]  +b[count+i]  *d[0];
+            out[i+1]=b[i+1]+b[count+i+1]*d[1];
+            out[i+2]=b[i+2]+b[count+i+2]*d[2];
+            out[i+3]=b[i+3]+b[count+i+3]*d[3];
+        }
+#endif
+        for(;i<count;i++) out[i]=b[i]+b[count+i]*dot(x,w+i*in,in);
     }
     static void attend(float qkv[][3*D],int t,float* out) {
         for(int k=0;k<D;k+=H) {
@@ -106,6 +163,15 @@ private:
         int ids[5],count;
         float layers[6][5][3*D];
     };
+    struct Entry {
+        int n;
+        int ids[5];
+        float state[D];
+        float lse;
+        bool hasLse;
+    };
+    static constexpr size_t scratchCacheOffset=((sizeof(Prefix)+alignof(Entry)-1)/alignof(Entry))*alignof(Entry);
+    static_assert(alignof(Prefix)<=4 && alignof(Entry)<=4,"scratch alignment exceeds 4 bytes");
     // BOS and up to four preceding characters.
     void encode(const int* ids,int count,float* output,Prefix* previous=nullptr) const {
         const int8_t* tok=data+2839040;
@@ -165,10 +231,23 @@ private:
         float logits[8192],peak=-INFINITY;
         const float* scales=floats(152064);
         const int8_t* emb=data+2839040;
+#ifdef __ARM_NEON
+        for(int i=0;i<8192;i+=4) {
+            float d[4];
+            const int8_t* p=emb+i*D;
+            dot4(state,p,p+D,p+2*D,p+3*D,D,d);
+            for(int k=0;k<4;k++) {
+                float v=scales[i+k]*d[k];
+                logits[i+k]=v;
+                if(v>peak) peak=v;
+            }
+        }
+#else
         for(int i=0;i<8192;i++) {
             logits[i]=scales[i]*dot(state,emb+i*D,D);
             if(logits[i]>peak) peak=logits[i];
         }
+#endif
         float sum=0;
 #ifdef __ARM_NEON
         for(int j=0;j<8192;j+=4) {
@@ -209,12 +288,14 @@ public:
     // Opaque storage supplied by a single model and scorer. No native
     // handles, thread-local history or global references to editor text.
     static constexpr int slots=64, stride=800, cacheBytes=slots*stride;
+    static constexpr int scratchBytes=int(scratchCacheOffset+sizeof(Entry)*32);
     static_assert(stride>=24+D*sizeof(float),"window state exceeds cache slot");
     // Full-sentence N-best rerank fused with QYD decoder scores (5.5 units/nat).
     // Deduplicates shared 4-char context windows and skips softmax when all
     // candidates share the exact same context at a position.
     int rerank(const int* prefix,int prefixLen,const int* tokens,const int* decScores,
-               int count,int seqLen,float lambda,int maxEvals=28,unsigned char* recent=nullptr,int* runner=nullptr) const {
+               int count,int seqLen,float lambda,int maxEvals=28,unsigned char* recent=nullptr,
+               int* runner=nullptr,void* scratch=nullptr) const {
         if(count<2 || count>8 || seqLen<1 || seqLen>48 || prefixLen<0 || prefixLen>4) return 0;
         if(prefixLen && (!prefix || !valid(prefix,prefixLen))) return 0;
         if(!tokens || !decScores || !valid(tokens,count*seqLen)) return 0;
@@ -262,17 +343,21 @@ public:
             }
             if(count<2) return 0;
         }
-        struct Entry {
-            int n;
-            int ids[5];
-            float state[D];
-            float lse;
-            bool hasLse;
-        };
-        auto* cache=static_cast<Entry*>(malloc(sizeof(Entry)*size_t(maxEvals)));
-        if(!cache) return 0;
-        auto* previous=static_cast<Prefix*>(malloc(sizeof(Prefix)));
-        if(previous) previous->count=0;
+        bool ownScratch=false;
+        Entry* cache=nullptr;
+        Prefix* previous=nullptr;
+        if(scratch) {
+            auto* raw=static_cast<unsigned char*>(scratch);
+            previous=reinterpret_cast<Prefix*>(raw);
+            cache=reinterpret_cast<Entry*>(raw+scratchCacheOffset);
+            previous->count=0;
+        } else {
+            cache=static_cast<Entry*>(malloc(sizeof(Entry)*size_t(maxEvals)));
+            if(!cache) return 0;
+            previous=static_cast<Prefix*>(malloc(sizeof(Prefix)));
+            if(previous) previous->count=0;
+            ownScratch=true;
+        }
         int cached=0;
         struct Use { unsigned char slot,branch; int target; bool normalize; };
         Use uses[48*8];
@@ -323,7 +408,7 @@ public:
                               tokens[k*seqLen+pos],!sharedCtx};
             }
         }
-        if(!ok) { free(previous); free(cache); return 0; }
+        if(!ok) { if(ownScratch) { free(previous); free(cache); } return 0; }
 
         // Sort only distinct contexts, never the score accumulation order.
         auto before=[](const Entry& a,const Entry& b) {
@@ -381,8 +466,7 @@ public:
             float logit=score(e.state,u.target);
             totals[u.branch]+=u.normalize ? logit-e.lse : logit;
         }
-        free(previous);
-        free(cache);
+        if(ownScratch) { free(previous); free(cache); }
         int best=0,second=-1;
         float bestVal=totals[0]+lambda*(float(decScores[0])/5.5f),nextVal=0;
         for(int k=1;k<count;k++) {

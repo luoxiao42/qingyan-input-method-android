@@ -116,7 +116,9 @@ final class KeyboardSettings {
         });
         ui.note(box,"选择后可立即感受。震动和声音也受手机系统设置影响。");
         LinearLayout effects=card("feedback","按键效果");
-        ui.toggle(effects,"按键回弹动画","motion",true);
+        LinearLayout motion=dependent(effects,"按键回弹动画","motion",true);
+        pick(motion,"按下效果",new String[]{"轻微缩小","原尺寸","放大"},"pressStyle",KeyMotion.SHRINK);
+        ui.toggle(motion,"打字时优先高刷","typingHighRefresh",true);
         ui.toggle(effects,"按下时显示字母气泡","bubble",true);
         LinearLayout space=card("space","空格键");
         LinearLayout hold=dependent(space,"长按空格听写","spaceSpeech",true);

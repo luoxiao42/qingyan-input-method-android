@@ -174,12 +174,13 @@ final class SpeechText {
 
     static boolean shouldSkipPolish(String raw) {
         if(raw==null) return true;
-        int letters=0;
+        int letters=0, fillers=0;
         for(int i=0;i<raw.length();i++) {
             char c=raw.charAt(i);
-            if("嗯呃啊哦唉".indexOf(c)>=0) return false;
+            if("嗯呃啊哦唉".indexOf(c)>=0) { fillers++; letters++; continue; }
             if(!Character.isWhitespace(c) && "。．.！？!?，,；;：:、…\"'“”‘’()（）".indexOf(c)<0) letters++;
         }
+        if(fillers>0 && letters>fillers) return false;
         return letters<=4;
     }
     private static final Pattern SPELLING=Pattern.compile("代号|拼写|保留原|小写|大写|不要改|别改|逐字|字母|原样");

@@ -92,7 +92,50 @@ final class Keyboard extends LinearLayout {
         }
     }
 
-    private TextView pill,draftText,target,submit,mark;
+    private TextView pill,target,submit,mark;
+    private DraftLine draftText;
+
+    // Keep focus in the app. Only the local source caret moves on taps/drags.
+    private final class DraftLine extends TextView {
+        private final Paint pen=new Paint(Paint.ANTI_ALIAS_FLAG);
+        private int caret=-1;
+        DraftLine() {
+            super(Keyboard.this.ime);
+            setFocusable(false);
+            setClickable(true);
+            pen.setColor(accent);
+            pen.setStrokeWidth(Math.max(2,dp(1)));
+        }
+        void contents(String value,int offset) {
+            boolean changed=!value.contentEquals(getText());
+            if(changed) setText(value);
+            if(!changed && offset==caret) return;
+            caret=offset;
+            if(caret>=0) bringPointIntoView(caret);
+            else scrollTo(0,0);
+            invalidate();
+        }
+        @Override protected void onLayout(boolean changed,int l,int t,int r,int b) {
+            super.onLayout(changed,l,t,r,b);
+            if(caret>=0 && caret<=length()) bringPointIntoView(caret);
+        }
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            if(caret<0 || getLayout()==null) return true;
+            int action=e.getActionMasked();
+            if(action==MotionEvent.ACTION_DOWN || action==MotionEvent.ACTION_MOVE || action==MotionEvent.ACTION_UP) {
+                ime.positionDraft(getOffsetForPosition(e.getX(),e.getY()));
+                if(action==MotionEvent.ACTION_UP) performClick();
+            }
+            return true;
+        }
+        @Override protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            if(caret<0 || length()==0 || caret>length() || getLayout()==null) return;
+            float x=getTotalPaddingLeft()+getLayout().getPrimaryHorizontal(caret);
+            float y=getHeight()*.5f;
+            canvas.drawLine(x,y-dp(9),x,y+dp(9),pen);
+        }
+    }
     private final java.util.EnumMap<Shortcut,TextView> buttons=new java.util.EnumMap<>(Shortcut.class);
     private int mask;
     int shortcutMask() { return mask; }
@@ -222,8 +265,8 @@ final class Keyboard extends LinearLayout {
         draftBar=line();
         draftBar.setBackground(barSurface());
         draftBar.setPadding(dp(6),0,dp(6),0);
-        TextView exit=toolIcon(KeyArt.CLOSE,"放弃草稿或取消请求",muted);
-        exit.setContentDescription("放弃草稿或取消请求");
+        TextView exit=toolIcon(KeyArt.CLOSE,"关闭翻译并保留已上屏译文",muted);
+        exit.setContentDescription("关闭翻译并保留已上屏译文");
         orderedTap(exit,v -> ime.tool("close"));
         draftBox=line();
         draftBox.setBackground(barSurface());
@@ -237,11 +280,13 @@ final class Keyboard extends LinearLayout {
         draftMode=text("",12,muted);
         draftMode.setEllipsize(TextUtils.TruncateAt.END);
         draftBar.addView(draftMode,new LayoutParams(0,-1,1));
-        draftText=text("",15,ink);
+        draftText=new DraftLine();
+        label(draftText,"",15,ink);
         draftText.setGravity(Gravity.CENTER_VERTICAL);
         draftText.setHint("输入中文");
         draftText.setHintTextColor(muted);
-        draftText.setEllipsize(TextUtils.TruncateAt.START);
+        draftText.setEllipsize(null);
+        draftText.setHorizontallyScrolling(true);
         draftText.setBackground(borderedBox(paper,11,divider));
         draftText.setPadding(dp(10),0,dp(10),0);
         draftBox.addView(draftText,new LayoutParams(0,-1,1));
@@ -265,9 +310,45 @@ final class Keyboard extends LinearLayout {
         }
         addView(tabs,-1,dp(bar));
     }
-    void tools(boolean allowed,String otp,String draft,int language,boolean sending,boolean recording,
+    void tools(boolean allowed,String otp,TranslationDraft draft,int language,boolean sending,boolean recording,
                boolean hasMic,boolean symbols) {
-        boolean offer=allowed && hasMic && ime.spaceSpeech() && !sending && !recording && draft==null && !ime.hasPending();
+        if(ime.hasPending() && !symbols && draft==null && otp==null && !sending && !recording &&
+                voicePanel==null && deck==null && quickSet==null &&
+                (!allowed || ime.englishTips().length==0)) {
+            String[] q=allowed ? ime.quickLabels() : null;
+            if(q==null) {
+                if(spaceMic) {
+                    spaceMic=false;
+                    if(spaceKey!=null) spaceKey.invalidate();
+                }
+                if(spaceKey!=null) {
+                    String want = spaceHint != null ? spaceHint : normalSpace;
+                    if(want != null && !want.contentEquals(spaceKey.getText())) spaceKey.setText(want);
+                }
+                if(voiceOverlay!=null) {
+                    voiceOverlay.hide();
+                    if(page!=null) page.setVisibility(VISIBLE);
+                    if(oneHandActive!=0 && sideGutter.getVisibility()==INVISIBLE) sideGutter.setVisibility(VISIBLE);
+                }
+                setVis(tabs, GONE);
+                if(setup!=null && setup.getVisibility()==VISIBLE) dismissSetup();
+                setVis(idle, GONE);
+                draftBoxVisible=false;
+                setVis(draftBox, GONE);
+                syncPreviewSurface();
+                setVis(draftBar, GONE);
+                draftText.contents("",-1);
+                setVis(completionScroll, GONE);
+                setVis(assocScroll, GONE);
+                setVis(assocClose, GONE);
+                lastAssoc=null;
+                setVis(cancelDictation, GONE);
+                setVis(pill, GONE);
+                if(pill.length()>0) pill.setText("");
+                return;
+            }
+        }
+        boolean offer=allowed && hasMic && ime.spaceSpeech() && !sending && !recording && !ime.hasPending();
         if(spaceMic!=offer && spaceKey!=null) {
             spaceMic=offer;
             spaceKey.invalidate();
@@ -344,14 +425,15 @@ final class Keyboard extends LinearLayout {
             target.setVisibility(voice?GONE:VISIBLE);
             target.setText(Cloud.LANG[language].split("（")[0]+" ▾");
             target.setContentDescription("译成"+Cloud.LANG[language]);
-            String hintText=ime.automatic()?"输入要翻译的中文":"输入中文，点翻译上屏";
+            String hintText=offer?"输入中文或长按空格说话":ime.automatic()?"输入要翻译的中文":"输入中文，点翻译上屏";
             if(!hintText.contentEquals(draftText.getHint())) draftText.setHint(hintText);
-            draftMode.setText(voice?"听写":ime.automatic()?"停顿后自动翻译上屏":"手动上屏");
-            String value=voice?"正在识别…":draft;
-            if(!value.contentEquals(draftText.getText())) draftText.setText(value);
-            submit.setText(voice?"":sending?"翻译中":"翻译");
-            if(enterKey!=null && writing) { enterKey.setText("翻译"); enterKey.setContentDescription("立即翻译上屏"); }
-        } else if(draftText.length()>0) draftText.setText("");
+            boolean synced=writing && draft.current(language) && !composing;
+            String action=voice?"":synced?"完成":draft.paused?"插入":draft.linked()?"更新":"翻译";
+            draftMode.setText(voice?"听写":draft.paused?"已暂停 · 点插入追加":synced?"已同步 · 可继续改":ime.automatic()?"停顿后自动更新":"手动更新");
+            draftText.contents(voice?"正在识别…":draft.source,voice?-1:draft.caret);
+            submit.setText(sending && writing?"翻译中":action);
+            if(enterKey!=null && writing) { enterKey.setText(action); enterKey.setContentDescription(action); }
+        } else draftText.contents("",-1);
         String[] tips=ime.englishTips();
         boolean suggesting=allowed && !hint && !writing && !voice && !recording && !symbols && tips.length>0;
         setVis(completionScroll,suggesting?VISIBLE:GONE);
@@ -549,6 +631,12 @@ final class Keyboard extends LinearLayout {
     @Override protected void onDetachedFromWindow() {
         dismissBubble(false);
         dismissCandidate();
+        releaseDrawerViews();
+        drawerCellPool.clear();
+        drawerRowPool.clear();
+        drawerHRulePool.clear();
+        drawerVRulePool.clear();
+        clearCapCache();
         getViewTreeObserver().removeOnGlobalLayoutListener(fitNavigation);
         super.onDetachedFromWindow();
     }
@@ -1065,6 +1153,50 @@ final class Keyboard extends LinearLayout {
     private int drawerCols = 5, drawerWidth, drawerFree, drawerShown;
     private LinearLayout drawerList, drawerRow;
     private java.util.HashSet<String> drawerSeen;
+    private Drawable.ConstantState drawerCellBgState;
+    private final java.util.ArrayDeque<TextView> drawerCellPool = new java.util.ArrayDeque<>(96);
+    private final java.util.ArrayDeque<LinearLayout> drawerRowPool = new java.util.ArrayDeque<>(24);
+    private final java.util.ArrayDeque<View> drawerHRulePool = new java.util.ArrayDeque<>(24);
+    private final java.util.ArrayDeque<View> drawerVRulePool = new java.util.ArrayDeque<>(96);
+    private void releaseDrawerViews() {
+        if (drawerList != null) {
+            for (int i = drawerList.getChildCount() - 1; i >= 0; i--) {
+                View child = drawerList.getChildAt(i);
+                if (child instanceof LinearLayout) {
+                    LinearLayout row = (LinearLayout) child;
+                    for (int j = row.getChildCount() - 1; j >= 0; j--) {
+                        View c = row.getChildAt(j);
+                        if (c instanceof TextView) {
+                            TextView tv = (TextView) c;
+                            tv.setOnClickListener(null);
+                            tv.setOnLongClickListener(null);
+                            tv.setOnTouchListener(null);
+                            tv.setLongClickable(false);
+                            tv.setPressed(false);
+                            tv.setText("");
+                            tv.setContentDescription(null);
+                            tv.setTypeface(Typeface.DEFAULT);
+                            if (drawerCellPool.size() < 96) drawerCellPool.addLast(tv);
+                        } else if (c.getClass() == View.class && c.getWidth() <= 2 && drawerVRulePool.size() < 96) {
+                            drawerVRulePool.addLast(c);
+                        }
+                    }
+                    row.removeAllViews();
+                    if (drawerRowPool.size() < 24) drawerRowPool.addLast(row);
+                } else if (child.getClass() == View.class && child.getHeight() <= 2 && drawerHRulePool.size() < 24) {
+                    drawerHRulePool.addLast(child);
+                }
+            }
+            drawerList.removeAllViews();
+        }
+        panel.removeAllViews();
+        drawerList = drawerRow = null;
+    }
+    private Drawable nextDrawerCellBg() {
+        if (drawerCellBgState == null) drawerCellBgState = pillState(0, accentSoft, 6, 0).getConstantState();
+        Drawable d = drawerCellBgState != null ? drawerCellBgState.newDrawable() : pillState(0, accentSoft, 6, 0);
+        return d;
+    }
 
     private void openCandidateDrawer(boolean singlesOnly, String soundFilter) {
         if(current==null) return;
@@ -1103,7 +1235,7 @@ final class Keyboard extends LinearLayout {
 
         cancelPresses();
         setRowsVisible(false);
-        panel.removeAllViews();
+        releaseDrawerViews();
         panel.setPadding(dp(2),0,dp(2),0);
         int height=gridHeight;
         ScrollView scroller=new ScrollView(ime);
@@ -1215,16 +1347,23 @@ final class Keyboard extends LinearLayout {
         if(drawerRow==null || drawerFree<span) {
             if(drawerRow!=null && drawerFree>0) gap(drawerRow,drawerFree);
             if(drawerList.getChildCount()>0) {
-                View rule=new View(ime);
-                rule.setBackgroundColor(divider);
+                View rule=drawerHRulePool.pollLast();
+                if(rule==null) {
+                    rule=new View(ime);
+                    rule.setBackgroundColor(divider);
+                }
                 drawerList.addView(rule,-1,1);
             }
-            drawerRow=line();
+            drawerRow=drawerRowPool.pollLast();
+            if(drawerRow==null) drawerRow=line();
             drawerList.addView(drawerRow,-1,dp(38));
             drawerFree=drawerCols;
         } else if(drawerRow.getChildCount()>0) {
-            View vrule=new View(ime);
-            vrule.setBackgroundColor(divider);
+            View vrule=drawerVRulePool.pollLast();
+            if(vrule==null) {
+                vrule=new View(ime);
+                vrule.setBackgroundColor(divider);
+            }
             LayoutParams lp=new LayoutParams(1,dp(20));
             lp.gravity=Gravity.CENTER_VERTICAL;
             drawerRow.addView(vrule,lp);
@@ -1233,12 +1372,20 @@ final class Keyboard extends LinearLayout {
         drawerShown++;
         int textSp=len<=1 ? Math.max(17,candidateSp-1) :
                    len<=3 ? Math.max(16,candidateSp-2) : Math.max(14,candidateSp-4);
-        TextView cell=text(display,textSp,first ? accent : ink);
-        cell.setGravity(Gravity.CENTER);
-        cell.setPadding(dp(2),0,dp(2),0);
-        cell.setBackground(pillState(0,accentSoft,6,0));
-        cell.setEllipsize(TextUtils.TruncateAt.END);
+        TextView cell=drawerCellPool.pollLast();
+        if(cell==null) {
+            cell=text(display,textSp,first ? accent : ink);
+            cell.setGravity(Gravity.CENTER);
+            cell.setPadding(dp(2),0,dp(2),0);
+            cell.setBackground(nextDrawerCellBg());
+            cell.setEllipsize(TextUtils.TruncateAt.END);
+        } else {
+            cell.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP,textSp);
+            cell.setTextColor(first ? accent : ink);
+            cell.setText(display);
+        }
         if(first) cell.setTypeface(medium);
+        else cell.setTypeface(Typeface.DEFAULT);
         cell.setContentDescription(display+" "+sound);
         if(whole) candidateMenu(cell);
         final String[] snap=drawerSnapshot;
@@ -1417,11 +1564,10 @@ final class Keyboard extends LinearLayout {
         if(wasOpen) {
             expanded=false;
             setVis(panel, GONE);
-            panel.removeAllViews();
+            releaseDrawerViews();
             setRowsVisible(true);
             browsing=false;
             filter=null;
-            drawerList=drawerRow=null;
             drawerSeen=null;
             drawerNextOffset=-1;
         }
@@ -1648,6 +1794,17 @@ final class Keyboard extends LinearLayout {
         return 0xff000000 | (r<<16) | (g<<8) | b;
     }
 
+    private final java.util.LinkedHashMap<Long, android.graphics.Bitmap> capCache =
+            new java.util.LinkedHashMap<Long, android.graphics.Bitmap>(32, 0.75f, true) {
+                @Override protected boolean removeEldestEntry(java.util.Map.Entry<Long, android.graphics.Bitmap> eldest) {
+                    return size() > 24;
+                }
+            };
+    private void clearCapCache() {
+        capCache.clear();
+    }
+    private final int capPad = Math.max(4, (int) Math.ceil(unit * 3f));
+
     // Keep the platform click, long-click and accessibility node, but record
     // the cap, its legends and its action as one hardware display list.
     private final class KeyFace extends View {
@@ -1656,9 +1813,15 @@ final class Keyboard extends LinearLayout {
         String hint;
         private String faceLabel;
         private android.graphics.LinearGradient jadeFinish;
+        // Cached text layout metrics to avoid measureText/getTextBounds per press frame.
+        private int mW = -1, mH = -1, mCapFace;
+        private String mText, mHint;
+        private boolean mAlpha, mGroup, mSub, mMainBold;
+        private float mHintSize, mHintX, mHintY, mTextSize, mDrawX, mBaseline;
 
         @Override protected void onSizeChanged(int w,int h,int oldW,int oldH) {
             super.onSizeChanged(w,h,oldW,oldH);
+            mW = -1;
             if(theme!=Appearance.JADE_LIGHT || h<=0) return;
             // Use the mark's emerald gradient only on the action key.
             int from=face==confirm ? 0xff078c77 : face==control ? 0xffb8efdf : 0xffffffff;
@@ -1680,6 +1843,7 @@ final class Keyboard extends LinearLayout {
         void setText(String label) {
             if(!faceLabel.equals(label)) {
                 faceLabel=label;
+                mText=null;
                 invalidate();
             }
         }
@@ -1693,16 +1857,8 @@ final class Keyboard extends LinearLayout {
             drawFace(c);
             c.restoreToCount(saved);
         }
-        private void drawFace(Canvas c) {
-            float w=getWidth(),h=getHeight(),x=w*.5f,y=h*.5f;
-            float inset=unit*(theme.plush ? 2.6f : theme.neumorphic ? 2.4f : theme.matte ? 2.1f : 2f);
-            float top=unit*(theme.plush ? 2.8f : theme.neumorphic ? 3.2f : 3f),base=h-top;
-            float radius=theme.plush
-                    ? Math.min(unit*12.5f,(base-top)*.44f)
-                    : Math.min(unit*(theme.neumorphic ? 8.5f : theme.matte ? 6.8f : 6.5f),(base-top)*.32f);
-            boolean down=isPressed(),action=face==confirm;
-            String tag=(String)getTag();
-            // A press changes the tint, not the position of the legend or the bevel.
+        private void drawCapShape(Canvas c, float w, float h, boolean down, boolean action, String tag,
+                                  float inset, float top, float base, float radius) {
             int currentFace=down ? (action?confirmDown:active) : capFace;
             if(theme==Appearance.JADE_LIGHT) {
                 float depth=unit*(down ? .55f : 1.8f);
@@ -1727,49 +1883,41 @@ final class Keyboard extends LinearLayout {
                     c.drawRoundRect(inset+half,top+half,w-inset-half,base-depth-half,r-half,r-half,fill);
                     fill.setStyle(Paint.Style.FILL);
                 }
-                y+=lift-unit*.4f;
             } else if(theme.plush) {
-                // Cute macaron plush skeuomorphic keycaps: pastel color variety + fluffy halo shadow + 3D pillow cushion.
                 int capColor=currentFace;
                 int skirtColor;
                 if(action) {
                     skirtColor=0xffc75973;
                 } else if("shift".equals(tag) || "delete".equals(tag)) {
-                    if(!down) capColor=0xffe5ddf4; // pastel lavender-lilac
+                    if(!down) capColor=0xffe5ddf4;
                     skirtColor=0xffc8bddc;
                 } else if("space".equals(tag)) {
-                    if(!down) capColor=0xfffff7e6; // fluffy butter-cream
+                    if(!down) capColor=0xfffff7e6;
                     skirtColor=0xffe5d5ba;
                 } else if(capFace==control) {
-                    skirtColor=0xffb4d2c5; // deeper pistachio-mint skirt
+                    skirtColor=0xffb4d2c5;
                 } else {
-                    skirtColor=0xffe3d3cc; // warm rose-cream skirt
+                    skirtColor=0xffe3d3cc;
                 }
                 float pressDrop=down ? unit*1.5f : 0f;
                 float capTop=top+pressDrop, capBottom=base-unit*2.2f+pressDrop;
                 fill.setStyle(Paint.Style.FILL);
                 if(!down) {
-                    // 3-layer fluffy diffused halo shadow (毛绒绒柔光影)
                     fill.setColor(0x1278544b);
                     c.drawRoundRect(inset-unit*0.6f,top+unit*2.6f,w-inset+unit*0.6f,base+unit*1.2f,radius+unit*1.0f,radius+unit*1.0f,fill);
                     fill.setColor(0x1f78544b);
                     c.drawRoundRect(inset-unit*0.2f,top+unit*1.9f,w-inset+unit*0.2f,base+unit*0.55f,radius+unit*0.5f,radius+unit*0.5f,fill);
                 }
-                // Tactile 3D macaron cushion skirt (拟物厚度底座)
                 fill.setColor(skirtColor);
                 c.drawRoundRect(inset,top+unit*1.6f,w-inset,base,radius,radius,fill);
-                // Chubby pillow keycap top
                 fill.setColor(capColor);
                 c.drawRoundRect(inset,capTop,w-inset,capBottom,radius,radius,fill);
-                // Soft felt/plush micro-grain overlay
                 if(plushPaint==null) plushPaint=makePlushPaint();
                 c.drawRoundRect(inset,capTop,w-inset,capBottom,radius,radius,plushPaint);
                 if(!down) {
-                    // Puffy cloud-like top dome sheen
                     fill.setColor(action ? 0x26ffffff : 0x72ffffff);
                     float domeInset=inset+unit*1.8f;
                     c.drawRoundRect(domeInset,capTop+unit*0.9f,w-domeInset,capTop+(capBottom-capTop)*0.40f,radius*0.8f,radius*0.8f,fill);
-                    // Cozy soft inner rim
                     fill.setStyle(Paint.Style.STROKE);
                     float stroke=Math.max(1f,unit*0.85f);
                     fill.setStrokeWidth(stroke);
@@ -1778,9 +1926,7 @@ final class Keyboard extends LinearLayout {
                     c.drawRoundRect(inset+half,capTop+half,w-inset-half,capBottom-half,radius,radius,fill);
                     fill.setStyle(Paint.Style.FILL);
                 }
-                y+=pressDrop-unit*1.0f;
             } else if(theme.neumorphic) {
-                // Dual-light soft neumorphic extrusion: diffused bottom-right shadow + top-left ambient lift.
                 fill.setStyle(Paint.Style.FILL);
                 fill.setColor((rim & 0x00ffffff) | (theme.dark ? 0x55000000 : 0x66000000));
                 c.drawRoundRect(inset+unit*1.2f,top+unit*2.0f,w-inset+unit*0.8f,base+unit*1.0f,radius,radius,fill);
@@ -1792,7 +1938,6 @@ final class Keyboard extends LinearLayout {
                 }
                 fill.setColor(currentFace);
                 c.drawRoundRect(inset,top,w-inset,base-unit*0.4f,radius,radius,fill);
-                // Subtle beveled glass hairline
                 fill.setStyle(Paint.Style.STROKE);
                 float stroke=Math.max(1f,unit*0.7f);
                 fill.setStrokeWidth(stroke);
@@ -1801,28 +1946,22 @@ final class Keyboard extends LinearLayout {
                 c.drawRoundRect(inset+half,top+half,w-inset-half,base-unit*0.4f-half,radius,radius,fill);
                 fill.setStyle(Paint.Style.FILL);
             } else if(theme.matte) {
-                // Frosted matte PBT-like keycap: zero glossy glare, fine micro-grain, subtle 3D bevel thickness.
                 float skirtDepth=unit*1.35f;
                 float pressDrop=down ? unit*0.9f : 0f;
                 float capTop=top+pressDrop, capBottom=base-skirtDepth+pressDrop;
                 fill.setStyle(Paint.Style.FILL);
                 if(!down) {
-                    // Soft ambient occlusion shadow beneath keycap
                     fill.setColor(theme.dark ? 0x3a000000 : 0x16141a24);
                     c.drawRoundRect(inset-unit*0.15f,top+unit*2.0f,w-inset+unit*0.15f,base+unit*0.85f,radius+unit*0.35f,radius+unit*0.35f,fill);
                 }
-                // Subtle color-matched 3D matte skirt lip (physical thickness without heavy cartoon extrusion)
                 float skirtFactor=theme.dark ? 0.62f : (action ? 0.80f : 0.85f);
                 fill.setColor(shadeColor(currentFace,skirtFactor));
                 c.drawRoundRect(inset,top+unit*1.25f,w-inset,base,radius,radius,fill);
-                // Matte keycap top face
                 fill.setColor(currentFace);
                 c.drawRoundRect(inset,capTop,w-inset,capBottom,radius,radius,fill);
-                // Fine frosted sandblasted micro-grain overlay
                 if(mattePaint==null) mattePaint=makeMattePaint(theme.dark);
                 c.drawRoundRect(inset,capTop,w-inset,capBottom,radius,radius,mattePaint);
                 if(!down) {
-                    // Restrained non-glossy contour defining the matte bevel edge
                     fill.setStyle(Paint.Style.STROKE);
                     float stroke=Math.max(1f,unit*0.6f);
                     fill.setStrokeWidth(stroke);
@@ -1833,7 +1972,6 @@ final class Keyboard extends LinearLayout {
                     c.drawRoundRect(inset+half,capTop+half,w-inset-half,capBottom-half,radius,radius,fill);
                     fill.setStyle(Paint.Style.FILL);
                 }
-                y+=pressDrop-skirtDepth*0.45f;
             } else {
                 fill.setStyle(Paint.Style.FILL);
                 if(!down) {
@@ -1855,7 +1993,45 @@ final class Keyboard extends LinearLayout {
                     fill.setStyle(Paint.Style.FILL);
                 }
             }
-            if(!theme.plush && !theme.matte) y-=unit*.5f;
+        }
+        private void drawFace(Canvas c) {
+            int iw=getWidth(), ih=getHeight();
+            float w=iw,h=ih,x=w*.5f,y=h*.5f;
+            float inset=unit*(theme.plush ? 2.6f : theme.neumorphic ? 2.4f : theme.matte ? 2.1f : 2f);
+            float top=unit*(theme.plush ? 2.8f : theme.neumorphic ? 3.2f : 3f),base=h-top;
+            float radius=theme.plush
+                    ? Math.min(unit*12.5f,(base-top)*.44f)
+                    : Math.min(unit*(theme.neumorphic ? 8.5f : theme.matte ? 6.8f : 6.5f),(base-top)*.32f);
+            boolean down=isPressed(),action=face==confirm;
+            String tag=(String)getTag();
+            if(iw>0 && ih>0 && iw<=600 && ih<=300) {
+                int variant=action ? 1 : (theme.plush && ("shift".equals(tag)||"delete".equals(tag))) ? 2
+                        : (theme.plush && "space".equals(tag)) ? 3 : (capFace==control) ? 4
+                        : (capFace==face ? 0 : 5);
+                if(theme==Appearance.JADE_LIGHT && capFace!=face) variant|=8;
+                long key=((long)iw<<48)|((long)ih<<34)|((long)(capFace&0x00ffffff)<<6)|((long)(variant&15)<<2)|(down?1L:0L)|(action?2L:0L);
+                android.graphics.Bitmap bmp=capCache.get(key);
+                if(bmp==null || bmp.isRecycled()) {
+                    bmp=android.graphics.Bitmap.createBitmap(iw+capPad*2,ih+capPad*2,android.graphics.Bitmap.Config.ARGB_8888);
+                    Canvas bc=new Canvas(bmp);
+                    bc.translate(capPad,capPad);
+                    drawCapShape(bc,w,h,down,action,tag,inset,top,base,radius);
+                    capCache.put(key,bmp);
+                }
+                c.drawBitmap(bmp,-capPad,-capPad,null);
+            } else {
+                drawCapShape(c,w,h,down,action,tag,inset,top,base,radius);
+            }
+            if(theme==Appearance.JADE_LIGHT) {
+                y+=(down ? unit*1.25f : 0)-unit*.4f;
+            } else if(theme.plush) {
+                y+=(down ? unit*1.5f : 0f)-unit*1.0f;
+            } else if(theme.matte) {
+                y+=(down ? unit*0.9f : 0f)-unit*1.35f*0.45f;
+            } else {
+                y-=unit*.5f;
+            }
+            float baseY=y;
             CharSequence text=getText();
 
             int icon="delete".equals(tag)?KeyArt.ERASE:
@@ -1883,38 +2059,65 @@ final class Keyboard extends LinearLayout {
             boolean sub=h>=40*unit && (mic || hint!=null);
             boolean alpha=rows.alpha && tag!=null && tag.length()==1 && tag.charAt(0)>='a' && tag.charAt(0)<='z';
             boolean group=rows.t9 && face==paper && !space && hint!=null;
+            String curText=text.toString();
+            boolean valid=(mW==iw && mH==ih && mCapFace==capFace && mAlpha==alpha && mGroup==group
+                    && mSub==sub && curText.equals(mText) && (hint==mHint || (hint!=null && hint.equals(mHint))));
+            if(!valid) {
+                mW=iw; mH=ih; mCapFace=capFace; mAlpha=alpha; mGroup=group; mSub=sub;
+                mText=curText; mHint=hint;
+                if(sub && !mic) {
+                    print.setTypeface(Typeface.DEFAULT);
+                    print.setTextAlign(Paint.Align.CENTER);
+                    mHintSize=(group?10:9)*unit;
+                    print.setTextSize(mHintSize);
+                    if("。".equals(hint) || ".".equals(hint)) {
+                        print.getTextBounds(hint,0,1,glyphBounds);
+                        mHintX=w*.5f+print.measureText(hint)*.5f-glyphBounds.exactCenterX();
+                        mHintY=-h*.245f-glyphBounds.exactCenterY();
+                    } else {
+                        mHintX=w*.5f;
+                        mHintY=-h*.245f-(print.ascent()+print.descent())*.5f;
+                    }
+                }
+                float ty=sub ? h*.103f : 0f;
+                if(curText.length()>0) {
+                    mMainBold=alpha || group || action || (capFace==paper && face==control);
+                    print.setTextAlign(Paint.Align.CENTER);
+                    print.setTypeface(mMainBold ? medium : Typeface.DEFAULT);
+                    float sz=(alpha?19*unit:space?14.5f*unit:face==control && curText.length()>=2?14.5f*unit:this.size)*keyFontScale;
+                    sz=Math.min(sz,h*(sub ? .41f : .54f)*Math.max(1f,keyFontScale));
+                    print.setTextSize(sz);
+                    float available=w-10*unit,actual=print.measureText(curText);
+                    if(actual>available && available>0) {
+                        sz=sz*available/actual;
+                        print.setTextSize(sz);
+                    }
+                    mTextSize=sz;
+                    mDrawX=w*.5f;
+                    mBaseline=ty-(print.ascent()+print.descent())*.5f;
+                    if(curText.length()==1 && "，。、：；".indexOf(curText.charAt(0))>=0) {
+                        print.getTextBounds(curText,0,1,glyphBounds);
+                        mDrawX=w*.5f+print.measureText(curText)*.5f-glyphBounds.exactCenterX();
+                        mBaseline=ty-glyphBounds.exactCenterY();
+                    }
+                }
+            }
             if(sub) {
-                if(mic) art.icon(c,KeyArt.MIC,x,y-h*.257f,12*unit,subMuted);
+                if(mic) art.icon(c,KeyArt.MIC,x,baseY-h*.257f,12*unit,subMuted);
                 else {
                     print.setTypeface(Typeface.DEFAULT);
                     print.setColor(subMuted);
                     print.setTextAlign(Paint.Align.CENTER);
-                    print.setTextSize((group?10:9)*unit);
-                    if("。".equals(hint) || ".".equals(hint)) {
-                        print.getTextBounds(hint,0,1,glyphBounds);
-                        c.drawText(hint,x+print.measureText(hint)*.5f-glyphBounds.exactCenterX(),
-                                y-h*.245f-glyphBounds.exactCenterY(),print);
-                    } else c.drawText(hint,x,y-h*.245f-(print.ascent()+print.descent())*.5f,print);
+                    print.setTextSize(mHintSize);
+                    c.drawText(hint,mHintX,baseY+mHintY,print);
                 }
-                y+=h*.103f;
             }
-            if(text.length()==0) return;
+            if(curText.length()==0) return;
             print.setTextAlign(Paint.Align.CENTER);
-            print.setTypeface(alpha || group || action || (capFace==paper && face==control) ? medium : Typeface.DEFAULT);
+            print.setTypeface(mMainBold ? medium : Typeface.DEFAULT);
             print.setColor(color);
-            float size=(alpha?19*unit:space?14.5f*unit:face==control && text.length()>=2?14.5f*unit:this.size)*keyFontScale;
-            print.setTextSize(Math.min(size,h*(sub ? .41f : .54f)*Math.max(1f,keyFontScale)));
-            float available=w-10*unit,actual=print.measureText(text,0,text.length());
-            if(actual>available && available>0) print.setTextSize(print.getTextSize()*available/actual);
-            float baseline=y-(print.ascent()+print.descent())*.5f;
-            // CJK punctuation can occupy only a corner of its full-width cell.
-            if(text.length()==1 && "，。、：；".indexOf(text.charAt(0))>=0) {
-                String mark=text.toString();
-                print.getTextBounds(mark,0,1,glyphBounds);
-                x+=print.measureText(mark)*.5f-glyphBounds.exactCenterX();
-                baseline=y-glyphBounds.exactCenterY();
-            }
-            c.drawText(text,0,text.length(),x,baseline,print);
+            print.setTextSize(mTextSize);
+            c.drawText(curText,mDrawX,baseY+mBaseline,print);
         }
     }
 
@@ -1995,7 +2198,8 @@ final class Keyboard extends LinearLayout {
     private KeyPreview floating;
     private final class KeyPreview extends View {
         private final Paint label=new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Runnable fade=()->animate().alpha(0f).setDuration(50)
+        private int fadeMs;
+        private final Runnable fade=()->animate().alpha(0f).setDuration(fadeMs)
                 .withEndAction(this::hideNow).start();
         private String value;
         private float baseline;
@@ -2048,10 +2252,13 @@ final class Keyboard extends LinearLayout {
         if(floating==null) floating=new KeyPreview();
         floating.show((KeyFace)key,tile,symbol);
     }
-    void dismissBubble(boolean linger) {
+    void dismissBubble(boolean linger) { dismissBubble(linger,false); }
+    void dismissBubble(boolean linger,boolean rapid) {
         if(floating==null || floating.value==null) return;
-        if(linger && ime.previewKeys() && android.animation.ValueAnimator.areAnimatorsEnabled())
-            floating.postDelayed(floating.fade,70);
+        if(linger && ime.previewKeys() && android.animation.ValueAnimator.areAnimatorsEnabled()) {
+            floating.fadeMs=rapid ? 32 : 45;
+            floating.postDelayed(floating.fade,rapid ? 26 : 55);
+        }
         else floating.hideNow();
     }
 

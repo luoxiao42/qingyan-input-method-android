@@ -49,6 +49,16 @@ public final class ToolsTest {
         assert filled[30].equals(full[26]) && full[30].equals("extra30");
     }
     public static void main(String[] args) throws Exception {
+        assert !KeyMotion.rapid(0,1) && !KeyMotion.rapid(100,99);
+        assert KeyMotion.rapid(100,180) && !KeyMotion.rapid(100,260);
+        float normal=KeyMotion.scale(KeyMotion.SHRINK,false,false);
+        assert normal>.98f && normal<1 && KeyMotion.scale(KeyMotion.SHRINK,true,false)>normal;
+        assert KeyMotion.scale(KeyMotion.SHRINK,false,true)>normal;
+        assert KeyMotion.scale(KeyMotion.STILL,true,false)==1;
+        assert KeyMotion.scale(KeyMotion.EXPAND,false,false)==1.05f;
+        assert KeyMotion.pickRate(0,60)==0 && KeyMotion.pickRate(0,144)==0;
+        assert KeyMotion.pickRate(90,119.88f)==119.88f && KeyMotion.pickRate(120,90)==120;
+
         contextPairs();
         // While recording canSpeak() is false. UP must still reach the stop logic.
         assert SpaceHold.silent(new byte[32000*60]);
@@ -58,10 +68,25 @@ public final class ToolsTest {
         assert !SpaceHold.needsSetup(true,false);
         assert !SpaceHold.needsSetup(false,true);
         assert SpaceHold.needsSetup(false,false);
-        assert !SpaceHold.finishPanel(false,false);
-        assert SpaceHold.finishPanel(false,true);
-        assert SpaceHold.finishPanel(true,false);
-        assert SpaceHold.finishPanel(true,true);
+        assert Dictation.panelPreview("com.openai.chatgpt",false,false,-1);
+        assert !Dictation.panelPreview("chat",false,false,-1);
+        assert Dictation.panelPreview(null,true,false,-1);
+        assert Dictation.panelPreview("chat",false,true,-1);
+        assert Dictation.panelPreview("chat",false,false,0);
+        // Switch from the voice panel back to typing with a saved target.
+        for (int saved : new int[]{-1,0,1,2,7}) {
+            assert Dictation.outputLanguage(false,false,saved)==saved;
+            assert Dictation.outputLanguage(true,false,saved)==-1;
+            assert Dictation.outputLanguage(true,true,saved)==-1;
+            assert Dictation.outputLanguage(false,true,saved)==-1;
+        }
+        assert !SpaceHold.finishPanel(false,false,100);
+        assert SpaceHold.finishPanel(false,true,100);
+        assert SpaceHold.finishPanel(true,false,100);
+        assert SpaceHold.finishPanel(true,true,100);
+        assert !SpaceHold.finishPanel(false,false,319);
+        assert SpaceHold.finishPanel(false,false,320);
+        assert SpaceHold.finishPanel(false,false,5000);
         assert SpaceHold.delay(0,1000,0)==120 && SpaceHold.delay(0,1000,601)==320;
         assert SpaceHold.delay(1,1000,600)==220 && SpaceHold.delay(1,1000,999)==380;
         assert SpaceHold.delay(2,1000,0)==400 && SpaceHold.delay(2,1000,601)==500;
@@ -84,7 +109,11 @@ public final class ToolsTest {
         assert SpeechText.clean("嗯，那个，我们开始吧").equals("我们开始吧");
         assert SpeechText.shouldSkipPolish("好的。");
         assert SpeechText.shouldSkipPolish("收到！");
+        assert SpeechText.shouldSkipPolish("嗯");
+        assert SpeechText.shouldSkipPolish("啊。");
+        assert SpeechText.shouldSkipPolish("嗯嗯");
         assert !SpeechText.shouldSkipPolish("嗯，好");
+        assert !SpeechText.shouldSkipPolish("啊对");
         assert !SpeechText.shouldSkipPolish("今天下午去开会");
         assert SpeechNumbers.format("体温三十七点五度，昨天36点八").equals("体温37.5度，昨天36.8");
         assert SpeechNumbers.format("二〇二六年一月一日星期四下午三点零五分").equals("2026年1月1日星期四下午3点05分");
@@ -165,6 +194,16 @@ public final class ToolsTest {
             assert English.completion("hello",true,next).equals("hello");
         English en=new English(new java.io.FileInputStream("data/en_words.tsv"),
                 new java.io.FileInputStream("data/en_shortcuts.tsv"));
+        assert Mixed.add(null,en,"chat",new String[0])[0].equals("chat");
+        java.util.HashMap<String,String> legacy=new java.util.HashMap<>();
+        for(String line:java.nio.file.Files.readAllLines(java.nio.file.Paths.get("data/en_mixed.tsv"))) {
+            if(line.startsWith("#") || line.isEmpty()) continue;
+            String[] row=line.split("\t");
+            legacy.put(row[0],row[1]);
+        }
+        String completion=legacy.entrySet().stream().filter(e->e.getKey().startsWith("chat"))
+                .min(java.util.Comparator.comparingInt(e->e.getKey().length())).get().getValue();
+        assert Mixed.add("chat",new String[0])[0].equals(completion);
         for(String line:java.nio.file.Files.readAllLines(java.nio.file.Paths.get("data/en_shortcuts.tsv"))) {
             if(line.startsWith("#")) continue;
             String[] fields=line.split("\t");

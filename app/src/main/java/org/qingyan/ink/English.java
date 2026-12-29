@@ -18,27 +18,59 @@ final class English {
         try(BufferedReader reader=new BufferedReader(new InputStreamReader(stream,"UTF-8"))) {
             for(String line;(line=reader.readLine())!=null;) {
                 if(line.isEmpty() || line.startsWith("#")) continue;
-                String[] fields=line.split("\t");
-                if(fields.length!=columns) throw new IOException("Invalid English table");
+                String[] fields=new String[columns];
+                int start=0;
+                for(int c=0;c<columns-1;c++) {
+                    int tab=line.indexOf('\t',start);
+                    if(tab<0) throw new IOException("Invalid English table");
+                    fields[c]=line.substring(start,tab);
+                    start=tab+1;
+                }
+                if(line.indexOf('\t',start)>=0) throw new IOException("Invalid English table");
+                fields[columns-1]=line.substring(start);
+                // Match String.split("\t") which drops trailing empty strings.
+                int nonEmpty=columns;
+                while(nonEmpty>0 && fields[nonEmpty-1].isEmpty()) nonEmpty--;
+                if(nonEmpty!=columns) throw new IOException("Invalid English table");
                 add.accept(fields);
             }
         }
     }
 
+    private static String asciiLower(String word) {
+        int n=word.length();
+        for(int i=0;i<n;i++) {
+            char c=word.charAt(i);
+            if(c>='A' && c<='Z' || c>=128) return word.toLowerCase(Locale.ROOT);
+        }
+        return word;
+    }
+
     English(InputStream vocabulary, InputStream shortcuts) throws IOException {
-        try(InputStream extra=shortcuts) {
-            ArrayList<String[]> entries=new ArrayList<>();
-            rows(vocabulary,2,entries::add);
-            keys=new String[entries.size()];
-            words=new String[keys.length];
-            weights=new int[keys.length];
-            for(int i=0;i<keys.length;i++) {
-                String[] row=entries.get(i);
-                words[i]=row[0];
-                keys[i]=words[i].toLowerCase(Locale.ROOT);
-                if(i>0 && keys[i-1].compareTo(keys[i])>=0) throw new IOException("Unsorted English table");
-                weights[i]=Integer.parseInt(row[1]);
+        try(InputStream extra=shortcuts;
+            BufferedReader reader=new BufferedReader(new InputStreamReader(vocabulary,"UTF-8"))) {
+            ArrayList<String> wordList=new ArrayList<>(18432);
+            ArrayList<String> keyList=new ArrayList<>(18432);
+            int[] weightBuf=new int[18432];
+            int count=0;
+            String prevKey=null;
+            for(String line;(line=reader.readLine())!=null;) {
+                if(line.isEmpty() || line.startsWith("#")) continue;
+                int tab=line.indexOf('\t');
+                if(tab<0 || line.indexOf('\t',tab+1)>=0 || tab+1>=line.length())
+                    throw new IOException("Invalid English table");
+                String word=line.substring(0,tab);
+                String key=asciiLower(word);
+                if(prevKey!=null && prevKey.compareTo(key)>=0) throw new IOException("Unsorted English table");
+                prevKey=key;
+                if(count==weightBuf.length) weightBuf=Arrays.copyOf(weightBuf,count*2);
+                wordList.add(word);
+                keyList.add(key);
+                weightBuf[count++]=Integer.parseInt(line.substring(tab+1));
             }
+            words=wordList.toArray(new String[count]);
+            keys=keyList.toArray(new String[count]);
+            weights=Arrays.copyOf(weightBuf,count);
             rows(extra,2,row->contractions.put(row[0],row[1]));
         }
     }

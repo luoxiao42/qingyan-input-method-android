@@ -24,6 +24,8 @@ bt = sdk / "build-tools/36.0.0"
 jar = sdk / "platforms/android-35/android.jar"
 app = root / "app/src/main"
 compile_options = ["-std=c++17", "-O2", "-Wall", "-Wextra", "-Werror", "-Iengine", "-Ibuild"]
+native_options = ["-std=c++17", "-O3", "-flto", "-fno-math-errno", "-ffunction-sections", "-fdata-sections",
+                  "-Wall", "-Wextra", "-Werror", "-Iengine", "-Ibuild"]
 LARGE_DICT = dest / "daily" / large.FILENAME
 LARGE_SHA = "f5d8f4dcec65eb0cc0859613b4aa088320da56df4292b393fa8024307ac72aa6"
 
@@ -133,7 +135,7 @@ def apk(with_model, qwen=False):
     run("javac", "--release", "11", "-encoding", "UTF-8", "-classpath", jar,
         "-d", work/"classes", *sorted((app/"java").rglob("*.java")), *sorted((work/"gen").rglob("*.java")))
     run("jar", "cf", work/"java.jar", "-C", work/"classes", ".")
-    run(bt/"d8", "--min-api", "26", "--lib", jar, "--output", work/"dex", work/"java.jar")
+    run(bt/"d8", "--release", "--min-api", "26", "--lib", jar, "--output", work/"dex", work/"java.jar")
     asr = voice.prepare(with_model)
     voice.terms(root)
     para_table(asr/"para-tokens.txt",work/"para.inc")
@@ -144,9 +146,9 @@ def apk(with_model, qwen=False):
         "-I"+str(work),"-I"+str(asr/"headers"),"offline-asr/pack/decoder.cpp","offline-asr/local.cpp",
         "-L"+str(libs),"-lonnxruntime","-landroid","-o",work/"libqyvoice.so")
     native = work/"libink.so"
-    run(tools/"aarch64-linux-android26-clang++", *compile_options, "-fno-rtti", "-fno-exceptions",
+    run(tools/"aarch64-linux-android26-clang++", *native_options, "-fno-rtti", "-fno-exceptions",
         "-fvisibility=hidden", "-fPIC", "-shared", "-nostdlib++", "-Wl,-z,max-page-size=16384",
-        "-Wl,--no-undefined", "-Wl,--build-id=none", "-Wl,-s",
+        "-Wl,--gc-sections", "-Wl,--no-undefined", "-Wl,--build-id=none", "-Wl,-s",
         "engine/decoder.cpp", "engine/lexicon.cpp", app/"cpp/session.cpp", app/"cpp/qwen_cpu.cpp", "-o", native)
     with zipfile.ZipFile(work/"base.apk", "a", compression=zipfile.ZIP_DEFLATED) as package:
         package.write(work/"dex/classes.dex", "classes.dex")

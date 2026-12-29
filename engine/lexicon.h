@@ -57,15 +57,23 @@ public:
     bool ready() const { return data.load(std::memory_order_acquire)!=nullptr; }
     unsigned size() const;
     bool ordered(Layout layout) const;
+    const Image* snapshot() const { return data.load(std::memory_order_acquire); }
     const Trie& dictionary(Layout layout) const;
+    const Trie& dictionary(const Image* img, Layout layout) const;
     Word entry(unsigned id) const;
+    Word entry(const Image* img, unsigned id) const;
     const KeypadShortcuts& shortcuts() const;
     // Secondary index for full-keyboard initial/full syllable mixtures.
     const InitialMatch* initials(char first,char second,unsigned& count) const;
+    const InitialMatch* initials(const Image* img,char first,char second,unsigned& count) const;
     const MixedEntry* signature(const char* key,unsigned& count) const;
+    const MixedEntry* signature(const Image* img,const char* key,unsigned& count) const;
     const uint32_t* topChars(char initial,unsigned& count) const;
+    const uint32_t* topChars(const Image* img,char initial,unsigned& count) const;
     const uint32_t* topDigraph(char first,unsigned& count) const;
+    const uint32_t* topDigraph(const Image* img,char first,unsigned& count) const;
     const char* syllable(uint16_t id) const;
+    const char* syllable(const Image* img,uint16_t id) const;
 };
 inline bool mapDictionary(int fd,int64_t first,int64_t size) { return builtin().map(fd,first,size); }
 inline bool loadDictionary(const char* path) { return builtin().load(path); }

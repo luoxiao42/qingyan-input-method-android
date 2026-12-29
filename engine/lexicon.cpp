@@ -39,10 +39,20 @@ struct Image {
     uint8_t charTopN[26];
     uint32_t digraphTop[3][64];
     uint8_t digraphTopN[3];
+    const uint8_t* readingLens=nullptr;
     KeypadShortcuts shortcuts;
     int group(const Record& r) const {
         const char* py=pool+r.reading;
         return 26*(py[0]-'a')+(strchr(py,39)[1]-'a');
+    }
+    void indexReadingLens() {
+        auto* lens=static_cast<uint8_t*>(malloc(count));
+        if(!lens) return;
+        for(unsigned i=0;i<count;++i) {
+            const Record& r=records[i];
+            lens[i]=uint8_t(strlen(pool+r.reading)+1-r.count);
+        }
+        readingLens=lens;
     }
     void indexPhrases() {
         // Two passes at open time, without rebuilding or modifying the QYD file.
@@ -58,7 +68,8 @@ struct Image {
             const Record& r=records[i];
             if(r.count<2) continue;
             const char* py=pool+r.reading;
-            phrases[next[group(r)]++]={i,r.count,uint8_t(strlen(py)+1-r.count),py[1]};
+            uint8_t full=readingLens ? readingLens[i] : uint8_t(strlen(py)+1-r.count);
+            phrases[next[group(r)]++]={i,r.count,full,py[1]};
         }
     }
     void indexMixed() {
@@ -262,7 +273,7 @@ struct Identity {
     }
 };
 struct Receipt {
-    uint64_t version=4;
+    uint64_t version=5;
     uint64_t offset=0,length=0;
     uint64_t sorted=0;
     Identity dictionary{},index{};
@@ -327,10 +338,18 @@ struct IndexCache {
         memcpy(&mh,static_cast<char*>(data)+front,sizeof(mh));
         front+=sizeof(mh);
         size_t mixedBytes=size_t(mh.mixedTotal)*sizeof(MixedEntry);
-        if(mh.mixedTotal>image.count || mixedBytes>bytes-front ||
-           !image.shortcuts.attach(static_cast<char*>(data)+front+mixedBytes,bytes-front-mixedBytes,image.count)) {
+        size_t lensBytes=image.count;
+        if(mh.mixedTotal>image.count || mixedBytes>bytes-front || lensBytes>bytes-front-mixedBytes ||
+           !image.shortcuts.attach(static_cast<char*>(data)+front+mixedBytes,bytes-front-mixedBytes-lensBytes,image.count)) {
             munmap(data,bytes);
             return false;
+        }
+        auto* lens=reinterpret_cast<const uint8_t*>(static_cast<char*>(data)+bytes-lensBytes);
+        for(uint32_t i=0;i<image.count;i++) {
+            if(!lens[i] || lens[i]>48) {
+                munmap(data,bytes);
+                return false;
+            }
         }
         auto* phrases=reinterpret_cast<InitialMatch*>(static_cast<char*>(data)+sizeof(image.offsets));
         for(uint32_t i=0;i<image.offsets[676];i++) {
@@ -359,6 +378,7 @@ struct IndexCache {
         image.phrases=phrases;
         image.mixedTotal=mh.mixedTotal;
         image.mixedRows=mixed;
+        image.readingLens=lens;
         memcpy(image.charTop,mh.charTop,sizeof(image.charTop));
         memcpy(image.charTopN,mh.charTopN,sizeof(image.charTopN));
         memcpy(image.digraphTop,mh.digraphTop,sizeof(image.digraphTop));
@@ -370,7 +390,7 @@ struct IndexCache {
         return true;
     }
     void save(const Image& image) {
-        if(!image.phrases || !image.shortcuts.complete() || (image.mixedTotal && !image.mixedRows)) return;
+        if(!image.phrases || !image.readingLens || !image.shortcuts.complete() || (image.mixedTotal && !image.mixedRows)) return;
         // Never truncate a file that another decoder may still have mapped.
         unlink(stamp);
         unlink(index);
@@ -386,7 +406,8 @@ struct IndexCache {
            !file.send(image.phrases,image.offsets[676]*sizeof(InitialMatch)) ||
            !file.send(&mh,sizeof(mh)) ||
            (image.mixedTotal && !file.send(image.mixedRows,size_t(image.mixedTotal)*sizeof(MixedEntry))) ||
-           !image.shortcuts.save(file) || fsync(file.fd) || !current.index.capture(file.fd)) return;
+           !image.shortcuts.save(file) || !file.send(image.readingLens,image.count) ||
+           fsync(file.fd) || !current.index.capture(file.fd)) return;
         current.sorted=image.ordered[0]+2*image.ordered[1];
         File proof{open(stamp,flags,0600)};
         if(proof.fd>=0 && proof.send(&current,sizeof(current))) fsync(proof.fd);
@@ -407,6 +428,7 @@ Dictionary::~Dictionary() {
             img->shortcuts.release();
             free(img->phrases);
             free(img->mixedRows);
+            free(const_cast<uint8_t*>(img->readingLens));
         }
         munmap(img->base,img->length);
         free(img);
@@ -452,6 +474,7 @@ bool Dictionary::openImage(int fd,int64_t first,int64_t size,const char* private
     }
     next->base=base;
     next->length=length;
+    next->indexReadingLens();
     next->indexPhrases();
     next->indexMixed();
     struct Reading { const char* py; int n; };
@@ -478,20 +501,23 @@ bool Dictionary::load(const char* path) {
     close(fd);
     return ok;
 }
-const Trie& Dictionary::dictionary(Layout l) const { return data.load(std::memory_order_acquire)->tries[l==Layout::Digits]; }
-const char* Dictionary::syllable(uint16_t id) const { Image* img=data.load(std::memory_order_acquire); return img->pool+img->sounds[id]; }
-const KeypadShortcuts& Dictionary::shortcuts() const { return data.load(std::memory_order_acquire)->shortcuts; }
-const InitialMatch* Dictionary::initials(char a,char b,unsigned& count) const {
+const Trie& Dictionary::dictionary(const Image* img, Layout l) const { return img->tries[l==Layout::Digits]; }
+const Trie& Dictionary::dictionary(Layout l) const { return dictionary(snapshot(), l); }
+const char* Dictionary::syllable(const Image* img, uint16_t id) const { return img->pool+img->sounds[id]; }
+const char* Dictionary::syllable(uint16_t id) const { return syllable(snapshot(), id); }
+const KeypadShortcuts& Dictionary::shortcuts() const { return snapshot()->shortcuts; }
+const InitialMatch* Dictionary::initials(const Image* img,char a,char b,unsigned& count) const {
     count=0;
-    Image* img=data.load(std::memory_order_acquire);
     if(!img || !img->phrases || a<'a' || a>'z' || b<'a' || b>'z') return nullptr;
     int index=26*(a-'a')+b-'a';
     count=img->offsets[index+1]-img->offsets[index];
     return img->phrases+img->offsets[index];
 }
-const MixedEntry* Dictionary::signature(const char* key,unsigned& count) const {
+const InitialMatch* Dictionary::initials(char a,char b,unsigned& count) const {
+    return initials(snapshot(), a, b, count);
+}
+const MixedEntry* Dictionary::signature(const Image* img,const char* key,unsigned& count) const {
     count=0;
-    Image* img=data.load(std::memory_order_acquire);
     if(!img || !img->mixedRows || !key || !*key) return nullptr;
     unsigned lo=0, hi=img->mixedTotal;
     while(lo<hi) {
@@ -505,26 +531,36 @@ const MixedEntry* Dictionary::signature(const char* key,unsigned& count) const {
     count=end-lo;
     return img->mixedRows+lo;
 }
-const uint32_t* Dictionary::topChars(char initial,unsigned& count) const {
+const MixedEntry* Dictionary::signature(const char* key,unsigned& count) const {
+    return signature(snapshot(), key, count);
+}
+const uint32_t* Dictionary::topChars(const Image* img,char initial,unsigned& count) const {
     count=0;
-    Image* img=data.load(std::memory_order_acquire);
     if(!img || initial<'a' || initial>'z') return nullptr;
     count=img->charTopN[initial-'a'];
     return img->charTop[initial-'a'];
 }
-const uint32_t* Dictionary::topDigraph(char first,unsigned& count) const {
+const uint32_t* Dictionary::topChars(char initial,unsigned& count) const {
+    return topChars(snapshot(), initial, count);
+}
+const uint32_t* Dictionary::topDigraph(const Image* img,char first,unsigned& count) const {
     count=0;
-    Image* img=data.load(std::memory_order_acquire);
     if(!img || (first!='z' && first!='c' && first!='s')) return nullptr;
     int i=first=='z'?0:first=='c'?1:2;
     count=img->digraphTopN[i];
     return img->digraphTop[i];
 }
-Word Dictionary::entry(unsigned id) const {
-    Image* img=data.load(std::memory_order_acquire);
+const uint32_t* Dictionary::topDigraph(char first,unsigned& count) const {
+    return topDigraph(snapshot(), first, count);
+}
+Word Dictionary::entry(const Image* img, unsigned id) const {
     const Record& r=img->records[id];
     const char* py=img->pool+r.reading;
-    return {img->pool+r.text,py,r.weight,int(strlen(py))+1-r.count,r.bias,r.categories,
+    int len=img->readingLens ? int(img->readingLens[id]) : int(strlen(py))+1-r.count;
+    return {img->pool+r.text,py,r.weight,len,r.bias,r.categories,
             img->ids+r.first,r.count};
+}
+Word Dictionary::entry(unsigned id) const {
+    return entry(snapshot(), id);
 }
 }

@@ -35,7 +35,7 @@ final class KeyGrid extends android.widget.FrameLayout {
         final Rect bounds;
         boolean repeated, sliding, recording, clear, symbol, trackingSwipe;
         float origin, startY;
-        boolean quick, selecting, undo, chord;
+        boolean rapidFeedback, quick, selecting, undo, chord;
         int repeats;
         char adjacent;
         int deltaMs;
@@ -72,7 +72,8 @@ final class KeyGrid extends android.widget.FrameLayout {
     View passthrough;
     private boolean passThroughActive;
     private final Rect passRect=new Rect();
-    private long lastTap,lastLetter;
+    private long lastTap,lastLetter,lastFeedback;
+    private final android.view.animation.OvershootInterpolator settle=new android.view.animation.OvershootInterpolator(.55f);
     private final android.view.animation.DecelerateInterpolator rebound=new android.view.animation.DecelerateInterpolator(1.5f);
     static void feedback(View key) {
         if(key.getContext() instanceof QingyanService)
@@ -93,12 +94,23 @@ final class KeyGrid extends android.widget.FrameLayout {
         key.animate().cancel();
         if(!ime.motion() || !android.animation.ValueAnimator.areAnimatorsEnabled() || (!on && !release)) {
             key.setScaleX(1); key.setScaleY(1);
-        } else if(on) {
-            key.animate().scaleX(1.05f).scaleY(1.05f).setDuration(45)
-                .setInterpolator(rebound).start();
+            key.setTranslationY(0);
+            return;
+        }
+        // KeyFace already compresses the keycap shadow on DOWN. Smooth
+        // the return with a short residual offset, leaving hit bounds alone.
+        boolean fast=p.rapidFeedback;
+        if(on) {
+            float scale=KeyMotion.scale(ime.pressStyle(),fast,t9);
+            key.setTranslationY(0);
+            if(scale!=1f || key.getScaleX()!=1f)
+                key.animate().scaleX(scale).scaleY(scale).setDuration(fast?24:34)
+                    .setInterpolator(rebound).start();
+            if(ime.highRefresh()) ime.typingRefresh.touch();
         } else {
-            key.animate().scaleX(1).scaleY(1).setDuration(105)
-                .setInterpolator(rebound).start();
+            key.setTranslationY(getResources().getDisplayMetrics().density*(fast ? .4f : .8f));
+            key.animate().translationY(0).scaleX(1).scaleY(1).setDuration(fast?54:84)
+                .setInterpolator(fast?rebound:settle).start();
         }
     }
 
@@ -129,7 +141,7 @@ final class KeyGrid extends android.widget.FrameLayout {
         if(p==preview) {
             preview=null;
             Keyboard b=board();
-            if(b!=null) b.dismissBubble(fire && !p.trackingSwipe && !p.symbol);
+            if(b!=null) b.dismissBubble(fire && !p.trackingSwipe && !p.symbol,p.rapidFeedback);
         }
         if(p==heldSpace) {
             disarmSpace();
@@ -150,7 +162,7 @@ final class KeyGrid extends android.widget.FrameLayout {
         if(p.undo) { if(fire && p.clear) ime.undoDrag(); return; }
         if(p.recording) {
             if(fire) ime.tap(p.key,true);
-            ime.releaseSpaceSpeech(!fire || p.clear);
+            if(!fire) ime.interruptVoice(); else ime.releaseSpaceSpeech(p.clear);
             return;
         }
         if(fire && !p.repeated && !p.sliding) {
@@ -191,6 +203,8 @@ final class KeyGrid extends android.widget.FrameLayout {
 
     @Override protected void onDetachedFromWindow() {
         cancelPresses();
+        lastFeedback=0;
+        ime.typingRefresh.stop();
         super.onDetachedFromWindow();
     }
 
@@ -337,6 +351,9 @@ final class KeyGrid extends android.widget.FrameLayout {
     private void press(Press next,long time) {
         if (next == null) return;
         next.start=time;
+        boolean typing=letter(next.key) || (t9 && digit(next.key));
+        next.rapidFeedback=typing && KeyMotion.rapid(lastFeedback,time);
+        lastFeedback=typing ? time : 0;
         ime.beforeKey((String)next.key.getTag());
         next.deltaMs=lastTap>0 ? (int)Math.min(1000L,Math.max(0L,next.start-lastTap)) : 0;
         next.quick=lastTap>0 && next.start-lastTap<115;
@@ -383,7 +400,7 @@ final class KeyGrid extends android.widget.FrameLayout {
         down.add(next);
         highlight(next,true,false);
         if(heldSpace==next) ime.tap(next.key,true);
-        else ime.keyDown(next.key,next.quick && (letter(next.key) || (t9 && digit(next.key))));
+        else ime.keyDown(next.key,next.rapidFeedback);
     }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
@@ -400,12 +417,11 @@ final class KeyGrid extends android.widget.FrameLayout {
             return true;
         }
         // A second contact can land in the margin and never resolve to a key.
+        if(heldSpace!=null && heldSpace.recording && action==MotionEvent.ACTION_POINTER_UP
+                && e.getPointerId(e.getActionIndex())!=heldSpace.id) return true;
         if(action==MotionEvent.ACTION_POINTER_DOWN && heldSpace!=null) {
             disarmSpace();
-            if(heldSpace.recording) {
-                cancelPresses();
-                return true;
-            }
+            if(heldSpace.recording) return true;
         }
         if(action==MotionEvent.ACTION_POINTER_DOWN && heldDelete!=null &&
                 (heldDelete.selecting || heldDelete.undo || heldDelete.trackingSwipe)) {

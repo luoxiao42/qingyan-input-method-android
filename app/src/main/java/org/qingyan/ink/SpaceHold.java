@@ -14,9 +14,9 @@ final class SpaceHold {
     static boolean needsSetup(boolean recording,boolean canStart) {
         return !recording && !canStart;
     }
-    // The initial press never submits, regardless of duration or incidental movement.
-    static boolean finishPanel(boolean armed,boolean second) {
-        return armed || second;
+    static final int PANEL_HOLD_MS=320;
+    static boolean finishPanel(boolean armed,boolean second,long duration) {
+        return armed || second || duration>=PANEL_HOLD_MS;
     }
 
     static int delay(int mode,long now,long lastLetter) {

@@ -65,13 +65,10 @@ final class Session implements AutoCloseable {
     }
     String lookupTop(boolean digits,String raw) {
         lock.readLock().lock();
-        try {
-            if(handle==0) return null;
-            String[] list=lookup(handle,digits,raw);
-            // lookup returns one BMP character followed by its reading.
-            return list!=null && list.length>0 ? list[0].substring(0,1) : null;
-        } finally { lock.readLock().unlock(); }
+        try { return handle==0 ? null : lookupTop(handle,digits,raw); }
+        finally { lock.readLock().unlock(); }
     }
+    private static native String lookupTop(long handle,boolean digits,String raw);
     private static native String[] lookup(long handle,boolean digits,String raw);
     private static native String[] commonPairs(long handle,String raw);
     private static native String[] predict(long handle,String tail);

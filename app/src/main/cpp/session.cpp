@@ -313,6 +313,35 @@ Java_org_qingyan_ink_Session_lookup(JNIEnv* env, jclass, jlong handle, jboolean 
     return items;
 }
 
+// Fast path for Mixed.add(): validate and return only the first single-char Han match.
+extern "C" JNIEXPORT jstring JNICALL
+Java_org_qingyan_ink_Session_lookupTop(JNIEnv* env, jclass, jlong handle, jboolean digits, jstring raw) {
+    auto* session=get(handle);
+    if (!session || !raw || !session->words.ready()) return nullptr;
+    const char* code = env->GetStringUTFChars(raw, nullptr);
+    if (!code) return nullptr;
+    const Trie& index = session->words.dictionary(digits ? Layout::Digits : Layout::Letters);
+    unsigned node = 0;
+    for (const char* p = code; *p; ++p) {
+        node = index.step(node, *p);
+        if (!node) break;
+    }
+    env->ReleaseStringUTFChars(raw, code);
+    if (!node) return nullptr;
+    const Node& n = index.nodes[node];
+    for (unsigned j=0;j<n.exact;++j) {
+        Word w=session->words.entry(index.ids[n.ids+j]);
+        if(w.count!=1) continue;
+        jchar pair[7];
+        size_t bytes=strnlen(w.text,5);
+        if(bytes==5 || utf16(w.text,bytes,pair,1)!=1 ||
+           pair[0]<0x4e00 || pair[0]>0x9fff || w.length<1 || w.length>6 ||
+           utf16(w.reading,w.length,pair+1,6)!=w.length) return nullptr;
+        return env->NewString(pair,1);
+    }
+    return nullptr;
+}
+
 extern "C" JNIEXPORT jboolean JNICALL
 Java_org_qingyan_ink_Session_moreThan(JNIEnv*, jclass, jlong handle, jint count) {
     auto* session = get(handle);
@@ -877,7 +906,7 @@ Java_org_qingyan_ink_SentenceRanker_difference(JNIEnv* env,jclass,jobject weight
 
 extern "C" JNIEXPORT jint JNICALL
 Java_org_qingyan_ink_SentenceRanker_best(JNIEnv* env,jclass,jobject weights,jintArray prefix,jintArray tokens,
-                                 jintArray decScores,jint count,jint seqLen,jfloat lambda,jobject windows) {
+                                 jintArray decScores,jint count,jint seqLen,jfloat lambda,jobject windows,jobject scratch) {
     if(!weights || !tokens || !decScores || env->GetDirectBufferCapacity(weights)!=NextChar::bytes) return 0;
     auto base=env->GetDirectBufferAddress(weights);
     if(!base || (reinterpret_cast<uintptr_t>(base)&3)) return 0;
@@ -893,7 +922,12 @@ Java_org_qingyan_ink_SentenceRanker_best(JNIEnv* env,jclass,jobject weights,jint
     env->GetIntArrayRegion(decScores,0,count,scores);
     auto cache=windows && env->GetDirectBufferCapacity(windows)==NextChar::cacheBytes ?
         static_cast<unsigned char*>(env->GetDirectBufferAddress(windows)) : nullptr;
+    void* work=nullptr;
+    if(scratch && env->GetDirectBufferCapacity(scratch)>=NextChar::scratchBytes) {
+        void* p=env->GetDirectBufferAddress(scratch);
+        if(p && (reinterpret_cast<uintptr_t>(p)&3)==0) work=p;
+    }
     int second=-1;
-    int best=NextChar(base).rerank(prefixLen?pre:nullptr,prefixLen,flat,scores,count,seqLen,lambda,28,cache,&second);
+    int best=NextChar(base).rerank(prefixLen?pre:nullptr,prefixLen,flat,scores,count,seqLen,lambda,28,cache,&second,work);
     return best | ((second+1)<<4);
 }

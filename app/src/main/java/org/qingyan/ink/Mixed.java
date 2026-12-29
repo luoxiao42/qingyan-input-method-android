@@ -11,14 +11,23 @@ final class Mixed {
         final HashMap<String, String> digits = new HashMap<>();
         final HashMap<String, String> terms = new HashMap<>();
         final java.util.HashSet<String> ambiguous = new java.util.HashSet<>();
+        String[] sortedKeys = new String[0];
+        int[] order;
+        String[] sortedDisplays = new String[0];
     }
 
     private static volatile Book active = new Book();
 
     static void load(java.io.InputStream source) throws java.io.IOException {
         Book book = new Book();
+        java.util.ArrayList<String[]> ordered = new java.util.ArrayList<>(512);
+        boolean[] sorted = {true};
+        String[] prevKey = {null};
         English.rows(source, 3, row -> {
             book.terms.put(row[0], row[1]);
+            if (prevKey[0] != null && prevKey[0].compareTo(row[0]) > 0) sorted[0] = false;
+            prevKey[0] = row[0];
+            ordered.add(row);
             String key=row[0];
             if(key.length()>=4 || " ai ok ui id pr os api usb pdf ppt app git gpt ".contains(" "+key+" ")) {
                 StringBuilder digits=new StringBuilder();
@@ -31,6 +40,19 @@ final class Mixed {
             }
             if (row[2].equals("1")) book.ambiguous.add(row[0]);
         });
+        if (!sorted[0]) ordered.sort(java.util.Comparator.comparing(r -> r[0]));
+        int n = ordered.size();
+        book.sortedKeys = new String[n];
+        book.sortedDisplays = new String[n];
+        book.order = new int[n];
+        for (int i = 0; i < n; i++) {
+            String[] r = ordered.get(i);
+            book.sortedKeys[i] = r[0];
+            book.sortedDisplays[i] = r[1];
+        }
+        int rank = 0;
+        for (String key : book.terms.keySet())
+            book.order[java.util.Arrays.binarySearch(book.sortedKeys, key)] = rank++;
         active = book;
     }
 
@@ -80,6 +102,8 @@ final class Mixed {
         return add(lookup, null, raw, pairs);
     }
 
+    // When the English lexicon is still loading, keep the old codebook
+    // traversal order as a tie-breaker without scanning the map on every key.
     static String[] add(java.util.function.Function<String, String> lookup, English dict, String raw, String[] pairs) {
         if (raw.length() < 2 || raw.length() > 36) return pairs;
         Book book = active;
@@ -174,13 +198,18 @@ final class Mixed {
         // 3. Prefix completion for English tech/daily terms when raw doesn't parse as full Chinese pinyin
         if (word == null && raw.length() >= 4 && !fullHan) {
             String bestKey = null, bestDisplay = null;
-            for (Map.Entry<String, String> e : terms.entrySet()) {
-                String k = e.getKey();
-                if (k.length() > raw.length() && k.startsWith(raw)) {
-                    if (bestKey == null || k.length() < bestKey.length()) {
-                        bestKey = k;
-                        bestDisplay = e.getValue();
-                    }
+            int bestIndex = -1;
+            String[] sk = book.sortedKeys;
+            int pos = java.util.Arrays.binarySearch(sk, raw);
+            int start = pos < 0 ? ~pos : pos + 1;
+            for (int i = start; i < sk.length; i++) {
+                String k = sk[i];
+                if (!k.startsWith(raw)) break;
+                if (bestKey == null || k.length() < bestKey.length()
+                        || (k.length() == bestKey.length() && book.order[i] < book.order[bestIndex])) {
+                    bestIndex = i;
+                    bestKey = k;
+                    bestDisplay = book.sortedDisplays[i];
                 }
             }
             if (bestDisplay == null && dict != null) bestDisplay = dict.prefixWord(raw);

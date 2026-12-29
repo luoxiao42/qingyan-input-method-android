@@ -19,9 +19,10 @@ with tempfile.TemporaryDirectory() as folder:
                     "app/src/main/java/org/qingyan/ink/ErrorText.java",
                     "app/src/main/java/org/qingyan/ink/Personal.java",
                     "tests/SettingsTest.java","app/src/main/java/org/qingyan/ink/SettingsCatalog.java",
+                    "tests/TranslationDraftTest.java","app/src/main/java/org/qingyan/ink/TranslationDraft.java",
                     "tests/ToolsTest.java","app/src/main/java/org/qingyan/ink/Dictation.java","tests/SocketTest.java","app/src/main/java/org/qingyan/ink/SpeechSocket.java","app/src/main/java/org/qingyan/ink/CodeHint.java",
                     *(root/"app/src/main/java/org/qingyan/ink"/(name+".java")
-                      for name in ("Session","Readings","Revision","RepairPolicy","SmartCandidate","NextWord")),
+                      for name in ("KeyMotion","Session","Readings","Revision","RepairPolicy","SmartCandidate","NextWord")),
                     "app/src/main/java/org/qingyan/ink/Mixed.java","app/src/main/java/org/qingyan/ink/English.java",
                     "app/src/main/java/org/qingyan/ink/SpaceHold.java",
                     "app/src/main/java/org/qingyan/ink/EmojiSuggest.java",
@@ -35,6 +36,7 @@ with tempfile.TemporaryDirectory() as folder:
     if (root/"offline-asr/qwen/rows.txt").is_file():
         subprocess.run(["java", "-ea", "-cp", folder, "org.qingyan.ink.QwenPackTest"], cwd=root, check=True)
     subprocess.run(["java", "-ea", "-cp", folder, "org.qingyan.ink.SettingsTest"], cwd=root, check=True)
+    subprocess.run(["java", "-ea", "-cp", folder, "org.qingyan.ink.TranslationDraftTest"], check=True)
     subprocess.run(["java", "-ea", "-cp", folder, "org.qingyan.ink.ToolsTest"], cwd=root, check=True)
     subprocess.run(["java", "-ea", "-cp", folder, "org.qingyan.ink.SocketTest", key], check=True, timeout=25)
     subprocess.run(["java", "-ea", "-cp", folder, "org.qingyan.ink.SpeechTest"], check=True, timeout=10)

@@ -10,6 +10,7 @@ public final class SettingsTest {
     }
 
     public static void main(String[] args){
+        route("120Hz",TOUCH,"feedback");
         assert HOME==0 && LOOK==1 && TRANSLATE==2 && SPEAK==3 && PACKS==4 && PRIVACY==5;
         HashSet<Integer> pages=new HashSet<>();
         assert HEADINGS.length==GROUPS.length;

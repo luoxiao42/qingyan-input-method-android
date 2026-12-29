@@ -36,7 +36,7 @@ final class SettingsCatalog {
         new Link(LOOK,"tools","工具栏快捷键","自定义 图标 常用按钮"),
         new Link(LOOK,"device","单手与折叠屏","分体 左手 右手 布局"),
         new Link(TOUCH,"space","长按空格听写","录音 长按语音 空格语音 预录 开麦 防误触 触发时间"),
-        new Link(TOUCH,"feedback","按键动画与气泡","微弹 点击提示"),
+        new Link(TOUCH,"feedback","按键动画与气泡","微弹 点击提示 高刷 120Hz 缩小 放大 原尺寸"),
         new Link(TYPING,"input","拼音与输入习惯","简体 繁体 拼音预览 自动空格 中英 英文加空格 英文空格 标点 成对符号 上滑 下滑 上标 手势 日期 算式 计算"),
         new Link(TYPING,"predict","词语和表情联想","颜文字 emoji 推荐 表情包 表情联想"),
         new Link(TYPING,"phrases","快捷短语","缩写 短句 文本替换 自定义 常用语"),

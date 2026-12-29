@@ -9,17 +9,23 @@ class SentenceRanker {
     private final short[] ids;
     // Owned solely by the serial scorer, scoped to this model and input field.
     private static final int WINDOW_BYTES=64*800; // NextChar::cacheBytes, checked in JNI
+    private static final int SCRATCH_BYTES=69144+32*800; // >= NextChar::scratchBytes, checked in JNI
     private static final byte[] ZERO_PAGE=new byte[1024];
     private ByteBuffer windows;
+    private ByteBuffer scratch;
+    private static void wipe(ByteBuffer buffer) {
+        if(buffer==null) return;
+        buffer.clear();
+        while(buffer.hasRemaining()) buffer.put(ZERO_PAGE,0,Math.min(buffer.remaining(),ZERO_PAGE.length));
+        buffer.clear();
+    }
     void clearWindows() {
-        if(windows==null) return;
-        windows.clear();
-        while(windows.hasRemaining()) windows.put(ZERO_PAGE,0,Math.min(windows.remaining(),ZERO_PAGE.length));
-        windows.clear();
+        wipe(windows);
+        wipe(scratch);
     }
     static { System.loadLibrary("ink"); }
     private static native float difference(ByteBuffer data,int[] tokens,boolean follow);
-    private static native int best(ByteBuffer data,int[] prefix,int[] tokens,int[] decScores,int count,int seqLen,float lambda,ByteBuffer windows);
+    private static native int best(ByteBuffer data,int[] prefix,int[] tokens,int[] decScores,int count,int seqLen,float lambda,ByteBuffer windows,ByteBuffer scratch);
 
     SentenceRanker(byte[] bytes,short[] vocabulary) {
         ids=vocabulary;
@@ -134,8 +140,9 @@ class SentenceRanker {
                         candScores[0]+=length<=4 ? 18 : length<8 ? 3 : 6;
                     }
                     if(reuse && windows==null) windows=ByteBuffer.allocateDirect(WINDOW_BYTES);
+                    if(reuse && scratch==null) scratch=ByteBuffer.allocateDirect(SCRATCH_BYTES);
                     int order=best(weights,preOk?pre:null,flat,candScores,count,maxLen,decoderWeight,
-                            reuse?windows:null);
+                            reuse?windows:null,reuse?scratch:null);
                     String[] ranked=orderCandidates(pairs,origIdx,count,order,previous.isEmpty()?whole:0,pair);
                     if(nine && hasGram && length==2 && preLen>=2 && preOk && (pairSupport&1)!=0)
                         keepSupportedLeader(ranked,origIdx,count,order,whole,pairSupport,raw);

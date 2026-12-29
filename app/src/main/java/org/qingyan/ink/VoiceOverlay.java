@@ -79,7 +79,7 @@ final class VoiceOverlay extends View {
         hybrid = ime.hybridRecording();
         if (wait) targetAmp = 0.08f;
         setContentDescription(polishing ? "AI 整理中，可点用原稿" : wait ? "正在识别"
-                : cancel ? "松开取消" : hybrid ? "松手整理，上滑取消" : "松手上屏，上滑取消");
+                : cancel ? "松开取消" : ime.translating() ? "松手填入草稿，上滑取消" : hybrid ? "松手整理，上滑取消" : "松手上屏，上滑取消");
         if (newlyShown) {
             transcript = "";
             targetAmp = 0.22f;
@@ -274,7 +274,7 @@ final class VoiceOverlay extends View {
                 : waiting ? "正在识别…"
                 : cancelling ? "松开取消录音"
                 : starting ? "正在启动麦克风…"
-                : hybrid ? "松手整理 · 上滑取消" : "松手上屏 · 上滑取消";
+                : ime.translating() ? "松手填入草稿 · 上滑取消" : hybrid ? "松手整理 · 上滑取消" : "松手上屏 · 上滑取消";
         textPaint.setTypeface(medium);
         textPaint.setTextSize(unit * 12.5f);
         textPaint.setTextAlign(Paint.Align.CENTER);

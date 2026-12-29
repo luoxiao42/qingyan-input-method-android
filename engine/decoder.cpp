@@ -251,7 +251,8 @@ bool Decoder::push(char key) {
         return true;
     }
     if (!valid(layout, key)) return false;
-    auto& index = words.dictionary(layout);
+    const Image* img = words.snapshot();
+    auto& index = words.dictionary(img, layout);
     keys[length++] = key;
     keys[length] = 0;
     Frame& frame = frames[length];
@@ -277,9 +278,9 @@ bool Decoder::push(char key) {
             if(layout==Layout::Digits && start && keys[start-1]!=39) {
                 const bool weakCut=model && primary->keypad && start>locked && graph.ambiguousSingle(start);
                 for(int i=0;i<src.end;i++) {
-                    Word tail=words.entry(prefix.paths[src.rank[i]].word);
+                    Word tail=words.entry(img, prefix.paths[src.rank[i]].word);
                     if(tail.categories&1) src.joins|=1ULL<<i;
-                    if(weakCut && !words.syllable(tail.syllables[tail.count-1])[1]) src.penalized|=1ULL<<i;
+                    if(weakCut && !words.syllable(img, tail.syllables[tail.count-1])[1]) src.penalized|=1ULL<<i;
                 }
             }
             // Compute one exact upper bound per distinct history, only for
@@ -298,10 +299,10 @@ bool Decoder::push(char key) {
                 (layout==Layout::Digits && start ? ranking::maxJoin : 0);
             for (unsigned j = 0; j < n.exact; ++j) {
                 unsigned id = index.ids[n.ids + j];
-                const auto& word = words.entry(id);
+                const auto& word = words.entry(img, id);
                 if (!matches(start, word)) continue;
                 if(word.count==1) {
-                    const char* py=words.syllable(word.syllables[0]);
+                    const char* py=words.syllable(img, word.syllables[0]);
                     bool vowel=false;
                     for(const char* p=py;*p;++p) if(strchr("aeiouv",*p)) vowel=true;
                     if(vowel) graph.connect(start,length);
@@ -316,9 +317,9 @@ bool Decoder::push(char key) {
             }
         } else if (length - start <= 6 && !graph.has(start, length)) {
             for (unsigned j = 0; j < n.exact; ++j) {
-                const auto& word = words.entry(index.ids[n.ids + j]);
+                const auto& word = words.entry(img, index.ids[n.ids + j]);
                 if (word.count != 1 || !matches(start, word)) continue;
-                const char* py = words.syllable(word.syllables[0]);
+                const char* py = words.syllable(img, word.syllables[0]);
                 bool vowel = false;
                 for (const char* p = py; *p; ++p) if (strchr("aeiouv", *p)) { vowel = true; break; }
                 if (vowel) { graph.connect(start, length); break; }
@@ -331,7 +332,7 @@ bool Decoder::push(char key) {
                 const Path& mp=frames[start].mixed[m];
                 for(unsigned j=0;j<limit;++j) {
                     unsigned id=index.ids[n.ids+j];
-                    const Word& word=words.entry(id);
+                    const Word& word=words.entry(img, id);
                     if(!matches(start,word)) continue;
                     int gain=ranking::exact(word,layout);
                     if(model && mp.context) gain+=model->score(model->data, mp.context, word);
@@ -382,8 +383,9 @@ bool Decoder::pop() {
 }
 
 bool Decoder::matches(int start, const Word& word) const {
+    const Image* img = start < locked ? words.snapshot() : nullptr;
     for(int i=0;start<locked && i<word.count;i++) {
-        const char* py=words.syllable(word.syllables[i]);
+        const char* py=words.syllable(img, word.syllables[i]);
         while (*py && start<locked) {
             if (*py++!=lock[start] || ends[start]!=(!*py)) return false;
             ++start;
@@ -398,15 +400,16 @@ int Decoder::syllables(const char **dest, int capacity,bool segmentOnly) const {
     if(segmentOnly) graph.cuts(keys,length,frames[length].suffix,ok);
     int start = locked;
     if (start < length && keys[start] == 39) ++start;
-    const auto& trie = words.dictionary(layout);
+    const Image* img = words.snapshot();
+    const auto& trie = words.dictionary(img, layout);
     int count=0;
     for(int end=start+6<length?start+6:length;end>start;--end) {
         if(!graph.has(start,end) || (segmentOnly && !ok[end])) continue;
         const Node& n=trie.nodes[frames[end].node(end-start)];
         for(unsigned j=0;j<n.exact;j++) {
-            Word word=words.entry(trie.ids[n.ids+j]);
+            Word word=words.entry(img, trie.ids[n.ids+j]);
             if(word.count!=1) continue;
-            const char* py=words.syllable(word.syllables[0]);
+            const char* py=words.syllable(img, word.syllables[0]);
             int i=0;
             while(i<count && dest[i]!=py) ++i;
             if(i==count) dest[count++]=py;
@@ -423,7 +426,8 @@ int Decoder::segments(Results& output,int offset,const char* sound) const {
     output.count=0;
     output.anchored=output.common=false;
     if(!length || offset<0) return -1;
-    const Trie& trie=words.dictionary(layout);
+    const Image* img = words.snapshot();
+    const Trie& trie=words.dictionary(img, layout);
     bool ok[kLimit+1];
     graph.cuts(keys,length,frames[length].suffix,ok);
     int visited=0;
@@ -434,9 +438,9 @@ int Decoder::segments(Results& output,int offset,const char* sound) const {
         if(!ok[used]) continue;
         const Node& n=trie.nodes[node];
         for(unsigned j=0;j<n.exact;j++) {
-            Word w=words.entry(trie.ids[n.ids+j]);
+            Word w=words.entry(img, trie.ids[n.ids+j]);
             if((used==length && w.count>1) || !matches(0,w)) continue;
-            if(sound && strcmp(words.syllable(w.syllables[0]),sound)) continue;
+            if(sound && strcmp(words.syllable(img, w.syllables[0]),sound)) continue;
             if(visited++<offset) continue;
             if(output.count==kChoices) return visited-1;
             auto& candidate=output.items[output.count++];
@@ -511,10 +515,11 @@ void Decoder::emit(Path path, Results& out) const {
             path = prior.paths[path.rank];
         }
     }
+    const Image* img = words.snapshot();
     auto& item = out.items[out.count];
     size_t t = 0, p = 0;
     while (size) {
-        const auto& word = words.entry(sequence[--size]);
+        const auto& word = words.entry(img, sequence[--size]);
         size_t bytes = strlen(word.text), letters = strlen(word.reading);
         if (t + bytes >= sizeof(item.text) || p + letters + (p ? 1 : 0) >= sizeof(item.spelling)) return;
         memcpy(item.text + t, word.text, bytes);
@@ -539,7 +544,8 @@ void Decoder::suggest(Results& out, bool standalone) const {
     out.whole=0;
     out.count = 0;
     if (!length) return;
-    const auto& index = words.dictionary(layout);
+    const Image* img = words.snapshot();
+    const auto& index = words.dictionary(img, layout);
     const Frame& frame = frames[length];
     // Test the actual trie entries, before neural and UI reordering.
     // Only a direct spelling with three common words earns protected slots.
@@ -548,7 +554,7 @@ void Decoder::suggest(Results& out, bool standalone) const {
         if(node.exact>=3) {
             out.common=true;
             for(int i=0;i<3;i++)
-                if(words.entry(index.ids[node.ids+i]).weight<65) out.common=false;
+                if(words.entry(img, index.ids[node.ids+i]).weight<65) out.common=false;
         }
     }
     bool standalonePair=false;
@@ -559,7 +565,7 @@ void Decoder::suggest(Results& out, bool standalone) const {
         const Node& whole=index.nodes[frame.node(length)];
         for(unsigned k=0;k<whole.exact;++k) {
             unsigned id=index.ids[whole.ids+k];
-            Word w=words.entry(id);
+            Word w=words.entry(img, id);
             if(!matches(0,w)) continue;
             if(w.count>1) {
                 // Resolve only collisions between complete pairs. Never move a
@@ -572,7 +578,7 @@ void Decoder::suggest(Results& out, bool standalone) const {
                     score+=ranking::standaloneLift(w);
                     for(unsigned i=k+1;i<whole.exact;++i) {
                         unsigned other=index.ids[whole.ids+i];
-                        Word next=words.entry(other);
+                        Word next=words.entry(img, other);
                         int lift=ranking::standaloneLift(next);
                         if(!lift) continue;
                         int value=ranking::exact(next,layout)+lift;
@@ -595,7 +601,7 @@ void Decoder::suggest(Results& out, bool standalone) const {
                 // On the full keyboard let the reranker resolve near-tied
                 // homophones. A distinct exact winner needs no 4M pass.
                 out.anchored=supportedPair || (w.count>=3 && out.count>0 && (layout==Layout::Digits ||
-                        whole.exact==1 || w.weight>=words.entry(index.ids[whole.ids+1]).weight+8));
+                        whole.exact==1 || w.weight>=words.entry(img, index.ids[whole.ids+1]).weight+8));
                 // Reserve one slot for a frequent continuation of the exact
                 // text AND reading. Never promote unrelated T9 collisions.
                 if(!locked && !strchr(keys,39)) {
@@ -604,14 +610,14 @@ void Decoder::suggest(Results& out, bool standalone) const {
                     size_t bytes=strlen(w.reading);
                     for(unsigned j=0;j<whole.more;++j) {
                         unsigned next=index.ids[whole.ids+whole.exact+j];
-                        const Word& longer=words.entry(next);
+                        const Word& longer=words.entry(img, next);
                         if(longer.weight<=best || longer.count<=w.count || longer.length-length>8) continue;
                         if(strncmp(longer.text,w.text,strlen(w.text)) ||
                            strncmp(longer.reading,w.reading,bytes) || longer.reading[bytes]!=39) continue;
                         best=longer.weight;
                         choice=next;
                     }
-                    if(best>w.weight) emit({ranking::exact(words.entry(choice),layout),choice,0,0},out);
+                    if(best>w.weight) emit({ranking::exact(words.entry(img, choice),layout),choice,0,0},out);
                 }
             }
             break;
@@ -623,11 +629,11 @@ void Decoder::suggest(Results& out, bool standalone) const {
         Path p = frame.paths[i];
         // Match the anchor's prior on the other complete pair candidates.
         // Only modify the copy, so typing another digit discards the lift.
-        if(standalonePair && !p.prev) p.score+=ranking::standaloneLift(words.entry(p.word));
-        if (layout == Layout::Digits && p.prev && keys[p.prev-1] != 39) p.score += ranking::terminal(words.entry(p.word));
+        if(standalonePair && !p.prev) p.score+=ranking::standaloneLift(words.entry(img, p.word));
+        if (layout == Layout::Digits && p.prev && keys[p.prev-1] != 39) p.score += ranking::terminal(words.entry(img, p.word));
         if(model && model->ending && (!p.prev || keys[p.prev-1]!=39)) {
             History prior=frames[p.prev].paths[p.rank].context;
-            if(prior) p.score+=model->ending(model->data,prior,words.entry(p.word));
+            if(prior) p.score+=model->ending(model->data,prior,words.entry(img, p.word));
         }
         ranked.insert(p);
     }
@@ -639,7 +645,7 @@ void Decoder::suggest(Results& out, bool standalone) const {
         const auto& n = index.nodes[node];
         for (unsigned j = 0; j < n.more; ++j) {
             unsigned id = index.ids[n.ids + n.exact + j];
-            const auto& word = words.entry(id);
+            const auto& word = words.entry(img, id);
             if (!matches(start, word)) continue;
             int missing = word.length - (length - start);
             int prefixRank=frames[start].count ? 0 : repairSlot;
@@ -648,7 +654,7 @@ void Decoder::suggest(Results& out, bool standalone) const {
             // reachable before unrelated individual character combinations.
             if (start == 0 && n.exact && length >= 4) {
                 for (unsigned k = 0; k < n.exact; ++k) {
-                    const char* match = words.entry(index.ids[n.ids + k]).reading;
+                    const char* match = words.entry(img, index.ids[n.ids + k]).reading;
                     size_t bytes = strlen(match);
                     if (strchr(match, '\'') && !strncmp(match, word.reading, bytes)
                             && word.reading[bytes] == '\'') {
@@ -703,7 +709,7 @@ void Decoder::suggest(Results& out, bool standalone) const {
             for(int i=0;i<ranked.count && out.count<3;++i) {
                 const Path& p=ranked.paths[i];
                 if(p.prev || p.score<ranked.paths[2].score-20) continue;
-                Word w=words.entry(p.word);
+                Word w=words.entry(img, p.word);
                 if(w.count<2 || w.count>4 || w.length!=length) continue;
                 for(unsigned j=0;j<whole.exact;j++) if(index.ids[whole.ids+j]==p.word) {
                     emit(p,out);
@@ -716,7 +722,8 @@ void Decoder::suggest(Results& out, bool standalone) const {
 }
 
 void Decoder::fuzzyExpand(Frame& frame) {
-    const auto& index = words.dictionary(Layout::Letters);
+    const Image* img = words.snapshot();
+    const auto& index = words.dictionary(img, Layout::Letters);
     auto isVowel = [](char c) {
         return c=='a'||c=='e'||c=='i'||c=='o'||c=='u'||c=='v';
     };
@@ -749,7 +756,7 @@ void Decoder::fuzzyExpand(Frame& frame) {
                 int penalty = 20 * cur.edits;
                 for (unsigned j = 0; j < limit; ++j) {
                     unsigned id = index.ids[n.ids + j];
-                    const Word& w = words.entry(id);
+                    const Word& w = words.entry(img, id);
                     if (!matches(start, w)) continue;
                     int gain = ranking::exact(w, layout) - penalty;
                     if (!start && !locked && model && model->initial && !prefix.paths[0].context)
@@ -824,6 +831,7 @@ void Decoder::fuzzyExpand(Frame& frame) {
 }
 
 void Decoder::mix(Frame& frame) {
+    const Image* img = words.snapshot();
     auto initial=[](char c) {
         return c=='b'||c=='p'||c=='m'||c=='f'||c=='d'||c=='t'||c=='n'||c=='l'||c=='g'||c=='k'||
                c=='h'||c=='j'||c=='q'||c=='x'||c=='r'||c=='z'||c=='c'||c=='s'||c=='y'||c=='w';
@@ -837,7 +845,7 @@ void Decoder::mix(Frame& frame) {
     };
     auto offer=[&](int start,unsigned id,int abbrevSyllables,bool digraph) {
         if(!reachable(start)) return;
-        Word word=words.entry(id);
+        Word word=words.entry(img, id);
         if(!matches(start,word)) return;
         const Frame& prefix=frames[start];
         bool single=word.count==1;
@@ -913,19 +921,19 @@ void Decoder::mix(Frame& frame) {
                 if(dup) continue;
                 memcpy(seenSig[seen++], cur.sig, 8);
                 unsigned count=0;
-                auto rows=words.signature(cur.sig, count);
+                auto rows=words.signature(img, cur.sig, count);
                 // Cap matched candidates rather than raw signature rows so full-syllable
                 // constraints (e.g. sheng+b or sh+bing) are not crowded out by top-32 initials.
                 unsigned scanLimit=count<256?count:256;
                 unsigned matchLimit=cur.abbrev<cur.chars?16u:24u;
                 unsigned matched=0;
                 for(unsigned i=0;i<scanLimit && matched<matchLimit;i++) {
-                    Word word=words.entry(rows[i].id);
+                    Word word=words.entry(img, rows[i].id);
                     if(word.count!=cur.chars) continue;
                     bool ok=true, digraph=false;
                     int abbrevN=0;
                     for(int s=0;s<cur.chars && ok;s++) {
-                        const char* py=words.syllable(word.syllables[s]);
+                        const char* py=words.syllable(img, word.syllables[s]);
                         int a=cur.cut[s], b=cur.cut[s+1];
                         if(cur.edge[s]) {
                             int size=b-a;
@@ -965,7 +973,7 @@ void Decoder::mix(Frame& frame) {
         if(!((span==1 && initial(keys[start]) && !graph.has(start,length)) ||
              (span==2 && graph.hasAbbrev(start,length) && !graph.has(start,length)))) continue;
         unsigned n=0;
-        const uint32_t* ids = span==2 ? words.topDigraph(keys[start], n) : words.topChars(keys[start], n);
+        const uint32_t* ids = span==2 ? words.topDigraph(img, keys[start], n) : words.topChars(img, keys[start], n);
         for(unsigned i=0;i<n;i++) offer(start, ids[i], 1, span==2);
     }
 }
@@ -974,10 +982,11 @@ void Decoder::mix(Frame& frame) {
 // prevents any shorthand from jumping across the user's decision.
 void Decoder::abbreviate(Frame& ranked) const {
     if(locked || length<2 || length>=48 || strchr(keys,39)) return;
+    const Image* img = words.snapshot();
     const Frame& frame=frames[length];
     if(layout==Layout::Digits) {
         words.shortcuts().match(keys,length,[&](unsigned id) {
-            const Word w=words.entry(id);
+            const Word w=words.entry(img, id);
             if(w.length<=length) return;
             int score=ranking::exact(w,layout)-18;
             // Short numeric sequences have many legitimate full readings.
@@ -996,19 +1005,19 @@ void Decoder::abbreviate(Frame& ranked) const {
         if(visited&bit) continue;
         visited|=bit;
         unsigned count=0;
-        auto ids=words.initials(keys[0],keys[split],count);
+        auto ids=words.initials(img, keys[0],keys[split],count);
         for(unsigned i=0;i<count && budget>0;++i,--budget) {
             const InitialMatch& item=ids[i];
             if(length<item.minimum || length>=item.full) continue;
             // Key two can only be the next initial or part of syllable one.
             if(keys[1]!=keys[split] && keys[1]!=item.second) continue;
-            Word word=words.entry(item.id);
+            Word word=words.entry(img, item.id);
             // Each bit is a reachable raw-key offset. Never enumerate all 2^N
             // combinations of long and abbreviated syllables.
             uint64_t positions=1;
             for(int k=0;k<word.count && positions;k++) {
                 uint64_t next=0;
-                const char* py=words.syllable(word.syllables[k]);
+                const char* py=words.syllable(img, word.syllables[k]);
                 int size=int(strlen(py));
                 while(positions) {
                     int at=__builtin_ctzll(positions);
@@ -1032,7 +1041,8 @@ void Decoder::abbreviate(Frame& ranked) const {
 }
 
 void Decoder::repairs(Frame& ranked) const {
-    const auto& index=words.dictionary(layout);
+    const Image* img = words.snapshot();
+    const auto& index=words.dictionary(img, layout);
     const auto& frame=frames[length];
     // A repair consumes one entire dictionary phrase, optionally after a valid
     // prefix. Never repair across a user decision or a known full-word prefix.
@@ -1048,7 +1058,7 @@ void Decoder::repairs(Frame& ranked) const {
             const Node& n = index.nodes[node];
             for (unsigned j = 0; j < n.exact && j < 4; ++j) {
                 unsigned id = index.ids[n.ids + j];
-                const Word& word = words.entry(id);
+                const Word& word = words.entry(img, id);
                 if (!strchr(word.reading, 39)) continue;
                 int score = frames[start].paths[0].score + ranking::repair(word) - penalty;
                 if (penalty && frame.count && score >= frame.paths[0].score) score = frame.paths[0].score - 1;
@@ -1074,7 +1084,7 @@ void Decoder::repairs(Frame& ranked) const {
                         const Node& hit=index.nodes[node];
                         for(unsigned i=0;i<hit.exact && i<4;++i) {
                             unsigned id=index.ids[hit.ids+i];
-                            Word w=words.entry(id);
+                            Word w=words.entry(img, id);
                             if(w.count<2 || w.weight<45) continue;
                             int score=ranking::repair(w)+w.digitBias-cost;
                             if(score>fallback.score) fallback={score,id,0,0};

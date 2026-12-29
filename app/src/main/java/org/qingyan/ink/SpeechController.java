@@ -60,6 +60,66 @@ final class SpeechController {
     }
     private InputConnection voiceEditor;
     private String provisional = "";
+    // Panel previews never own a composing range in the host application.
+    private String panelText = "";
+    private boolean panelOnly;
+    private String voiceOwner;
+    private int voiceField;
+
+    // Called before the editor can be detached or replaced. Never replay into
+    // the next input connection. Recovery requires an explicit tap.
+    void leavingEditor() {
+        if (clip == null || voiceOwner == null || ime.isPrivate() || ime.translating()) return;
+        if (!panelText.isEmpty()) saveLocal(panelText, voiceOwner, voiceField);
+        if (!provisional.isEmpty() && voiceEditor != null && voiceEditor == ime.getCurrentInputConnection()) {
+            voiceEditor.finishComposingText();
+            provisional = "";
+        }
+    }
+
+    private String previewText() { return panelOnly ? panelText : provisional; }
+
+    private void preview(String text) {
+        if (panelOnly) panelText = text;
+        else if (voiceEditor.setComposingText(text, 1)) {
+            if (provisional.isEmpty() && !text.isEmpty() && ime.cursorPos() >= 0) voiceAnchor = ime.cursorPos();
+            if (text.isEmpty()) voiceClears++;
+            provisional = text;
+        }
+        if (ime.board != null) ime.board.voiceTranscript(text);
+    }
+
+    // A lost touch stream is not a deliberate swipe to discard. End capture,
+    // retaining the visible partial without starting another network request.
+    void interrupt() {
+        if (clip == null || clip.released) return;
+        preservePreview();
+        cancelAll();
+    }
+
+    private void preservePreview() {
+        if (ime.isPrivate() || voiceEditor == null || voiceEditor != ime.getCurrentInputConnection()) return;
+        if (!provisional.isEmpty()) {
+            voiceEditor.finishComposingText();
+            provisional = "";
+        } else if (!panelText.isEmpty()) {
+            if (!ime.appendDictation(panelText, false)) saveLocal(panelText);
+        }
+    }
+
+    private void saveLocal(String text) {
+        EditorInfo info = ime.getCurrentInputEditorInfo();
+        if (info == null || info.packageName == null || ime.isPrivate() || text.isEmpty()) return;
+        saveLocal(text,info.packageName,info.fieldId);
+    }
+
+    private void saveLocal(String text,String owner,int field) {
+        clearSaved();
+        savedPackage = owner;
+        savedField = field;
+        savedText = text;
+        ui.postDelayed(expireSaved, 120000);
+    }
     private int voiceAnchor = -1;
     private int voiceClears;
     private AlertDialog recovery;
@@ -78,7 +138,7 @@ final class SpeechController {
         selectOfflineModel();
         offline.prewarm();
     }
-    // Only the hybrid mode delays insertion. No audio or editor objects in recovery.
+    // No audio or editor objects in recovery.
     private static final String[] POLISHED = {"原稿", "撤回", "标点", "精简"};
     private static final String[] RECOVER = {"取回听写"};
     private Cloud.Target cleanup;
@@ -123,6 +183,7 @@ final class SpeechController {
     boolean active() { return clip != null || polishing(); }
     boolean polishing() { return polish != null; }
     boolean hybridRecording() { return cleanup != null && clip != null; }
+    boolean panelPreview() { return panelOnly && clip != null; }
     void useOriginal() { if (polish != null) finishPolish(polish, null, null); }
     boolean hasProvisional() { return !provisional.isEmpty(); }
     boolean hasReceipt() { return receipt != null || canRecover(); }
@@ -222,6 +283,7 @@ final class SpeechController {
             saveInterrupted(polish);
             ime.render();
         }
+        if (clip != null && ime.translating()) return;
         if (clip != null && voiceAnchor < 0 && composingStart >= 0 && start == end && end == composingEnd) {
             voiceAnchor = composingStart;
         }
@@ -236,6 +298,7 @@ final class SpeechController {
             // Do not overwrite a new selection after an external cursor move.
             if (voiceEditor != null) voiceEditor.finishComposingText();
             provisional = "";
+            if (!panelText.isEmpty()) saveLocal(panelText);
             ime.cancelVoice();
         }
         if (matchingClear) {
@@ -252,11 +315,7 @@ final class SpeechController {
         if (clip.live == null || clip.released || voiceEditor == null || ime.isPrivate()
                 || voiceEditor != ime.getCurrentInputConnection() || !ime.cursorCollapsed()) return;
         String changed = clip.edits.edit(insert);
-        if (!changed.equals(provisional) && voiceEditor.setComposingText(changed, 1)) {
-            if (provisional.isEmpty() && !changed.isEmpty() && ime.cursorPos() >= 0) voiceAnchor = ime.cursorPos();
-            if (changed.isEmpty()) voiceClears++;
-            provisional = changed;
-        }
+        if (!changed.equals(previewText())) preview(changed);
     }
 
     private void clearSpeech() {
@@ -269,6 +328,9 @@ final class SpeechController {
 
     private void resetVoiceState() {
         cleanup = null;
+        panelOnly = false;
+        voiceOwner = null;
+        panelText = "";
         voiceEditor = null;
         provisional = "";
         voiceAnchor = -1;
@@ -307,7 +369,7 @@ final class SpeechController {
             warm = null;
         } else discardWarm();
         clip = recording;
-        recording.language = language(prefs);
+        recording.language = Dictation.outputLanguage(fromSpace, ime.translating(), language(prefs));
         if (recording.language < 0 && prefs.getBoolean("speechPunctuation", false))
             recording.pauses = new SpeechText.Pauses();
         voiceEditor = ime.getCurrentInputConnection();
@@ -317,6 +379,11 @@ final class SpeechController {
         recording.fromSpace = fromSpace;
         recording.offline = local;
         cleanup = local && voiceAnchor >= 0 && !ime.isPrivate() ? Cloud.Target.dictation(prefs) : null;
+        EditorInfo owner = ime.getCurrentInputEditorInfo();
+        voiceOwner = owner == null ? null : owner.packageName;
+        voiceField = owner == null ? 0 : owner.fieldId;
+        panelOnly = Dictation.panelPreview(voiceOwner,
+                ime.translating(), cleanup != null, recording.language);
         if (local) {
             selectOfflineModel();
             if(offline.qwen!=null){
@@ -349,7 +416,7 @@ final class SpeechController {
                 OfflineStream session = new OfflineStream(
                         (audio, itn, finalPart, clues, reply) -> offline.recognize(audio, boost, hints, itn,
                                 !sense && !finalPart, clues, reply),
-                        useItn, alternatives, sense ? null : offline::interruptPreview,
+                        useItn, !sense, alternatives, sense ? null : offline::interruptPreview,
                         text -> previewOffline(recording, text),
                         text -> finishOffline(prefs, recording, text, alternatives));
                 streamSession = new LocalInput(){
@@ -365,15 +432,10 @@ final class SpeechController {
             LiveSpeech stream = new LiveSpeech(prefs, text -> ui.post(() -> {
                 if (clip != recording || recording.cancelled || ime.isPrivate() || !ime.isShowing()
                         || voiceEditor == null || voiceEditor != ime.getCurrentInputConnection()
-                        || text.equals(provisional) || text.length() > 8000) return;
-                if (provisional.isEmpty() && !ime.cursorCollapsed()) return;
+                        || text.equals(previewText()) || text.length() > 8000) return;
+                if (!panelOnly && provisional.isEmpty() && !ime.cursorCollapsed()) return;
                 String changed = recording.edits.revise(text);
-                if (!changed.equals(provisional) && voiceEditor.setComposingText(changed, 1)) {
-                    if (provisional.isEmpty() && !changed.isEmpty() && ime.cursorPos() >= 0) voiceAnchor = ime.cursorPos();
-                    if (changed.isEmpty()) voiceClears++;
-                    provisional = changed;
-                    if (ime.board != null) ime.board.voiceTranscript(changed);
-                }
+                if (!changed.equals(previewText())) preview(changed);
             }));
             recording.live = stream;
         }
@@ -448,7 +510,9 @@ final class SpeechController {
     }
 
     private boolean commitSpeech(SharedPreferences prefs, String text) {
-        text = formatSpeech(prefs, text);
+        String formatted = formatSpeech(prefs, text);
+        if (!formatted.isEmpty()) text = formatted;
+        if (ime.translating()) return ime.appendDictation(text, true);
         int start = provisional.isEmpty() ? ime.cursorPos() : voiceAnchor;
         InputConnection c = ime.getCurrentInputConnection();
         ime.resetBoundary();
@@ -457,6 +521,13 @@ final class SpeechController {
             // The live transcript is composing text, not an additional prefix.
             if (!provisional.isEmpty()) ime.trackCursor(start + written.length());
             rememberSpeech(c, written);
+        }
+        if (written == null && !ime.isPrivate()) {
+            if (!provisional.isEmpty() && c != null && c == voiceEditor) {
+                c.finishComposingText();
+                provisional = "";
+            }
+            saveLocal(text);
         }
         ime.refreshTools();
         return written != null;
@@ -539,7 +610,7 @@ final class SpeechController {
                 if (text == null) {
                     resetVoiceState();
                     boolean doubaoFlash = prefs.getInt("speech", 0) == 3;
-                    ime.sendCloud(task -> doubaoFlash ? task.transcribeDoubaoFlash(prefs, pcm) : task.transcribe(prefs, pcm),
+                    ime.transcribe(task -> doubaoFlash ? task.transcribeDoubaoFlash(prefs, pcm) : task.transcribe(prefs, pcm),
                             hint -> retrySpeech(prefs, pcm, "", lang, hint),
                             t -> { if (lang < 0) commitSpeech(prefs, t); else translateSpeech(prefs, t, lang); });
                 } else if (lang < 0) {
@@ -547,7 +618,9 @@ final class SpeechController {
                     if (recording.pauses != null && !recording.edits.edited())
                         chosen = recording.pauses.format(chosen);
                     if (chosen.isEmpty()) clearSpeech();
-                    else if (voiceEditor == ime.getCurrentInputConnection()) commitSpeech(prefs, chosen);
+                    else if (voiceEditor != null && voiceEditor == ime.getCurrentInputConnection()) {
+                        if (!commitSpeech(prefs, chosen)) ime.notice("上屏未完成，请点取回听写");
+                    } else if (voiceOwner != null) saveLocal(chosen, voiceOwner, voiceField);
                     resetVoiceState();
                     ime.render();
                 } else {
@@ -560,7 +633,18 @@ final class SpeechController {
             ui.post(() -> {
                 if (clip != recording || recording.cancelled) return;
                 clip = null;
-                String partial = provisional;
+                String partial = previewText();
+                if (!partial.isEmpty() && lang < 0 && voiceEditor == ime.getCurrentInputConnection()
+                        && ime.isShowing() && !ime.isPrivate()) {
+                    if (ime.translating()) ime.appendDictation(partial, false);
+                    else if (panelOnly) commitSpeech(prefs, partial);
+                    else preservePreview();
+                    resetVoiceState();
+                    ime.render();
+                    String reason = ErrorText.hint(e);
+                    ime.notice((reason == null ? "听写中断" : reason) + "，已保留部分文字");
+                    return;
+                }
                 clearSpeech();
                 ime.render();
                 // A completed stream with no words is not a transport failure.
@@ -575,17 +659,9 @@ final class SpeechController {
     private void previewOffline(Microphone.Clip recording, String text) {
         if (clip != recording || recording.cancelled || recording.released || recording.cancelHint
                 || !ime.isShowing() || ime.isPrivate() || voiceEditor == null
-                || voiceEditor != ime.getCurrentInputConnection() || text.equals(provisional)
-                || (provisional.isEmpty() && !ime.cursorCollapsed())) return;
-        if (cleanup != null) {
-            if (ime.board != null) ime.board.voiceTranscript(text);
-            return;
-        }
-        if (voiceEditor.setComposingText(text, 1)) {
-            if (provisional.isEmpty() && ime.cursorPos() >= 0) voiceAnchor = ime.cursorPos();
-            provisional = text;
-        }
-        if (ime.board != null) ime.board.voiceTranscript(text);
+                || voiceEditor != ime.getCurrentInputConnection() || text.equals(previewText())
+                || (!panelOnly && provisional.isEmpty() && !ime.cursorCollapsed())) return;
+        preview(text);
     }
 
     private void finishOffline(SharedPreferences prefs, Microphone.Clip recording, String text, StringBuilder alternatives) {
@@ -593,12 +669,13 @@ final class SpeechController {
         clip = null;
         streamSession = null;
         if (text == null) recording.cancel();
-        if (text == null || text.isEmpty()) offline.close();
+        if (text == null) offline.close();
         boolean valid = OfflineVoice.enabled(prefs) && !ime.isPrivate() && ime.isShowing()
                 && voiceEditor != null && voiceEditor == ime.getCurrentInputConnection();
         if (!valid || text == null || text.isEmpty()) {
+            if (valid) preservePreview();
             clearSpeech();
-            if (valid) ime.notice(text == null ? "离线听写未完成，请检查离线包" : "没听清，请再说一次");
+            if (valid && !canRecover()) ime.notice(text == null ? "离线听写未完成，请检查离线包" : "没听清，请再说一次");
             ime.render();
             return;
         }
@@ -667,7 +744,7 @@ final class SpeechController {
     }
 
     private boolean canRecover() {
-        if (savedText == null || !ime.isShowing() || ime.isPrivate() || !ime.cursorCollapsed()) return false;
+        if (ime.translating() || savedText == null || !ime.isShowing() || ime.isPrivate() || !ime.cursorCollapsed()) return false;
         EditorInfo info = ime.getCurrentInputEditorInfo();
         return info != null && savedPackage.equals(info.packageName) && savedField == info.fieldId;
     }
@@ -761,7 +838,7 @@ final class SpeechController {
                 byte[] pcm = recording.capture(ime, volume -> ui.post(() -> {
                     if (clip != recording || ime.board == null) return;
                     if (recording.pauses != null && recording.live != null)
-                        recording.pauses.meter(volume, provisional);
+                        recording.pauses.meter(volume, previewText());
                     // First meter update follows the first valid PCM block.
                     if (!recording.ready && !recording.released && !recording.cancelled) {
                         recording.ready = true;
@@ -785,7 +862,7 @@ final class SpeechController {
                 boolean silent = SpaceHold.silent(pcm);
                 ui.post(() -> {
                     if (clip != recording || recording.cancelled) return;
-                    if (silent && provisional.isEmpty()) {
+                    if (silent && previewText().isEmpty()) {
                         ime.cancelVoice();
                         return;
                     }
@@ -797,6 +874,7 @@ final class SpeechController {
                 ui.post(() -> {
                     if (clip != recording) return;
                     clip = null;
+                    preservePreview();
                     clearSpeech();
                     ime.render();
                     if (recording.offline) {

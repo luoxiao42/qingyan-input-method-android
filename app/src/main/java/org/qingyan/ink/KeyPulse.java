@@ -39,6 +39,7 @@ final class KeyPulse {
     private final VibrationEffect[] rapidFx = new VibrationEffect[SCALES.length];
     private final VibrationEffect[] tickFx = new VibrationEffect[SCALES.length];
     private boolean usable;
+    private long lastPulse;
 
     KeyPulse(android.content.Context ime) {
         motor = ime.getSystemService(Vibrator.class);
@@ -60,12 +61,13 @@ final class KeyPulse {
             try {
                 if (i == 5 && Build.VERSION.SDK_INT >= 29) {
                     primary[i] = VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK);
-                    rapidFx[i] = primary[i];
                     tickFx[i] = VibrationEffect.createPredefined(VibrationEffect.EFFECT_TICK);
+                    rapidFx[i] = tickFx[i];
                 } else if (Build.VERSION.SDK_INT >= 31 && hasClick) {
                     primary[i] = VibrationEffect.startComposition()
                             .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, scale, 0).compose();
-                    rapidFx[i] = primary[i];
+                    rapidFx[i] = VibrationEffect.startComposition()
+                            .addPrimitive(VibrationEffect.Composition.PRIMITIVE_CLICK, scale*.88f, 0).compose();
                     int tickPrim = hasTick ? VibrationEffect.Composition.PRIMITIVE_TICK
                             : (hasLowTick ? VibrationEffect.Composition.PRIMITIVE_LOW_TICK
                                     : VibrationEffect.Composition.PRIMITIVE_CLICK);
@@ -82,7 +84,8 @@ final class KeyPulse {
                     tickFx[i] = VibrationEffect.createOneShot(7L, Math.max(20, Math.round(amp * 0.75f)));
                 } else {
                     primary[i] = VibrationEffect.createOneShot(FALLBACK_MS[i], VibrationEffect.DEFAULT_AMPLITUDE);
-                    rapidFx[i] = primary[i];
+                    rapidFx[i] = VibrationEffect.createOneShot(Math.max(6L,FALLBACK_MS[i]-3L),
+                            VibrationEffect.DEFAULT_AMPLITUDE);
                     tickFx[i] = VibrationEffect.createOneShot(7L, VibrationEffect.DEFAULT_AMPLITUDE);
                 }
             } catch (RuntimeException ignored) {
@@ -103,6 +106,10 @@ final class KeyPulse {
 
     void play(View v, int mode, boolean tick, boolean rapid) {
         if (mode <= 0 || !v.isHapticFeedbackEnabled() || !v.isShown()) return;
+        long now=android.os.SystemClock.uptimeMillis();
+        // Nearly simultaneous thumb contacts share one impulse. Never delay input.
+        if (rapid && now-lastPulse<24) return;
+        lastPulse=now;
         int tier = Math.min(mode, SCALES.length - 1);
         if (tier == DEFAULT_LEVEL) {
             v.performHapticFeedback(Build.VERSION.SDK_INT >= 27 ?

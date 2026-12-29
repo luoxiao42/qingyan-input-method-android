@@ -10,12 +10,14 @@ import java.util.HashMap;
 
 /** Offline Simplified-to-Traditional Chinese converter with phrase disambiguation. */
 final class Traditional {
-    private static volatile HashMap<Character, Character> chars;
+    private static volatile char[] chars;
+    private static volatile byte[] phraseMax;
     private static volatile HashMap<String, String> phrases;
     private static volatile int maxPhrase = 1;
 
     static void load(InputStream in) throws IOException {
-        HashMap<Character, Character> cMap = new HashMap<>(4096);
+        char[] cMap = new char[65536];
+        byte[] pMax = new byte[65536];
         HashMap<String, String> pMap = new HashMap<>(256);
         int longest = 1;
         try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
@@ -25,15 +27,20 @@ final class Traditional {
                 String src = line.substring(0, tab);
                 String dst = line.substring(tab + 1);
                 if (src.length() == 1 && dst.length() == 1) {
-                    cMap.put(src.charAt(0), dst.charAt(0));
+                    cMap[src.charAt(0)] = dst.charAt(0);
                 } else if (src.length() >= 2) {
                     pMap.put(src, dst);
-                    if (src.length() > longest) longest = src.length();
+                    int len = src.length();
+                    if (len > longest) longest = len;
+                    char first = src.charAt(0);
+                    int cur = pMax[first] & 0xff;
+                    if (len > cur) pMax[first] = (byte) Math.min(255, len);
                 }
             }
         }
         maxPhrase = longest;
         phrases = pMap;
+        phraseMax = pMax;
         chars = cMap;
     }
 
@@ -41,43 +48,48 @@ final class Traditional {
 
     static String convert(String text) {
         if (text == null || text.isEmpty()) return text;
-        HashMap<Character, Character> cMap = chars;
-        HashMap<String, String> pMap = phrases;
+        char[] cMap = chars;
         if (cMap == null) return text;
+        byte[] pMax = phraseMax;
+        HashMap<String, String> pMap = phrases;
         int n = text.length();
         StringBuilder out = null;
         int i = 0;
         while (i < n) {
-            if (pMap != null && maxPhrase >= 2) {
-                int maxLen = Math.min(maxPhrase, n - i);
-                String matched = null;
-                int matchedLen = 0;
-                for (int len = maxLen; len >= 2; len--) {
-                    String rep = pMap.get(text.substring(i, i + len));
-                    if (rep != null) {
-                        matched = rep;
-                        matchedLen = len;
-                        break;
+            char ch = text.charAt(i);
+            if (pMap != null && pMax != null) {
+                int limit = pMax[ch] & 0xff;
+                if (limit >= 2) {
+                    if (limit == 255 && maxPhrase > 255) limit = maxPhrase;
+                    int maxLen = Math.min(limit, n - i);
+                    String matched = null;
+                    int matchedLen = 0;
+                    for (int len = maxLen; len >= 2; len--) {
+                        String rep = pMap.get(text.substring(i, i + len));
+                        if (rep != null) {
+                            matched = rep;
+                            matchedLen = len;
+                            break;
+                        }
                     }
-                }
-                if (matched != null) {
-                    if (out == null) {
-                        out = new StringBuilder(n);
-                        out.append(text, 0, i);
+                    if (matched != null) {
+                        if (out == null) {
+                            out = new StringBuilder(n);
+                            out.append(text, 0, i);
+                        }
+                        out.append(matched);
+                        i += matchedLen;
+                        continue;
                     }
-                    out.append(matched);
-                    i += matchedLen;
-                    continue;
                 }
             }
-            char ch = text.charAt(i);
-            Character rep = cMap.get(ch);
-            if (rep != null) {
+            char rep = cMap[ch];
+            if (rep != 0) {
                 if (out == null) {
                     out = new StringBuilder(n);
                     out.append(text, 0, i);
                 }
-                out.append(rep.charValue());
+                out.append(rep);
             } else if (out != null) {
                 out.append(ch);
             }
