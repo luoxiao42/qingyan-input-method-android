@@ -67,6 +67,42 @@ class StandalonePairs(unittest.TestCase):
 
 
 class SpokenOverlay(unittest.TestCase):
+    def test_extended_phrase_limits(self):
+        # Even a phrase with a higher ceiling cannot reuse a full T9 code.
+        base = [('晚','wan',50,0), ('安','an',50,0), ('燕','yan',50,0)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'links.tsv'
+            for cap in (56,64):
+                rows = base.copy()
+                path.write_text(f'晚安晚\twan an wan\t{cap+1}\n')
+                with self.assertRaises(ValueError):
+                    large.append_spoken(rows, path, guard_keypad=True, max_score=cap)
+                path.write_text(f'晚安晚\twan an wan\t{cap}\n')
+                large.append_spoken(rows, path, guard_keypad=True, max_score=cap)
+                self.assertEqual(rows[0], ('晚安晚',"wan'an'wan",cap,0))
+                path.write_text('燕安晚\tyan an wan\t8\n')
+                with self.assertRaises(ValueError):
+                    large.append_spoken(rows, path, guard_keypad=True, max_score=cap)
+
+    def test_guarded_additions(self):
+        # "wan" and "yan" both map to 926. Include collisions between new rows.
+        base = [('晚','wan',50,0), ('安','an',45,0), ('燕','yan',40,0)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'spoken.tsv'
+            for text in ('晚安晚\twan an wan\t12', '晚安\twan an\t12',
+                         '晚安安\twan an an\t17', '晚安燕\twan an yang\t10',
+                         '晚安安\twan an an\t12\n燕安安\tyan an an\t10'):
+                rows = base + [('燕安晚',"yan'an'wan",30,0)]
+                path.write_text(text+'\n')
+                with self.assertRaises(ValueError):
+                    large.append_spoken(rows, path, guard_keypad=True)
+                self.assertEqual(len(rows), 4)
+            path.write_text('晚安安\twan an an\t12\n')
+            rows = base.copy()
+            large.append_spoken(rows, path, guard_keypad=True)
+            self.assertEqual(rows, base + [('晚安安',"wan'an'an",12,0)])
+
+
     def test_guardrails(self):
         base = [('西安',"xi'an",40,-1), ('露','lou',30,0), ('面','mian',30,0),
                 ('露','lu',28,0), ('安','an',25,0), ('长','chang',25,0),

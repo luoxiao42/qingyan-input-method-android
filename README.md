@@ -95,10 +95,10 @@ Qwen 离线版导入专用的 1.7B 模型后，可以单独开启「DeepSeek 智
 
 ## 下载与安装
 
-**0.4.0 预览版 · Android 8.0 及以上 · ARM64**　[更新日志与文件校验](docs/release.md)
+**0.4.4 预览版 · Android 8.0 及以上 · ARM64**　[更新日志与文件校验](docs/release.md)
 
-- [**下载标准版（推荐）**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.0-preview/qingyan-arm64-preview.apk)　日常打字、实时 ASR、语音直译、DeepSeek 整理都选这版。断网也能用 Paraformer 听写。
-- [**下载 Qwen 离线版**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.0-preview/qingyan-qwen-arm64-preview.apk)　保留标准版全部功能，额外支持 Qwen 本机听写。Qwen 需要 Android 9 及以上和兼容处理器，0.6B 模型另下约 803 MiB。1.7B 仅支持导入轻言专用模型（约 1.47 GiB），暂无公开权重下载。[设备要求与备用下载](offline-asr/qwen/README.md#mirrors)
+- [**下载标准版（推荐）**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.4-preview/qingyan-arm64-preview.apk)　日常打字、实时 ASR、语音直译、DeepSeek 整理都选这版。断网也能用 Paraformer 听写。
+- [**下载 Qwen 离线版**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.4-preview/qingyan-qwen-arm64-preview.apk)　保留标准版全部功能，额外支持 Qwen 本机听写。Qwen 需要 Android 9 及以上和兼容处理器，0.6B 模型另下约 803 MiB。1.7B 仅支持导入轻言专用模型（约 1.47 GiB），暂无公开权重下载。[设备要求与备用下载](offline-asr/qwen/README.md#mirrors)
 
 安装后打开轻言，点「去系统设置开启」，再回来点「选择轻言输入法」。两版可互相覆盖安装，打字无需下载模型。之前装过外挂词典的用户，想用新版内置词典，请先留好自己的原文件，再到「词典与增强」点「恢复内置词典」。
 
@@ -126,7 +126,7 @@ Qwen 离线版导入专用的 1.7B 模型后，可以单独开启「DeepSeek 智
 
 ## 技术与实测
 
-内置 v15 词典，含 **163,886 条词语与读音记录**。前台先给候选，可选的万象语法模型和 4M 神经模型在后台重排。按空格就确认眼前的候选，迟到的结果不会追改。
+两版都内置 [v23 词典](docs/spoken.md#v22-和-v23-口语搭配与菜名)，收录 **180,611 个不同词形**。从「不要放驿站」「等你忙完」到「鸡边腿」「鲜虾肠粉」，装好就能打。前台先给候选，可选的万象语法模型和 4M 神经模型在后台重排。按空格就确认眼前的候选，迟到的结果不会追改。
 
 在 Android 14 离线模拟器上，90 道有上文的九键同码题，双模型 **65 道首选命中，89 道在前五找到目标**。单开万象首选命中 67 道。不同场景各有优势。[按键和上屏延迟](docs/benchmarks.md#打字延迟) · [九键实测](docs/spoken.md#九键实测) · [全拼与九键回放](docs/typing-review.md)
 

@@ -1,0 +1,2702 @@
+# Qingyan v19. Original additions MIT. Editorial scores. See NOTICE.md.
+# 健身运动
+团操课	tuan cao ke	8
+普拉提课	pu la ti ke	16
+瑜伽砖	yu jia zhuan	8
+运动水壶	yun dong shui hu	16
+运动耳机	yun dong er ji	16
+越野跑鞋	yue ye pao xie	16
+缓震跑鞋	huan zhen pao xie	16
+运动护膝	yun dong hu xi	16
+球拍穿线	qiu pai chuan xian	16
+健身手套	jian shen shou tao	16
+健身房办卡	jian shen fang ban ka	16
+月卡多少钱	yue ka duo shao qian	16
+健身器材	jian shen qi cai	16
+史密斯架	shi mi si jia	16
+龙门架	long men jia	8
+哑铃凳	ya ling deng	8
+壶铃摆动	hu ling bai dong	16
+跳绳垫	tiao sheng dian	8
+跑步机上	pao bu ji shang	16
+有氧训练	you yang xun lian	16
+无氧训练	wu yang xun lian	16
+抗阻训练	kang zu xun lian	16
+高强度间歇	gao qiang du jian xie	16
+运动时长	yun dong shi chang	16
+训练强度	xun lian qiang du	16
+增肌减脂	zeng ji jian zhi	16
+热量摄入	re liang she ru	16
+碳水化合物	tan shui hua he wu	16
+肌肉量	ji rou liang	8
+肩颈放松	jian jing fang song	16
+腰背酸痛	yao bei suan tong	16
+运动前热身	yun dong qian re shen	16
+反向卷腹	fan xiang juan fu	16
+负重深蹲	fu zhong shen dun	16
+杠铃深蹲	gang ling shen dun	16
+杠铃卧推	gang ling wo tui	16
+哑铃卧推	ya ling wo tui	16
+罗马尼亚硬拉	luo ma ni ya ying la	16
+高位下拉	gao wei xia la	16
+坐姿划船	zuo zi hua chuan	16
+哑铃推肩	ya ling tui jian	16
+练腿日	lian tui ri	8
+练胸肌	lian xiong ji	8
+背部训练	bei bu xun lian	16
+臀腿训练	tun tui xun lian	16
+肩背训练	jian bei xun lian	16
+低强度	di qiang du	8
+慢跑半小时	man pao ban xiao shi	16
+跑完步	pao wan bu	8
+早起跑步	zao qi pao bu	16
+晚上跑步	wan shang pao bu	16
+出去跑步	chu qu pao bu	16
+跑个步	pao ge bu	8
+跑不动了	pao bu dong le	16
+跑了五公里	pao le wu gong li	16
+十公里	shi gong li	8
+全程马拉松	quan cheng ma la song	16
+越野赛	yue ye sai	8
+起跑时间	qi pao shi jian	16
+配速多少	pei su duo shao	16
+平均配速	ping jun pei su	16
+平均心率	ping jun xin lv	16
+静息心率	jing xi xin lv	16
+每日步数	mei ri bu shu	16
+运动记录	yun dong ji lu	16
+运动轨迹	yun dong gui ji	16
+运动消耗	yun dong xiao hao	16
+运动目标	yun dong mu biao	16
+球场预订	qiu chang yu ding	16
+订场地	ding chang di	8
+约球吗	yue qiu ma	8
+约个球	yue ge qiu	8
+健身搭子	jian shen da zi	16
+篮球场上	lan qiu chang shang	16
+罚球线	fa qiu xian	8
+决赛圈	jue sai quan	8
+点球大战	dian qiu da zhan	16
+主客场	zhu ke chang	8
+赛程表	sai cheng biao	8
+中场休息	zhong chang xiu xi	16
+比赛结果	bi sai jie guo	16
+比赛时间	bi sai shi jian	16
+比赛直播	bi sai zhi bo	16
+游泳池里	you yong chi li	16
+蛙泳换气	wa yong huan qi	16
+游泳眼镜	you yong yan jing	16
+游泳帽	you yong mao	8
+山地自行车	shan di zi xing che	16
+公路自行车	gong lu zi xing che	16
+骑车上班	qi che shang ban	16
+骑行手套	qi xing shou tao	16
+骑行眼镜	qi xing yan jing	16
+骑行台	qi xing tai	8
+户外徒步	hu wai tu bu	16
+徒步旅行	tu bu lv xing	16
+户外露营	hu wai lu ying	16
+充气垫	chong qi dian	8
+冲锋衣裤	chong feng yi ku	16
+登山路线	deng shan lu xian	16
+爬山去	pa shan qu	8
+周末爬山	zhou mo pa shan	16
+滑雪镜	hua xue jing	8
+攀岩馆	pan yan guan	8
+# 宠物养护
+上门喂养	shang men wei yang	16
+领养代替购买	ling yang dai ti gou mai	16
+领养信息	ling yang xin xi	16
+领养人	ling yang ren	8
+领养协议	ling yang xie yi	16
+绝育手术	jue yu shou shu	16
+绝育后	jue yu hou	8
+术后护理	shu hou hu li	16
+伊丽莎白圈	yi li sha bai quan	16
+内外同驱	nei wai tong qu	16
+驱虫药	qu chong yao	8
+疫苗接种时间	yi miao jie zhong shi jian	16
+抗体检测	kang ti jian ce	16
+耳螨药	er man yao	8
+猫鼻支	mao bi zhi	8
+猫瘟病毒	mao wen bing du	16
+幼猫粮	you mao liang	8
+成猫粮	cheng mao liang	8
+全价猫粮	quan jia mao liang	16
+主食罐头	zhu shi guan tou	16
+猫抓柱	mao zhua zhu	8
+磨爪子	mo zhua zi	8
+开放式猫砂盆	kai fang shi mao sha pen	16
+混合猫砂	hun he mao sha	16
+铲猫砂	chan mao sha	8
+换猫砂	huan mao sha	8
+自动喂食器	zi dong wei shi qi	16
+自动饮水机	zi dong yin shui ji	16
+宠物烘干箱	chong wu hong gan xiang	16
+宠物吹风机	chong wu chui feng ji	16
+遛狗绳	liu gou sheng	8
+胸背带	xiong bei dai	8
+狗狗玩具	gou gou wan ju	16
+狗狗零食	gou gou ling shi	16
+幼犬粮	you quan liang	8
+成犬粮	cheng quan liang	8
+小型犬	xiao xing quan	8
+中型犬	zhong xing quan	8
+大型犬	da xing quan	8
+边境牧羊犬	bian jing mu yang quan	16
+德国牧羊犬	de guo mu yang quan	16
+金毛犬	jin mao quan	8
+英短蓝猫	ying duan lan mao	16
+美短加白	mei duan jia bai	16
+中华田园猫	zhong hua tian yuan mao	16
+橘白猫	ju bai mao	8
+无毛猫	wu mao mao	8
+养猫人	yang mao ren	8
+蹭蹭你	ceng ceng ni	8
+猫掉毛	mao diao mao	8
+猫毛过敏	mao mao guo min	16
+多猫家庭	duo mao jia ting	16
+换毛期	huan mao qi	8
+掉毛严重	diao mao yan zhong	16
+猫吐了	mao tu le	8
+遛狗去	liu gou qu	8
+遛狗的时候	liu gou de shi hou	16
+带狗出去	dai gou chu qu	16
+宠物不能进	chong wu bu neng jin	16
+能带宠物吗	neng dai chong wu ma	16
+能带狗吗	neng dai gou ma	16
+# 家庭人情
+家庭群	jia ting qun	8
+亲友群	qin you qun	8
+一家人吃饭	yi jia ren chi fan	16
+串门去	chuan men qu	8
+亲戚朋友	qin qi peng you	16
+过节费	guo jie fei	8
+节日礼物	jie ri li wu	16
+回老家过年	hui lao jia guo nian	16
+吃年夜饭	chi nian ye fan	16
+初二回娘家	chu er hui niang jia	16
+红包转账	hong bao zhuan zhang	16
+随礼钱	sui li qian	8
+礼金簿	li jin bu	8
+喜糖袋	xi tang dai	8
+婚礼请柬	hun li qing jian	16
+婚礼当天	hun li dang tian	16
+订婚宴	ding hun yan	8
+结婚纪念日	jie hun ji nian ri	16
+拍婚纱照	pai hun sha zhao	16
+接亲车队	jie qin che dui	16
+婚礼司仪	hun li si yi	16
+新娘跟妆	xin niang gen zhuang	16
+伴娘服	ban niang fu	8
+回门宴	hui men yan	8
+拜访长辈	bai fang zhang bei	16
+定个日子	ding ge ri zi	16
+日子定了吗	ri zi ding le ma	16
+摆酒席	bai jiu xi	8
+周岁宴	zhou sui yan	8
+抓周宴	zhua zhou yan	8
+升学宴	sheng xue yan	8
+谢师宴	xie shi yan	8
+乔迁宴	qiao qian yan	8
+暖房饭	nuan fang fan	8
+家庭聚餐	jia ting ju can	16
+生日聚会	sheng ri ju hui	16
+朋友聚会	peng you ju hui	16
+公司聚餐	gong si ju can	16
+部门聚餐	bu men ju can	16
+家宴菜单	jia yan cai dan	16
+生日愿望	sheng ri yuan wang	16
+生日快到了	sheng ri kuai dao le	16
+端午安康	duan wu an kang	16
+平安顺遂	ping an shun sui	16
+万事顺遂	wan shi shun sui	16
+照顾好自己	zhao gu hao zi ji	16
+带我问好	dai wo wen hao	16
+给您添麻烦了	gei nin tian ma fan le	16
+辛苦大家了	xin ku da jia le	16
+费心了	fei xin le	8
+有空来玩	you kong lai wan	16
+常回家看看	chang hui jia kan kan	16
+有时间聚聚	you shi jian ju ju	16
+下次我请	xia ci wo qing	16
+下次再聚	xia ci zai ju	16
+一起吃个饭	yi qi chi ge fan	16
+几个人吃饭	ji ge ren chi fan	16
+有几个人	you ji ge ren	16
+我来买单	wo lai mai dan	16
+提前说一声	ti qian shuo yi sheng	16
+到时候联系	dao shi hou lian xi	16
+早点回来	zao dian hui lai	16
+晚点回家	wan dian hui jia	16
+送你回家	song ni hui jia	16
+收到就好	shou dao jiu hao	16
+心意到了	xin yi dao le	16
+# 快递售后
+快递师傅	kuai di shi fu	16
+快递员电话	kuai di yuan dian hua	16
+丰巢柜	feng chao gui	8
+预约寄件	yu yue ji jian	16
+取件通知	qu jian tong zhi	16
+取件超时	qu jian chao shi	16
+快递网点	kuai di wang dian	16
+附近网点	fu jin wang dian	16
+代收货款	dai shou huo kuan	16
+快递代收	kuai di dai shou	16
+快递代取	kuai di dai qu	16
+快递面单	kuai di mian dan	16
+电子面单	dian zi mian dan	16
+快递包装	kuai di bao zhuang	16
+包装破损	bao zhuang po sun	16
+少了一件	shao le yi jian	16
+快递丢了	kuai di diu le	16
+退货单号	tui huo dan hao	16
+查物流	cha wu liu	8
+物流异常	wu liu yi chang	16
+发货信息	fa huo xin xi	16
+预计发货	yu ji fa huo	16
+预计到货	yu ji dao huo	16
+送达时间	song da shi jian	16
+预计几天	yu ji ji tian	16
+几天能到	ji tian neng dao	16
+今天能到吗	jin tian neng dao ma	16
+明天能到吗	ming tian neng dao ma	16
+发什么快递	fa shen me kuai di	16
+已经发货	yi jing fa huo	16
+还没收到	hai mei shou dao	16
+已经收到	yi jing shou dao	16
+还在路上	hai zai lu shang	16
+派件中	pai jian zhong	8
+签收了	qian shou le	8
+本人签收	ben ren qian shou	16
+驿站代收	yi zhan dai shou	16
+不要放驿站	bu yao fang yi zhan	16
+不要敲门	bu yao qiao men	16
+别按门铃	bie an men ling	16
+到了打电话	dao le da dian hua	16
+送货到家	song huo dao jia	16
+退回寄件人	tui hui ji jian ren	16
+原件退回	yuan jian tui hui	16
+顺丰寄付	shun feng ji fu	16
+顺丰特快	shun feng te kuai	16
+顺丰标快	shun feng biao kuai	16
+寄顺丰	ji shun feng	8
+发顺丰	fa shun feng	8
+邮费多少	you fei duo shao	16
+运费到付	yun fei dao fu	16
+补运费	bu yun fei	8
+运费模板	yun fei mu ban	16
+跨省运费	kua sheng yun fei	16
+首重续重	shou zhong xu zhong	16
+退货包运费	tui huo bao yun fei	16
+售后申请	shou hou shen qing	16
+售后订单	shou hou ding dan	16
+转人工	zhuan ren gong	8
+客服小二	ke fu xiao er	16
+投诉商家	tou su shang jia	16
+商家客服	shang jia ke fu	16
+申请介入	shen qing jie ru	16
+平台介入	ping tai jie ru	16
+七天无理由退货	qi tian wu li you tui huo	16
+退款到账	tui kuan dao zhang	16
+退款进度	tui kuan jin du	16
+撤销申请	che xiao shen qing	16
+退款金额	tui kuan jin e	16
+原路退款	yuan lu tui kuan	16
+退换货政策	tui huan huo zheng ce	16
+换个尺码	huan ge chi ma	16
+重新发货	chong xin fa huo	16
+补发一个	bu fa yi ge	16
+重新下单	chong xin xia dan	16
+买错了	mai cuo le	8
+发错货了	fa cuo huo le	16
+收到货了	shou dao huo le	16
+实物不符	shi wu bu fu	16
+有色差	you se cha	8
+假一赔十	jia yi pei shi	16
+正品吗	zheng pin ma	8
+尾款时间	wei kuan shi jian	16
+预售时间	yu shou shi jian	16
+修改订单	xiu gai ding dan	16
+收货信息	shou huo xin xi	16
+购买记录	gou mai ji lu	16
+历史订单	li shi ding dan	16
+订单状态	ding dan zhuang tai	16
+订单金额	ding dan jin e	16
+结算页面	jie suan ye mian	16
+购物车链接	gou wu che lian jie	16
+优惠券链接	you hui quan lian jie	16
+领券中心	ling quan zhong xin	16
+叠加使用	die jia shi yong	16
+满减活动	man jian huo dong	16
+优惠力度	you hui li du	16
+活动价格	huo dong jia ge	16
+恢复原价	hui fu yuan jia	16
+凑单品	cou dan pin	8
+凑单满减	cou dan man jian	16
+保价期	bao jia qi	8
+品牌直营	pin pai zhi ying	16
+品牌授权	pin pai shou quan	16
+售后网点	shou hou wang dian	16
+全国联保	quan guo lian bao	16
+延长保修	yan chang bao xiu	16
+换新机	huan xin ji	8
+换货运费	huan huo yun fei	16
+赠品没收到	zeng pin mei shou dao	16
+# 日常生活
+你回家了	ni hui jia le	8
+放假了	fang jia le	4
+还不睡觉	hai bu shui jiao	8
+换手机了	huan shou ji le	8
+生病了	sheng bing le	4
+欢迎回家	huan ying hui jia	8
+请吃饭	qing chi fan	4
+吃饭了吗	chi fan le ma	8
+睡醒了	shui xing le	4
+起床了	qi chuang le	4
+请我吃饭	qing wo chi fan	8
+晚餐愉快	wan can yu kuai	8
+睡觉了	shui jiao le	4
+天气真好	tian qi zhen hao	8
+快睡觉	kuai shui jiao	4
+上班了	shang ban le	4
+睡觉吧	shui jiao ba	4
+我睡不着	wo shui bu zhao	8
+要结婚了	yao jie hun le	8
+午餐愉快	wu can yu kuai	8
+辛苦了老师	xin ku le lao shi	8
+你换手机了	ni huan shou ji le	8
+还没放假	hai mei fang jia	8
+我也睡不着	wo ye shui bu zhao	8
+想回家	xiang hui jia	4
+放假了吗	fang jia le ma	8
+好吃的	hao chi de	4
+我回家了	wo hui jia le	8
+我想回家	wo xiang hui jia	8
+刚吃完	gang chi wan	4
+幸福的孩子	xing fu de hai zi	8
+好吃不	hao chi bu	4
+你回家了吗	ni hui jia le ma	8
+你结婚了	ni jie hun le	8
+你要结婚了	ni yao jie hun le	8
+早点睡觉	zao dian shui jiao	8
+你放假了	ni fang jia le	8
+换工作了	huan gong zuo le	8
+天气不错	tian qi bu cuo	8
+快去睡觉	kuai qu shui jiao	8
+回家吧	hui jia ba	4
+回家真好	hui jia zhen hao	8
+我感冒了	wo gan mao le	8
+在哪上班	zai na shang ban	8
+不想上班	bu xiang shang ban	8
+家里蹲	jia li dun	4
+赶紧睡觉	gan jin shui jiao	8
+电影好看吗	dian ying hao kan ma	8
+要结婚了吗	yao jie hun le ma	8
+下雪了吗	xia xue le ma	8
+结婚吧	jie hun ba	4
+多运动	duo yun dong	4
+我在上班	wo zai shang ban	8
+几号放假	ji hao fang jia	8
+你还不睡觉	ni hai bu shui jiao	8
+天气好	tian qi hao	4
+该睡觉了	gai shui jiao le	8
+想吃火锅	xiang chi huo guo	8
+感冒了吗	gan mao le ma	8
+什么电影	shen me dian ying	8
+黄油相机	huang you xiang ji	8
+毕业了	bi ye le	4
+想睡觉	xiang shui jiao	4
+明天回家	ming tian hui jia	8
+玩手机	wan shou ji	4
+我也想回家	wo ye xiang hui jia	8
+我睡醒了	wo shui xing le	8
+明天上班	ming tian shang ban	8
+你毕业了	ni bi ye le	8
+生病了吗	sheng bing le ma	8
+上班了吗	shang ban le ma	8
+疯狂打电话	feng kuang da dian hua	8
+我想吃火锅	wo xiang chi huo guo	8
+你没回家	ni mei hui jia	8
+我要回家	wo yao hui jia	8
+我睡着了	wo shui zhao le	8
+你在学校	ni zai xue xiao	8
+在哪里上班	zai na li shang ban	8
+多穿点衣服	duo chuan dian yi fu	8
+我要睡觉了	wo yao shui jiao le	8
+我还没吃饭	wo hai mei chi fan	8
+新年新气象	xin nian xin qi xiang	8
+工作了	gong zuo le	4
+毕业了吗	bi ye le ma	8
+你感冒了	ni gan mao le	8
+找到工作了	zhao dao gong zuo le	8
+我起床了	wo qi chuang le	8
+周末开心	zhou mo kai xin	8
+我想睡觉	wo xiang shui jiao	8
+什么软件	shen me ruan jian	8
+多穿衣服	duo chuan yi fu	8
+朋友你好	peng you ni hao	8
+我吃完了	wo chi wan le	8
+不好喝	bu hao he	4
+你是老师	ni shi lao shi	8
+我还没起床	wo hai mei qi chuang	8
+还不回家	hai bu hui jia	8
+你生病了	ni sheng bing le	8
+去旅游了	qu lv you le	8
+好喝吗	hao he ma	4
+你们放假了	ni men fang jia le	8
+你在哪上班	ni zai na shang ban	8
+你吃饭了吗	ni chi fan le ma	8
+没下雨	mei xia yu	4
+不想起床	bu xiang qi chuang	8
+你上班了	ni shang ban le	8
+准备睡觉	zhun bei shui jiao	8
+你放假了吗	ni fang jia le ma	8
+辞职了	ci zhi le	4
+太好吃了	tai hao chi le	8
+我睡觉了	wo shui jiao le	8
+快睡觉吧	kuai shui jiao ba	8
+你结婚了吗	ni jie hun le ma	8
+要毕业了	yao bi ye le	8
+不上班	bu shang ban	4
+请你吃饭	qing ni chi fan	8
+快回家	kuai hui jia	4
+又下雪了	you xia xue le	8
+几号回家	ji hao hui jia	8
+结婚了吗	jie hun le ma	8
+到学校了	dao xue xiao le	8
+又下雨了	you xia yu le	8
+朋友再见	peng you zai jian	8
+周末好心情	zhou mo hao xin qing	8
+半夜不睡觉	ban ye bu shui jiao	8
+放假了吧	fang jia le ba	8
+很好吃的	hen hao chi de	8
+考研吗	kao yan ma	4
+好吃吧	hao chi ba	4
+可好吃了	ke hao chi le	8
+我刚起床	wo gang qi chuang	8
+我还在上班	wo hai zai shang ban	8
+感冒好了吗	gan mao hao le ma	8
+我放假了	wo fang jia le	8
+手机不错	shou ji bu cuo	8
+电影好看不	dian ying hao kan bu	8
+下课了	xia ke le	4
+没回家吗	mei hui jia ma	8
+我下班了	wo xia ban le	8
+你还没回家	ni hai mei hui jia	8
+在上班	zai shang ban	4
+考试顺利	kao shi shun li	8
+旅行愉快	lv xing yu kuai	8
+要回家了	yao hui jia le	8
+多注意身体	duo zhu yi shen ti	8
+回学校了吗	hui xue xiao le ma	8
+在家里	zai jia li	4
+已经回家了	yi jing hui jia le	8
+等你回家	deng ni hui jia	8
+今天下雨了	jin tian xia yu le	8
+该起床了	gai qi chuang le	8
+少吃多运动	shao chi duo yun dong	8
+刚吃完饭	gang chi wan fan	8
+要上班	yao shang ban	4
+多睡觉	duo shui jiao	4
+你不上班	ni bu shang ban	8
+今天不上班	jin tian bu shang ban	8
+去旅游吗	qu lv you ma	8
+想回家了	xiang hui jia le	8
+我生病了	wo sheng bing le	8
+我在睡觉	wo zai shui jiao	8
+等你下课	deng ni xia ke	8
+北京下雪了	bei jing xia xue le	8
+天气很好	tian qi hen hao	8
+我也感冒了	wo ye gan mao le	8
+我明天回家	wo ming tian hui jia	8
+我在吃饭	wo zai chi fan	8
+吃晚饭了吗	chi wan fan le ma	8
+我要睡觉	wo yao shui jiao	8
+不上班了	bu shang ban le	8
+感冒还没好	gan mao hai mei hao	8
+吃饭没有	chi fan mei you	8
+在哪工作	zai na gong zuo	8
+你要考研	ni yao kao yan	8
+放学别走	fang xue bie zou	8
+你不上班吗	ni bu shang ban ma	8
+请我吃饭吧	qing wo chi fan ba	8
+你电话多少	ni dian hua duo shao	8
+快放假了吧	kuai fang jia le ba	8
+超好吃的	chao hao chi de	8
+我要上班	wo yao shang ban	8
+你不回家	ni bu hui jia	8
+快起床	kuai qi chuang	4
+感冒了吧	gan mao le ba	8
+没吃晚饭	mei chi wan fan	8
+跟我回家	gen wo hui jia	8
+在家睡觉	zai jia shui jiao	8
+梦醒了	meng xing le	4
+老师辛苦了	lao shi xin ku le	8
+我要手机	wo yao shou ji	8
+我在家里	wo zai jia li	8
+我刚吃完	wo gang chi wan	8
+我刚下班	wo gang xia ban	8
+上课玩手机	shang ke wan shou ji	8
+我还在加班	wo hai zai jia ban	8
+要回家了吗	yao hui jia le ma	8
+我在上课	wo zai shang ke	8
+今天还上班	jin tian hai shang ban	8
+你该睡觉了	ni gai shui jiao le	8
+你也回家了	ni ye hui jia le	8
+过年回来吗	guo nian hui lai ma	8
+父母爱情	fu mu ai qing	8
+先吃个晚饭	xian chi ge wan fan	8
+在宿舍	zai su she	4
+快放假了	kuai fang jia le	8
+几号开学	ji hao kai xue	8
+同学你好	tong xue ni hao	8
+有照片吗	you zhao pian ma	8
+你去学校了	ni qu xue xiao le	8
+你毕业了吗	ni bi ye le ma	8
+刚吃完早餐	gang chi wan zao can	8
+这家好吃吗	zhe jia hao chi ma	8
+都回家了	dou hui jia le	8
+按时吃饭	an shi chi fan	8
+已经感冒了	yi jing gan mao le	8
+你在学校吗	ni zai xue xiao ma	8
+今天回家	jin tian hui jia	8
+已经吃完了	yi jing chi wan le	8
+起床了吗	qi chuang le ma	8
+我还在上课	wo hai zai shang ke	8
+要注意身体	yao zhu yi shen ti	8
+要考试了	yao kao shi le	8
+我睡不着了	wo shui bu zhao le	8
+上班中	shang ban zhong	4
+我不会游泳	wo bu hui you yong	8
+我在加班	wo zai jia ban	8
+我要吃火锅	wo yao chi huo guo	8
+好的老板	hao de lao ban	8
+起床啰	qi chuang luo	4
+感冒好了	gan mao hao le	8
+多吃水果	duo chi shui guo	8
+工作愉快	gong zuo yu kuai	8
+快回家吧	kuai hui jia ba	8
+我还没下班	wo hai mei xia ban	8
+我发烧了	wo fa shao le	8
+快请我吃饭	kuai qing wo chi fan	8
+我也想睡觉	wo ye xiang shui jiao	8
+倒霉孩子	dao mei hai zi	8
+你几号放假	ni ji hao fang jia	8
+我也回家了	wo ye hui jia le	8
+猫咪还在吗	mao mi hai zai ma	8
+准备睡觉了	zhun bei shui jiao le	8
+多吃饭	duo chi fan	4
+不回家吗	bu hui jia ma	8
+你没上班	ni mei shang ban	8
+为你打电话	wei ni da dian hua	8
+回学校了	hui xue xiao le	8
+不想出门	bu xiang chu men	8
+不回家了	bu hui jia le	8
+考完试了	kao wan shi le	8
+又换手机	you huan shou ji	8
+吃午饭了吗	chi wu fan le ma	8
+身体要紧	shen ti yao jin	8
+真朋友	zhen peng you	4
+你还没放假	ni hai mei fang jia	8
+孩子长大了	hai zi zhang da le	8
+还没放假吗	hai mei fang jia ma	8
+一路上有你	yi lu shang you ni	8
+你上班了吗	ni shang ban le ma	8
+今天上班	jin tian shang ban	8
+什么学校	shen me xue xiao	8
+多看书	duo kan shu	4
+回家了吧	hui jia le ba	8
+早点睡觉吧	zao dian shui jiao ba	8
+你几号回家	ni ji hao hui jia	8
+你还会做饭	ni hai hui zuo fan	8
+吃早餐了吗	chi zao can le ma	8
+你不睡觉吗	ni bu shui jiao ma	8
+重感冒	zhong gan mao	4
+回家睡觉	hui jia shui jiao	8
+我要回家了	wo yao hui jia le	8
+你换工作了	ni huan gong zuo le	8
+你也感冒了	ni ye gan mao le	8
+还没回家吗	hai mei hui jia ma	8
+给我打电话	gei wo da dian hua	8
+睡觉去了	shui jiao qu le	8
+赶紧回家	gan jin hui jia	8
+今天回家了	jin tian hui jia le	8
+又生病了	you sheng bing le	8
+回家的诱惑	hui jia de you huo	8
+居然回家了	ju ran hui jia le	8
+睡醒了吗	shui xing le ma	8
+我没吃晚饭	wo mei chi wan fan	8
+开心周末	kai xin zhou mo	8
+你是学生吗	ni shi xue sheng ma	8
+我在学校	wo zai xue xiao	8
+快毕业了	kuai bi ye le	8
+蛮好吃的	man hao chi de	8
+就是睡不着	jiu shi shui bu zhao	8
+明天不上班	ming tian bu shang ban	8
+我毕业了	wo bi ye le	8
+不想毕业	bu xiang bi ye	8
+考研成功	kao yan cheng gong	8
+你还没毕业	ni hai mei bi ye	8
+什么作业	shen me zuo ye	8
+明天上班了	ming tian shang ban le	8
+我还没放假	wo hai mei fang jia	8
+你还没开学	ni hai mei kai xue	8
+怎么不回家	zen me bu hui jia	8
+我还没睡着	wo hai mei shui zhao	8
+因为睡不着	yin wei shui bu zhao	8
+去哪上班了	qu na shang ban le	8
+感谢朋友	gan xie peng you	8
+在睡觉	zai shui jiao	4
+还在上班	hai zai shang ban	8
+长身体	zhang shen ti	4
+今天天气好	jin tian tian qi hao	8
+不想开学	bu xiang kai xue	8
+快点睡觉	kuai dian shui jiao	8
+赶紧睡觉吧	gan jin shui jiao ba	8
+你提醒了我	ni ti xing le wo	8
+快去睡觉吧	kuai qu shui jiao ba	8
+该回家了	gai hui jia le	8
+我请假了	wo qing jia le	8
+怎么生病了	zen me sheng bing le	8
+怎么回家了	zen me hui jia le	8
+快去吃饭吧	kuai qu chi fan ba	8
+羡慕下雪	xian mu xia xue	8
+该吃午饭了	gai chi wu fan le	8
+在哪上班了	zai na shang ban le	8
+你也毕业了	ni ye bi ye le	8
+我是睡醒了	wo shi shui xing le	8
+早吃完了	zao chi wan le	8
+手机壳不错	shou ji ke bu cuo	8
+去游泳	qu you yong	4
+出来吃饭	chu lai chi fan	8
+回家吃饭	hui jia chi fan	8
+都下雪了	dou xia xue le	8
+你不睡觉	ni bu shui jiao	8
+新工作	xin gong zuo	4
+今天放假	jin tian fang jia	8
+想结婚了	xiang jie hun le	8
+明天放假	ming tian fang jia	8
+什么公司	shen me gong si	8
+出去旅游了	chu qu lv you le	8
+可以睡觉了	ke yi shui jiao le	8
+放假回家了	fang jia hui jia le	8
+我上班了	wo shang ban le	8
+我刚吃完饭	wo gang chi wan fan	8
+终于回家了	zhong yu hui jia le	8
+你睡醒了	ni shui xing le	8
+你几号开学	ni ji hao kai xue	8
+我也没睡着	wo ye mei shui zhao	8
+过年回家吗	guo nian hui jia ma	8
+你没回家吗	ni mei hui jia ma	8
+多谢朋友	duo xie peng you	8
+新朋友	xin peng you	4
+快过年了	kuai guo nian le	8
+你要回家	ni yao hui jia	8
+你又回家	ni you hui jia	8
+起床气	qi chuang qi	4
+你下班了	ni xia ban le	8
+请吃饭吧	qing chi fan ba	8
+那就睡觉	na jiu shui jiao	8
+我在看电视	wo zai kan dian shi	8
+我才起床	wo cai qi chuang	8
+你不上班了	ni bu shang ban le	8
+孝顺的孩子	xiao shun de hai zi	8
+我想回家了	wo xiang hui jia le	8
+今天上班吗	jin tian shang ban ma	8
+五一回家不	wu yi hui jia bu	8
+我同学	wo tong xue	4
+这孩子	zhe hai zi	4
+看电视剧	kan dian shi ju	8
+还没睡着	hai mei shui zhao	8
+不包邮	bu bao you	4
+今天考试	jin tian kao shi	8
+还挺好吃的	hai ting hao chi de	8
+你在上班	ni zai shang ban	8
+又加班	you jia ban	4
+好喝不	hao he bu	4
+你不用上班	ni bu yong shang ban	8
+想吃好吃的	xiang chi hao chi de	8
+今天加班	jin tian jia ban	8
+还不放假	hai bu fang jia	8
+现在醒了	xian zai xing le	8
+想吃火锅了	xiang chi huo guo le	8
+我今天回家	wo jin tian hui jia	8
+下班了吧	xia ban le ba	8
+我要吃饭	wo yao chi fan	8
+亲戚来了	qin qi lai le	8
+你到学校了	ni dao xue xiao le	8
+旅游管理	lv you guan li	8
+没下雨吗	mei xia yu ma	8
+你不回家吗	ni bu hui jia ma	8
+我想吃饭	wo xiang chi fan	8
+哪里下雨了	na li xia yu le	8
+什么手机	shen me shou ji	8
+快考试了	kuai kao shi le	8
+回家见	hui jia jian	4
+当老师了	dang lao shi le	8
+回家过年了	hui jia guo nian le	8
+家里有事	jia li you shi	8
+不睡觉吗	bu shui jiao ma	8
+半夜醒了	ban ye xing le	8
+手机被偷了	shou ji bei tou le	8
+手机掉了	shou ji diao le	8
+你什么专业	ni shen me zhuan ye	8
+该结婚了	gai jie hun le	8
+记得吃早餐	ji de chi zao can	8
+请吃饭吗	qing chi fan ma	8
+又去旅游了	you qu lv you le	8
+终于放假了	zhong yu fang jia le	8
+我才下班	wo cai xia ban	8
+你要毕业了	ni yao bi ye le	8
+你发烧了	ni fa shao le	8
+今天放假了	jin tian fang jia le	8
+你会开车	ni hui kai che	8
+换工作了吗	huan gong zuo le ma	8
+我也想放假	wo ye xiang fang jia	8
+那就睡觉吧	na jiu shui jiao ba	8
+我们学校	wo men xue xiao	8
+不吃晚饭	bu chi wan fan	8
+我在宿舍	wo zai su she	8
+明天要上班	ming tian yao shang ban	8
+都吃完了	dou chi wan le	8
+要过年了	yao guo nian le	8
+刚刚吃完	gang gang chi wan	8
+来吃火锅	lai chi huo guo	8
+带你回家	dai ni hui jia	8
+你还在学校	ni hai zai xue xiao	8
+起来吃饭	qi lai chi fan	8
+明天要考试	ming tian yao kao shi	8
+天气原因	tian qi yuan yin	8
+不喜欢下雨	bu xi huan xia yu	8
+好想睡觉	hao xiang shui jiao	8
+什么比赛	shen me bi sai	8
+今天没上班	jin tian mei shang ban	8
+睡觉吧你	shui jiao ba ni	8
+裙子不错	qun zi bu cuo	8
+我也想结婚	wo ye xiang jie hun	8
+好吃极了	hao chi ji le	8
+过年回家不	guo nian hui jia bu	8
+国庆回家吗	guo qing hui jia ma	8
+天气不好	tian qi bu hao	8
+天气如何	tian qi ru he	8
+过年吧	guo nian ba	4
+还是睡不着	hai shi shui bu zhao	8
+今天周末	jin tian zhou mo	8
+晚上没吃饭	wan shang mei chi fan	8
+天气太热了	tian qi tai re le	8
+不放假吗	bu fang jia ma	8
+我是好孩子	wo shi hao hai zi	8
+外面下雨了	wai mian xia yu le	8
+咱们结婚吧	zan men jie hun ba	8
+上班愉快	shang ban yu kuai	8
+要毕业了吗	yao bi ye le ma	8
+不出门	bu chu men	4
+出差了	chu chai le	4
+在看电视	zai kan dian shi	8
+超好喝	chao hao he	4
+继续睡觉	ji xu shui jiao	8
+上班了吧	shang ban le ba	8
+不想上课	bu xiang shang ke	8
+来打游戏	lai da you xi	8
+我还在睡觉	wo hai zai shui jiao	8
+明天回家了	ming tian hui jia le	8
+我要起床了	wo yao qi chuang le	8
+新年愉快	xin nian yu kuai	8
+我还没开学	wo hai mei kai xue	8
+聪明的孩子	cong ming de hai zi	8
+叫外卖吧	jiao wai mai ba	8
+早睡身体好	zao shui shen ti hao	8
+我在路上了	wo zai lu shang le	8
+喜欢鞋子	xi huan xie zi	8
+毕业旅行吗	bi ye lv xing ma	8
+都结婚了	dou jie hun le	8
+打电话给我	da dian hua gei wo	8
+感冒发烧	gan mao fa shao	8
+天天加班	tian tian jia ban	8
+开车吗	kai che ma	4
+什么电视剧	shen me dian shi ju	8
+睡觉去吧	shui jiao qu ba	8
+起床吧	qi chuang ba	4
+你是学生	ni shi xue sheng	8
+睡不着吗	shui bu zhao ma	8
+要搬家了	yao ban jia le	8
+我手机坏了	wo shou ji huai le	8
+你不上课	ni bu shang ke	8
+我还没回家	wo hai mei hui jia	8
+我回学校了	wo hui xue xiao le	8
+又不睡觉	you bu shui jiao	8
+你在哪工作	ni zai na gong zuo	8
+跟我回家吧	gen wo hui jia ba	8
+我是老师	wo shi lao shi	8
+起床困难户	qi chuang kun nan hu	8
+你去旅游了	ni qu lv you le	8
+下雨凉快	xia yu liang kuai	8
+明天上班不	ming tian shang ban bu	8
+快毕业了吧	kuai bi ye le ba	8
+我是醒了	wo shi xing le	8
+你耍朋友了	ni shua peng you le	8
+手机怎么了	shou ji zen me le	8
+居然下雪了	ju ran xia xue le	8
+干嘛不回家	gan ma bu hui jia	8
+小朋友你好	xiao peng you ni hao	8
+放假真好	fang jia zhen hao	8
+我也发烧了	wo ye fa shao le	8
+高考必胜	gao kao bi sheng	8
+发照片	fa zhao pian	4
+你们宿舍	ni men su she	8
+要开学了	yao kai xue le	8
+好专业	hao zhuan ye	4
+以前的照片	yi qian de zhao pian	8
+已经毕业了	yi jing bi ye le	8
+我还在学校	wo hai zai xue xiao	8
+等我放假	deng wo fang jia	8
+你回家吗	ni hui jia ma	8
+今天下雪了	jin tian xia xue le	8
+下午回家	xia wu hui jia	8
+这么专业	zhe me zhuan ye	8
+路上小心点	lu shang xiao xin dian	8
+明天加班	ming tian jia ban	8
+天气好热	tian qi hao re	8
+好吃就好	hao chi jiu hao	8
+还不去睡觉	hai bu qu shui jiao	8
+喜欢衣服	xi huan yi fu	8
+又加班了	you jia ban le	8
+我在拍照	wo zai pai zhao	8
+还不睡觉吗	hai bu shui jiao ma	8
+身体怎么了	shen ti zen me le	8
+你工作了吗	ni gong zuo le ma	8
+梦该醒了	meng gai xing le	8
+在下雨	zai xia yu	4
+还没毕业	hai mei bi ye	8
+才起床	cai qi chuang	4
+准备考研	zhun bei kao yan	8
+我结婚了	wo jie hun le	8
+只想睡觉	zhi xiang shui jiao	8
+老师你好	lao shi ni hao	8
+已经上班了	yi jing shang ban le	8
+小心身体	xiao xin shen ti	8
+又去旅游	you qu lv you	8
+快吃饭	kuai chi fan	4
+起床吃饭	qi chuang chi fan	8
+买手机了	mai shou ji le	8
+不考研了	bu kao yan le	8
+有下雨吗	you xia yu ma	8
+没吃饭吗	mei chi fan ma	8
+我明天上班	wo ming tian shang ban	8
+你也睡不着	ni ye shui bu zhao	8
+我不想上班	wo bu xiang shang ban	8
+记得吃早饭	ji de chi zao fan	8
+考完试了吗	kao wan shi le ma	8
+我也生病了	wo ye sheng bing le	8
+发烧了吗	fa shao le ma	8
+五一回家吗	wu yi hui jia ma	8
+我在吃火锅	wo zai chi huo guo	8
+上课了	shang ke le	4
+你请我吃饭	ni qing wo chi fan	8
+开飞机	kai fei ji	4
+做运动	zuo yun dong	4
+去睡觉吧	qu shui jiao ba	8
+一起回家	yi qi hui jia	8
+身体不舒服	shen ti bu shu fu	8
+美图手机	mei tu shou ji	8
+早醒了	zao xing le	4
+我出门了	wo chu men le	8
+先吃饭	xian chi fan	4
+请我吃火锅	qing wo chi huo guo	8
+周末加班	zhou mo jia ban	8
+三倍工资	san bei gong zi	8
+我要上课	wo yao shang ke	8
+起来跑步	qi lai pao bu	8
+什么考试	shen me kao shi	8
+明天高考	ming tian gao kao	8
+又放假了	you fang jia le	8
+老好吃了	lao hao chi le	8
+你要回家了	ni yao hui jia le	8
+我是睡不着	wo shi shui bu zhao	8
+搬家了吗	ban jia le ma	8
+换手机了吗	huan shou ji le ma	8
+哪天回家	na tian hui jia	8
+你是好孩子	ni shi hao hai zi	8
+我只想睡觉	wo zhi xiang shui jiao	8
+找工作了	zhao gong zuo le	8
+想放假	xiang fang jia	4
+你在宿舍	ni zai su she	8
+还在下雪	hai zai xia xue	8
+我辞职了	wo ci zhi le	8
+我是学生	wo shi xue sheng	8
+快点结婚	kuai dian jie hun	8
+准备结婚了	zhun bei jie hun le	8
+你起床了	ni qi chuang le	8
+又要上班了	you yao shang ban le	8
+准备回家了	zhun bei hui jia le	8
+我还没毕业	wo hai mei bi ye	8
+买房子了	mai fang zi le	8
+赶快睡觉	gan kuai shui jiao	8
+作业太少	zuo ye tai shao	8
+去哪里工作	qu na li gong zuo	8
+考研顺利	kao yan shun li	8
+你还是学生	ni hai shi xue sheng	8
+我也刚吃完	wo ye gang chi wan	8
+你们开学了	ni men kai xue le	8
+喜欢下雪天	xi huan xia xue tian	8
+新年好运	xin nian hao yun	8
+我是好学生	wo shi hao xue sheng	8
+蛋糕好吃吗	dan gao hao chi ma	8
+干嘛不睡觉	gan ma bu shui jiao	8
+你没上课	ni mei shang ke	8
+孩子怎么了	hai zi zen me le	8
+下雪真好	xia xue zhen hao	8
+毕业愉快	bi ye yu kuai	8
+多锻炼	duo duan lian	4
+来学校了	lai xue xiao le	8
+打折吗	da zhe ma	4
+快回家了	kuai hui jia le	8
+已经醒了	yi jing xing le	8
+我去睡觉了	wo qu shui jiao le	8
+健身吗	jian shen ma	4
+好睡觉了	hao shui jiao le	8
+快下班了	kuai xia ban le	8
+高考顺利	gao kao shun li	8
+出发吧	chu fa ba	4
+还没回学校	hai mei hui xue xiao	8
+都有孩子了	dou you hai zi le	8
+你会游泳	ni hui you yong	8
+工作压力大	gong zuo ya li da	8
+咋还不睡觉	za hai bu shui jiao	8
+又发烧了	you fa shao le	8
+饿得睡不着	e de shui bu zhao	8
+回家没有	hui jia mei you	8
+我不会做饭	wo bu hui zuo fan	8
+我去洗澡了	wo qu xi zao le	8
+去学校了吗	qu xue xiao le ma	8
+讨厌下雨天	tao yan xia yu tian	8
+去旅游了吗	qu lv you le ma	8
+赶紧结婚吧	gan jin jie hun ba	8
+明天上班吗	ming tian shang ban ma	8
+请吃饭不	qing chi fan bu	8
+开学这么早	kai xue zhe me zao	8
+带你去旅行	dai ni qu lv xing	8
+老板你好	lao ban ni hao	8
+我在车上了	wo zai che shang le	8
+手机修好了	shou ji xiu hao le	8
+我想放假	wo xiang fang jia	8
+还没吃饭吗	hai mei chi fan ma	8
+去哪旅游了	qu na lv you le	8
+我同事	wo tong shi	4
+别感冒了	bie gan mao le	8
+准备回家	zhun bei hui jia	8
+找不到工作	zhao bu dao gong zuo	8
+对身体好	dui shen ti hao	8
+一直下雨	yi zhi xia yu	8
+来出差	lai chu chai	4
+明年毕业	ming nian bi ye	8
+准备吃饭	zhun bei chi fan	8
+下雨不愁	xia yu bu chou	8
+身体被掏空	shen ti bei tao kong	8
+坚持锻炼	jian chi duan lian	8
+你睡着了	ni shui zhao le	8
+看睡着了	kan shui zhao le	8
+我去洗澡	wo qu xi zao	8
+照顾好身体	zhao gu hao shen ti	8
+不好吃吗	bu hao chi ma	8
+等你电话	deng ni dian hua	8
+去旅游吧	qu lv you ba	8
+手机问题	shou ji wen ti	8
+去哪里旅游	qu na li lv you	8
+去医院吧	qu yi yuan ba	8
+我刚回家	wo gang hui jia	8
+我会做饭	wo hui zuo fan	8
+我这下雨	wo zhe xia yu	8
+下午打球	xia wu da qiu	8
+身体第一	shen ti di yi	8
+你还没睡觉	ni hai mei shui jiao	8
+放假这么早	fang jia zhe me zao	8
+上班玩手机	shang ban wan shou ji	8
+放假没有	fang jia mei you	8
+吃饭了没有	chi fan le mei you	8
+睡吧孩子	shui ba hai zi	8
+我喜欢下雨	wo xi huan xia yu	8
+家里下雪了	jia li xia xue le	8
+我没睡着	wo mei shui zhao	8
+终于开学了	zhong yu kai xue le	8
+昨天下雨了	zuo tian xia yu le	8
+小心开车	xiao xin kai che	8
+衣服哪买的	yi fu na mai de	8
+身体真好	shen ti zhen hao	8
+该吃晚饭了	gai chi wan fan le	8
+我也在加班	wo ye zai jia ban	8
+起床吃饭了	qi chuang chi fan le	8
+不用上班	bu yong shang ban	8
+有好吃的	you hao chi de	8
+睡觉的时候	shui jiao de shi hou	8
+吃晚饭了	chi wan fan le	8
+看天气预报	kan tian qi yu bao	8
+抱回家	bao hui jia	4
+要放假了	yao fang jia le	8
+没衣服穿	mei yi fu chuan	8
+在上班了	zai shang ban le	8
+不想回家	bu xiang hui jia	8
+想睡觉了	xiang shui jiao le	8
+回宿舍了	hui su she le	8
+想去旅游	xiang qu lv you	8
+明天回学校	ming tian hui xue xiao	8
+还不结婚	hai bu jie hun	8
+在哪儿上班	zai na er shang ban	8
+跑步吧	pao bu ba	4
+出差吗	chu chai ma	4
+超级好吃的	chao ji hao chi de	8
+你开学了	ni kai xue le	8
+我们是朋友	wo men shi peng you	8
+不回家过年	bu hui jia guo nian	8
+缺乏锻炼	que fa duan lian	8
+还没吃晚饭	hai mei chi wan fan	8
+回去上班了	hui qu shang ban le	8
+好吃到爆	hao chi dao bao	8
+我明天考试	wo ming tian kao shi	8
+去哪上班	qu na shang ban	8
+请假休息	qing jia xiu xi	8
+天气太好了	tian qi tai hao le	8
+早就放假了	zao jiu fang jia le	8
+你辞职了	ni ci zhi le	8
+你是老板	ni shi lao ban	8
+还是家里好	hai shi jia li hao	8
+感冒吗	gan mao ma	4
+吃饭去吧	chi fan qu ba	8
+要回家吗	yao hui jia ma	8
+怎么不睡觉	zen me bu shui jiao	8
+没下雪吗	mei xia xue ma	8
+跑步去了	pao bu qu le	8
+我这里下雨	wo zhe li xia yu	8
+去游泳吧	qu you yong ba	8
+准备吃饭了	zhun bei chi fan le	8
+几时结婚	ji shi jie hun	8
+堵车吗	du che ma	4
+我是小学生	wo shi xiao xue sheng	8
+好想去旅游	hao xiang qu lv you	8
+手机好了	shou ji hao le	8
+打球去了	da qiu qu le	8
+我到学校了	wo dao xue xiao le	8
+我也睡着了	wo ye shui zhao le	8
+这衣服不错	zhe yi fu bu cuo	8
+鞋子我家有	xie zi wo jia you	8
+还在下雨吗	hai zai xia yu ma	8
+去哪工作了	qu na gong zuo le	8
+我也放假了	wo ye fang jia le	8
+我这下雨了	wo zhe xia yu le	8
+你下班了吗	ni xia ban le ma	8
+勤劳的孩子	qin lao de hai zi	8
+开学愉快	kai xue yu kuai	8
+对身体不好	dui shen ti bu hao	8
+去面试	qu mian shi	4
+去打球	qu da qiu	4
+又下雨	you xia yu	4
+不穿衣服	bu chuan yi fu	8
+没有下雪	mei you xia xue	8
+上班去了	shang ban qu le	8
+不想吃饭	bu xiang chi fan	8
+五一回家	wu yi hui jia	8
+还在下雨	hai zai xia yu	8
+有地址吗	you di zhi ma	8
+看什么电影	kan shen me dian ying	8
+学校见	xue xiao jian	4
+你工作了	ni gong zuo le	8
+超级好喝	chao ji hao he	8
+电话打不通	dian hua da bu tong	8
+论文写完了	lun wen xie wan le	8
+你在家里	ni zai jia li	8
+我不上班	wo bu shang ban	8
+我不回家	wo bu hui jia	8
+今天开学	jin tian kai xue	8
+热感冒	re gan mao	4
+好同学	hao tong xue	4
+我今天上班	wo jin tian shang ban	8
+已经考完了	yi jing kao wan le	8
+打折不	da zhe bu	4
+又不上班	you bu shang ban	8
+周末上班	zhou mo shang ban	8
+打游戏吗	da you xi ma	8
+去哪工作	qu na gong zuo	8
+考研吧	kao yan ba	4
+多发照片	duo fa zhao pian	8
+找工作吗	zhao gong zuo ma	8
+给地址	gei di zhi	4
+回来请吃饭	hui lai qing chi fan	8
+考试了吗	kao shi le ma	8
+你哪个学校	ni na ge xue xiao	8
+下雪了吧	xia xue le ba	8
+几号回学校	ji hao hui xue xiao	8
+我们这下雨	wo men zhe xia yu	8
+注意点身体	zhu yi dian shen ti	8
+毕业旅游	bi ye lv you	8
+会游泳吗	hui you yong ma	8
+出差去了	chu chai qu le	8
+工作不顺心	gong zuo bu shun xin	8
+又开车	you kai che	4
+健身达人	jian shen da ren	8
+明天考试了	ming tian kao shi le	8
+面试完了	mian shi wan le	8
+已回家	yi hui jia	4
+又到周末了	you dao zhou mo le	8
+江浙沪包邮	jiang zhe hu bao you	8
+营养早餐	ying yang zao can	8
+现在下雨了	xian zai xia yu le	8
+起来吃饭了	qi lai chi fan le	8
+周末还上班	zhou mo hai shang ban	8
+饿到睡不着	e dao shui bu zhao	8
+开学恐惧症	kai xue kong ju zheng	8
+旅游愉快	lv you yu kuai	8
+你还没上班	ni hai mei shang ban	8
+十一回家不	shi yi hui jia bu	8
+新年发大财	xin nian fa da cai	8
+我没有周末	wo mei you zhou mo	8
+我看睡着了	wo kan shui zhao le	8
+老板真好	lao ban zhen hao	8
+睡不着觉	shui bu zhao jiao	8
+还下雨	hai xia yu	4
+快开学了	kuai kai xue le	8
+不想睡觉	bu xiang shui jiao	8
+又睡着了	you shui zhao le	8
+已经睡着了	yi jing shui zhao le	8
+不想工作	bu xiang gong zuo	8
+现在睡觉	xian zai shui jiao	8
+在上班吗	zai shang ban ma	8
+没照片	mei zhao pian	4
+你考完了	ni kao wan le	8
+我要考试	wo yao kao shi	8
+现在回家了	xian zai hui jia le	8
+天气怎样	tian qi zen yang	8
+身体倍儿棒	shen ti bei er bang	8
+太专业了	tai zhuan ye le	8
+等我电话	deng wo dian hua	8
+孩子都有了	hai zi dou you le	8
+在下雨吗	zai xia yu ma	8
+睡着了吧	shui zhao le ba	8
+该醒了	gai xing le	4
+记得拍照	ji de pai zhao	8
+放假几天	fang jia ji tian	8
+今天要上班	jin tian yao shang ban	8
+又上班了	you shang ban le	8
+快吃完了	kuai chi wan le	8
+多发点照片	duo fa dian zhao pian	8
+吃饭了吧	chi fan le ba	8
+换电话了	huan dian hua le	8
+实习完了	shi xi wan le	8
+下雨了吧	xia yu le ba	8
+准备出发了	zhun bei chu fa le	8
+你还在上班	ni hai zai shang ban	8
+我没吃饭	wo mei chi fan	8
+衣服显瘦	yi fu xian shou	8
+赶紧回家吧	gan jin hui jia ba	8
+天天看电影	tian tian kan dian ying	8
+放假回来了	fang jia hui lai le	8
+打车吧	da che ba	4
+衣服漂亮	yi fu piao liang	8
+我在看电影	wo zai kan dian ying	8
+正在找工作	zheng zai zhao gong zuo	8
+北京下雨了	bei jing xia yu le	8
+又换工作了	you huan gong zuo le	8
+我要好吃的	wo yao hao chi de	8
+去旅行	qu lv xing	4
+这天气	zhe tian qi	4
+不下雪	bu xia xue	4
+天气冷	tian qi leng	4
+很好喝	hen hao he	4
+天气热	tian qi re	4
+健身了	jian shen le	4
+在看书	zai kan shu	4
+天气太热	tian qi tai re	8
+还在上课	hai zai shang ke	8
+来打球	lai da qiu	4
+加衣服	jia yi fu	4
+朋友结婚	peng you jie hun	8
+我加班	wo jia ban	4
+赶飞机	gan fei ji	4
+不上班吗	bu shang ban ma	8
+不出门了	bu chu men le	8
+都是一家人	dou shi yi jia ren	8
+明天周末	ming tian zhou mo	8
+游泳吧	you yong ba	4
+热醒了	re xing le	4
+装修房子	zhuang xiu fang zi	8
+我小学同学	wo xiao xue tong xue	8
+工资多少	gong zi duo shao	8
+想去旅行	xiang qu lv xing	8
+坚持跑步	jian chi pao bu	8
+去哪旅游	qu na lv you	8
+天气好吗	tian qi hao ma	8
+还没有放假	hai mei you fang jia	8
+天下父母心	tian xia fu mu xin	8
+赶紧吃饭	gan jin chi fan	8
+你快睡觉	ni kuai shui jiao	8
+请你喝奶茶	qing ni he nai cha	8
+又回学校了	you hui xue xiao le	8
+身体倍棒	shen ti bei bang	8
+快睡觉了	kuai shui jiao le	8
+后天上班	hou tian shang ban	8
+在哪实习	zai na shi xi	8
+开始健身了	kai shi jian shen le	8
+出门左转	chu men zuo zhuan	8
+起来上班了	qi lai shang ban le	8
+我没回家	wo mei hui jia	8
+还没去学校	hai mei qu xue xiao	8
+手机也可以	shou ji ye ke yi	8
+还不上班	hai bu shang ban	8
+注意身体吧	zhu yi shen ti ba	8
+要考试吗	yao kao shi ma	8
+真好喝	zhen hao he	4
+喝酒不开车	he jiu bu kai che	8
+你不用上课	ni bu yong shang ke	8
+买新手机了	mai xin shou ji le	8
+我好想回家	wo hao xiang hui jia	8
+失眠睡不着	shi mian shui bu zhao	8
+已经下班了	yi jing xia ban le	8
+回来打球	hui lai da qiu	8
+天天旅游	tian tian lv you	8
+把手机扔了	ba shou ji reng le	8
+我会游泳	wo hui you yong	8
+我吃饭去了	wo chi fan qu le	8
+你要搬家	ni yao ban jia	8
+他要结婚了	ta yao jie hun le	8
+我后天回家	wo hou tian hui jia	8
+买相机了	mai xiang ji le	8
+你有孩子了	ni you hai zi le	8
+喜欢裙子	xi huan qun zi	8
+感冒好难受	gan mao hao nan shou	8
+我出发了	wo chu fa le	8
+作业太少了	zuo ye tai shao le	8
+床上运动	chuang shang yun dong	8
+买了新衣服	mai le xin yi fu	8
+终于下雨了	zhong yu xia yu le	8
+你就回家了	ni jiu hui jia le	8
+吃完就后悔	chi wan jiu hou hui	8
+怎么不吃饭	zen me bu chi fan	8
+你也放假了	ni ye fang jia le	8
+出去旅游吧	chu qu lv you ba	8
+快开学了吧	kuai kai xue le ba	8
+难得好天气	nan de hao tian qi	8
+我还没考试	wo hai mei kao shi	8
+喝奶茶	he nai cha	4
+跟朋友	gen peng you	4
+下载了	xia zai le	4
+来上课	lai shang ke	4
+好多好吃的	hao duo hao chi de	8
+不会做饭	bu hui zuo fan	8
+没有下雨	mei you xia yu	8
+天气冷了	tian qi leng le	8
+哪个大学	na ge da xue	8
+好久放假	hao jiu fang jia	8
+快睡着了	kuai shui zhao le	8
+国庆回家	guo qing hui jia	8
+我高中同学	wo gao zhong tong xue	8
+没吃早餐	mei chi zao can	8
+不用上班吗	bu yong shang ban ma	8
+花裙子	hua qun zi	4
+快递给我	kuai di gei wo	8
+我在办公室	wo zai ban gong shi	8
+破手机	po shou ji	4
+回来吃饭	hui lai chi fan	8
+自然醒了	zi ran xing le	8
+不想看书	bu xiang kan shu	8
+根本睡不着	gen ben shui bu zhao	8
+少玩手机	shao wan shou ji	8
+想看电影	xiang kan dian ying	8
+今天结婚	jin tian jie hun	8
+后天回家	hou tian hui jia	8
+我在医院	wo zai yi yuan	8
+快点回家	kuai dian hui jia	8
+起来看书	qi lai kan shu	8
+明天面试	ming tian mian shi	8
+等你放假	deng ni fang jia	8
+打球吗	da qiu ma	4
+六点下班	liu dian xia ban	8
+没钱吃饭了	mei qian chi fan le	8
+快递吧	kuai di ba	4
+吃完就睡	chi wan jiu shui	8
+你今天上班	ni jin tian shang ban	8
+回来上班了	hui lai shang ban le	8
+天气特别好	tian qi te bie hao	8
+工作的事情	gong zuo de shi qing	8
+我去吃饭了	wo qu chi fan le	8
+我还要上班	wo hai yao shang ban	8
+还没有回家	hai mei you hui jia	8
+早午饭	zao wu fan	4
+早就回家了	zao jiu hui jia le	8
+工作定了	gong zuo ding le	8
+咋不睡觉	za bu shui jiao	8
+老师真好	lao shi zhen hao	8
+赶紧起床	gan jin qi chuang	8
+不想考试	bu xiang kao shi	8
+回家过年吗	hui jia guo nian ma	8
+出门右转	chu men you zhuan	8
+手机好用吗	shou ji hao yong ma	8
+蜜月旅行	mi yue lv xing	8
+想回学校了	xiang hui xue xiao le	8
+手机换了	shou ji huan le	8
+不回我短信	bu hui wo duan xin	8
+想看照片	xiang kan zhao pian	8
+换电脑了	huan dian nao le	8
+你不放假	ni bu fang jia	8
+刚吃完火锅	gang chi wan huo guo	8
+你们不放假	ni men bu fang jia	8
+丰盛的早餐	feng sheng de zao can	8
+还不起床	hai bu qi chuang	8
+开车不喝酒	kai che bu he jiu	8
+你考完试了	ni kao wan shi le	8
+刚吃完早饭	gang chi wan zao fan	8
+羡慕回家	xian mu hui jia	8
+又要考试了	you yao kao shi le	8
+你没吃饭	ni mei chi fan	8
+我在出差	wo zai chu chai	8
+你睡觉吧	ni shui jiao ba	8
+你吃饭吗	ni chi fan ma	8
+你朋友吗	ni peng you ma	8
+我不会开车	wo bu hui kai che	8
+天气超级好	tian qi chao ji hao	8
+要吃午饭了	yao chi wu fan le	8
+记得发照片	ji de fa zhao pian	8
+怎么发烧了	zen me fa shao le	8
+你在学校了	ni zai xue xiao le	8
+明天的火车	ming tian de huo che	8
+今天还加班	jin tian hai jia ban	8
+你没睡觉	ni mei shui jiao	8
+已吃完	yi chi wan	4
+先付款	xian fu kuan	4
+吃完再说	chi wan zai shuo	8
+辛苦的孩子	xin ku de hai zi	8
+听歌睡觉	ting ge shui jiao	8
+你们是同学	ni men shi tong xue	8
+你才起床	ni cai qi chuang	8
+身体好了吗	shen ti hao le ma	8
+你在开车	ni zai kai che	8
+你快睡觉吧	ni kuai shui jiao ba	8
+我感冒刚好	wo gan mao gang hao	8
+我要出门了	wo yao chu men le	8
+你还没下班	ni hai mei xia ban	8
+幸福的小孩	xing fu de xiao hai	8
+我在写作业	wo zai xie zuo ye	8
+过年的时候	guo nian de shi hou	8
+还没结婚	hai mei jie hun	8
+开始上班了	kai shi shang ban le	8
+下班回家	xia ban hui jia	8
+还睡不着	hai shui bu zhao	8
+转专业	zhuan zhuan ye	4
+等过年	deng guo nian	4
+已经放假了	yi jing fang jia le	8
+运动吧	yun dong ba	4
+不会开车	bu hui kai che	8
+还没吃完	hai mei chi wan	8
+不打折	bu da zhe	4
+大朋友	da peng you	4
+天气热了	tian qi re le	8
+给我地址	gei wo di zhi	8
+衣服不错	yi fu bu cuo	8
+坚持运动	jian chi yun dong	8
+什么大学	shen me da xue	8
+开学了吗	kai xue le ma	8
+哪个软件	na ge ruan jian	8
+准备上班	zhun bei shang ban	8
+懒得出门	lan de chu men	8
+突然醒了	tu ran xing le	8
+又睡不着了	you shui bu zhao le	8
+多看看书	duo kan kan shu	8
+在家看电视	zai jia kan dian shi	8
+朋友而已	peng you er yi	8
+想喝奶茶	xiang he nai cha	8
+真的好喝	zhen de hao he	8
+不想回学校	bu xiang hui xue xiao	8
+回家几天	hui jia ji tian	8
+过年不回家	guo nian bu hui jia	8
+补身体	bu shen ti	4
+你又换手机	ni you huan shou ji	8
+多吃点水果	duo chi dian shui guo	8
+等吃饭	deng chi fan	4
+去哪里上班	qu na li shang ban	8
+公司年会	gong si nian hui	8
+我还没结婚	wo hai mei jie hun	8
+你在医院	ni zai yi yuan	8
+我在工作	wo zai gong zuo	8
+你回家不	ni hui jia bu	8
+三好学生	san hao xue sheng	8
+没你电话	mei ni dian hua	8
+想和你睡觉	xiang he ni shui jiao	8
+下周考试	xia zhou kao shi	8
+认真上课	ren zhen shang ke	8
+辞职吧	ci zhi ba	4
+起床上班了	qi chuang shang ban le	8
+不加班了	bu jia ban le	8
+好吃不贵	hao chi bu gui	8
+找工作了吗	zhao gong zuo le ma	8
+睡不着了吧	shui bu zhao le ba	8
+你是小学生	ni shi xiao xue sheng	8
+外面在下雨	wai mian zai xia yu	8
+怎么感冒了	zen me gan mao le	8
+我们不放假	wo men bu fang jia	8
+我手机丢了	wo shou ji diu le	8
+我想回学校	wo xiang hui xue xiao	8
+你请假了	ni qing jia le	8
+我这也下雨	wo zhe ye xia yu	8
+学生真好	xue sheng zhen hao	8
+快点去睡觉	kuai dian qu shui jiao	8
+还是没睡着	hai shi mei shui zhao	8
+关灯睡觉	guan deng shui jiao	8
+公费旅游	gong fei lv you	8
+刚吃完夜宵	gang chi wan ye xiao	8
+旅游达人	lv you da ren	8
+终于下雪了	zhong yu xia xue le	8
+你出门了	ni chu men le	8
+天气真不错	tian qi zhen bu cuo	8
+我在大学城	wo zai da xue cheng	8
+马上回家了	ma shang hui jia le	8
+这么早睡觉	zhe me zao shui jiao	8
+你回家吧	ni hui jia ba	8
+想去拍照	xiang qu pai zhao	8
+搬家吗	ban jia ma	4
+放假不回家	fang jia bu hui jia	8
+我在考试	wo zai kao shi	8
+刚写完作业	gang xie wan zuo ye	8
+好吃就行了	hao chi jiu xing le	8
+还在上班吗	hai zai shang ban ma	8
+这么早下班	zhe me zao xia ban	8
+我又感冒了	wo you gan mao le	8
+快去看书	kuai qu kan shu	8
+要毕业了吧	yao bi ye le ba	8
+我不想开学	wo bu xiang kai xue	8
+什么地址	shen me di zhi	8
+快点结婚吧	kuai dian jie hun ba	8
+去看电影	qu kan dian ying	8
+当老师	dang lao shi	4
+看比赛	kan bi sai	4
+别感冒	bie gan mao	4
+才回家	cai hui jia	4
+看看书	kan kan shu	4
+在玩手机	zai wan shou ji	8
+不想结婚	bu xiang jie hun	8
+看个电影	kan ge dian ying	8
+在找工作	zai zhao gong zuo	8
+回去睡觉	hui qu shui jiao	8
+不要感冒	bu yao gan mao	8
+晚上不吃饭	wan shang bu chi fan	8
+毕业了吧	bi ye le ba	8
+请你吃火锅	qing ni chi huo guo	8
+叫你起床	jiao ni qi chuang	8
+晚上吃饭	wan shang chi fan	8
+都考完了	dou kao wan le	8
+同学结婚	tong xue jie hun	8
+不是感冒	bu shi gan mao	8
+周末休息	zhou mo xiu xi	8
+冻感冒了	dong gan mao le	8
+不吃早餐	bu chi zao can	8
+还没下雪	hai mei xia xue	8
+白天睡觉	bai tian shui jiao	8
+拿衣服	na yi fu	4
+一起去旅行	yi qi qu lv xing	8
+继续上班	ji xu shang ban	8
+要工作了	yao gong zuo le	8
+因为下雨	yin wei xia yu	8
+我初中同学	wo chu zhong tong xue	8
+还是睡觉吧	hai shi shui jiao ba	8
+没衣服穿了	mei yi fu chuan le	8
+准备下班	zhun bei xia ban	8
+特别好喝	te bie hao he	8
+已经开学了	yi jing kai xue le	8
+别出门了	bie chu men le	8
+毕业一年了	bi ye yi nian le	8
+马上毕业了	ma shang bi ye le	8
+好想吃火锅	hao xiang chi huo guo	8
+天气晴朗	tian qi qing lang	8
+真的睡不着	zhen de shui bu zhao	8
+毕业游	bi ye you	4
+换新手机了	huan xin shou ji le	8
+什么鞋子	shen me xie zi	8
+我不出门	wo bu chu men	8
+马上放假了	ma shang fang jia le	8
+作业好多	zuo ye hao duo	8
+没有加班费	mei you jia ban fei	8
+还不开学	hai bu kai xue	8
+准备出门了	zhun bei chu men le	8
+赶紧去睡觉	gan jin qu shui jiao	8
+衣服到了	yi fu dao le	8
+感冒发烧了	gan mao fa shao le	8
+出门戴口罩	chu men dai kou zhao	8
+工作找到了	gong zuo zhao dao le	8
+又要下雨了	you yao xia yu le	8
+周末不上班	zhou mo bu shang ban	8
+回家倒计时	hui jia dao ji shi	8
+现在才吃饭	xian zai cai chi fan	8
+进面试了	jin mian shi le	8
+上班迟到了	shang ban chi dao le	8
+我还没出门	wo hai mei chu men	8
+我们下雨	wo men xia yu	8
+你还不回家	ni hai bu hui jia	8
+工作找好了	gong zuo zhao hao le	8
+愉快的周末	yu kuai de zhou mo	8
+初七上班	chu qi shang ban	8
+去哪实习	qu na shi xi	8
+当心身体	dang xin shen ti	8
+我还没洗澡	wo hai mei xi zao	8
+打个电话吧	da ge dian hua ba	8
+我在玩手机	wo zai wan shou ji	8
+你几时放假	ni ji shi fang jia	8
+开车玩手机	kai che wan shou ji	8
+衣服很漂亮	yi fu hen piao liang	8
+醒了而已	xing le er yi	8
+下雪没有	xia xue mei you	8
+坐等下班	zuo deng xia ban	8
+你就毕业了	ni jiu bi ye le	8
+我带你回家	wo dai ni hui jia	8
+网速不好	wang su bu hao	8
+下班回家了	xia ban hui jia le	8
+我才回家	wo cai hui jia	8
+回来过年吗	hui lai guo nian ma	8
+送外卖吗	song wai mai ma	8
+天天不睡觉	tian tian bu shui jiao	8
+我今天放假	wo jin tian fang jia	8
+我不是老师	wo bu shi lao shi	8
+我想上班	wo xiang shang ban	8
+你在加班	ni zai jia ban	8
+刚吃完了	gang chi wan le	8
+换房子了	huan fang zi le	8
+快请吃饭	kuai qing chi fan	8
+房子不错	fang zi bu cuo	8
+我也睡觉了	wo ye shui jiao le	8
+在我们学校	zai wo men xue xiao	8
+还是好朋友	hai shi hao peng you	8
+天天上班	tian tian shang ban	8
+去出差	qu chu chai	4
+回家休息	hui jia xiu xi	8
+都上班了	dou shang ban le	8
+都是朋友	dou shi peng you	8
+你请吃饭	ni qing chi fan	8
+没电视	mei dian shi	4
+外面下雨	wai mian xia yu	8
+今天上课	jin tian shang ke	8
+十一回家	shi yi hui jia	8
+明天开学	ming tian kai xue	8
+高考完了	gao kao wan le	8
+回家一趟	hui jia yi tang	8
+你穿裙子	ni chuan qun zi	8
+各种好吃的	ge zhong hao chi de	8
+一起吃饭吧	yi qi chi fan ba	8
+都要结婚了	dou yao jie hun le	8
+我大学同学	wo da xue tong xue	8
+打电话问问	da dian hua wen wen	8
+在做饭	zai zuo fan	4
+一天没吃饭	yi tian mei chi fan	8
+在写作业	zai xie zuo ye	8
+没有作业	mei you zuo ye	8
+请我看电影	qing wo kan dian ying	8
+要多运动	yao duo yun dong	8
+到处旅游	dao chu lv you	8
+还没有睡觉	hai mei you shui jiao	8
+你要上班	ni yao shang ban	8
+等下班	deng xia ban	4
+想打球	xiang da qiu	4
+热爱工作	re ai gong zuo	8
+按时睡觉	an shi shui jiao	8
+不能睡觉	bu neng shui jiao	8
+早点结婚	zao dian jie hun	8
+清明回家	qing ming hui jia	8
+没有电脑	mei you dian nao	8
+给你打折	gei ni da zhe	8
+这里下雨了	zhe li xia yu le	8
+约吃饭	yue chi fan	4
+在家带孩子	zai jia dai hai zi	8
+换房子	huan fang zi	4
+还蛮好吃的	hai man hao chi de	8
+别开车	bie kai che	4
+早点起床	zao dian qi chuang	8
+上课睡觉	shang ke shui jiao	8
+我准备睡觉	wo zhun bei shui jiao	8
+开车吧	kai che ba	4
+我在看书	wo zai kan shu	8
+刚看完电影	gang kan wan dian ying	8
+起来吃早饭	qi lai chi zao fan	8
+不能请假	bu neng qing jia	8
+几点的飞机	ji dian de fei ji	8
+又到周末	you dao zhou mo	8
+起来吃早餐	qi lai chi zao can	8
+年糕火锅	nian gao huo guo	8
+天气太冷了	tian qi tai leng le	8
+没上班吗	mei shang ban ma	8
+你在上课	ni zai shang ke	8
+我不在学校	wo bu zai xue xiao	8
+在哪里实习	zai na li shi xi	8
+阴天下雨	yin tian xia yu	8
+正在吃饭	zheng zai chi fan	8
+那么早起床	na me zao qi chuang	8
+关机睡觉	guan ji shui jiao	8
+工作太忙了	gong zuo tai mang le	8
+很好吃吗	hen hao chi ma	8
+还有火锅	hai you huo guo	8
+能睡着吗	neng shui zhao ma	8
+都在玩手机	dou zai wan shou ji	8
+多保重身体	duo bao zhong shen ti	8
+开车小心	kai che xiao xin	8
+昨晚睡着了	zuo wan shui zhao le	8
+不上课吗	bu shang ke ma	8
+回家种田	hui jia zhong tian	8
+手机不行	shou ji bu xing	8
+缺乏运动	que fa yun dong	8
+回来打电话	hui lai da dian hua	8
+我们放假了	wo men fang jia le	8
+认真看书	ren zhen kan shu	8
+刚到宿舍	gang dao su she	8
+周末双休	zhou mo shuang xiu	8
+早日结婚	zao ri jie hun	8
+给我手机	gei wo shou ji	8
+后天开学	hou tian kai xue	8
+洗洗睡觉	xi xi shui jiao	8
+起床吃早饭	qi chuang chi zao fan	8
+考完了吧	kao wan le ba	8
+天天吃火锅	tian tian chi huo guo	8
+我不想结婚	wo bu xiang jie hun	8
+这是电影	zhe shi dian ying	8
+明天下雪	ming tian xia xue	8
+天气问题	tian qi wen ti	8
+好久回家	hao jiu hui jia	8
+没有回家吗	mei you hui jia ma	8
+公司旅游	gong si lv you	8
+快点睡觉吧	kuai dian shui jiao ba	8
+怎么睡不着	zen me shui bu zhao	8
+不放假了	bu fang jia le	8
+我喜欢下雪	wo xi huan xia xue	8
+我天天上班	wo tian tian shang ban	8
+多做运动	duo zuo yun dong	8
+不回短信	bu hui duan xin	8
+刚回宿舍	gang hui su she	8
+我换手机了	wo huan shou ji le	8
+电影看多了	dian ying kan duo le	8
+真的下雪了	zhen de xia xue le	8
+后来睡着了	hou lai shui zhao le	8
+找工作中	zhao gong zuo zhong	8
+这么早醒了	zhe me zao xing le	8
+明天打球	ming tian da qiu	8
+游泳去了	you yong qu le	8
+苦命的孩子	ku ming de hai zi	8
+吃饭中	chi fan zhong	4
+早点回家吧	zao dian hui jia ba	8
+你不会游泳	ni bu hui you yong	8
+我在学校了	wo zai xue xiao le	8
+你那下雪了	ni na xia xue le	8
+刚上火车	gang shang huo che	8
+去健身吧	qu jian shen ba	8
+我要换手机	wo yao huan shou ji	8
+去吧孩子	qu ba hai zi	8
+快考试了吧	kuai kao shi le ba	8
+我继续睡觉	wo ji xu shui jiao	8
+我还睡不着	wo hai shui bu zhao	8
+赶紧去吃饭	gan jin qu chi fan	8
+我不放假	wo bu fang jia	8
+上班好无聊	shang ban hao wu liao	8
+你们学校	ni men xue xiao	8
+上大学	shang da xue	4
+能睡着	neng shui zhao	4
+出去吃饭	chu qu chi fan	8
+工作忙	gong zuo mang	4
+很专业	hen zhuan ye	4
+要运动	yao yun dong	4
+过周末	guo zhou mo	4
+租的房子	zu de fang zi	8
+明天上课	ming tian shang ke	8
+等放假	deng fang jia	4
+在出差	zai chu chai	4
+拿毕业证	na bi ye zheng	8
+看朋友圈	kan peng you quan	8
+没感冒	mei gan mao	4
+先睡觉	xian shui jiao	4
+吃饭时间	chi fan shi jian	8
+认真工作	ren zhen gong zuo	8
+工作太忙	gong zuo tai mang	8
+没电脑	mei dian nao	4
+六点起床	liu dian qi chuang	8
+作业多	zuo ye duo	4
+今年高考	jin nian gao kao	8
+没开车	mei kai che	4
+约火锅	yue huo guo	4
+下午考试	xia wu kao shi	8
+多拍点照片	duo pai dian zhao pian	8
+就下雪了	jiu xia xue le	8
+工作不顺	gong zuo bu shun	8
+不要感冒了	bu yao gan mao le	8
+你身体好	ni shen ti hao	8
+安心睡觉	an xin shui jiao	8
+关手机	guan shou ji	4
+家里冷	jia li leng	4
+后天考试	hou tian kao shi	8
+不是好孩子	bu shi hao hai zi	8
+开火车	kai huo che	4
+顺丰包邮	shun feng bao you	8
+看我朋友圈	kan wo peng you quan	8
+还在考试	hai zai kao shi	8
+工作辛苦	gong zuo xin ku	8
+一起健身	yi qi jian shen	8
+准备洗澡	zhun bei xi zao	8
+没有工资	mei you gong zi	8
+晚饭时间	wan fan shi jian	8
+午饭时间	wu fan shi jian	8
+朋友家里	peng you jia li	8
+想换工作	xiang huan gong zuo	8
+天天回家	tian tian hui jia	8
+回家去了	hui jia qu le	8
+你在睡觉	ni zai shui jiao	8
+该上班了	gai shang ban le	8
+实习了吗	shi xi le ma	8
+调理身体	tiao li shen ti	8
+家里有点事	jia li you dian shi	8
+感冒中	gan mao zhong	4
+还在长身体	hai zai zhang shen ti	8
+下周回家	xia zhou hui jia	8
+要实习了	yao shi xi le	8
+还没考完试	hai mei kao wan shi	8
+感冒刚好	gan mao gang hao	8
+还在学校吗	hai zai xue xiao ma	8
+一天没出门	yi tian mei chu men	8
+善良的孩子	shan liang de hai zi	8
+我在火车站	wo zai huo che zhan	8
+注意别感冒	zhu yi bie gan mao	8
+这是我朋友	zhe shi wo peng you	8
+我没结婚	wo mei jie hun	8
+打游戏吧	da you xi ba	8
+明天打电话	ming tian da dian hua	8
+美好的周末	mei hao de zhou mo	8
+早点出门	zao dian chu men	8
+不工作了	bu gong zuo le	8
+上班好累	shang ban hao lei	8
+老朋友了	lao peng you le	8
+都快过年了	dou kuai guo nian le	8
+你快去睡觉	ni kuai qu shui jiao	8
+公司活动	gong si huo dong	8
+上班真好	shang ban zhen hao	8
+天天睡不着	tian tian shui bu zhao	8
+我没出门	wo mei chu men	8
+准备起床了	zhun bei qi chuang le	8
+天气正好	tian qi zheng hao	8
+优秀毕业生	you xiu bi ye sheng	8
+我下课了	wo xia ke le	8
+我也毕业了	wo ye bi ye le	8
+几时回家	ji shi hui jia	8
+回家待几天	hui jia dai ji tian	8
+已起床	yi qi chuang	4
+又搬家了	you ban jia le	8
+好想放假	hao xiang fang jia	8
+热得睡不着	re de shui bu zhao	8
+果断睡觉	guo duan shui jiao	8
+刚吃完烧烤	gang chi wan shao kao	8
+有没有照片	you mei you zhao pian	8
+你出差了	ni chu chai le	8
+你什么工作	ni shen me gong zuo	8
+我明天放假	wo ming tian fang jia	8
+准备过年了	zhun bei guo nian le	8
+回宿舍	hui su she	4
+在办公室	zai ban gong shi	8
+拍毕业照	pai bi ye zhao	8
+是电视剧	shi dian shi ju	8
+家里没有	jia li mei you	8
+在实习	zai shi xi	4
+会睡不着	hui shui bu zhao	8
+上大学了	shang da xue le	8
+做老师	zuo lao shi	4
+想辞职	xiang ci zhi	4
+养好身体	yang hao shen ti	8
+改论文	gai lun wen	4
+跟同事	gen tong shi	4
+红裙子	hong qun zi	4
+在外面吃饭	zai wai mian chi fan	8
+送手机	song shou ji	4
+等你考完	deng ni kao wan	8
+叫我起床	jiao wo qi chuang	8
+运动一下	yun dong yi xia	8
+买鞋子	mai xie zi	4
+都在睡觉	dou zai shui jiao	8
+加强锻炼	jia qiang duan lian	8
+去吃早餐	qu chi zao can	8
+准备起床	zhun bei qi chuang	8
+开学了吧	kai xue le ba	8
+还会做饭	hai hui zuo fan	8
+相机好	xiang ji hao	4
+过来吃饭	guo lai chi fan	8
+吃饭看电影	chi fan kan dian ying	8
+都是好朋友	dou shi hao peng you	8
+少吃饭	shao chi fan	4
+更睡不着了	geng shui bu zhao le	8
+我睡觉去了	wo shui jiao qu le	8
+不想上班了	bu xiang shang ban le	8
+送我回家	song wo hui jia	8
+到宿舍了	dao su she le	8
+不带手机	bu dai shou ji	8
+明天去学校	ming tian qu xue xiao	8
+不上课了	bu shang ke le	8
+太好喝了	tai hao he le	8
+还没工作	hai mei gong zuo	8
+面试成功	mian shi cheng gong	8
+电视剧吗	dian shi ju ma	8
+面试吗	mian shi ma	4
+早早睡觉	zao zao shui jiao	8
+回不回家	hui bu hui jia	8
+要下班了	yao xia ban le	8
+冻醒了	dong xing le	4
+没周末	mei zhou mo	4
+你不吃饭	ni bu chi fan	8
+家里的事	jia li de shi	8
+开始实习了	kai shi shi xi le	8
+还没有毕业	hai mei you bi ye	8
+已经起床了	yi jing qi chuang le	8
+喜欢猫咪	xi huan mao mi	8
+在火车上了	zai huo che shang le	8
+今天上班了	jin tian shang ban le	8
+想出去旅游	xiang chu qu lv you	8
+手机有问题	shou ji you wen ti	8
+吃完睡	chi wan shui	4
+不用上课吗	bu yong shang ke ma	8
+奶茶好喝	nai cha hao he	8
+还没吃午饭	hai mei chi wu fan	8
+多运动运动	duo yun dong yun dong	8
+我在健身	wo zai jian shen	8
+等电话	deng dian hua	4
+我开学了	wo kai xue le	8
+我刚刚吃完	wo gang gang chi wan	8
+不宜出门	bu yi chu men	8
+会下雨吗	hui xia yu ma	8
+我还是学生	wo hai shi xue sheng	8
+别吃饭	bie chi fan	4
+还有水果	hai you shui guo	8
+没电话	mei dian hua	4
+衣服穿好	yi fu chuan hao	8
+在这边工作	zai zhe bian gong zuo	8
+我也在上班	wo ye zai shang ban	8
+一直在上班	yi zhi zai shang ban	8
+家里等你	jia li deng ni	8
+还不吃饭	hai bu chi fan	8
+这边下雨了	zhe bian xia yu le	8
+我不结婚	wo bu jie hun	8
+昨晚睡不着	zuo wan shui bu zhao	8
+我没工作	wo mei gong zuo	8
+手机停机了	shou ji ting ji le	8
+明天吃饭	ming tian chi fan	8
+明天的飞机	ming tian de fei ji	8
+准备上班了	zhun bei shang ban le	8
+我要考试了	wo yao kao shi le	8
+没带电脑	mei dai dian nao	8
+你是大学生	ni shi da xue sheng	8
+周末人多	zhou mo ren duo	8
+高考成功	gao kao cheng gong	8
+我要工作	wo yao gong zuo	8
+我要上班了	wo yao shang ban le	8
+不想去上班	bu xiang qu shang ban	8
+刚刚吃完饭	gang gang chi wan fan	8
+还不下班	hai bu xia ban	8
+我搬家了	wo ban jia le	8
+报地址	bao di zhi	4
+刚吃完午饭	gang chi wan wu fan	8
+记得请吃饭	ji de qing chi fan	8
+明天放假了	ming tian fang jia le	8
+今天不上课	jin tian bu shang ke	8
+我有工作	wo you gong zuo	8
+外面下雪了	wai mian xia xue le	8
+实习结束了	shi xi jie shu le	8
+快下课了	kuai xia ke le	8
+别回家了	bie hui jia le	8
+快快睡觉	kuai kuai shui jiao	8
+我在洗澡	wo zai xi zao	8
+昨天睡着了	zuo tian shui zhao le	8
+老师来了	lao shi lai le	8
+他回家了	ta hui jia le	8
+我还要考试	wo hai yao kao shi	8
+今天考完了	jin tian kao wan le	8
+在家加班	zai jia jia ban	8
+我还没上班	wo hai mei shang ban	8
+明天要下雨	ming tian yao xia yu	8
+不喜欢过年	bu xi huan guo nian	8
+出差中	chu chai zhong	4
+巨好喝	ju hao he	4
+真是好孩子	zhen shi hao hai zi	8
+我还在考试	wo hai zai kao shi	8
+你今天回家	ni jin tian hui jia	8
+非常好喝	fei chang hao he	8
+刚准备睡觉	gang zhun bei shui jiao	8
+考试结束了	kao shi jie shu le	8
+衣服多穿点	yi fu duo chuan dian	8
+都放假了	dou fang jia le	8
+先回家	xian hui jia	4
+发工资了	fa gong zi le	8
+学游泳	xue you yong	4
+今年毕业	jin nian bi ye	8
+工资高	gong zi gao	4
+要请吃饭	yao qing chi fan	8
+没穿衣服	mei chuan yi fu	8
+周末回家	zhou mo hui jia	8
+适合拍照	shi he pai zhao	8
+去工作了	qu gong zuo le	8
+半夜睡不着	ban ye shui bu zhao	8
+少出门	shao chu men	4
+只是朋友	zhi shi peng you	8
+去医院检查	qu yi yuan jian cha	8
+毕业晚会	bi ye wan hui	8
+一起去旅游	yi qi qu lv you	8
+什么水果	shen me shui guo	8
+跟朋友一起	gen peng you yi qi	8
+刚考完试	gang kao wan shi	8
+睡着的时候	shui zhao de shi hou	8
+玩儿手机	wan er shou ji	8
+穷学生	qiong xue sheng	4
+每天跑步	mei tian pao bu	8
+上飞机了	shang fei ji le	8
+不要下雨	bu yao xia yu	8
+还有作业	hai you zuo ye	8
+新鞋子	xin xie zi	4
+等周末	deng zhou mo	4
+明年结婚	ming nian jie hun	8
+已经工作了	yi jing gong zuo le	8
+窝家里	wo jia li	4
+要按时吃饭	yao an shi chi fan	8
+一直睡不着	yi zhi shui bu zhao	8
+明天要上课	ming tian yao shang ke	8
+买菜做饭	mai cai zuo fan	8
+直接打电话	zhi jie da dian hua	8
+打客服电话	da ke fu dian hua	8
+下午上班	xia wu shang ban	8
+专业术语	zhuan ye shu yu	8
+我工作了	wo gong zuo le	8
+不想去学校	bu xiang qu xue xiao	8
+喜欢旅行	xi huan lv xing	8
+疼的睡不着	teng de shui bu zhao	8
+等你下班	deng ni xia ban	8
+明天不上课	ming tian bu shang ke	8
+天气很热	tian qi hen re	8
+多跑步	duo pao bu	4
+身体是本钱	shen ti shi ben qian	8
+太不专业了	tai bu zhuan ye le	8
+过几天回家	guo ji tian hui jia	8
+感冒灵	gan mao ling	4
+今年刚毕业	jin nian gang bi ye	8
+刚下火车	gang xia huo che	8
+现在才下班	xian zai cai xia ban	8
+我要高考了	wo yao gao kao le	8
+平安回家	ping an hui jia	8
+我要毕业了	wo yao bi ye le	8
+我刚下课	wo gang xia ke	8
+今晚加班	jin wan jia ban	8
+天气变冷了	tian qi bian leng le	8
+最近生病了	zui jin sheng bing le	8
+熬夜伤身体	ao ye shang shen ti	8
+我在开会	wo zai kai hui	8
+考试没考好	kao shi mei kao hao	8
+开心过年	kai xin guo nian	8
+伤身体	shang shen ti	4
+打比赛	da bi sai	4
+同学家	tong xue jia	4
+周末可以	zhou mo ke yi	8
+男生宿舍	nan sheng su she	8
+新房子	xin fang zi	4
+宅在家里	zhai zai jia li	8
+就在学校	jiu zai xue xiao	8
+然后回家	ran hou hui jia	8
+小学老师	xiao xue lao shi	8
+做衣服	zuo yi fu	4
+顺利毕业	shun li bi ye	8
+生个孩子	sheng ge hai zi	8
+忙工作	mang gong zuo	4
+喜欢拍照	xi huan pai zhao	8
+学校宿舍	xue xiao su she	8
+来面试	lai mian shi	4
+锻炼一下	duan lian yi xia	8
+换个手机	huan ge shou ji	8
+留个电话	liu ge dian hua	8
+可以请假	ke yi qing jia	8
+当早餐	dang zao can	4
+结婚生娃	jie hun sheng wa	8
+约你吃饭	yue ni chi fan	8
+一起运动	yi qi yun dong	8
+赶快回家	gan kuai hui jia	8
+魅族手机	mei zu shou ji	8
+打雷下雨	da lei xia yu	8
+但是睡不着	dan shi shui bu zhao	8
+破学校	po xue xiao	4
+陪你吃饭	pei ni chi fan	8
+家里热	jia li re	4
+拍结婚照	pai jie hun zhao	8
+那张照片	na zhang zhao pian	8
+才上班	cai shang ban	4
+开学前	kai xue qian	4
+带小孩	dai xiao hai	4
+微电影	wei dian ying	4
+请我们吃饭	qing wo men chi fan	8
+挤公交	ji gong jiao	4
+衣服裤子	yi fu ku zi	8
+放家里	fang jia li	4
+买水果	mai shui guo	4
+拿起手机	na qi shou ji	8
+找个周末	zhao ge zhou mo	8
+周末有空	zhou mo you kong	8
+领回家	ling hui jia	4
+开始工作了	kai shi gong zuo le	8
+宅家里	zhai jia li	4
+回去过年	hui qu guo nian	8
+买个手机	mai ge shou ji	8
+工作累	gong zuo lei	4
+刚放假	gang fang jia	4
+可以打折	ke yi da zhe	8
+漂亮衣服	piao liang yi fu	8
+留着过年	liu zhe guo nian	8
+晚饭后	wan fan hou	4
+煮火锅	zhu huo guo	4
+买裙子	mai qun zi	4
+旧衣服	jiu yi fu	4
+买火车票	mai huo che piao	8
+准备毕业	zhun bei bi ye	8
+然后睡觉	ran hou shui jiao	8
+坐车回家	zuo che hui jia	8
+加工资	jia gong zi	4
+喜欢旅游	xi huan lv you	8
+大学宿舍	da xue su she	8
+手机套	shou ji tao	4
+还在工作	hai zai gong zuo	8
+都快毕业了	dou kuai bi ye le	8
+天天跑步	tian tian pao bu	8
+喝了奶茶	he le nai cha	8
+刚刚考完	gang gang kao wan	8
+各种考试	ge zhong kao shi	8
+准备面试	zhun bei mian shi	8
+工作很忙	gong zuo hen mang	8
+搭地铁	da di tie	4
+一起过年	yi qi guo nian	8
+学开车	xue kai che	4
+那个电话	na ge dian hua	8
+明年高考	ming nian gao kao	8
+朋友关系	peng you guan xi	8
+都是好吃的	dou shi hao chi de	8
+回去吃饭	hui qu chi fan	8
+约电影	yue dian ying	4
+放学回家	fang xue hui jia	8
+逛街买衣服	guang jie mai yi fu	8
+躺着玩手机	tang zhe wan shou ji	8
+还包邮	hai bao you	4
+都是同学	dou shi tong xue	8
+厚衣服	hou yi fu	4
+一件衣服	yi jian yi fu	8
+晚上回家	wan shang hui jia	8
+过年前	guo nian qian	4
+当朋友	dang peng you	4
+今年过年	jin nian guo nian	8
+养宠物	yang chong wu	4
+天气变化	tian qi bian hua	8
+考试周	kao shi zhou	4
+刚开学	gang kai xue	4
+办婚礼	ban hun li	4
+这条裙子	zhe tiao qun zi	8
+那个手机	na ge shou ji	8
+换了手机	huan le shou ji	8
+放假前	fang jia qian	4
+拍电视剧	pai dian shi ju	8
+能吃完	neng chi wan	4
+参加比赛	can jia bi sai	8
+宿舍楼下	su she lou xia	8
+打折了	da zhe le	4
+做好朋友	zuo hao peng you	8
+家人朋友	jia ren peng you	8
+开运动会	kai yun dong hui	8
+高三毕业	gao san bi ye	8
+一起旅行	yi qi lv xing	8
+一起旅游	yi qi lv you	8
+吃了晚饭	chi le wan fan	8
+高考结束	gao kao jie shu	8
+待家里	dai jia li	4
+做早饭	zuo zao fan	4
+火锅里	huo guo li	4
+用软件	yong ruan jian	4
+新同学	xin tong xue	4
+朋友那里	peng you na li	8
+穿小裙子	chuan xiao qun zi	8
+放在家里	fang zai jia li	8
+回家乡	hui jia xiang	4
+回来考试	hui lai kao shi	8
+等我下班	deng wo xia ban	8
+晚上加班	wan shang jia ban	8
+经常加班	jing chang jia ban	8
+穿新衣服	chuan xin yi fu	8
+送医院	song yi yuan	4
+订外卖	ding wai mai	4
+衣服颜色	yi fu yan se	8
+还没有结婚	hai mei you jie hun	8
+别玩手机了	bie wan shou ji le	8
+每天运动	mei tian yun dong	8
+还在医院	hai zai yi yuan	8
+天天洗澡	tian tian xi zao	8
+无限流量	wu xian liu liang	8
+新公司	xin gong si	4
+工作赚钱	gong zuo zhuan qian	8
+出门旅游	chu men lv you	8
+考试月	kao shi yue	4
+喜欢吃火锅	xi huan chi huo guo	8
+切水果	qie shui guo	4
+天天睡觉	tian tian shui jiao	8
+就在宿舍	jiu zai su she	8
+打火锅	da huo guo	4
+放假一天	fang jia yi tian	8
+绿皮火车	lv pi huo che	8
+过年放假	guo nian fang jia	8
+下次放假	xia ci fang jia	8
+还有好吃的	hai you hao chi de	8
+明年过年	ming nian guo nian	8
+这衣服	zhe yi fu	4
+毕业后	bi ye hou	4
+这种天气	zhe zhong tian qi	8
+拿手机	na shou ji	4
+锻炼了	duan lian le	4
+手机屏幕	shou ji ping mu	8
+朋友圈里	peng you quan li	8
+吃外卖	chi wai mai	4
+这裙子	zhe qun zi	4
+生完孩子	sheng wan hai zi	8
+带耳机	dai er ji	4
+买的衣服	mai de yi fu	8
+出门前	chu men qian	4
+考试前	kao shi qian	4
+考完研	kao wan yan	4
+复习了	fu xi le	4
+住宿舍	zhu su she	4
+拿回家	na hui jia	4
+大学毕业了	da xue bi ye le	8
+找你吃饭	zhao ni chi fan	8
+吃了火锅	chi le huo guo	8
+公司上班	gong si shang ban	8
+一起拍照	yi qi pai zhao	8
+早上出门	zao shang chu men	8
+学做饭	xue zuo fan	4
+住学校	zhu xue xiao	4
+过年后	guo nian hou	4
+吃个火锅	chi ge huo guo	8
+毕业之前	bi ye zhi qian	8
+改密码	gai mi ma	4
+白天上班	bai tian shang ban	8
+剧烈运动	ju lie yun dong	8
+才出门	cai chu men	4
+放假在家	fang jia zai jia	8
+试衣服	shi yi fu	4
+找个工作	zhao ge gong zuo	8
+工作生活	gong zuo sheng huo	8
+来开会	lai kai hui	4
+可以开车	ke yi kai che	8
+开学后	kai xue hou	4
+暑假回家	shu jia hui jia	8
+晒照片	shai zhao pian	4
+发了工资	fa le gong zi	8
+一套房子	yi tao fang zi	8
+结婚以后	jie hun yi hou	8
+过年期间	guo nian qi jian	8
+冬天的衣服	dong tian de yi fu	8
+都在家里	dou zai jia li	8
+买早餐	mai zao can	4
+同学朋友	tong xue peng you	8
+那个小孩	na ge xiao hai	8
+那个照片	na ge zhao pian	8
+朋友帮忙	peng you bang mang	8
+广州地铁	guang zhou di tie	8
+可以拍照	ke yi pai zhao	8
+学校那边	xue xiao na bian	8
+除了睡觉	chu le shui jiao	8
+抱孩子	bao hai zi	4
+自己的衣服	zi ji de yi fu	8
+特别好吃的	te bie hao chi de	8
+等快递	deng kuai di	4
+洗衣做饭	xi yi zuo fan	8
+住家里	zhu jia li	4
+等考试	deng kao shi	4
+刮风下雨	gua feng xia yu	8
+醒了之后	xing le zhi hou	8
+七点起床	qi dian qi chuang	8
+买了衣服	mai le yi fu	8
+可以快递	ke yi kuai di	8
+一家公司	yi jia gong si	8
+寒假回家	han jia hui jia	8
+哪个周末	na ge zhou mo	8
+经常回家	jing chang hui jia	8
+电影看了	dian ying kan le	8
+赶回家	gan hui jia	4
+出国旅游	chu guo lv you	8
+留电话	liu dian hua	4
+涮火锅	shuan huo guo	4
+经常出差	jing chang chu chai	8
+换个工作	huan ge gong zuo	8
+读大学了	du da xue le	8
+五点起床	wu dian qi chuang	8
+送我手机	song wo shou ji	8
+帮我拍照	bang wo pai zhao	8
+还能睡着	hai neng shui zhao	8
+高中老师	gao zhong lao shi	8
+今天面试	jin tian mian shi	8
+早饭午饭	zao fan wu fan	8
+流量多	liu liang duo	4
+参加考试	can jia kao shi	8
+学生街	xue sheng jie	4
+考试过了	kao shi guo le	8
+锻炼下	duan lian xia	4
+飞机餐	fei ji can	4
+黑裙子	hei qun zi	4
+下班晚	xia ban wan	4
+专业书	zhuan ye shu	4
+来学校	lai xue xiao	4
+这件衣服	zhe jian yi fu	8
+车回家	che hui jia	4
+自己的身体	zi ji de shen ti	8
+穿什么衣服	chuan shen me yi fu	8
+可以打电话	ke yi da dian hua	8
+拿着手机	na zhe shou ji	8
+还是工作	hai shi gong zuo	8
+坐公交车	zuo gong jiao che	8
+这套衣服	zhe tao yi fu	8
+自己的孩子	zi ji de hai zi	8
+帮朋友	bang peng you	4
+出去旅行	chu qu lv xing	8
+再回家	zai hui jia	4
+客服说	ke fu shuo	4
+每天上班	mei tian shang ban	8
+毕业以后	bi ye yi hou	8
+毕业之后	bi ye zhi hou	8
+看到照片	kan dao zhao pian	8
+做早餐	zuo zao can	4
+养孩子	yang hai zi	4
+运动完	yun dong wan	4
+才睡觉	cai shui jiao	4
+请你们吃饭	qing ni men chi fan	8
+睡觉时间	shui jiao shi jian	8
+这部电视剧	zhe bu dian shi ju	8
+看看电影	kan kan dian ying	8
+店老板	dian lao ban	4
+那个电影	na ge dian ying	8
+生了孩子	sheng le hai zi	8
+回到宿舍	hui dao su she	8
+这身衣服	zhe shen yi fu	8
+都在学校	dou zai xue xiao	8
+衣服鞋子	yi fu xie zi	8
+才能回家	cai neng hui jia	8
+这鞋子	zhe xie zi	4
+收快递	shou kuai di	4
+打了电话	da le dian hua	8
+容易生病	rong yi sheng bing	8
+这组照片	zhe zu zhao pian	8
+以后出门	yi hou chu men	8
+就请假	jiu qing jia	4
+睡觉之前	shui jiao zhi qian	8
+自己的工作	zi ji de gong zuo	8
+一部手机	yi bu shou ji	8
+这两天天气	zhe liang tian tian qi	8
+几件衣服	ji jian yi fu	8
+一场比赛	yi chang bi sai	8
+孩子以后	hai zi yi hou	8
+这样的天气	zhe yang de tian qi	8
+现在家里	xian zai jia li	8
+回家以后	hui jia yi hou	8
+回家之后	hui jia zhi hou	8
+抱着手机	bao zhe shou ji	8
+拍个照片	pai ge zhao pian	8
+离学校	li xue xiao	4
+工资低	gong zi di	4
+这边天气	zhe bian tian qi	8
+下班时间	xia ban shi jian	8
+监考老师	jian kao lao shi	8
+工作之后	gong zuo zhi hou	8
+打开手机	da kai shou ji	8
+那个同学	na ge tong xue	8
+回来上课	hui lai shang ke	8
+手机一直	shou ji yi zhi	8
+老师上课	lao shi shang ke	8
+这种照片	zhe zhong zhao pian	8
+工作以后	gong zuo yi hou	8
+一起上课	yi qi shang ke	8
+再出门	zai chu men	4
+鞋子穿	xie zi chuan	4
+正常吃饭	zheng chang chi fan	8
+听朋友说	ting peng you shuo	8
+拿工资	na gong zi	4
+就在家里	jiu zai jia li	8
+好的大学	hao de da xue	8
+照毕业照	zhao bi ye zhao	8
+这份工作	zhe fen gong zuo	8
+这款手机	zhe kuan shou ji	8
+电影上映	dian ying shang ying	8
+当学生	dang xue sheng	4
+穿着衣服	chuan zhe yi fu	8
+两张照片	liang zhang zhao pian	8
+结婚对象	jie hun dui xiang	8
+现在的天气	xian zai de tian qi	8
+奶茶喝	nai cha he	4
+家里有人	jia li you ren	8
+成都地铁	cheng du di tie	8
+吃个早饭	chi ge zao fan	8
+带什么衣服	dai shen me yi fu	8
+火锅味	huo guo wei	4
+喜欢的衣服	xi huan de yi fu	8
+夏天的衣服	xia tian de yi fu	8
+工作人员说	gong zuo ren yuan shuo	8
+吃完后	chi wan hou	4
+来大学城	lai da xue cheng	8
+用耳机	yong er ji	4
+陪孩子	pei hai zi	4
+挂电话	gua dian hua	4
+那部电影	na bu dian ying	8
+带着耳机	dai zhe er ji	8
+中考完	zhong kao wan	4
+爱吃火锅	ai chi huo guo	8
+这场比赛	zhe chang bi sai	8
+都是学生	dou shi xue sheng	8
+新电脑	xin dian nao	4
+那个衣服	na ge yi fu	8
+以后孩子	yi hou hai zi	8
+出去拍照	chu qu pai zhao	8
+拍张照片	pai zhang zhao pian	8
+平时上班	ping shi shang ban	8
+每天工作	mei tian gong zuo	8
+发我照片	fa wo zhao pian	8
+可以晚点	ke yi wan dian	8
+吃饭然后	chi fan ran hou	8
+结婚之后	jie hun zhi hou	8
+自己的手机	zi ji de shou ji	8
+天天上课	tian tian shang ke	8
+每天回家	mei tian hui jia	8
+演电影	yan dian ying	4
+穿运动鞋	chuan yun dong xie	8
+这些孩子	zhe xie hai zi	8
+这双鞋子	zhe shuang xie zi	8
+出发前	chu fa qian	4
+发快递	fa kuai di	4
+明天下班	ming tian xia ban	8
+运动后	yun dong hou	4
+照顾孩子	zhao gu hai zi	8
+进宿舍	jin su she	4
+戴上耳机	dai shang er ji	8
+中午睡觉	zhong wu shui jiao	8
+吃了午饭	chi le wu fan	8
+自己的父母	zi ji de fu mu	8
+衣服一样	yi fu yi yang	8
+冬天衣服	dong tian yi fu	8
+老师最近	lao shi zui jin	8
+两个小孩	liang ge xiao hai	8
+吃完东西	chi wan dong xi	8
+还是在学校	hai shi zai xue xiao	8
+公交司机	gong jiao si ji	8
+吃个早餐	chi ge zao can	8
+进学校	jin xue xiao	4
+带出门	dai chu men	4
+让老板	rang lao ban	4
+这次回家	zhe ci hui jia	8
+就晚点	jiu wan dian	4
+老师肯定	lao shi ken ding	8
+三个孩子	san ge hai zi	8
+下午下班	xia wu xia ban	8
+明天起床	ming tian qi chuang	8
+让家人	rang jia ren	4
+专业摄影师	zhuan ye she ying shi	8
+健身完	jian shen wan	4
+出去看电影	chu qu kan dian ying	8
+教孩子	jiao hai zi	4
+看你朋友圈	kan ni peng you quan	8
+拍照真的	pai zhao zhen de	8
+下次拍照	xia ci pai zhao	8
+买的房子	mai de fang zi	8
+看到朋友圈	kan dao peng you quan	8
+让学生	rang xue sheng	4
+那个公司	na ge gong si	8
+加班加到	jia ban jia dao	8
+看了照片	kan le zhao pian	8
+下午上课	xia wu shang ke	8
+洗头洗澡	xi tou xi zao	8
+几个孩子	ji ge hai zi	8
+拿电脑	na dian nao	4
+演电视剧	yan dian shi ju	8
+考完后	kao wan hou	4
+这几天下雨	zhe ji tian xia yu	8
+看电影时	kan dian ying shi	8
+# 租房物业
+整租房源	zheng zu fang yuan	16
+个人房源	ge ren fang yuan	16
+房东本人	fang dong ben ren	16
+招室友	zhao shi you	8
+求租房	qiu zu fang	8
+实拍图	shi pai tu	8
+预约看房	yu yue kan fang	16
+随时看房	sui shi kan fang	16
+在线看房	zai xian kan fang	16
+视频看房	shi pin kan fang	16
+一个月押金	yi ge yue ya jin	16
+朝南卧室	chao nan wo shi	16
+独立厨房	du li chu fang	16
+开放式厨房	kai fang shi chu fang	16
+主卧出租	zhu wo chu zu	16
+次卧出租	ci wo chu zu	16
+使用面积	shi yong mian ji	16
+楼层高度	lou ceng gao du	16
+低楼层	di lou ceng	8
+中间楼层	zhong jian lou ceng	16
+老小区	lao xiao qu	8
+老破小	lao po xiao	8
+一居室	yi ju shi	8
+两居室	liang ju shi	8
+三居室	san ju shi	8
+小两居	xiao liang ju	8
+单身公寓	dan shen gong yu	16
+长租公寓	chang zu gong yu	16
+看房方便吗	kan fang fang bian ma	16
+房子还在吗	fang zi hai zai ma	16
+什么时候能住	shen me shi hou neng zhu	16
+最早入住	zui zao ru zhu	16
+随时入住	sui shi ru zhu	16
+可以养猫	ke yi yang mao	16
+可以养狗	ke yi yang gou	16
+不能养宠物	bu neng yang chong wu	16
+房屋租赁合同	fang wu zu lin he tong	16
+租金押金	zu jin ya jin	16
+月租金	yue zu jin	8
+租房补贴	zu fang bu tie	16
+合同到期	he tong dao qi	16
+到期续租	dao qi xu zu	16
+提前退租	ti qian tui zu	16
+退还押金	tui huan ya jin	16
+押金退还	ya jin tui huan	16
+租期一年	zu qi yi nian	16
+房租到期	fang zu dao qi	16
+付房租	fu fang zu	8
+续租合同	xu zu he tong	16
+房屋交接	fang wu jiao jie	16
+家电齐全	jia dian qi quan	16
+搬家纸箱	ban jia zhi xiang	16
+打包纸箱	da bao zhi xiang	16
+过户手续	guo hu shou xu	16
+二手房交易	er shou fang jiao yi	16
+房贷利率	fang dai li lv	16
+月供多少	yue gong duo shao	16
+首付比例	shou fu bi li	16
+贷款额度	dai kuan e du	16
+商业贷款	shang ye dai kuan	16
+组合贷款	zu he dai kuan	16
+不动产权证	bu dong chan quan zheng	16
+交房通知	jiao fang tong zhi	16
+收房验房	shou fang yan fang	16
+物业前台	wu ye qian tai	16
+物业服务中心	wu ye fu wu zhong xin	16
+物业管理费	wu ye guan li fei	16
+业主委员会	ye zhu wei yuan hui	16
+小区门禁	xiao qu men jin	16
+小区里面	xiao qu li mian	16
+单元门口	dan yuan men kou	16
+楼栋号	lou dong hao	8
+单元号	dan yuan hao	8
+门牌号	men pai hao	8
+门禁坏了	men jin huai le	16
+进出证	jin chu zheng	8
+出入证	chu ru zheng	8
+业主车位	ye zhu che wei	16
+地面车位	di mian che wei	16
+临时车位	lin shi che wei	16
+车位费	che wei fei	8
+停车月卡	ting che yue ka	16
+车牌登记	che pai deng ji	16
+停车登记	ting che deng ji	16
+访客车辆	fang ke che liang	16
+车辆放行	che liang fang xing	16
+抬一下杆	tai yi xia gan	16
+充电车棚	chong dian che peng	16
+电动车棚	dian dong che peng	16
+楼道堆物	lou dao dui wu	16
+占用消防通道	zhan yong xiao fang tong dao	16
+装修噪音	zhuang xiu zao yin	16
+施工时间	shi gong shi jian	16
+邻居投诉	lin ju tou su	16
+楼下漏水	lou xia lou shui	16
+临时停电	lin shi ting dian	16
+家里停电了	jia li ting dian le	16
+电梯故障	dian ti gu zhang	16
+电梯维修	dian ti wei xiu	16
+电梯停了	dian ti ting le	16
+电梯坏了	dian ti huai le	16
+燃气缴费	ran qi jiao fei	16
+天然气费	tian ran qi fei	16
+燃气余额	ran qi yu e	16
+电表读数	dian biao du shu	16
+水电账单	shui dian zhang dan	16
+水电燃气	shui dian ran qi	16
+民用水电	min yong shui dian	16
+商用水电	shang yong shui dian	16
+商水商电	shang shui shang dian	16
+取暖费	qu nuan fei	8
+集中供暖	ji zhong gong nuan	16
+供暖时间	gong nuan shi jian	16
+大件垃圾	da jian la ji	16
+清运垃圾	qing yun la ji	16
+旧家具	jiu jia ju	8
+闲置物品	xian zhi wu pin	16
+# 职场办公
+工位号	gong wei hao	8
+会议区	hui yi qu	8
+工区门禁	gong qu men jin	16
+门禁权限	men jin quan xian	16
+公司前台	gong si qian tai	16
+访客预约	fang ke yu yue	16
+预约会议室	yu yue hui yi shi	16
+会议室预订	hui yi shi yu ding	16
+视频会议室	shi pin hui yi shi	16
+会议录音	hui yi lu yin	16
+会议主题	hui yi zhu ti	16
+会议议程	hui yi yi cheng	16
+会议冲突	hui yi chong tu	16
+临时开会	lin shi kai hui	16
+临时有会	lin shi you hui	16
+拉个会	la ge hui	8
+群机器人	qun ji qi ren	16
+通知群	tong zhi qun	8
+全员群	quan yuan qun	8
+群里说	qun li shuo	8
+群里发一下	qun li fa yi xia	16
+抄送一下	chao song yi xia	16
+发件地址	fa jian di zhi	16
+收件地址	shou jian di zhi	16
+收件邮箱	shou jian you xiang	16
+工作邮箱	gong zuo you xiang	16
+邮件签名	you jian qian ming	16
+邮件主题	you jian zhu ti	16
+邮件已发	you jian yi fa	16
+邮件收到了	you jian shou dao le	16
+在线编辑	zai xian bian ji	16
+查看权限	cha kan quan xian	16
+共享链接	gong xiang lian jie	16
+云盘链接	yun pan lian jie	16
+文件已过期	wen jian yi guo qi	16
+文件打不开	wen jian da bu kai	16
+打不开文件	da bu kai wen jian	16
+压缩一下	ya suo yi xia	16
+过期时间	guo qi shi jian	16
+文件版本	wen jian ban ben	16
+最新一版	zui xin yi ban	16
+最终版本	zui zhong ban ben	16
+定稿版	ding gao ban	8
+可编辑版	ke bian ji ban	16
+原始文件	yuan shi wen jian	16
+盖章版	gai zhang ban	8
+纸质版	zhi zhi ban	8
+可复制	ke fu zhi	8
+另存一份	ling cun yi fen	16
+转正答辩	zhuan zheng da bian	16
+转正时间	zhuan zheng shi jian	16
+入职流程	ru zhi liu cheng	16
+入职登记	ru zhi deng ji	16
+入职日期	ru zhi ri qi	16
+入职培训	ru zhi pei xun	16
+办理离职	ban li li zhi	16
+薪资范围	xin zi fan wei	16
+实发工资	shi fa gong zi	16
+绩效奖金	ji xiao jiang jin	16
+工资明细	gong zi ming xi	16
+补发工资	bu fa gong zi	16
+月度考核	yue du kao he	16
+年终绩效	nian zhong ji xiao	16
+评优评先	ping you ping xian	16
+公积金贷款	gong ji jin dai kuan	16
+缴纳社保	jiao na she bao	16
+社保转移	she bao zhuan yi	16
+社保断缴	she bao duan jiao	16
+补缴社保	bu jiao she bao	16
+续签合同	xu qian he tong	16
+劳动仲裁	lao dong zhong cai	16
+经济补偿金	jing ji bu chang jin	16
+哺乳时间	bu ru shi jian	16
+年假余额	nian jia yu e	16
+休假申请	xiu jia shen qing	16
+销假申请	xiao jia shen qing	16
+审批通过	shen pi tong guo	16
+审批记录	shen pi ji lu	16
+调休申请	tiao xiu shen qing	16
+考勤打卡	kao qin da ka	16
+考勤异常	kao qin yi chang	16
+外勤打卡	wai qin da ka	16
+打卡记录	da ka ji lu	16
+忘打卡了	wang da ka le	16
+打卡地点	da ka di dian	16
+弹性上班	tan xing shang ban	16
+错峰上班	cuo feng shang ban	16
+到岗时间	dao gang shi jian	16
+调个班	tiao ge ban	8
+值班人员	zhi ban ren yuan	16
+值班电话	zhi ban dian hua	16
+节假日值班	jie jia ri zhi ban	16
+正常上班	zheng chang shang ban	16
+正常下班	zheng chang xia ban	16
+明天调休	ming tian tiao xiu	16
+下午请假	xia wu qing jia	16
+上午请假	shang wu qing jia	16
+下班再说	xia ban zai shuo	16
+晚点到公司	wan dian dao gong si	16
+住宿标准	zhu su biao zhun	16
+交通补贴	jiao tong bu tie	16
+餐费补贴	can fei bu tie	16
+费用报销	fei yong bao xiao	16
+开票抬头	kai piao tai tou	16
+数电发票	shu dian fa piao	16
+统一社会信用代码	tong yi she hui xin yong dai ma	16
+银行账号	yin hang zhang hao	16
+对公账号	dui gong zhang hao	16
+对公转账	dui gong zhuan zhang	16
+收款账号	shou kuan zhang hao	16
+打款凭证	da kuan ping zheng	16
+转账凭证	zhuan zhang ping zheng	16
+回款时间	hui kuan shi jian	16
+合同金额	he tong jin e	16
+合同编号	he tong bian hao	16
+电子合同	dian zi he tong	16
+电子签章	dian zi qian zhang	16
+申请用印	shen qing yong yin	16
+盖骑缝章	gai qi feng zhang	16
+盖公章	gai gong zhang	8
+合同模板	he tong mu ban	16
+采购清单	cai gou qing dan	16
+询价单	xun jia dan	8
+预算表	yu suan biao	8
+项目预算	xiang mu yu suan	16
+库存表	ku cun biao	8
+领料单	ling liao dan	8
+入库单	ru ku dan	8
+出库单	chu ku dan	8
+送货单	song huo dan	8
+签收单	qian shou dan	8
+招聘要求	zhao pin yao qiu	16
+内推码	nei tui ma	8
+简历筛选	jian li shai xuan	16
+面试邀请	mian shi yao qing	16
+线上面试	xian shang mian shi	16
+面试地点	mian shi di dian	16
+视频面试	shi pin mian shi	16
+技术面	ji shu mian	8
+复试通知	fu shi tong zhi	16
+到岗日期	dao gang ri qi	16
+应届毕业生	ying jie bi ye sheng	16
+招聘平台	zhao pin ping tai	16
+招聘岗位	zhao pin gang wei	16
+招聘简章	zhao pin jian zhang	16
+背调电话	bei diao dian hua	16
+求职意向	qiu zhi yi xiang	16
+直属领导	zhi shu ling dao	16
+部门负责人	bu men fu ze ren	16
+项目负责人	xiang mu fu ze ren	16
+联系人电话	lian xi ren dian hua	16
+沟通一下	gou tong yi xia	16
+核对一下	he dui yi xia	16
+麻烦看一下	ma fan kan yi xia	16
+再改一下	zai gai yi xia	16
+先过一遍	xian guo yi bian	16
+拉齐进度	la qi jin du	16
+月度总结	yue du zong jie	16
+目标拆解	mu biao chai jie	16
+需求排期	xu qiu pai qi	16
+项目排期	xiang mu pai qi	16
+进度安排	jin du an pai	16
+时间节点	shi jian jie dian	16
+交付日期	jiao fu ri qi	16
+上线日期	shang xian ri qi	16
+联调测试	lian tiao ce shi	16
+验收标准	yan shou biao zhun	16
+验收报告	yan shou bao gao	16
+问题清单	wen ti qing dan	16
+待确认	dai que ren	8
+待处理	dai chu li	8
+已完成	yi wan cheng	8
+下午再聊	xia wu zai liao	16

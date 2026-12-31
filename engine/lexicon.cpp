@@ -122,7 +122,10 @@ struct Image {
             std::sort(mixedRows, mixedRows+mixedTotal, [&](const MixedEntry& a, const MixedEntry& b) {
                 int cmp=strcmp(a.signature, b.signature);
                 if(cmp) return cmp<0;
-                return records[a.id].weight>records[b.id].weight;
+                // The mixed search scans a bounded prefix. Keep ties in dictionary
+                // order even when unrelated entries change the sort partition.
+                auto wa=records[a.id].weight, wb=records[b.id].weight;
+                return wa!=wb ? wa>wb : a.id<b.id;
             });
         }
         for(int i=0;i<26;i++) for(int j=0;j<charTopN[i];j++) charTop[i][j]=chars[i][j].id;
@@ -273,7 +276,7 @@ struct Identity {
     }
 };
 struct Receipt {
-    uint64_t version=5;
+    uint64_t version=6; // Deterministic mixed-signature ties.
     uint64_t offset=0,length=0;
     uint64_t sorted=0;
     Identity dictionary{},index{};

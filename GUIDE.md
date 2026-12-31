@@ -1,13 +1,13 @@
-# 轻言使用与构建手册 · 0.4.0 预览版
+# 轻言使用与构建手册 · 0.4.4 预览版
 
-[下载 0.4.0](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.4.0-preview) · [版本变化与文件校验](docs/release.md)
+[下载 0.4.4](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.4.4-preview) · [版本变化与文件校验](docs/release.md)
 
-Android 8.0 及以上，ARM64。两版均支持全拼、九键、英文、翻译、云端听写、Paraformer 和 AI 整理，0.4.0 发布包内置轻言大词典 v15，首次打字无需下载。日常推荐标准版，语音优先试实时 ASR。Qwen 离线版保留标准版全部功能，另含 Qwen 引擎。语音模型按需下载。
+Android 8.0 及以上，ARM64。两版均支持全拼、九键、英文、翻译、云端听写、Paraformer 和 AI 整理，0.4.4 发布包内置轻言大词典 v23，首次打字无需下载。日常推荐标准版，语音优先试实时 ASR。Qwen 离线版保留标准版全部功能，另含 Qwen 引擎。语音模型按需下载。
 
 | 安装包 | 系统显示的版本 | 离线听写 |
 | --- | --- | --- |
-| 离线版 `qingyan-qwen-arm64-preview.apk` | `0.4.0-qwen-incremental` | 兼容设备可选 Qwen3-ASR |
-| 标准版 `qingyan-arm64-preview.apk` | `0.4.0-preview` | Paraformer |
+| 离线版 `qingyan-qwen-arm64-preview.apk` | `0.4.4-qwen-incremental` | 兼容设备可选 Qwen3-ASR |
+| 标准版 `qingyan-arm64-preview.apk` | `0.4.4-preview` | Paraformer |
 
 包名均为 `org.qingyan.ink`。来自本次发布的两版可相互覆盖，无法同时安装。覆盖通常保留原有配置。若从离线版换到标准版，原先使用 Qwen 的用户请在「语音输入」选择可用方式。仅切换安装包不会移除已下载的模型。
 
@@ -170,7 +170,7 @@ Paraformer 默认在本机优先识别这些中文词，预览和原稿都会用
 
 **在线下载**在「词典与增强」中一键下载 4M 神经重排或万象简体 LTS 模型；离线语音包请在「语音输入」中单独下载和管理。也可在「词典与增强 → 下载线路、本地导入与链接」中切换下载线路、导入本地 `.qyd` / `.gram` / `.safetensors` 文件，或粘贴 HTTPS 直链（建议填写 64 位 SHA-256 校验值）。手动直链一次下载一个文件，不支持断点续传，进程退出后不会自行重试。
 
-**内置大词典**　0.4.0 内置 `qingyan-large-v15.qyd`（163,886 条），更新安装包即同步升级。后台首次校验后缓存派生索引，复用前核对 APK 文件身份、词典偏移和长度，更新或缓存损坏时重建。若之前安装过旧版外部词典，「词典与增强」页会显示「恢复内置词典」按钮。
+**内置大词典**　0.4.4 内置 `qingyan-large-v23.qyd`（180,611 个不同词形，181,183 条读音），更新安装包即同步升级。后台首次校验后缓存派生索引，复用前核对 APK 文件身份、词典偏移和长度，更新或缓存损坏时重建。若之前安装过旧版外部词典，「词典与增强」页会显示「恢复内置词典」按钮。
 
 **预设源**在 [PackSources.java](app/src/main/java/org/qingyan/ink/PackSources.java) 中配置，全部固定 64 位 SHA-256 校验值并支持**官方源 / 国内加速源**切换：「词典与增强」页包含**4M 神经重排（约 4.3 MiB，HuggingFace / `hf-mirror.com`）**与**[万象简体 LTS 模型](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)（约 366 MiB，GitHub / 腾讯 CNB 国内直连 / 加速镜像）**；Paraformer 与 Qwen 只在「语音输入」页按需下载。首次打开应用或键盘不会弹出模型下载窗口。在「词典与增强」可以分别下载，也可以点「一起下载」查看体积再确认。
 
@@ -220,11 +220,11 @@ build/core-test --dictionary local.qyd nihao 64426
 
 ## 构建与验证
 
-构建 APK 会自动获取以下两个固定哈希的基线文件并重建 v15。离线构建可先从 [v0.25.0 附件](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.25.0-preview) 下载 qingyan-large-v4.qyd 和 qingyan-large-v4-NOTICES.txt 到 build/daily，再运行 `python3 tools/large.py build/daily`。脚本校验基线哈希，依次加载 [日常词表](data/large-daily.tsv)、[生活词表](data/large-life.tsv) 、[场景词表](data/large-scenes.tsv) 和 [新词表](data/large-newwords.tsv)，再应用[口语权重](data/large-dialogue.tsv)和[补充词条](data/large-spoken.tsv)。v11 在 QYD1 词条分类字节的高 5 位存放[九键双字词加分](data/large-keypad-v11.tsv)，只在没有上文或锁定读音、独立输入双字词时用于候选显示。v11 补计短消息中被分词拆开的字对和语气词前的双字词，证据少时收紧加分。九键无上文、未选音且有万象时，独立加分明确胜出的双字词跳过 4M。整词平分时仍可重排，拆字组合保留在候选里。有上文时仍由模型结合前文判断。基础词频、原有九键偏移和后续拼句使用的路径分数保持不变。旧词典的这些位为零，仍可导入。v12 和 v13 依次追加[口语审校表](data/large-mined-spoken.tsv)和[现代生活用语](data/large-modern-spoken.tsv)。v14 和 v15 调整九键独立双字词的显示分。默认输出 v15、元数据与声明。复现旧版可指定 `--version 5` 至 `--version 14`。JSON 中 added 是相对 v4 的累计增量。
+构建 APK 会自动获取以下两个固定哈希的基线文件并重建 v23。离线构建可先从 [v0.25.0 附件](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.25.0-preview) 下载 qingyan-large-v4.qyd 和 qingyan-large-v4-NOTICES.txt 到 build/daily，再运行 `python3 tools/large.py build/daily`。脚本校验基线哈希，依次加载 [日常词表](data/large-daily.tsv)、[生活词表](data/large-life.tsv) 、[场景词表](data/large-scenes.tsv) 和 [新词表](data/large-newwords.tsv)，再应用[口语权重](data/large-dialogue.tsv)和[补充词条](data/large-spoken.tsv)。v11 在 QYD1 词条分类字节的高 5 位存放[九键双字词加分](data/large-keypad-v11.tsv)，只在没有上文或锁定读音、独立输入双字词时用于候选显示。v11 补计短消息中被分词拆开的字对和语气词前的双字词，证据少时收紧加分。九键无上文、未选音且有万象时，独立加分明确胜出的双字词跳过 4M。整词平分时仍可重排，拆字组合保留在候选里。有上文时仍由模型结合前文判断。基础词频、原有九键偏移和后续拼句使用的路径分数保持不变。旧词典的这些位为零，仍可导入。v12 和 v13 依次追加[口语审校表](data/large-mined-spoken.tsv)和[现代生活用语](data/large-modern-spoken.tsv)。v14 和 v15 调整九键独立双字词的显示分。v16 追加[日常表达](data/large-everyday-v16.tsv)，v17 追加[餐饮、食材与工具](data/large-kitchen-v17.tsv)，v18 追加[日常生活](data/large-living-v18.tsv)。v19 至 v21 分批追加[生活服务](data/large-services-v19.tsv)、[聊天短回复](data/large-replies-v20.tsv)和[日常搭配](data/large-phrases-v21.tsv)。v22 补[口语搭配](data/large-links-v22.tsv)，v23 补[肉类与川粤菜](data/large-dishes-v23.tsv)。v16 起均沿用 v15 的九键双字排序表。默认输出 v23、元数据与声明。复现旧版可指定 `--version 5` 至 `--version 22`。JSON 中 added 是相对 v4 的累计增量。
 
-常规构建不需要对话语料。如需复算权重，先运行 `python3 tools/large.py build/daily --version 8`，再运行 `python3 tools/dialogue.py /path/to/lccc_base_train.jsonl.gz`。脚本核对 [LCCC-base 训练集镜像](https://huggingface.co/datasets/silver/lccc/resolve/main/lccc_base_train.jsonl.gz) 和 v8 词典的 SHA-256，只统计匹配已有词条的分词，不使用评测文件。接着运行 `python3 tools/large.py build/daily --version 9`，再用同一份训练集执行 `python3 tools/shortwords.py /path/to/lccc_base_train.jsonl.gz`，再按顺序执行 `python3 tools/large.py build/daily --version 13`、`python3 tools/shortwords.py --v15 /path/to/lccc_base_train.jsonl.gz` 和 `python3 tools/large.py build/daily`。v12 至 v15 的审校流程与校验值见[口语词库](docs/spoken.md)。v11 词典的 SHA-256 为 `2531c918ec062fe1418f6d6d141c3fa7fcd6d44fe25071ad81060924f633b31e`。v9 词典的 SHA-256 为 `60edbb17835e530e86d267d290e790a5b6cd495054d51afe2e5deeabd84458b3`。
+常规构建不需要对话语料。如需复算权重，先运行 `python3 tools/large.py build/daily --version 8`，再运行 `python3 tools/dialogue.py /path/to/lccc_base_train.jsonl.gz`。脚本核对 [LCCC-base 训练集镜像](https://huggingface.co/datasets/silver/lccc/resolve/main/lccc_base_train.jsonl.gz) 和 v8 词典的 SHA-256，只统计匹配已有词条的分词，不使用评测文件。接着运行 `python3 tools/large.py build/daily --version 9`，再用同一份训练集执行 `python3 tools/shortwords.py /path/to/lccc_base_train.jsonl.gz`，再按顺序执行 `python3 tools/large.py build/daily --version 13`、`python3 tools/shortwords.py --v15 /path/to/lccc_base_train.jsonl.gz` 和 `python3 tools/large.py build/daily`。v12 至 v23 的审校流程与校验值见[口语词库](docs/spoken.md)。v11 词典的 SHA-256 为 `2531c918ec062fe1418f6d6d141c3fa7fcd6d44fe25071ad81060924f633b31e`。v9 词典的 SHA-256 为 `60edbb17835e530e86d267d290e790a5b6cd495054d51afe2e5deeabd84458b3`。
 
-运行 `python3 tests/composition.py` 前设置 `QY_4M` 为 4M 模型路径，同时设置 `QY_PAIR_GRAM` 和 `QY_COMPARE_DICTS=build/daily/qingyan-large-v14.qyd:build/daily/qingyan-large-v15.qyd`，可比较两个大词典的整句首选和候选覆盖。通用样本按拼音和目标文字去重，生活专项 life53 和 scenes60 分开统计。
+运行 `python3 tests/composition.py` 前设置 `QY_4M` 为 4M 模型路径，同时设置 `QY_PAIR_GRAM` 和 `QY_COMPARE_DICTS=build/daily/qingyan-large-v15.qyd:build/daily/qingyan-large-v23.qyd`，可比较两个大词典的整句首选和候选覆盖。通用样本按拼音和目标文字去重，生活专项 life53、scenes60、口语专项 everyday36、餐饮与工具专项 kitchen40、日常对话 living60、生活难词专项 living_terms48、生活服务 services48、口语搭配 links72 和 connect48、餐饮 meals36、同码保护样本 spoken_guard12 分开统计。
 
 增量词条沿用 [MIT 许可](data/licenses/Qingyan-MIT.txt)。
 

@@ -20,10 +20,10 @@ Today Qingyan is an Android keyboard for full Pinyin, nine-key Pinyin and Englis
 
 Choose one APK for an ARM64 Android phone. Both builds use the same package name and signing certificate. Install over an earlier preview to keep your settings.
 
-- **[Standard · 0.4.0 preview](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.0-preview/qingyan-arm64-preview.apk)** · Recommended for most people. Android 8+. Includes live ASR, speech translation, AI cleanup and the Paraformer engine.
-- **[Qwen offline edition · 0.4.0 preview](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.0-preview/qingyan-qwen-arm64-preview.apk)** · Adds Qwen3-ASR. Qwen requires Android 9+ and a compatible CPU with FP16 and dot-product support. Download 0.6B in the app, about 803 MiB before local trimming. The optional 1.7B tier only accepts a [specific 1.47 GiB mixed-precision GGUF](offline-asr/qwen/Qwen.txt). That file has no public download at present.
+- **[Standard · 0.4.4 preview](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.4-preview/qingyan-arm64-preview.apk)** · Recommended for most people. Android 8+. Includes live ASR, speech translation, AI cleanup and the Paraformer engine.
+- **[Qwen offline edition · 0.4.4 preview](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.4-preview/qingyan-qwen-arm64-preview.apk)** · Adds Qwen3-ASR. Qwen requires Android 9+ and a compatible CPU with FP16 and dot-product support. Download 0.6B in the app, about 803 MiB before local trimming. The optional 1.7B tier only accepts a [specific 1.47 GiB mixed-precision GGUF](offline-asr/qwen/Qwen.txt). That file has no public download at present.
 
-Open 轻言, tap **去系统设置开启** to enable the keyboard, then **选择轻言输入法** to select it. The v15 Chinese dictionary is included. Speech models are separate downloads or imports.
+Open 轻言, tap **去系统设置开启** to enable the keyboard, then **选择轻言输入法** to select it. Both editions include [dictionary v23](docs/spoken.md#v22-和-v23-口语搭配与菜名) with **180,611 distinct Chinese words and phrases** and 181,183 word–reading pairs. Additions include everyday replies, delivery instructions, cuts of meat and dishes from Sichuan, Chongqing and Guangdong. Speech models are separate downloads or imports.
 
 ## Choose how you dictate
 

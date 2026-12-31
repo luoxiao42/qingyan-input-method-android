@@ -1,0 +1,1558 @@
+# Qingyan v18 · everyday services and family life (MIT). Editorial scores only.
+# 医疗健康
+社区卫生服务中心	she qu wei sheng fu wu zhong xin	16
+社区卫生站	she qu wei sheng zhan	16
+街道医院	jie dao yi yuan	16
+社康中心	she kang zhong xin	16
+妇幼医院	fu you yi yuan	16
+三甲医院	san jia yi yuan	16
+定点医院	ding dian yi yuan	16
+定点药店	ding dian yao dian	16
+综合门诊	zong he men zhen	16
+便民门诊	bian min men zhen	16
+互联网医院	hu lian wang yi yuan	16
+门诊大厅	men zhen da ting	16
+门诊大楼	men zhen da lou	16
+夜间门诊	ye jian men zhen	16
+专家门诊	zhuan jia men zhen	16
+特需门诊	te xu men zhen	16
+急诊留观	ji zhen liu guan	16
+急诊抢救室	ji zhen qiang jiu shi	16
+抢不到号	qiang bu dao hao	16
+约不上	yue bu shang	8
+线上挂号	xian shang gua hao	16
+按时复诊	an shi fu zhen	16
+下周复查	xia zhou fu cha	16
+拿报告	na bao gao	8
+体检中心	ti jian zhong xin	16
+检查报告	jian cha bao gao	16
+检验报告	jian yan bao gao	16
+检验单	jian yan dan	8
+电子病历	dian zi bing li	16
+就诊码	jiu zhen ma	8
+医保码	yi bao ma	8
+家庭共济	jia ting gong ji	16
+医保共济	yi bao gong ji	16
+门诊报销	men zhen bao xiao	16
+报销比例	bao xiao bi li	16
+异地就医	yi di jiu yi	16
+异地结算	yi di jie suan	16
+起付线	qi fu xian	8
+住院手续	zhu yuan shou xu	16
+出院记录	chu yuan ji lu	16
+病假单	bing jia dan	8
+护工费	hu gong fei	8
+探视时间	tan shi shi jian	16
+住院期间	zhu yuan qi jian	16
+门诊缴费	men zhen jiao fei	16
+排队叫号	pai dui jiao hao	16
+签到机	qian dao ji	8
+分诊台	fen zhen tai	8
+分诊护士	fen zhen hu shi	16
+取药窗口	qu yao chuang kou	16
+采血室	cai xue shi	8
+空腹血糖	kong fu xue tang	16
+餐后血糖	can hou xue tang	16
+动态血糖	dong tai xue tang	16
+血糖仪	xue tang yi	8
+血糖试纸	xue tang shi zhi	16
+电子血压计	dian zi xue ya ji	16
+量血压	liang xue ya	8
+测体温	ce ti wen	8
+指夹式血氧仪	zhi jia shi xue yang yi	16
+血氧仪	xue yang yi	8
+血氧饱和度	xue yang bao he du	16
+心率监测	xin lv jian ce	16
+尿常规	niao chang gui	8
+肝肾功能	gan shen gong neng	16
+血脂检查	xue zhi jian cha	16
+尿酸高	niao suan gao	8
+高尿酸	gao niao suan	8
+血压偏高	xue ya pian gao	16
+血糖偏高	xue tang pian gao	16
+糖化血红蛋白	tang hua xue hong dan bai	16
+甲状腺功能	jia zhuang xian gong neng	16
+甲状腺结节	jia zhuang xian jie jie	16
+乳腺结节	ru xian jie jie	16
+肺结节	fei jie jie	8
+肺部结节	fei bu jie jie	16
+胆囊息肉	dan nang xi rou	16
+尿频尿急	niao pin niao ji	16
+动态心电图	dong tai xin dian tu	16
+心脏彩超	xin zang cai chao	16
+腹部彩超	fu bu cai chao	16
+胸部检查	xiong bu jian cha	16
+超声检查	chao sheng jian cha	16
+无痛胃镜	wu tong wei jing	16
+无痛肠镜	wu tong chang jing	16
+胃肠镜	wei chang jing	8
+幽门螺杆菌	you men luo gan jun	16
+呼气试验	hu qi shi yan	16
+过敏原检查	guo min yuan jian cha	16
+耳鼻喉科	er bi hou ke	16
+呼吸科	hu xi ke	8
+普外科	pu wai ke	8
+眼科检查	yan ke jian cha	16
+视力检查	shi li jian cha	16
+验光配镜	yan guang pei jing	16
+散瞳验光	san tong yan guang	16
+近视度数	jin shi du shu	16
+干眼症	gan yan zheng	8
+眼睛发痒	yan jing fa yang	16
+麦粒肿	mai li zhong	8
+智齿发炎	zhi chi fa yan	16
+拍牙片	pai ya pian	8
+隐形牙套	yin xing ya tao	16
+保持器	bao chi qi	8
+咽喉肿痛	yan hou zhong tong	16
+嗓子痛	sang zi tong	8
+喉咙痒	hou long yang	8
+喉咙痛	hou long tong	8
+咳个不停	ke ge bu ting	16
+咳嗽有痰	ke sou you tan	16
+鼻子不通气	bi zi bu tong qi	16
+鼻塞流涕	bi se liu ti	16
+流清鼻涕	liu qing bi ti	16
+过敏性鼻炎	guo min xing bi yan	16
+上呼吸道感染	shang hu xi dao gan ran	16
+病毒性感冒	bing du xing gan mao	16
+甲型流感	jia xing liu gan	16
+乙型流感	yi xing liu gan	16
+诺如病毒	nuo ru bing du	16
+低烧不退	di shao bu tui	16
+反复发烧	fan fu fa shao	16
+高烧不退	gao shao bu tui	16
+头晕恶心	tou yun e xin	16
+腰椎间盘突出	yao zhui jian pan tu chu	16
+脚崴了	jiao wai le	8
+扭到脚	niu dao jiao	8
+韧带拉伤	ren dai la shang	16
+肌肉拉伤	ji rou la shang	16
+康复训练	kang fu xun lian	16
+康复治疗	kang fu zhi liao	16
+针灸推拿	zhen jiu tui na	16
+热敷袋	re fu dai	8
+冰敷袋	bing fu dai	8
+护腰带	hu yao dai	8
+肠胃不舒服	chang wei bu shu fu	16
+急性胃肠炎	ji xing wei chang yan	16
+胃食管反流	wei shi guan fan liu	16
+恶心想吐	e xin xiang tu	16
+肚子胀	du zi zhang	8
+肠道菌群	chang dao jun qun	16
+乳糖不耐受	ru tang bu nai shou	16
+食物过敏	shi wu guo min	16
+起疹子	qi zhen zi	8
+脂溢性皮炎	zhi yi xing pi yan	16
+例假推迟	li jia tui chi	16
+月经不调	yue jing bu tiao	16
+睡不踏实	shui bu ta shi	16
+入睡困难	ru shui kun nan	16
+半夜醒来	ban ye xing lai	16
+耳石症	er shi zheng	8
+心慌气短	xin huang qi duan	16
+心跳加速	xin tiao jia su	16
+基础代谢率	ji chu dai xie lv	16
+低脂饮食	di zhi yin shi	16
+补充蛋白质	bu chong dan bai zhi	16
+膳食纤维	shan shi xian wei	16
+开处方	kai chu fang	8
+开点药	kai dian yao	8
+吃药时间	chi yao shi jian	16
+饭前吃	fan qian chi	8
+饭后吃	fan hou chi	8
+遵医嘱	zun yi zhu	8
+用法用量	yong fa yong liang	16
+药品说明书	yao pin shuo ming shu	16
+药店买药	yao dian mai yao	16
+止咳糖浆	zhi ke tang jiang	16
+对乙酰氨基酚	dui yi xian an ji fen	16
+口服补液盐	kou fu bu ye yan	16
+润喉糖	run hou tang	8
+复合维生素	fu he wei sheng su	16
+医用胶带	yi yong jiao dai	16
+医用纱布	yi yong sha bu	16
+医用棉签	yi yong mian qian	16
+医用口罩	yi yong kou zhao	16
+医用酒精	yi yong jiu jing	16
+碘伏棉签	dian fu mian qian	16
+消毒棉球	xiao du mian qiu	16
+做雾化	zuo wu hua	8
+冲洗鼻腔	chong xi bi qiang	16
+拆线了	chai xian le	8
+换药室	huan yao shi	8
+复诊挂号	fu zhen gua hao	16
+核对信息	he dui xin xi	16
+医保卡余额	yi bao ka yu e	16
+门诊费用	men zhen fei yong	16
+住院报销	zhu yuan bao xiao	16
+商业医疗保险	shang ye yi liao bao xian	16
+陪床家属	pei chuang jia shu	16
+陪诊服务	pei zhen fu wu	16
+日间手术	ri jian shou shu	16
+影像报告	ying xiang bao gao	16
+血压正常	xue ya zheng chang	16
+体温正常	ti wen zheng chang	16
+有点低烧	you dian di shao	16
+有点发烧	you dian fa shao	16
+量一下体温	liang yi xia ti wen	16
+退烧了	tui shao le	8
+头疼得厉害	tou teng de li hai	16
+鼻子堵了	bi zi du le	16
+鼻涕倒流	bi ti dao liu	16
+咳嗽得厉害	ke sou de li hai	16
+干咳无痰	gan ke wu tan	16
+吃不下饭	chi bu xia fan	16
+没有食欲	mei you shi yu	16
+心跳过快	xin tiao guo kuai	16
+小腿抽筋	xiao tui chou jin	16
+走路不方便	zou lu bu fang bian	16
+落枕了	luo zhen le	8
+腰扭了	yao niu le	8
+眼睛酸痛	yan jing suan tong	16
+度数涨了	du shu zhang le	16
+隐形眼镜护理液	yin xing yan jing hu li ye	16
+防蓝光眼镜	fang lan guang yan jing	16
+牙齿敏感	ya chi min gan	16
+牙疼得厉害	ya teng de li hai	16
+牙线棒	ya xian bang	8
+全瓷牙	quan ci ya	8
+烤瓷牙	kao ci ya	8
+复查时间	fu cha shi jian	16
+规律作息	gui lv zuo xi	16
+调整作息	tiao zheng zuo xi	16
+久坐不动	jiu zuo bu dong	16
+拉伸放松	la shen fang song	16
+肌肉酸疼	ji rou suan teng	16
+体检结果	ti jian jie guo	16
+健康监测	jian kang jian ce	16
+体重管理	ti zhong guan li	16
+增肌期	zeng ji qi	8
+维持体重	wei chi ti zhong	16
+# 家装维修
+装修师傅	zhuang xiu shi fu	16
+装修队	zhuang xiu dui	8
+装修工人	zhuang xiu gong ren	16
+施工队长	shi gong dui zhang	16
+装修预算	zhuang xiu yu suan	16
+装修报价	zhuang xiu bao jia	16
+装修押金	zhuang xiu ya jin	16
+装修贷款	zhuang xiu dai kuan	16
+增项费用	zeng xiang fei yong	16
+装修进度	zhuang xiu jin du	16
+施工进度	shi gong jin du	16
+装修风格	zhuang xiu feng ge	16
+装修效果图	zhuang xiu xiao guo tu	16
+平面布置图	ping mian bu zhi tu	16
+水电图	shui dian tu	8
+设计费	she ji fei	8
+垃圾清运费	la ji qing yun fei	16
+上门量房	shang men liang fang	16
+量尺寸	liang chi cun	8
+定制家具	ding zhi jia ju	16
+全屋定制	quan wu ding zhi	16
+软装搭配	ruan zhuang da pei	16
+硬装预算	ying zhuang yu suan	16
+二手房翻新	er shou fang fan xin	16
+旧房改造	jiu fang gai zao	16
+局部改造	ju bu gai zao	16
+老房翻新	lao fang fan xin	16
+拆旧费	chai jiu fei	8
+成品保护	cheng pin bao hu	16
+封阳台	feng yang tai	8
+阳台封窗	yang tai feng chuang	16
+系统窗	xi tong chuang	8
+断桥铝	duan qiao lv	8
+断桥铝窗	duan qiao lv chuang	16
+双层玻璃	shuang ceng bo li	16
+中空玻璃	zhong kong bo li	16
+钢化玻璃	gang hua bo li	16
+夹胶玻璃	jia jiao bo li	16
+推拉门	tui la men	8
+折叠门	zhe die men	8
+平开门	ping kai men	8
+伸缩门	shen suo men	8
+隐形门	yin xing men	8
+入户门	ru hu men	8
+卧室门	wo shi men	8
+实木门	shi mu men	8
+木门锁	mu men suo	8
+门把手	men ba shou	8
+机械钥匙	ji xie yao shi	16
+反锁了	fan suo le	8
+门槛石	men kan shi	8
+窗台石	chuang tai shi	8
+窗户漏风	chuang hu lou feng	16
+密封条	mi feng tiao	8
+隔音棉	ge yin mian	8
+隔音窗	ge yin chuang	8
+隔音效果	ge yin xiao guo	16
+窗帘轨道	chuang lian gui dao	16
+窗帘盒	chuang lian he	8
+电动窗帘	dian dong chuang lian	16
+纱窗网	sha chuang wang	8
+金刚网纱窗	jin gang wang sha chuang	16
+遮光帘	zhe guang lian	8
+轨道灯	gui dao deng	8
+无主灯	wu zhu deng	8
+灯泡坏了	deng pao huai le	16
+灯带槽	deng dai cao	8
+双控开关	shuang kong kai guan	16
+墙壁插座	qiang bi cha zuo	16
+插座位置	cha zuo wei zhi	16
+强电箱	qiang dian xiang	8
+弱电箱	ruo dian xiang	8
+配电箱	pei dian xiang	8
+总开关	zong kai guan	8
+漏保跳闸	lou bao tiao zha	16
+电闸跳了	dian zha tiao le	16
+电路故障	dian lu gu zhang	16
+电线短路	dian xian duan lu	16
+水电改造	shui dian gai zao	16
+水电定位	shui dian ding wei	16
+水电验收	shui dian yan shou	16
+隐蔽工程	yin bi gong cheng	16
+电工师傅	dian gong shi fu	16
+水电师傅	shui dian shi fu	16
+上门检修	shang men jian xiu	16
+上门服务费	shang men fu wu fei	16
+维修费用	wei xiu fei yong	16
+维修单	wei xiu dan	8
+售后师傅	shou hou shi fu	16
+物业报修	wu ye bao xiu	16
+物业维修	wu ye wei xiu	16
+恢复供水	hui fu gong shui	16
+临时停水	lin shi ting shui	16
+水费电费	shui fei dian fei	16
+燃气表	ran qi biao	8
+燃气管道	ran qi guan dao	16
+天然气管道	tian ran qi guan dao	16
+燃气报警器	ran qi bao jing qi	16
+燃气泄漏	ran qi xie lou	16
+煤气灶	mei qi zao	8
+打不着火	da bu zhao huo	16
+灶台面	zao tai mian	8
+抽油烟机	chou you yan ji	16
+侧吸式油烟机	ce xi shi you yan ji	16
+集成灶	ji cheng zao	8
+油烟机滤网	you yan ji lv wang	16
+止逆阀	zhi ni fa	8
+厨房烟道	chu fang yan dao	16
+排烟管	pai yan guan	8
+嵌入式洗碗机	qian ru shi xi wan ji	16
+蒸烤一体机	zheng kao yi ti ji	16
+台式净水器	tai shi jing shui qi	16
+净水器滤芯	jing shui qi lv xin	16
+换滤芯	huan lv xin	8
+直饮水	zhi yin shui	8
+厨余垃圾处理器	chu yu la ji chu li qi	16
+垃圾处理器	la ji chu li qi	16
+厨房水槽	chu fang shui cao	16
+感应水龙头	gan ying shui long tou	16
+抽拉龙头	chou la long tou	16
+冷热水管	leng re shui guan	16
+进水管	jin shui guan	8
+排水管	pai shui guan	8
+管道疏通	guan dao shu tong	16
+疏通下水道	shu tong xia shui dao	16
+疏通马桶	shu tong ma tong	16
+智能马桶盖	zhi neng ma tong gai	16
+马桶水箱	ma tong shui xiang	16
+冲水阀	chong shui fa	8
+进水阀	jin shui fa	8
+排水阀	pai shui fa	8
+洗衣机地漏	xi yi ji di lou	16
+地漏反味	di lou fan wei	16
+漏水检测	lou shui jian ce	16
+防水涂料	fang shui tu liao	16
+防水层	fang shui ceng	8
+防水材料	fang shui cai liao	16
+防水胶	fang shui jiao	8
+水压不足	shui ya bu zu	16
+热水循环	re shui xun huan	16
+零冷水	ling leng shui	8
+洗手盆	xi shou pen	8
+浴室柜	yu shi gui	8
+淋浴花洒	lin yu hua sa	16
+恒温花洒	heng wen hua sa	16
+淋浴房	lin yu fang	8
+挡水条	dang shui tiao	8
+浴霸灯	yu ba deng	8
+风暖浴霸	feng nuan yu ba	16
+排气扇	pai qi shan	8
+集成吊顶	ji cheng diao ding	16
+铝扣板	lv kou ban	8
+检修口	jian xiu kou	8
+空调外机	kong tiao wai ji	16
+空调内机	kong tiao nei ji	16
+空调不制冷	kong tiao bu zhi leng	16
+空调加氟	kong tiao jia fu	16
+空调移机	kong tiao yi ji	16
+壁挂式空调	bi gua shi kong tiao	16
+新风系统	xin feng xi tong	16
+地暖管	di nuan guan	8
+暖气片	nuan qi pian	8
+壁挂炉	bi gua lu	8
+分水器	fen shui qi	8
+温控器	wen kong qi	8
+地板采暖	di ban cai nuan	16
+瓷砖胶	ci zhuan jiao	8
+瓷砖美缝	ci zhuan mei feng	16
+美缝师傅	mei feng shi fu	16
+环氧彩砂	huan yang cai sha	16
+地板砖	di ban zhuan	8
+木纹砖	mu wen zhuan	8
+防滑砖	fang hua zhuan	8
+岩板台面	yan ban tai mian	16
+石英石台面	shi ying shi tai mian	16
+大理石台面	da li shi tai mian	16
+石膏板	shi gao ban	8
+石膏板吊顶	shi gao ban diao ding	16
+轻钢龙骨	qing gang long gu	16
+隔断墙	ge duan qiang	8
+承重墙	cheng zhong qiang	8
+砌墙师傅	qi qiang shi fu	16
+墙面找平	qiang mian zhao ping	16
+地面找平	di mian zhao ping	16
+自流平	zi liu ping	8
+水泥砂浆	shui ni sha jiang	16
+填缝剂	tian feng ji	8
+踢脚线	ti jiao xian	8
+强化地板	qiang hua di ban	16
+实木复合地板	shi mu fu he di ban	16
+复合地板	fu he di ban	16
+地板起鼓	di ban qi gu	16
+墙面开裂	qiang mian kai lie	16
+墙面发霉	qiang mian fa mei	16
+墙面翻新	qiang mian fan xin	16
+墙皮脱落	qiang pi tuo luo	16
+墙面漆	qiang mian qi	8
+艺术漆	yi shu qi	8
+刷墙漆	shua qiang qi	8
+瓦工师傅	wa gong shi fu	16
+木工师傅	mu gong shi fu	16
+定制衣柜	ding zhi yi gui	16
+橱柜门	chu gui men	8
+柜门拉手	gui men la shou	16
+柜门铰链	gui men jiao lian	16
+抽屉滑轨	chou ti hua gui	16
+五金配件	wu jin pei jian	16
+多层板	duo ceng ban	8
+生态板	sheng tai ban	8
+实木板	shi mu ban	8
+密度板	mi du ban	8
+板材环保等级	ban cai huan bao deng ji	16
+鞋柜门	xie gui men	8
+电视柜	dian shi gui	8
+电视背景墙	dian shi bei jing qiang	16
+榻榻米	ta ta mi	8
+懒人沙发	lan ren sha fa	16
+升降晾衣架	sheng jiang liang yi jia	16
+全屋保洁	quan wu bao jie	16
+深度保洁	shen du bao jie	16
+家电清洗	jia dian qing xi	16
+甲醛检测	jia quan jian ce	16
+除甲醛	chu jia quan	8
+甲醛超标	jia quan chao biao	16
+通风散味	tong feng san wei	16
+房屋验收	fang wu yan shou	16
+交房验房	jiao fang yan fang	16
+验房师	yan fang shi	8
+验收单	yan shou dan	8
+交付标准	jiao fu biao zhun	16
+装修垃圾	zhuang xiu la ji	16
+装修垃圾清运	zhuang xiu la ji qing yun	16
+清包装修	qing bao zhuang xiu	16
+半包装修	ban bao zhuang xiu	16
+全包装修	quan bao zhuang xiu	16
+装修材料	zhuang xiu cai liao	16
+瓷砖空鼓	ci zhuan kong gu	16
+墙面空鼓	qiang mian kong gu	16
+墙体开裂	qiang ti kai lie	16
+墙面起皮	qiang mian qi pi	16
+墙体渗水	qiang ti shen shui	16
+吊顶开裂	diao ding kai lie	16
+防水施工	fang shui shi gong	16
+重做防水	chong zuo fang shui	16
+防霉胶	fang mei jiao	8
+螺丝松了	luo si song le	16
+铰链坏了	jiao lian huai le	16
+门锁打不开	men suo da bu kai	16
+开关坏了	kai guan huai le	16
+水管堵了	shui guan du le	16
+水压太低	shui ya tai di	16
+水流太小	shui liu tai xiao	16
+换水龙头	huan shui long tou	16
+水表读数	shui biao du shu	16
+暖气费	nuan qi fei	8
+供暖费	gong nuan fei	8
+暖气漏水	nuan qi lou shui	16
+管道漏水	guan dao lou shui	16
+洗手池	xi shou chi	8
+洗衣池	xi yi chi	8
+洗衣机排水管	xi yi ji pai shui guan	16
+洗烘套装	xi hong tao zhuang	16
+热泵烘干机	re beng hong gan ji	16
+冰箱不制冷	bing xiang bu zhi leng	16
+冰箱结冰	bing xiang jie bing	16
+空调出风口	kong tiao chu feng kou	16
+空调排水管	kong tiao pai shui guan	16
+制冷效果	zhi leng xiao guo	16
+家具维修	jia ju wei xiu	16
+电器维修	dian qi wei xiu	16
+换个灯泡	huan ge deng pao	16
+客厅灯	ke ting deng	8
+厨房灯	chu fang deng	8
+墙面插座	qiang mian cha zuo	16
+装修完了	zhuang xiu wan le	16
+家具进场	jia ju jin chang	16
+定制柜子	ding zhi gui zi	16
+五金件	wu jin jian	8
+安装师傅	an zhuang shi fu	16
+师傅上门	shi fu shang men	16
+安装费用	an zhuang fei yong	16
+清洗费用	qing xi fei yong	16
+# 汽车养护
+常规保养	chang gui bao yang	16
+基础保养	ji chu bao yang	16
+预约保养	yu yue bao yang	16
+保养项目	bao yang xiang mu	16
+保养记录	bao yang ji lu	16
+保养套餐	bao yang tao can	16
+免费首保	mian fei shou bao	16
+保养里程	bao yang li cheng	16
+到店保养	dao dian bao yang	16
+维修记录	wei xiu ji lu	16
+维修清单	wei xiu qing dan	16
+轮胎店	lun tai dian	8
+汽车美容店	qi che mei rong dian	16
+汽车维修店	qi che wei xiu dian	16
+快修店	kuai xiu dian	8
+修车师傅	xiu che shi fu	16
+机修师傅	ji xiu shi fu	16
+原厂配件	yuan chang pei jian	16
+原厂件	yuan chang jian	8
+副厂件	fu chang jian	8
+拆车件	chai che jian	8
+工时费	gong shi fei	8
+检测费	jian ce fei	8
+整车质保	zheng che zhi bao	16
+延长质保	yan chang zhi bao	16
+机油滤芯	ji you lv xin	16
+机油机滤	ji you ji lv	16
+机油滤清器	ji you lv qing qi	16
+全合成机油	quan he cheng ji you	16
+半合成机油	ban he cheng ji you	16
+烧机油	shao ji you	8
+机油增多	ji you zeng duo	16
+机油尺	ji you chi	8
+发动机舱	fa dong ji cang	16
+发动机盖	fa dong ji gai	16
+发动机故障灯	fa dong ji gu zhang deng	16
+发动机抖动	fa dong ji dou dong	16
+故障码	gu zhang ma	8
+发动机积碳	fa dong ji ji tan	16
+清理积碳	qing li ji tan	16
+清洗节气门	qing xi jie qi men	16
+喷油嘴	pen you zui	8
+空调滤清器	kong tiao lv qing qi	16
+汽油滤芯	qi you lv xin	16
+燃油滤清器	ran you lv qing qi	16
+燃油添加剂	ran you tian jia ji	16
+燃油宝	ran you bao	8
+变速箱油	bian su xiang you	16
+变速箱油底壳	bian su xiang you di ke	16
+变速箱顿挫	bian su xiang dun cuo	16
+助力油	zhu li you	8
+加玻璃水	jia bo li shui	16
+雨刷器	yu shua qi	8
+雨刷片	yu shua pian	8
+换雨刮	huan yu gua	8
+水箱漏水	shui xiang lou shui	16
+水温过高	shui wen guo gao	16
+原地热车	yuan di re che	16
+怠速抖动	dai su dou dong	16
+自动启停	zi dong qi ting	16
+启停电瓶	qi ting dian ping	16
+电瓶没电	dian ping mei dian	16
+电瓶亏电	dian ping kui dian	16
+电瓶没电了	dian ping mei dian le	16
+换电瓶	huan dian ping	8
+搭电救援	da dian jiu yuan	16
+应急启动电源	ying ji qi dong dian yuan	16
+汽车电瓶	qi che dian ping	16
+启动不了	qi dong bu liao	16
+车子打不着火	che zi da bu zhao huo	16
+油箱盖	you xiang gai	8
+后备箱盖	hou bei xiang gai	16
+后备箱垫	hou bei xiang dian	16
+电动折叠	dian dong zhe die	16
+停车监控	ting che jian kong	16
+车道偏离预警	che dao pian li yu jing	16
+自动驻车	zi dong zhu che	16
+电子手刹	dian zi shou sha	16
+上坡辅助	shang po fu zhu	16
+方向盘跑偏	fang xiang pan pao pian	16
+方向盘抖动	fang xiang pan dou dong	16
+方向盘套	fang xiang pan tao	16
+座椅记忆	zuo yi ji yi	16
+全景天窗	quan jing tian chuang	16
+天窗漏水	tian chuang lou shui	16
+车窗异响	che chuang yi xiang	16
+底盘异响	di pan yi xiang	16
+底盘装甲	di pan zhuang jia	16
+底盘护板	di pan hu ban	16
+发动机护板	fa dong ji hu ban	16
+汽车底盘	qi che di pan	16
+动平衡	dong ping heng	8
+轮胎动平衡	lun tai dong ping heng	16
+胎压过低	tai ya guo di	16
+胎压表	tai ya biao	8
+轮胎气压	lun tai qi ya	16
+轮胎鼓包	lun tai gu bao	16
+轮胎磨损	lun tai mo sun	16
+轮胎老化	lun tai lao hua	16
+轮胎型号	lun tai xing hao	16
+轮胎花纹	lun tai hua wen	16
+防爆胎	fang bao tai	8
+防滑链	fang hua lian	8
+换备胎	huan bei tai	8
+补胎工具	bu tai gong ju	16
+充气泵	chong qi beng	8
+轮毂盖	lun gu gai	8
+轮毂修复	lun gu xiu fu	16
+刹车盘	sha che pan	8
+刹车异响	sha che yi xiang	16
+刹车失灵	sha che shi ling	16
+刹车距离	sha che ju li	16
+油门踏板	you men ta ban	16
+减速带	jian su dai	8
+传动轴	chuan dong zhou	8
+正时皮带	zheng shi pi dai	16
+发动机皮带	fa dong ji pi dai	16
+三元催化器	san yuan cui hua qi	16
+排气管漏气	pai qi guan lou qi	16
+车身划痕	che shen hua hen	16
+钣金修复	ban jin xiu fu	16
+局部补漆	ju bu bu qi	16
+喷漆修复	pen qi xiu fu	16
+无痕修复	wu hen xiu fu	16
+凹陷修复	ao xian xiu fu	16
+车漆修复	che qi xiu fu	16
+抛光打蜡	pao guang da la	16
+洗车打蜡	xi che da la	16
+精洗套餐	jing xi tao can	16
+汽车脚垫	qi che jiao dian	16
+全包围脚垫	quan bao wei jiao dian	16
+车载吸尘器	che zai xi chen qi	16
+汽车贴膜	qi che tie mo	16
+前挡风玻璃	qian dang feng bo li	16
+玻璃修复	bo li xiu fu	16
+车灯不亮	che deng bu liang	16
+近光灯	jin guang deng	8
+双闪灯	shuang shan deng	8
+刹车灯	sha che deng	8
+日间行车灯	ri jian xing che deng	16
+前保险杠	qian bao xian gang	16
+后保险杠	hou bao xian gang	16
+汽车钥匙	qi che yao shi	16
+车钥匙电池	che yao shi dian chi	16
+儿童安全锁	er tong an quan suo	16
+安全带卡扣	an quan dai ka kou	16
+车载香薰	che zai xiang xun	16
+后排出风口	hou pai chu feng kou	16
+空调不凉	kong tiao bu liang	16
+空调异味	kong tiao yi wei	16
+空调清洗剂	kong tiao qing xi ji	16
+空调压缩机	kong tiao ya suo ji	16
+商业车险	shang ye che xian	16
+第三者责任险	di san zhe ze ren xian	16
+车船税	che chuan shui	8
+保费上涨	bao fei shang zhang	16
+电子保单	dian zi bao dan	16
+出险记录	chu xian ji lu	16
+事故认定书	shi gu ren ding shu	16
+责任认定书	ze ren ren ding shu	16
+快速理赔	kuai su li pei	16
+定损员	ding sun yuan	8
+追尾事故	zhui wei shi gu	16
+对方全责	dui fang quan ze	16
+轻微剐蹭	qing wei gua ceng	16
+拖车费	tuo che fei	8
+救援电话	jiu yuan dian hua	16
+电子行驶证	dian zi xing shi zheng	16
+处理违章	chu li wei zhang	16
+停车缴费	ting che jiao fei	16
+出场缴费	chu chang jiao fei	16
+安装充电桩	an zhuang chong dian zhuang	16
+充电服务费	chong dian fu wu fei	16
+充电时长	chong dian shi chang	16
+充电上限	chong dian shang xian	16
+预约充电	yu yue chong dian	16
+即插即充	ji cha ji chong	16
+谷电时段	gu dian shi duan	16
+慢充桩	man chong zhuang	8
+快充桩	kuai chong zhuang	8
+高速服务区	gao su fu wu qu	16
+剩余电量	sheng yu dian liang	16
+剩余续航	sheng yu xu hang	16
+续航打折	xu hang da zhe	16
+平均油耗	ping jun you hao	16
+电池健康度	dian chi jian kang du	16
+电池预热	dian chi yu re	16
+家用慢充	jia yong man chong	16
+随车充	sui che chong	8
+放电枪	fang dian qiang	8
+车机导航	che ji dao hang	16
+车子没电了	che zi mei dian le	16
+车门打不开	che men da bu kai	16
+车窗升降器	che chuang sheng jiang qi	16
+雨刮胶条	yu gua jiao tiao	16
+后雨刮	hou yu gua	8
+玻璃升降器	bo li sheng jiang qi	16
+天窗遮阳帘	tian chuang zhe yang lian	16
+车窗膜	che chuang mo	8
+车顶行李架	che ding xing li jia	16
+胎压传感器	tai ya chuan gan qi	16
+轮胎气门嘴	lun tai qi men zui	16
+轮胎扎了	lun tai zha le	16
+轮胎没气了	lun tai mei qi le	16
+补个胎	bu ge tai	8
+洗个车	xi ge che	8
+加满油	jia man you	8
+加油站优惠	jia you zhan you hui	16
+跑高速	pao gao su	8
+路况信息	lu kuang xin xi	16
+高速收费站	gao su shou fei zhan	16
+高速过路费	gao su guo lu fei	16
+尾号限行	wei hao xian xing	16
+限行时间	xian xing shi jian	16
+限行区域	xian xing qu yu	16
+停车位紧张	ting che wei jin zhang	16
+停车记录	ting che ji lu	16
+停车时长	ting che shi chang	16
+挪一下车	nuo yi xia che	16
+车位管理费	che wei guan li fei	16
+车位租金	che wei zu jin	16
+车位出租	che wei chu zu	16
+月租车位	yue zu che wei	16
+临停车辆	lin ting che liang	16
+换个电池	huan ge dian chi	16
+备用轮胎	bei yong lun tai	16
+轻微碰撞	qing wei peng zhuang	16
+被追尾了	bei zhui wei le	16
+保险公司电话	bao xian gong si dian hua	16
+保险报价	bao xian bao jia	16
+续保报价	xu bao bao jia	16
+自费维修	zi fei wei xiu	16
+上门取车	shang men qu che	16
+代驾司机	dai jia si ji	16
+车检标志	che jian biao zhi	16
+临时牌照	lin shi pai zhao	16
+购车发票	gou che fa piao	16
+交车时间	jiao che shi jian	16
+提车验车	ti che yan che	16
+试乘试驾	shi cheng shi jia	16
+# 美妆穿搭
+皮肤状态	pi fu zhuang tai	16
+肤质测试	fu zhi ce shi	16
+油性皮肤	you xing pi fu	16
+干性皮肤	gan xing pi fu	16
+混合皮肤	hun he pi fu	16
+油敏皮	you min pi	8
+混干皮	hun gan pi	8
+混油皮	hun you pi	8
+大油皮	da you pi	8
+沙漠干皮	sha mo gan pi	16
+痘痘肌	dou dou ji	8
+油痘肌	you dou ji	8
+油性肌肤	you xing ji fu	16
+干性肌肤	gan xing ji fu	16
+屏障受损	ping zhang shou sun	16
+皮肤屏障	pi fu ping zhang	16
+屏障修护	ping zhang xiu hu	16
+毛孔粗大	mao kong cu da	16
+毛孔堵塞	mao kong du se	16
+闭口粉刺	bi kou fen ci	16
+黑头粉刺	hei tou fen ci	16
+法令纹	fa ling wen	8
+眼下细纹	yan xia xi wen	16
+皮肤泛红	pi fu fan hong	16
+干燥起皮	gan zao qi pi	16
+皮肤暗沉	pi fu an chen	16
+肤色不均	fu se bu jun	16
+暗沉发黄	an chen fa huang	16
+补水保湿	bu shui bao shi	16
+舒缓修护	shu huan xiu hu	16
+保湿修护	bao shi xiu hu	16
+面膜纸	mian mo zhi	8
+洁面巾	jie mian jin	8
+洁面慕斯	jie mian mu si	16
+保湿乳	bao shi ru	8
+保湿霜	bao shi shuang	8
+修护霜	xiu hu shuang	8
+面部精华	mian bu jing hua	16
+眼部精华	yan bu jing hua	16
+护肤套装	hu fu tao zhuang	16
+玻尿酸	bo niao suan	8
+神经酰胺	shen jing xian an	16
+水杨酸	shui yang suan	8
+物理防晒	wu li fang shai	16
+防晒伞	fang shai san	8
+防晒隔离	fang shai ge li	16
+遮瑕笔	zhe xia bi	8
+气垫粉饼	qi dian fen bing	16
+气垫替换装	qi dian ti huan zhuang	16
+定妆散粉	ding zhuang san fen	16
+蜜粉饼	mi fen bing	8
+控油散粉	kong you san fen	16
+底妆服帖	di zhuang fu tie	16
+底妆卡粉	di zhuang ka fen	16
+卡粉起皮	ka fen qi pi	16
+浮粉脱妆	fu fen tuo zhuang	16
+持妆效果	chi zhuang xiao guo	16
+裸妆感	luo zhuang gan	8
+水光肌	shui guang ji	8
+奶油肌	nai you ji	8
+自然妆	zi ran zhuang	8
+日常妆	ri chang zhuang	8
+伪素颜	wei su yan	8
+大地色眼影	da di se yan ying	16
+睫毛打底	jie mao da di	16
+假睫毛胶	jia jie mao jiao	16
+眉毛颜色	mei mao yan se	16
+镜面唇釉	jing mian chun you	16
+哑光口红	ya guang kou hong	16
+腮红液	sai hong ye	8
+高光粉	gao guang fen	8
+高光棒	gao guang bang	8
+修容粉	xiu rong fen	8
+修容盘	xiu rong pan	8
+阴影粉	yin ying fen	8
+鼻影刷	bi ying shua	8
+粉扑清洗剂	fen pu qing xi ji	16
+散粉刷	san fen shua	8
+粉底刷	fen di shua	8
+化妆刷套装	hua zhuang shua tao zhuang	16
+补妆镜	bu zhuang jing	8
+护肤小样	hu fu xiao yang	16
+专柜试色	zhuan gui shi se	16
+冷白皮	leng bai pi	8
+暖黄皮	nuan huang pi	8
+黄黑皮	huang hei pi	8
+黄一白	huang yi bai	8
+豆沙色	dou sha se	8
+奶茶色	nai cha se	8
+裸粉色	luo fen se	8
+车厘子色	che li zi se	16
+玫瑰色	mei gui se	8
+蜜桃色	mi tao se	8
+大地色	da di se	8
+莫兰迪色	mo lan di se	16
+燕麦色	yan mai se	8
+香槟色	xiang bin se	8
+雾霾蓝	wu mai lan	8
+奶油白	nai you bai	8
+卡其色	ka qi se	8
+酒红色	jiu hong se	8
+雾面感	wu mian gan	8
+显气色	xian qi se	8
+显白显瘦	xian bai xian shou	16
+不挑肤色	bu tiao fu se	16
+头皮护理	tou pi hu li	16
+发际线粉	fa ji xian fen	16
+干发喷雾	gan fa pen wu	16
+直板夹	zhi ban jia	8
+刘海夹	liu hai jia	8
+法式刘海	fa shi liu hai	16
+羊毛卷	yang mao juan	8
+公主切	gong zhu qie	8
+鲻鱼头	zi yu tou	8
+丸子头	wan zi tou	8
+高马尾	gao ma wei	8
+双马尾	shuang ma wei	8
+鲨鱼夹	sha yu jia	8
+头发毛躁	tou fa mao zao	16
+补发根	bu fa gen	8
+修一下刘海	xiu yi xia liu hai	16
+种睫毛	zhong jie mao	8
+做美甲	zuo mei jia	8
+猫眼美甲	mao yan mei jia	16
+法式美甲	fa shi mei jia	16
+光疗甲	guang liao jia	8
+美瞳片	mei tong pian	8
+淡香水	dan xiang shui	8
+香水分装	xiang shui fen zhuang	16
+木质香	mu zhi xiang	8
+花果香	hua guo xiang	8
+通勤穿搭	tong qin chuan da	16
+日常穿搭	ri chang chuan da	16
+休闲穿搭	xiu xian chuan da	16
+穿搭分享	chuan da fen xiang	16
+国风穿搭	guo feng chuan da	16
+法式穿搭	fa shi chuan da	16
+显瘦穿搭	xian shou chuan da	16
+小个子穿搭	xiao ge zi chuan da	16
+梨形身材	li xing shen cai	16
+沙漏型身材	sha lou xing shen cai	16
+高腰线	gao yao xian	8
+腰臀比	yao tun bi	8
+五五分	wu wu fen	8
+身材比例	shen cai bi li	16
+宽松版型	kuan song ban xing	16
+落肩款	luo jian kuan	8
+短款外套	duan kuan wai tao	16
+正肩短袖	zheng jian duan xiu	16
+短袖上衣	duan xiu shang yi	16
+打底背心	da di bei xin	16
+工字背心	gong zi bei xin	16
+无袖上衣	wu xiu shang yi	16
+翻领短袖	fan ling duan xiu	16
+圆领短袖	yuan ling duan xiu	16
+针织背心	zhen zhi bei xin	16
+白衬衫	bai chen shan	8
+防风外套	fang feng wai tao	16
+羊绒大衣	yang rong da yi	16
+毛呢大衣	mao ni da yi	16
+短款羽绒服	duan kuan yu rong fu	16
+拉链卫衣	la lian wei yi	16
+防晒衫	fang shai shan	8
+抹胸内衣	mo xiong nei yi	16
+内衣尺码	nei yi chi ma	16
+过膝袜	guo xi wa	8
+小腿袜	xiao tui wa	8
+高腰牛仔裤	gao yao niu zi ku	16
+微喇裤	wei la ku	8
+喇叭裤	la ba ku	8
+鲨鱼裤	sha yu ku	8
+牛仔裙	niu zi qun	8
+包臀裙	bao tun qun	8
+碎花裙	sui hua qun	8
+连衣短裙	lian yi duan qun	16
+马面裙	ma mian qun	8
+玛丽珍鞋	ma li zhen xie	16
+芭蕾鞋	ba lei xie	8
+过膝靴	guo xi xue	8
+切尔西靴	qie er xi xue	16
+一脚蹬	yi jiao deng	8
+运动凉鞋	yun dong liang xie	16
+水桶包	shui tong bao	8
+纯银耳钉	chun yin er ding	16
+耳骨夹	er gu jia	8
+锁骨链	suo gu lian	8
+手镯圈口	shou zhuo quan kou	16
+戒指尺寸	jie zhi chi cun	16
+不掉色	bu diao se	8
+不起球	bu qi qiu	8
+不缩水	bu suo shui	8
+不磨脚	bu mo jiao	8
+买大一码	mai da yi ma	16
+国货彩妆	guo huo cai zhuang	16
+口红试色	kou hong shi se	16
+唇部护理	chun bu hu li	16
+皮肤敏感	pi fu min gan	16
+脸上起皮	lian shang qi pi	16
+防晒系数	fang shai xi shu	16
+不假白	bu jia bai	8
+清爽不油腻	qing shuang bu you ni	16
+成分表	cheng fen biao	8
+囤货清单	tun huo qing dan	16
+水乳套装	shui ru tao zhuang	16
+祛痘贴	qu dou tie	8
+痘痘贴	dou dou tie	8
+润色唇膏	run se chun gao	16
+唇部打底	chun bu da di	16
+防水睫毛膏	fang shui jie mao gao	16
+眼线胶笔	yan xian jiao bi	16
+眉毛定型	mei mao ding xing	16
+眼部打底	yan bu da di	16
+腮红盘	sai hong pan	8
+清洗化妆刷	qing xi hua zhuang shua	16
+定妆粉饼	ding zhuang fen bing	16
+素颜出门	su yan chu men	16
+头发干枯	tou fa gan ku	16
+发量少	fa liang shao	8
+蓬松感	peng song gan	8
+头顶蓬松	tou ding peng song	16
+剪短一点	jian duan yi dian	16
+两边剪短	liang bian jian duan	16
+美甲贴片	mei jia tie pian	16
+卸甲包	xie jia bao	8
+尺码建议	chi ma jian yi	16
+试穿效果	shi chuan xiao guo	16
+退换方便	tui huan fang bian	16
+帮我换个码	bang wo huan ge ma	16
+宽松款	kuan song kuan	8
+加绒款	jia rong kuan	8
+薄款外套	bao kuan wai tao	16
+纯棉面料	chun mian mian liao	16
+冰丝面料	bing si mian liao	16
+棉麻面料	mian ma mian liao	16
+容易起皱	rong yi qi zhou	16
+洗后缩水	xi hou suo shui	16
+面料舒服	mian liao shu fu	16
+不透光	bu tou guang	8
+搭配建议	da pei jian yi	16
+休闲西装	xiu xian xi zhuang	16
+西装马甲	xi zhuang ma jia	16
+风衣外套	feng yi wai tao	16
+牛仔短裤	niu zi duan ku	16
+运动短裤	yun dong duan ku	16
+碎花连衣裙	sui hua lian yi qun	16
+针织连衣裙	zhen zhi lian yi qun	16
+轻薄羽绒服	qing bo yu rong fu	16
+羽绒内胆	yu rong nei dan	16
+高帮鞋	gao bang xie	8
+低帮鞋	di bang xie	8
+防滑鞋底	fang hua xie di	16
+鞋码偏小	xie ma pian xiao	16
+鞋子磨脚	xie zi mo jiao	16
+# 母婴教育
+备孕期	bei yun qi	8
+孕前检查	yun qian jian cha	16
+验孕棒	yan yun bang	8
+早孕试纸	zao yun shi zhi	16
+排卵试纸	pai luan shi zhi	16
+产检时间	chan jian shi jian	16
+产检假	chan jian jia	8
+产检建档	chan jian jian dang	16
+孕产妇保健手册	yun chan fu bao jian shou ce	16
+胎心胎芽	tai xin tai ya	16
+四维彩超	si wei cai chao	16
+唐氏筛查	tang shi shai cha	16
+无创产前筛查	wu chuang chan qian shai cha	16
+糖耐量检查	tang nai liang jian cha	16
+孕妇裤	yun fu ku	8
+孕期反应	yun qi fan ying	16
+孕吐反应	yun tu fan ying	16
+入院待产	ru yuan dai chan	16
+产科病房	chan ke bing fang	16
+产假期间	chan jia qi jian	16
+哺乳假	bu ru jia	8
+生育津贴	sheng yu jin tie	16
+生育登记	sheng yu deng ji	16
+出生证明	chu sheng zheng ming	16
+出生医学证明	chu sheng yi xue zheng ming	16
+新生儿医保	xin sheng er yi bao	16
+新生儿筛查	xin sheng er shai cha	16
+新生儿黄疸	xin sheng er huang dan	16
+黄疸值	huang dan zhi	8
+满月体检	man yue ti jian	16
+产后复查	chan hou fu cha	16
+产后康复	chan hou kang fu	16
+盆底肌	pen di ji	8
+腹直肌分离	fu zhi ji fen li	16
+产后脱发	chan hou tuo fa	16
+产后抑郁	chan hou yi yu	16
+无痛分娩	wu tong fen mian	16
+月嫂阿姨	yue sao a yi	16
+催乳师	cui ru shi	8
+电动吸奶器	dian dong xi nai qi	16
+配方奶	pei fang nai	8
+婴幼儿配方奶粉	ying you er pei fang nai fen	16
+深度水解奶粉	shen du shui jie nai fen	16
+水解奶粉	shui jie nai fen	16
+换奶粉	huan nai fen	8
+转奶期	zhuan nai qi	8
+冲奶粉	chong nai fen	8
+奶瓶消毒器	nai ping xiao du qi	16
+奶瓶消毒柜	nai ping xiao du gui	16
+玻璃奶瓶	bo li nai ping	16
+宽口奶瓶	kuan kou nai ping	16
+防胀气奶瓶	fang zhang qi nai ping	16
+奶嘴型号	nai zui xing hao	16
+恒温水壶	heng wen shui hu	16
+断夜奶	duan ye nai	8
+吐奶了	tu nai le	8
+添加辅食	tian jia fu shi	16
+辅食锅	fu shi guo	8
+辅食剪	fu shi jian	8
+高铁米粉	gao tie mi fen	16
+宝宝米粉	bao bao mi fen	16
+纱布巾	sha bu jin	8
+湿纸巾	shi zhi jin	8
+训练裤	xun lian ku	8
+换尿不湿	huan niao bu shi	16
+红屁股	hong pi gu	8
+婴儿抚触油	ying er fu chu you	16
+婴儿润肤霜	ying er run fu shuang	16
+高景观婴儿车	gao jing guan ying er che	16
+婴儿腰凳	ying er yao deng	16
+提篮式安全座椅	ti lan shi an quan zuo yi	16
+拼接床	pin jie chuang	8
+床围栏	chuang wei lan	8
+床护栏	chuang hu lan	8
+婴儿睡袋	ying er shui dai	16
+分腿睡袋	fen tui shui dai	16
+防惊跳睡袋	fang jing tiao shui dai	16
+婴儿抱被	ying er bao bei	16
+儿童保温杯	er tong bao wen bei	16
+婴儿理发器	ying er li fa qi	16
+洞洞书	dong dong shu	8
+拼图玩具	pin tu wan ju	16
+磁力片	ci li pian	8
+积木桌	ji mu zhuo	8
+儿童绘本	er tong hui ben	16
+亲子阅读	qin zi yue du	16
+阅读打卡	yue du da ka	16
+睡前故事	shui qian gu shi	16
+自主入睡	zi zhu ru shui	16
+睡眠倒退	shui mian dao tui	16
+肠绞痛	chang jiao tong	8
+长牙了	zhang ya le	8
+学走路	xue zou lu	8
+学说话	xue shuo hua	8
+体重增长	ti zhong zeng zhang	16
+生长曲线	sheng zhang qu xian	16
+儿保科	er bao ke	8
+儿童保健	er tong bao jian	16
+打疫苗	da yi miao	8
+接种本	jie zhong ben	8
+接种门诊	jie zhong men zhen	16
+第二针	di er zhen	8
+自费疫苗	zi fei yi miao	16
+幼儿急疹	you er ji zhen	16
+托育中心	tuo yu zhong xin	16
+托班老师	tuo ban lao shi	16
+幼儿园小班	you er yuan xiao ban	16
+幼儿园中班	you er yuan zhong ban	16
+幼儿园大班	you er yuan da ban	16
+入园体检	ru yuan ti jian	16
+入园准备	ru yuan zhun bei	16
+入园适应	ru yuan shi ying	16
+分离焦虑	fen li jiao lv	16
+家长委员会	jia zhang wei yuan hui	16
+托管老师	tuo guan lao shi	16
+放学接娃	fang xue jie wa	16
+校车费	xiao che fei	8
+延时服务	yan shi fu wu	16
+课后托管	ke hou tuo guan	16
+作息时间表	zuo xi shi jian biao	16
+事假条	shi jia tiao	8
+病假证明	bing jia zheng ming	16
+请假一天	qing jia yi tian	16
+今天请假	jin tian qing jia	16
+缺勤登记	que qin deng ji	16
+亲子运动会	qin zi yun dong hui	16
+春游活动	chun you huo dong	16
+校园开放日	xiao yuan kai fang ri	16
+入学报名	ru xue bao ming	16
+划片入学	hua pian ru xue	16
+就近入学	jiu jin ru xue	16
+学位申请	xue wei shen qing	16
+摇号结果	yao hao jie guo	16
+居住证明	ju zhu zheng ming	16
+幼小衔接	you xiao xian jie	16
+学龄前	xue ling qian	8
+初升高	chu sheng gao	8
+公办学校	gong ban xue xiao	16
+九年义务教育	jiu nian yi wu jiao yu	16
+寒假班	han jia ban	8
+暑假班	shu jia ban	8
+美术班	mei shu ban	8
+舞蹈班	wu dao ban	8
+调课通知	diao ke tong zhi	16
+课时费	ke shi fei	8
+剩余课时	sheng yu ke shi	16
+一对一辅导	yi dui yi fu dao	16
+课外辅导	ke wai fu dao	16
+陪写作业	pei xie zuo ye	16
+作业写完了吗	zuo ye xie wan le ma	16
+补作业	bu zuo ye	8
+作业打卡	zuo ye da ka	16
+口算练习	kou suan lian xi	16
+默写本	mo xie ben	8
+错题整理	cuo ti zheng li	16
+看图写话	kan tu xie hua	16
+课外阅读	ke wai yue du	16
+英语听力	ying yu ting li	16
+单词听写	dan ci ting xie	16
+满分多少	man fen duo shao	16
+考试范围	kao shi fan wei	16
+复习资料	fu xi zi liao	16
+复习计划	fu xi ji hua	16
+考场安排	kao chang an pai	16
+查分时间	cha fen shi jian	16
+开学报到	kai xue bao dao	16
+军训服	jun xun fu	8
+婴儿食品	ying er shi pin	16
+儿童牛奶	er tong niu nai	16
+婴儿用品	ying er yong pin	16
+奶粉快没了	nai fen kuai mei le	16
+奶瓶消毒	nai ping xiao du	16
+断奶了	duan nai le	8
+夜里醒了	ye li xing le	16
+换个尿不湿	huan ge niao bu shi	16
+宝宝睡了	bao bao shui le	16
+宝宝醒了	bao bao xing le	16
+宝宝在睡觉	bao bao zai shui jiao	16
+带娃出门	dai wa chu men	16
+孩子发烧了	hai zi fa shao le	16
+儿童口罩	er tong kou zhao	16
+儿童理发	er tong li fa	16
+儿童座椅	er tong zuo yi	16
+儿童书桌	er tong shu zhuo	16
+学习桌椅	xue xi zhuo yi	16
+护眼台灯	hu yan tai deng	16
+儿童书包	er tong shu bao	16
+幼儿园书包	you er yuan shu bao	16
+午睡被	wu shui bei	8
+姓名贴	xing ming tie	8
+姓名章	xing ming zhang	8
+防走失手环	fang zou shi shou huan	16
+儿童电话手表	er tong dian hua shou biao	16
+开学第一天	kai xue di yi tian	16
+开学第一课	kai xue di yi ke	16
+放学了吗	fang xue le ma	16
+放学以后	fang xue yi hou	16
+今天谁接	jin tian shei jie	16
+放学路上	fang xue lu shang	16
+接送安排	jie song an pai	16
+托管费	tuo guan fei	8
+校服订购	xiao fu ding gou	16
+家校联系本	jia xiao lian xi ben	16
+家长开放日	jia zhang kai fang ri	16
+学校通知	xue xiao tong zhi	16
+老师布置的作业	lao shi bu zhi de zuo ye	16
+作业清单	zuo ye qing dan	16
+作业要求	zuo ye yao qiu	16
+作业量	zuo ye liang	8
+今天的作业	jin tian de zuo ye	16
+写作业了吗	xie zuo ye le ma	16
+作业还没写完	zuo ye hai mei xie wan	16
+作业交了吗	zuo ye jiao le ma	16
+线上课堂	xian shang ke tang	16
+网课链接	wang ke lian jie	16
+学习打卡	xue xi da ka	16
+听写生字	ting xie sheng zi	16
+家长辅导	jia zhang fu dao	16
+检查一下作业	jian cha yi xia zuo ye	16
+陪孩子写作业	pei hai zi xie zuo ye	16
+提高成绩	ti gao cheng ji	16
+预习课文	yu xi ke wen	16
+复习功课	fu xi gong ke	16
+口语练习	kou yu lian xi	16
+错题集	cuo ti ji	8
+考前复习	kao qian fu xi	16
+期末复习	qi mo fu xi	16
+成绩出来了	cheng ji chu lai le	16
+成绩出来了吗	cheng ji chu lai le ma	16
+# 旅游住宿
+出去旅游	chu qu lv you	16
+旅游攻略	lv you gong lve	16
+亲子游	qin zi you	8
+跟团游	gen tuan you	8
+两日游	liang ri you	8
+三日游	san ri you	8
+短途旅行	duan tu lv xing	16
+长途旅行	chang tu lv xing	16
+出行计划	chu xing ji hua	16
+行程安排	xing cheng an pai	16
+地接社	di jie she	8
+当地导游	dang di dao you	16
+包车游	bao che you	8
+线路推荐	xian lu tui jian	16
+旅游旺季	lv you wang ji	16
+旅游淡季	lv you dan ji	16
+非节假日	fei jie jia ri	16
+节假日涨价	jie jia ri zhang jia	16
+热门景点	re men jing dian	16
+网红景点	wang hong jing dian	16
+景点门票	jing dian men piao	16
+景区门票	jing qu men piao	16
+景区摆渡车	jing qu bai du che	16
+景区直通车	jing qu zhi tong che	16
+入园时间	ru yuan shi jian	16
+闭园时间	bi yuan shi jian	16
+免门票	mian men piao	8
+免费开放	mian fei kai fang	16
+半价票	ban jia piao	8
+成人票	cheng ren piao	8
+儿童票	er tong piao	8
+亲子票	qin zi piao	8
+优惠票	you hui piao	8
+早鸟票	zao niao piao	8
+双人票	shuang ren piao	8
+游船票	you chuan piao	8
+轮渡码头	lun du ma tou	16
+看日出	kan ri chu	8
+看日落	kan ri luo	8
+赶海工具	gan hai gong ju	16
+赶海时间	gan hai shi jian	16
+驱蚊液	qu wen ye	8
+防蚊喷雾	fang wen pen wu	16
+防水袋	fang shui dai	8
+防水手机袋	fang shui shou ji dai	16
+防晒用品	fang shai yong pin	16
+泳衣泳裤	yong yi yong ku	16
+浮潜面罩	fu qian mian zhao	16
+写真馆	xie zhen guan	8
+特色美食	te se mei shi	16
+当地特产	dang di te chan	16
+伴手礼	ban shou li	8
+夜市摊	ye shi tan	8
+美食攻略	mei shi gong lve	16
+酒店订单	jiu dian ding dan	16
+前台电话	qian tai dian hua	16
+酒店大堂	jiu dian da tang	16
+酒店自助早餐	jiu dian zi zhu zao can	16
+早餐券	zao can quan	8
+双人早餐	shuang ren zao can	16
+包早餐	bao zao can	8
+不含早餐	bu han zao can	16
+单人早餐	dan ren zao can	16
+早餐时间	zao can shi jian	16
+早餐几点开始	zao can ji dian kai shi	16
+自助餐厅	zi zhu can ting	16
+叫醒服务	jiao xing fu wu	16
+客房服务	ke fang fu wu	16
+客房清洁	ke fang qing jie	16
+续住一天	xu zhu yi tian	16
+今晚有房吗	jin wan you fang ma	16
+还有房间吗	hai you fang jian ma	16
+预订成功	yu ding cheng gong	16
+不可取消	bu ke qu xiao	16
+限时取消	xian shi qu xiao	16
+取消预订	qu xiao yu ding	16
+到店付款	dao dian fu kuan	16
+到店支付	dao dian zhi fu	16
+预付房费	yu fu fang fei	16
+房间押金	fang jian ya jin	16
+免押金	mian ya jin	8
+入住押金	ru zhu ya jin	16
+押金退了吗	ya jin tui le ma	16
+入住日期	ru zhu ri qi	16
+离店日期	li dian ri qi	16
+办理退房	ban li tui fang	16
+提前退房	ti qian tui fang	16
+延时退房	yan shi tui fang	16
+最晚几点退房	zui wan ji dian tui fang	16
+几点能入住	ji dian neng ru zhu	16
+几点退房	ji dian tui fang	16
+退房手续	tui fang shou xu	16
+自助入住	zi zhu ru zhu	16
+自助退房	zi zhu tui fang	16
+入住须知	ru zhu xu zhi	16
+入住登记	ru zhu deng ji	16
+入住凭证	ru zhu ping zheng	16
+电子房卡	dian zi fang ka	16
+房卡丢了	fang ka diu le	16
+房间号	fang jian hao	8
+房门密码	fang men mi ma	16
+密码锁	mi ma suo	8
+三人间	san ren jian	8
+大床间	da chuang jian	8
+豪华大床房	hao hua da chuang fang	16
+高级大床房	gao ji da chuang fang	16
+商务大床房	shang wu da chuang fang	16
+双人标准间	shuang ren biao zhun jian	16
+标准双床房	biao zhun shuang chuang fang	16
+豪华双床房	hao hua shuang chuang fang	16
+商务套房	shang wu tao fang	16
+行政套房	xing zheng tao fang	16
+总统套房	zong tong tao fang	16
+山景房	shan jing fang	8
+湖景房	hu jing fang	8
+江景房	jiang jing fang	8
+景观房	jing guan fang	8
+园景房	yuan jing fang	8
+观景房	guan jing fang	8
+阳台房	yang tai fang	8
+榻榻米房	ta ta mi fang	16
+影音房	ying yin fang	8
+电竞房	dian jing fang	8
+无窗房	wu chuang fang	8
+有窗房	you chuang fang	8
+无烟楼层	wu yan lou ceng	16
+高楼层	gao lou ceng	8
+靠窗位置	kao chuang wei zhi	16
+安静一点	an jing yi dian	16
+远离电梯	yuan li dian ti	16
+加床费	jia chuang fei	8
+单房差	dan fang cha	8
+免费升级	mian fei sheng ji	16
+升级房型	sheng ji fang xing	16
+换个房间	huan ge fang jian	16
+隔音不好	ge yin bu hao	16
+房间有异味	fang jian you yi wei	16
+床单被套	chuang dan bei tao	16
+一次性洗漱用品	yi ci xing xi shu yong pin	16
+小冰箱	xiao bing xiang	8
+免费矿泉水	mian fei kuang quan shui	16
+酒店停车场	jiu dian ting che chang	16
+停车免费	ting che mian fei	16
+停车收费	ting che shou fei	16
+免费接送	mian fei jie song	16
+接送服务	jie song fu wu	16
+免费接机	mian fei jie ji	16
+接站服务	jie zhan fu wu	16
+机场班车	ji chang ban che	16
+行李寄存	xing li ji cun	16
+寄存行李	ji cun xing li	16
+行李送到房间	xing li song dao fang jian	16
+自助洗衣房	zi zhu xi yi fang	16
+洗衣房	xi yi fang	8
+亲子酒店	qin zi jiu dian	16
+民宿老板	min su lao ban	16
+精品民宿	jing pin min su	16
+度假酒店	du jia jiu dian	16
+温泉酒店	wen quan jiu dian	16
+温泉度假村	wen quan du jia cun	16
+连锁酒店	lian suo jiu dian	16
+快捷酒店	kuai jie jiu dian	16
+青年旅舍	qing nian lv she	16
+胶囊酒店	jiao nang jiu dian	16
+酒店式公寓	jiu dian shi gong yu	16
+公寓酒店	gong yu jiu dian	16
+五星级酒店	wu xing ji jiu dian	16
+亚朵酒店	ya duo jiu dian	16
+全季酒店	quan ji jiu dian	16
+汉庭酒店	han ting jiu dian	16
+如家酒店	ru jia jiu dian	16
+桔子酒店	ju zi jiu dian	16
+维也纳酒店	wei ye na jiu dian	16
+希尔顿欢朋	xi er dun huan peng	16
+希尔顿酒店	xi er dun jiu dian	16
+香格里拉酒店	xiang ge li la jiu dian	16
+万豪酒店	wan hao jiu dian	16
+智选假日酒店	zhi xuan jia ri jiu dian	16
+锦江之星	jin jiang zhi xing	16
+华住会	hua zhu hui	8
+途家民宿	tu jia min su	16
+酒店发票	jiu dian fa piao	16
+住宿发票	zhu su fa piao	16
+开具发票	kai ju fa piao	16
+差旅报销	chai lv bao xiao	16
+临时身份证	lin shi shen fen zheng	16
+有效证件	you xiao zheng jian	16
+护照到期	hu zhao dao qi	16
+电子签证	dian zi qian zheng	16
+免签入境	mian qian ru jing	16
+过境免签	guo jing mian qian	16
+入境手续	ru jing shou xu	16
+海关申报	hai guan shen bao	16
+边检通道	bian jian tong dao	16
+境外游	jing wai you	8
+国际漫游	guo ji man you	16
+境外流量	jing wai liu liang	16
+电源转换器	dian yuan zhuan huan qi	16
+旅行充电器	lv xing chong dian qi	16
+旅行收纳袋	lv xing shou na dai	16
+免费行李额	mian fei xing li e	16
+行李超重	xing li chao zhong	16
+取行李	qu xing li	8
+行李提取处	xing li ti qu chu	16
+出发大厅	chu fa da ting	16
+值机柜台	zhi ji gui tai	16
+在线值机	zai xian zhi ji	16
+选座位	xuan zuo wei	8
+靠过道的座位	kao guo dao de zuo wei	16
+经济舱	jing ji cang	8
+超级经济舱	chao ji jing ji cang	16
+商务舱	shang wu cang	8
+中转航班	zhong zhuan hang ban	16
+转机过夜	zhuan ji guo ye	16
+航班取消	hang ban qu xiao	16
+航班信息	hang ban xin xi	16
+起飞时间	qi fei shi jian	16
+到达时间	dao da shi jian	16
+预计到达	yu ji dao da	16
+改签机票	gai qian ji piao	16
+改签费	gai qian fei	8
+燃油附加费	ran you fu jia fei	16
+机建燃油费	ji jian ran you fei	16
+机场贵宾厅	ji chang gui bin ting	16
+候机大厅	hou ji da ting	16
+候车大厅	hou che da ting	16
+候补购票	hou bu gou piao	16
+车次信息	che ci xin xi	16
+车厢号	che xiang hao	8
+硬卧下铺	ying wo xia pu	16
+软卧下铺	ruan wo xia pu	16
+中转换乘	zhong zhuan huan cheng	16
+便捷换乘	bian jie huan cheng	16
+检票时间	jian piao shi jian	16
+停止检票	ting zhi jian piao	16
+错过高铁	cuo guo gao tie	16
+发车时间	fa che shi jian	16
+租车平台	zu che ping tai	16
+租车公司	zu che gong si	16
+取车地点	qu che di dian	16
+还车地点	huan che di dian	16
+异地还车	yi di huan che	16
+自驾路线	zi jia lu xian	16
+行程规划	xing cheng gui hua	16
+线路规划	xian lu gui hua	16
+旅行清单	lv xing qing dan	16
+行李清单	xing li qing dan	16
+机票酒店	ji piao jiu dian	16
+订好酒店	ding hao jiu dian	16
+订好房间	ding hao fang jian	16
+入住酒店	ru zhu jiu dian	16
+到店时间	dao dian shi jian	16
+到店入住	dao dian ru zhu	16
+入住当天	ru zhu dang tian	16
+入住人数	ru zhu ren shu	16
+入住人信息	ru zhu ren xin xi	16
+酒店房型	jiu dian fang xing	16
+房费多少	fang fei duo shao	16
+一晚多少钱	yi wan duo shao qian	16
+多少钱一晚	duo shao qian yi wan	16
+有没有空房	you mei you kong fang	16
+今天有房吗	jin tian you fang ma	16
+可以提前入住吗	ke yi ti qian ru zhu ma	16
+能寄存行李吗	neng ji cun xing li ma	16
+退房后	tui fang hou	8
+行李放前台	xing li fang qian tai	16
+换房间	huan fang jian	8
+房卡刷不开	fang ka shua bu kai	16
+多拿一床被子	duo na yi chuang bei zi	16
+加一床被子	jia yi chuang bei zi	16
+多一双拖鞋	duo yi shuang tuo xie	16
+客房打扫	ke fang da sao	16
+早餐在哪里	zao can zai na li	16
+几点开始吃早餐	ji dian kai shi chi zao can	16
+续住一晚	xu zhu yi wan	16
+停车方便吗	ting che fang bian ma	16
+免费停车场	mian fei ting che chang	16
+离地铁站近	li di tie zhan jin	16
+步行可达	bu xing ke da	16
+地铁站出口	di tie zhan chu kou	16
+步行几分钟	bu xing ji fen zhong	16
+距离市中心	ju li shi zhong xin	16
+市区酒店	shi qu jiu dian	16
+海边民宿	hai bian min su	16
+亲子民宿	qin zi min su	16
+订房平台	ding fang ping tai	16
+住宿条件	zhu su tiao jian	16
+取消政策	qu xiao zheng ce	16
+退款政策	tui kuan zheng ce	16
+到店确认	dao dian que ren	16
+退订酒店	tui ding jiu dian	16
+机场接机	ji chang jie ji	16
+送机时间	song ji shi jian	16
+预订接机	yu ding jie ji	16
+接机地点	jie ji di dian	16
+航站楼入口	hang zhan lou ru kou	16
+国际出发	guo ji chu fa	16
+国内出发	guo nei chu fa	16
+行李限额	xing li xian e	16
+超重行李	chao zhong xing li	16
+托运费用	tuo yun fei yong	16
+落地了吗	luo di le ma	16
+安全到达	an quan dao da	16
+避开高峰期	bi kai gao feng qi	16
+返程高峰	fan cheng gao feng	16
+错峰出游	cuo feng chu you	16
+高铁换乘	gao tie huan cheng	16
+改签车票	gai qian che piao	16
+集合时间	ji he shi jian	16
+集合地点	ji he di dian	16
+门票预约	men piao yu yue	16
+网上购票	wang shang gou piao	16
+现场购票	xian chang gou piao	16
+扫码入园	sao ma ru yuan	16
+入园须知	ru yuan xu zhi	16
+人均消费	ren jun xiao fei	16
+当地美食	dang di mei shi	16
+租车自驾	zu che zi jia	16

@@ -142,8 +142,11 @@ with tempfile.TemporaryDirectory() as folder:
             fixtures=Path(folder)/"replay.txt"
             seen=set()
             rows=[]
-            for suite in ("chat40","chat60","daily80","heldout","cases","life53","scenes60"):
-                group=suite if suite in ("life53","scenes60") else "base"
+            special=("life53","scenes60","everyday36","kitchen40","spoken_guard12",
+                     "living60","living_terms48","services48",
+                     "links72","connect48","meals36")
+            for suite in ("chat40","chat60","daily80","heldout","cases",*special):
+                group=suite if suite in special else "base"
                 for line in Path(f"tests/device/{suite}.txt").read_text().splitlines():
                     fields=line.split()
                     if len(fields)!=3: continue
@@ -167,7 +170,10 @@ with tempfile.TemporaryDirectory() as folder:
                 losses=sum(a==1 and b!=1 for a,b in pairs)
                 top=[sum(x==1 for x in col) for col in zip(*pairs)]
                 covered=[sum(x>0 for x in col) for col in zip(*pairs)]
-                print(group,layout,len(pairs),f"top={top} covered={covered} wins={wins} losses={losses}")
+                top5=[sum(1 <= x <= 5 for x in col) for col in zip(*pairs)]
+                lost5=sum(1 <= a <= 5 and not 1 <= b <= 5 for a,b in pairs)
+                print(group,layout,len(pairs),f"top={top} top5={top5} covered={covered} "
+                      f"wins={wins} losses={losses} lost5={lost5}")
         else:
             run(*java[:-1],"org.qingyan.ink.SemanticReplay",table,weights,*([model] if model else []))
     fixture=Path(folder)

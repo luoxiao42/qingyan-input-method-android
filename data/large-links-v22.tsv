@@ -1,0 +1,239 @@
+# Qingyan v22. Original additions MIT. Editorial scores. See NOTICE.md.
+# 先后安排
+等你忙完	deng ni mang wan	64
+等忙完了	deng mang wan le	64
+忙完了再说	mang wan le zai shuo	64
+忙完再回	mang wan zai hui	64
+忙完回我	mang wan hui wo	64
+下班顺路	xia ban shun lu	64
+下班回来	xia ban hui lai	64
+下班以后	xia ban yi hou	64
+下班之前	xia ban zhi qian	64
+开完会再说	kai wan hui zai shuo	64
+等开完会	deng kai wan hui	64
+等我开完会	deng wo kai wan hui	64
+吃完饭再说	chi wan fan zai shuo	64
+吃完再去	chi wan zai qu	64
+等吃完饭	deng chi wan fan	64
+晚点发你	wan dian fa ni	40
+稍后发你	shao hou fa ni	64
+回头发你	hui tou fa ni	40
+现在过去	xian zai guo qu	64
+一会儿过去	yi hui er guo qu	40
+等会儿过来	deng hui er guo lai	40
+我先问问	wo xian wen wen	64
+先去看看	xian qu kan kan	64
+回去看看	hui qu kan kan	64
+回去再看	hui qu zai kan	64
+说好了吗	shuo hao le ma	40
+想好了再说	xiang hao le zai shuo	64
+考虑一下再说	kao lv yi xia zai shuo	64
+到了以后	dao le yi hou	64
+等我到了	deng wo dao le	40
+出门的时候	chu men de shi hou	64
+出门之前	chu men zhi qian	64
+进门的时候	jin men de shi hou	40
+回来的时候	hui lai de shi hou	64
+出去的时候	chu qu de shi hou	64
+走的时候	zou de shi hou	40
+走之前	zou zhi qian	40
+路过的时候	lu guo de shi hou	64
+吃完以后	chi wan yi hou	64
+一到公司	yi dao gong si	64
+刚到家了	gang dao jia le	40
+昨晚回家	zuo wan hui jia	64
+今天早些时候	jin tian zao xie shi hou	64
+明天早一点	ming tian zao yi dian	64
+这两天有点	zhe liang tian you dian	64
+什么时候来	shen me shi hou lai	64
+什么时间到	shen me shi jian dao	64
+下次有空	xia ci you kong	64
+改天有空	gai tian you kong	40
+等有空了	deng you kong le	64
+这周有空	zhe zhou you kong	64
+周五下班	zhou wu xia ban	64
+# 发消息与托人
+麻烦帮我	ma fan bang wo	64
+麻烦你帮我	ma fan ni bang wo	16
+麻烦你把	ma fan ni ba	40
+能不能帮我	neng bu neng bang wo	64
+能帮我	neng bang wo	40
+能帮忙	neng bang mang	40
+方便帮我	fang bian bang wo	64
+方便的话	fang bian de hua	16
+方便的时候	fang bian de shi hou	64
+你方便吗	ni fang bian ma	40
+帮我带个	bang wo dai ge	16
+帮我带点	bang wo dai dian	64
+帮我买个	bang wo mai ge	16
+帮我拿个	bang wo na ge	16
+帮我拿下	bang wo na xia	16
+帮我取一下	bang wo qu yi xia	64
+帮我确认	bang wo que ren	64
+帮我留个	bang wo liu ge	64
+帮我收一下	bang wo shou yi xia	64
+帮忙问下	bang mang wen xia	40
+给我留个	gei wo liu ge	64
+给我带点	gei wo dai dian	16
+给我买个	gei wo mai ge	64
+给我拿个	gei wo na ge	64
+给我发一份	gei wo fa yi fen	64
+给我看看	gei wo kan kan	64
+给我说一声	gei wo shuo yi sheng	64
+给我个准信	gei wo ge zhun xin	64
+跟我说声	gen wo shuo sheng	64
+跟我说一声	gen wo shuo yi sheng	64
+记得告诉我	ji de gao su wo	64
+记得带上	ji de dai shang	40
+记得帮我	ji de bang wo	64
+别忘了带	bie wang le dai	16
+别忘了给	bie wang le gei	16
+千万别忘了	qian wan bie wang le	64
+快到了叫我	kuai dao le jiao wo	64
+到家了说一声	dao jia le shuo yi sheng	64
+发个消息	fa ge xiao xi	64
+发给我看看	fa gei wo kan kan	64
+发给我一下	fa gei wo yi xia	40
+在群里说	zai qun li shuo	64
+群里发的	qun li fa de	64
+我发给你	wo fa gei ni	40
+看到消息	kan dao xiao xi	40
+看到再回	kan dao zai hui	64
+没看到消息	mei kan dao xiao xi	40
+没回消息	mei hui xiao xi	64
+一直没回	yi zhi mei hui	64
+没听清楚	mei ting qing chu	16
+我没听清	wo mei ting qing	64
+顺便帮我	shun bian bang wo	64
+顺路帮我	shun lu bang wo	40
+顺手帮我	shun shou bang wo	40
+先别着急	xian bie zhao ji	64
+先不用管	xian bu yong guan	64
+你先过去	ni xian guo qu	64
+你先去吧	ni xian qu ba	64
+我去找你	wo qu zhao ni	64
+过来接我	guo lai jie wo	64
+下来接我	xia lai jie wo	40
+出来一下	chu lai yi xia	40
+# 口语连接
+你是不是	ni shi bu shi	64
+是不是要	shi bu shi yao	16
+是不是在	shi bu shi zai	64
+是不是还	shi bu shi hai	40
+是不是得	shi bu shi dei	40
+有没有空	you mei you kong	16
+有没有时间	you mei you shi jian	64
+有没有可能	you mei you ke neng	64
+要不要我	yao bu yao wo	64
+要不要去	yao bu yao qu	64
+能不能先	neng bu neng xian	64
+能不能再	neng bu neng zai	16
+能不能把	neng bu neng ba	40
+能不能给	neng bu neng gei	16
+还来得及	hai lai de ji	40
+来得及吗	lai de ji ma	16
+还赶得上	hai gan de shang	64
+赶紧回来	gan jin hui lai	64
+我刚才	wo gang cai	40
+刚才还	gang cai hai	40
+刚才不是	gang cai bu shi	16
+我刚刚才	wo gang gang cai	16
+我本来想	wo ben lai xiang	40
+本来以为	ben lai yi wei	40
+我还以为	wo hai yi wei	64
+我以为你	wo yi wei ni	40
+我以为是	wo yi wei shi	40
+差点以为	cha dian yi wei	64
+我跟你说	wo gen ni shuo	64
+我跟他说	wo gen ta shuo	64
+你跟我说	ni gen wo shuo	64
+跟你说一下	gen ni shuo yi xia	64
+你说的是	ni shuo de shi	40
+你说的那个	ni shuo de na ge	64
+我说的是	wo shuo de shi	40
+我说的那个	wo shuo de na ge	16
+上次说的	shang ci shuo de	64
+上次那个	shang ci na ge	16
+刚才说的	gang cai shuo de	16
+刚才那个	gang cai na ge	40
+之前说的	zhi qian shuo de	64
+上次去的	shang ci qu de	64
+如果有空	ru guo you kong	64
+要是有空	yao shi you kong	64
+要是不行	yao shi bu xing	64
+要不咱们	yao bu zan men	64
+要不我们	yao bu wo men	64
+要不先	yao bu xian	40
+要不就	yao bu jiu	40
+要不还是	yao bu hai shi	64
+要不这样	yao bu zhe yang	64
+实在不行	shi zai bu xing	64
+实在没有	shi zai mei you	64
+实在没办法	shi zai mei ban fa	64
+可能有点	ke neng you dian	64
+我有点	wo you dian	40
+我也不太	wo ye bu tai	64
+真没想到	zhen mei xiang dao	40
+我现在在	wo xian zai zai	64
+我这边有	wo zhe bian you	64
+我想问下	wo xiang wen xia	64
+我想问一下	wo xiang wen yi xia	64
+想问一下	xiang wen yi xia	40
+跟你商量	gen ni shang liang	64
+看你自己	kan ni zi ji	40
+看看有没有	kan kan you mei you	64
+看看能不能	kan kan neng bu neng	64
+看一下有没有	kan yi xia you mei you	64
+我看看有没有	wo kan kan you mei you	64
+我看能不能	wo kan neng bu neng	64
+不知道能不能	bu zhi dao neng bu neng	64
+不知道有没有	bu zhi dao you mei you	64
+不知道怎么	bu zhi dao zen me	64
+不知道为什么	bu zhi dao wei shen me	64
+不知道是不是	bu zhi dao shi bu shi	64
+到底怎么	dao di zen me	64
+怎么还没	zen me hai mei	64
+怎么还不	zen me hai bu	64
+怎么也没	zen me ye mei	40
+怎么突然	zen me tu ran	64
+为什么不	wei shen me bu	40
+这么快就	zhe me kuai jiu	64
+这么晚了	zhe me wan le	40
+这么早就	zhe me zao jiu	64
+也太快了	ye tai kuai le	40
+还好有	hai hao you	40
+幸好没有	xing hao mei you	40
+正好可以	zheng hao ke yi	64
+刚好可以	gang hao ke yi	64
+我正好	wo zheng hao	40
+我刚好	wo gang hao	40
+顺便去	shun bian qu	40
+刚准备	gang zhun bei	16
+刚打算	gang da suan	40
+正打算	zheng da suan	40
+还没来得及	hai mei lai de ji	64
+应该能	ying gai neng	40
+还得再	hai dei zai	40
+得先去	dei xian qu	40
+还得去	hai dei qu	40
+不用再	bu yong zai	40
+不一定要	bu yi ding yao	40
+一直都没	yi zhi dou mei	64
+我还得	wo hai dei	40
+我还得去	wo hai dei qu	64
+不想再	bu xiang zai	40
+有点想吃	you dian xiang chi	40
+突然想吃	tu ran xiang chi	64
+好久没吃	hao jiu mei chi	64
+好久没去	hao jiu mei qu	64
+晚上想吃	wan shang xiang chi	64
+想不起来	xiang bu qi lai	64
+想起来了	xiang qi lai le	40
+忘了带	wang le dai	16
+忘记带	wang ji dai	16
+忘了拿	wang le na	40
+放哪里了	fang na li le	64
+没找到	mei zhao dao	40
+没买到	mei mai dao	40
+到了没有	dao le mei you	64
+不在家里	bu zai jia li	64

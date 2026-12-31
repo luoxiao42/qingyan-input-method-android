@@ -55,6 +55,17 @@ int main(int argc,char** argv) {
         Dictionary d;
         assert(d.map(fileno(out),4,bytes,cache.c_str()) && d.size()>0);
         assert(!access((cache+".stamp").c_str(),F_OK));
+        // Exercise both a freshly built index and the cached copy.
+        for(char a='a';a<='z';++a) for(char b='a';b<='z';++b) {
+            char sig[]={a,b,0};
+            unsigned count=0;
+            const auto* rows=d.signature(sig,count);
+            for(unsigned j=1;j<count;++j) {
+                auto x=rows[j-1].id, y=rows[j].id;
+                auto wx=d.entry(x).weight, wy=d.entry(y).weight;
+                assert(wx>wy || (wx==wy && x<y));
+            }
+        }
     }
     Dictionary bad;
     assert(!bad.map(fileno(out),0,bytes,cache.c_str()));

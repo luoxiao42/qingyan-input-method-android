@@ -24,10 +24,10 @@ def records(data):
         yield text(w),text(p),weight,bias
 
 SPOKEN = ('large-mined-spoken.tsv', 'large-modern-spoken.tsv')
-VERSION = 15
+VERSION = 23
 FILENAME = f'qingyan-large-v{VERSION}.qyd'
 
-def append_spoken(rows, path):
+def append_spoken(rows, path, *, guard_keypad=False, max_score=16):
     """Protect prior spellings and tie order. Multiple readings can enter together."""
     additions = pack.load(path)
     lines = path.read_text(encoding='utf8').splitlines()
@@ -36,18 +36,32 @@ def append_spoken(rows, path):
     words = set()
     singles = set()
     best = {}
+    occupied = set()
     for word, py, score, _ in rows:
         words.add(word)
         if len(word) == 1:
             singles.add((word,py))
         # Full pinyin is typed without syllable separators.
         code = py.replace("'", "")
-        best[code] = max(best.get(code, 0), score)
+        if guard_keypad:
+            occupied.add(code.translate(lexicon.KEYPAD))
+        else:
+            best[code] = max(best.get(code, 0), score)
     for (word, py), score in additions.items():
-        limit = {2:60, 3:56, 4:52, 5:52}.get(len(word), 0)
-        previous = best.get(py.replace("'", ""))
-        if previous is not None:
-            limit = min(limit, previous - 2)
+        code = py.replace("'", "")
+        if guard_keypad:
+            # A full-spelling collision is also a digit collision. Do not
+            # introduce new competitors for any existing complete T9 code.
+            digits = code.translate(lexicon.KEYPAD)
+            if digits in occupied:
+                raise ValueError(f'Keypad collision in {path.name}: {word} {py}')
+            occupied.add(digits)
+            limit = max_score if 3 <= len(word) <= 8 else 0
+        else:
+            limit = {2:60, 3:56, 4:52, 5:52}.get(len(word), 0)
+            previous = best.get(code)
+            if previous is not None:
+                limit = min(limit, previous - 2)
         if (word in words or not 1 <= score <= limit or
                 any(pair not in singles for pair in zip(word, py.split("'")))):
             raise ValueError(f'Invalid spoken entry in {path.name}: {word} {py} {score}')
@@ -103,11 +117,18 @@ def build(folder, version=VERSION):
     prior_added = len(extra)
     for name in SPOKEN[:max(0, version-11)]:
         extra.update(append_spoken(rows, lexicon.ROOT/'data'/name))
+    overlays = (("everyday", 16), ("kitchen", 16), ("living", 16), ("services", 16),
+                ("replies", 16), ("phrases", 16), ("links", 64), ("dishes", 56))
+    for v, (name, ceiling) in enumerate(overlays, 16):
+        if version < v:
+            break
+        path = lexicon.ROOT / "data" / f"large-{name}-v{v}.tsv"
+        extra.update(append_spoken(rows, path, guard_keypad=True, max_score=ceiling))
     lifts = None
     if version>=10:
         table = 'large-keypad-v11.tsv' if version>=11 else 'large-keypad.tsv'
         if version>=14:
-            table = f'large-keypad-v{version}.tsv'
+            table = f'large-keypad-v{min(version,15)}.tsv'
         lifts = pack.load(lexicon.ROOT/'data'/table)
         if not lifts.keys() <= {(w,p) for w,p,_,_ in rows}:
             raise ValueError('Keypad lift without matching word and reading')
@@ -125,6 +146,22 @@ def build(folder, version=VERSION):
                    "No dialogue transcripts included.\n")
         if version >= 13:
             header += "Qingyan modern spoken editorial additions (MIT).\n"
+        if version >= 16:
+            header += ("Qingyan everyday expressions and sayings (MIT), with idiom selection "
+                       "from thunlp/THUOCL (MIT, notice below). Editorial scores only.\n")
+        if version >= 17:
+            header += ("Qingyan food, tools and computing additions (MIT). Food and IT selection "
+                       "checked against thunlp/THUOCL (MIT, notice below). Editorial scores only.\n")
+        if version >= 18:
+            header += "Qingyan everyday services and family life (MIT). Editorial scores only.\n"
+        if version >= 19:
+            header += ("Qingyan daily vocabulary (original additions MIT). Selection based on "
+                       "aggregate counts from LCCC-base (MIT), CrossWOZ and KdConv (Apache-2.0) "
+                       "training splits. Scores assigned by Qingyan. No raw conversation files.\n")
+        if version >= 22:
+            header += "Qingyan everyday phrase combinations (MIT). Editorial scores only.\n"
+        if version >= 23:
+            header += "Qingyan meat cuts and Sichuan and Cantonese dishes (MIT). Editorial scores only.\n"
         for name in ('Apache-2.0.txt','mozillazg-phrase-pinyin-data.txt','Unicode-3.0.txt'):
             text = (lexicon.ROOT/'data/licenses'/name).read_text()
             if text.strip() not in notices:

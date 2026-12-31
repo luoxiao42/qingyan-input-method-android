@@ -1,0 +1,476 @@
+# v16 · Qingyan editorial additions (MIT). See docs/spoken.md and THUOCL notice.
+# Text, space-separated syllables, editorial score. No independent keypad boost.
+# 成语和惯用语
+兴味索然	xing wei suo ran	16
+抱头大哭	bao tou da ku	16
+岁月蹉跎	sui yue cuo tuo	16
+龙生九子	long sheng jiu zi	16
+多费口舌	duo fei kou she	16
+遗患无穷	yi huan wu qiong	16
+不得善终	bu de shan zhong	16
+不仁不义	bu ren bu yi	16
+百无一用	bai wu yi yong	16
+五福临门	wu fu lin men	16
+知恩报恩	zhi en bao en	16
+人多嘴杂	ren duo zui za	16
+惊魂不定	jing hun bu ding	16
+学海无涯	xue hai wu ya	16
+图穷匕见	tu qiong bi xian	16
+狼狈逃窜	lang bei tao cuan	16
+无名小辈	wu ming xiao bei	16
+闭月羞花	bi yue xiu hua	16
+惊喜交加	jing xi jiao jia	16
+喊冤叫屈	han yuan jiao qu	16
+势如水火	shi ru shui huo	16
+愁云惨淡	chou yun can dan	16
+没齿难忘	mo chi nan wang	16
+饱食终日	bao shi zhong ri	16
+三山五岳	san shan wu yue	16
+客随主便	ke sui zhu bian	16
+砍瓜切菜	kan gua qie cai	16
+惺惺作态	xing xing zuo tai	16
+有约在先	you yue zai xian	16
+薄情寡义	bo qing gua yi	16
+举步艰难	ju bu jian nan	16
+威信扫地	wei xin sao di	16
+枉费心机	wang fei xin ji	16
+得陇望蜀	de long wang shu	16
+利害攸关	li hai you guan	16
+绝口不谈	jue kou bu tan	16
+杳无踪影	yao wu zong ying	16
+恩断义绝	en duan yi jue	16
+招蜂引蝶	zhao feng yin die	16
+娓娓动听	wei wei dong ting	16
+唇红齿白	chun hong chi bai	16
+空话连篇	kong hua lian pian	16
+以直报怨	yi zhi bao yuan	16
+名垂千古	ming chui qian gu	16
+自命清高	zi ming qing gao	16
+一手包揽	yi shou bao lan	16
+贼眉鼠眼	zei mei shu yan	16
+万事胜意	wan shi sheng yi	16
+冰雪聪明	bing xue cong ming	16
+自我陶醉	zi wo tao zui	16
+刀山火海	dao shan huo hai	16
+脚踏两只船	jiao ta liang zhi chuan	16
+肥头大耳	fei tou da er	16
+孤魂野鬼	gu hun ye gui	16
+教导有方	jiao dao you fang	16
+酒肉朋友	jiu rou peng you	16
+卧床不起	wo chuang bu qi	16
+血盆大口	xue pen da kou	16
+孺子可教	ru zi ke jiao	16
+人心叵测	ren xin po ce	16
+见好就收	jian hao jiu shou	16
+睁眼说瞎话	zheng yan shuo xia hua	16
+左耳进右耳出	zuo er jin you er chu	16
+话不投机半句多	hua bu tou ji ban ju duo	16
+一肚子火	yi du zi huo	16
+一言不合	yi yan bu he	16
+防患于未然	fang huan yu wei ran	16
+牵一发而动全身	qian yi fa er dong quan shen	16
+何乐而不为	he le er bu wei	16
+一去不复返	yi qu bu fu fan	16
+立于不败之地	li yu bu bai zhi di	16
+不可同日而语	bu ke tong ri er yu	16
+摸不着头脑	mo bu zhao tou nao	16
+百思不得其解	bai si bu de qi jie	16
+不得已而为之	bu de yi er wei zhi	16
+有过之而无不及	you guo zhi er wu bu ji	16
+神不知鬼不觉	shen bu zhi gui bu jue	16
+天时地利人和	tian shi di li ren he	16
+捏了一把汗	nie le yi ba han	16
+毕其功于一役	bi qi gong yu yi yi	16
+三思而后行	san si er hou xing	16
+反其道而行之	fan qi dao er xing zhi	16
+不分青红皂白	bu fen qing hong zao bai	16
+无所不用其极	wu suo bu yong qi ji	16
+小巫见大巫	xiao wu jian da wu	16
+一问三不知	yi wen san bu zhi	16
+风马牛不相及	feng ma niu bu xiang ji	16
+冒天下之大不韪	mao tian xia zhi da bu wei	16
+九牛二虎之力	jiu niu er hu zhi li	16
+过五关斩六将	guo wu guan zhan liu jiang	16
+惶惶不可终日	huang huang bu ke zhong ri	16
+放之四海而皆准	fang zhi si hai er jie zhun	16
+化干戈为玉帛	hua gan ge wei yu bo	16
+不费吹灰之力	bu fei chui hui zhi li	16
+化腐朽为神奇	hua fu xiu wei shen qi	16
+十万八千里	shi wan ba qian li	16
+无用武之地	wu yong wu zhi di	16
+一失足成千古恨	yi shi zu cheng qian gu hen	16
+可望而不可即	ke wang er bu ke ji	16
+如入无人之境	ru ru wu ren zhi jing	16
+群起而攻之	qun qi er gong zhi	16
+无立足之地	wu li zu zhi di	16
+有一搭没一搭	you yi da mei yi da	16
+滑天下之大稽	hua tian xia zhi da ji	16
+置之死地而后生	zhi zhi si di er hou sheng	16
+不知天高地厚	bu zhi tian gao di hou	16
+三寸不烂之舌	san cun bu lan zhi she	16
+身在曹营心在汉	shen zai cao ying xin zai han	16
+天网恢恢疏而不漏	tian wang hui hui shu er bu lou	16
+水火不相容	shui huo bu xiang rong	16
+后来者居上	hou lai zhe ju shang	16
+难登大雅之堂	nan deng da ya zhi tang	16
+一发而不可收拾	yi fa er bu ke shou shi	16
+不可一概而论	bu ke yi gai er lun	16
+既来之则安之	ji lai zhi ze an zhi	16
+眼不见心不烦	yan bu jian xin bu fan	16
+# 俗语
+一步一个脚印	yi bu yi ge jiao yin	14
+拆东墙补西墙	chai dong qiang bu xi qiang	14
+心有余而力不足	xin you yu er li bu zu	14
+挂羊头卖狗肉	gua yang tou mai gou rou	14
+换汤不换药	huan tang bu huan yao	14
+雷声大雨点小	lei sheng da yu dian xiao	14
+多一事不如少一事	duo yi shi bu ru shao yi shi	14
+吃力不讨好	chi li bu tao hao	14
+羊毛出在羊身上	yang mao chu zai yang shen shang	14
+天有不测风云	tian you bu ce feng yun	14
+远亲不如近邻	yuan qin bu ru jin lin	14
+狮子大开口	shi zi da kai kou	14
+病急乱投医	bing ji luan tou yi	14
+临时抱佛脚	lin shi bao fo jiao	14
+开弓没有回头箭	kai gong mei you hui tou jian	14
+众人拾柴火焰高	zhong ren shi chai huo yan gao	14
+可怜天下父母心	ke lian tian xia fu mu xin	14
+一锤子买卖	yi chui zi mai mai	14
+一碗水端平	yi wan shui duan ping	14
+三百六十行	san bai liu shi hang	14
+损人不利己	sun ren bu li ji	14
+桃李满天下	tao li man tian xia	14
+热锅上的蚂蚁	re guo shang de ma yi	14
+聪明反被聪明误	cong ming fan bei cong ming wu	14
+行行出状元	hang hang chu zhuang yuan	14
+拔出萝卜带出泥	ba chu luo bo dai chu ni	14
+初生牛犊不怕虎	chu sheng niu du bu pa hu	14
+先下手为强	xian xia shou wei qiang	14
+万变不离其宗	wan bian bu li qi zong	14
+八九不离十	ba jiu bu li shi	14
+家丑不可外扬	jia chou bu ke wai yang	14
+一个巴掌拍不响	yi ge ba zhang pai bu xiang	14
+一个萝卜一个坑	yi ge luo bo yi ge keng	14
+赔了夫人又折兵	pei le fu ren you zhe bing	14
+事实胜于雄辩	shi shi sheng yu xiong bian	14
+快刀斩乱麻	kuai dao zhan luan ma	14
+前言不搭后语	qian yan bu da hou yu	14
+眉毛胡子一把抓	mei mao hu zi yi ba zhua	14
+百闻不如一见	bai wen bu ru yi jian	14
+清官难断家务事	qing guan nan duan jia wu shi	14
+三下五除二	san xia wu chu er	14
+心动不如行动	xin dong bu ru xing dong	14
+习惯成自然	xi guan cheng zi ran	14
+打肿脸充胖子	da zhong lian chong pang zi	14
+吃不了兜着走	chi bu liao dou zhe zou	14
+针尖对麦芒	zhen jian dui mai mang	14
+高不成低不就	gao bu cheng di bu jiu	14
+隔行如隔山	ge hang ru ge shan	14
+此地无银三百两	ci di wu yin san bai liang	14
+不管三七二十一	bu guan san qi er shi yi	14
+瑞雪兆丰年	rui xue zhao feng nian	14
+放长线钓大鱼	fang chang xian diao da yu	14
+时势造英雄	shi shi zao ying xiong	14
+事后诸葛亮	shi hou zhu ge liang	14
+依葫芦画瓢	yi hu lu hua piao	14
+有鼻子有眼	you bi zi you yan	14
+开门七件事	kai men qi jian shi	14
+睁一只眼闭一只眼	zheng yi zhi yan bi yi zhi yan	14
+无巧不成书	wu qiao bu cheng shu	14
+井水不犯河水	jing shui bu fan he shui	14
+活到老学到老	huo dao lao xue dao lao	14
+天不怕地不怕	tian bu pa di bu pa	14
+赶鸭子上架	gan ya zi shang jia	14
+天高皇帝远	tian gao huang di yuan	14
+远水解不了近渴	yuan shui jie bu liao jin ke	14
+上梁不正下梁歪	shang liang bu zheng xia liang wai	14
+真金不怕火炼	zhen jin bu pa huo lian	14
+来而不往非礼也	lai er bu wang fei li ye	14
+没有不透风的墙	mei you bu tou feng de qiang	14
+身正不怕影子斜	shen zheng bu pa ying zi xie	14
+鲤鱼跳龙门	li yu tiao long men	14
+生米煮成熟饭	sheng mi zhu cheng shu fan	14
+秋风扫落叶	qiu feng sao luo ye	14
+前不着村后不着店	qian bu zhao cun hou bu zhao dian	14
+磨刀不误砍柴工	mo dao bu wu kan chai gong	14
+有钱能使鬼推磨	you qian neng shi gui tui mo	14
+有志者事竟成	you zhi zhe shi jing cheng	14
+艺高人胆大	yi gao ren dan da	14
+一条道走到黑	yi tiao dao zou dao hei	14
+不打不相识	bu da bu xiang shi	14
+照葫芦画瓢	zhao hu lu hua piao	14
+女大十八变	nv da shi ba bian	14
+墙倒众人推	qiang dao zhong ren tui	14
+眼不见为净	yan bu jian wei jing	14
+恨铁不成钢	hen tie bu cheng gang	14
+人善被人欺	ren shan bei ren qi	14
+人不可貌相	ren bu ke mao xiang	14
+贵人多忘事	gui ren duo wang shi	14
+无风不起浪	wu feng bu qi lang	14
+知足者常乐	zhi zu zhe chang le	14
+一物降一物	yi wu xiang yi wu	14
+人心隔肚皮	ren xin ge du pi	14
+病来如山倒	bing lai ru shan dao	14
+八字没一撇	ba zi mei yi pie	14
+名师出高徒	ming shi chu gao tu	14
+皮笑肉不笑	pi xiao rou bu xiao	14
+十八般武艺	shi ba ban wu yi	14
+他乡遇故知	ta xiang yu gu zhi	14
+碰一鼻子灰	peng yi bi zi hui	14
+看人下菜碟	kan ren xia cai die	14
+打个圆场	da ge yuan chang	14
+说曹操曹操到	shuo cao cao cao cao dao	14
+好心办坏事	hao xin ban huai shi	14
+好心当成驴肝肺	hao xin dang cheng lv gan fei	14
+一分钱一分货	yi fen qian yi fen huo	14
+吃软不吃硬	chi ruan bu chi ying	14
+一山不容二虎	yi shan bu rong er hu	14
+刀子嘴豆腐心	dao zi zui dou fu xin	14
+纸包不住火	zhi bao bu zhu huo	14
+赶早不赶晚	gan zao bu gan wan	14
+伸手不打笑脸人	shen shou bu da xiao lian ren	14
+计划赶不上变化	ji hua gan bu shang bian hua	14
+此一时彼一时	ci yi shi bi yi shi	14
+皇上不急太监急	huang shang bu ji tai jian ji	14
+吃着碗里看着锅里	chi zhe wan li kan zhe guo li	14
+人怕出名猪怕壮	ren pa chu ming zhu pa zhuang	14
+水至清则无鱼	shui zhi qing ze wu yu	14
+跳进黄河也洗不清	tiao jin huang he ye xi bu qing	14
+有理走遍天下	you li zou bian tian xia	14
+不见棺材不掉泪	bu jian guan cai bu diao lei	14
+不撞南墙不回头	bu zhuang nan qiang bu hui tou	14
+没事偷着乐	mei shi tou zhe le	14
+三天打鱼两天晒网	san tian da yu liang tian shai wang	14
+一回生二回熟	yi hui sheng er hui shu	14
+远水救不了近火	yuan shui jiu bu liao jin huo	14
+船到桥头自然直	chuan dao qiao tou zi ran zhi	14
+车到山前必有路	che dao shan qian bi you lu	14
+吃一堑长一智	chi yi qian zhang yi zhi	14
+心急吃不了热豆腐	xin ji chi bu liao re dou fu	14
+一口吃不成胖子	yi kou chi bu cheng pang zi	14
+伸头一刀缩头一刀	shen tou yi dao suo tou yi dao	14
+八竿子打不着	ba gan zi da bu zhao	14
+一竿子打翻一船人	yi gan zi da fan yi chuan ren	14
+货比三家不吃亏	huo bi san jia bu chi kui	14
+烂泥扶不上墙	lan ni fu bu shang qiang	14
+有一说一	you yi shuo yi	14
+说者无心听者有意	shuo zhe wu xin ting zhe you yi	14
+说到做到	shuo dao zuo dao	14
+一拍脑门	yi pai nao men	14
+兵来将挡水来土掩	bing lai jiang dang shui lai tu yan	14
+一步错步步错	yi bu cuo bu bu cuo	14
+打破砂锅问到底	da po sha guo wen dao di	14
+不怕一万就怕万一	bu pa yi wan jiu pa wan yi	14
+不到黄河心不死	bu dao huang he xin bu si	14
+有理说不清	you li shuo bu qing	14
+当局者迷旁观者清	dang ju zhe mi pang guan zhe qing	14
+人无远虑必有近忧	ren wu yuan lv bi you jin you	14
+一分价钱一分货	yi fen jia qian yi fen huo	14
+对事不对人	dui shi bu dui ren	14
+赶得早不如赶得巧	gan de zao bu ru gan de qiao	14
+老马也有失蹄时	lao ma ye you shi ti shi	14
+这山望着那山高	zhe shan wang zhe na shan gao	14
+天底下没有新鲜事	tian di xia mei you xin xian shi	14
+说得轻巧	shuo de qing qiao	14
+成事不足败事有余	cheng shi bu zu bai shi you yu	14
+话到嘴边	hua dao zui bian	14
+# 日常口语
+我寻思着	wo xun si zhe	12
+怎么个事	zen me ge shi	12
+这谁顶得住	zhe shei ding de zhu	12
+你定就好	ni ding jiu hao	12
+你可拉倒吧	ni ke la dao ba	12
+可把我急坏了	ke ba wo ji huai le	12
+你还别说	ni hai bie shuo	12
+你说巧不巧	ni shuo qiao bu qiao	12
+有这回事	you zhe hui shi	12
+帮我留一份	bang wo liu yi fen	12
+我顺路	wo shun lu	12
+来不来得及	lai bu lai de ji	12
+开车慢点	kai che man dian	12
+我马上就到	wo ma shang jiu dao	12
+没事你忙	mei shi ni mang	12
+你看着办吧	ni kan zhe ban ba	12
+说好了啊	shuo hao le a	12
+要不改天吧	yao bu gai tian ba	12
+啥时候有空	sha shi hou you kong	12
+哪儿跟哪儿啊	na er gen na er a	12
+哪跟哪啊	na gen na a	12
+说好听点	shuo hao ting dian	12
+有话直说	you hua zhi shuo	12
+我就随口一说	wo jiu sui kou yi shuo	12
+开个玩笑	kai ge wan xiao	12
+别跟我客气	bie gen wo ke qi	12
+让你久等了	rang ni jiu deng le	12
+刚看到消息	gang kan dao xiao xi	12
+没顾上回	mei gu shang hui	12
+手头有点事	shou tou you dian shi	12
+刚才卡了	gang cai ka le	12
+脑子没转过来	nao zi mei zhuan guo lai	12
+一时没想起来	yi shi mei xiang qi lai	12
+这就尴尬了	zhe jiu gan ga le	12
+我也是服了	wo ye shi fu le	12
+我人傻了	wo ren sha le	12
+那可不嘛	na ke bu ma	12
+我说呢	wo shuo ne	12
+有点东西	you dian dong xi	12
+忙活半天	mang huo ban tian	12
+白忙活了	bai mang huo le	12
+差点意思	cha dian yi si	12
+心里没底	xin li mei di	12
+这还差不多	zhe hai cha bu duo	12
+心里踏实多了	xin li ta shi duo le	12
+托你的福	tuo ni de fu	12
+多亏有你	duo kui you ni	12
+心领了	xin ling le	12
+那是必须的	na shi bi xu de	12
+那必须的	na bi xu de	12
+差不多得了	cha bu duo de le	12
+那可说不准	na ke shuo bu zhun	12
+我也说不准	wo ye shuo bu zhun	12
+想都别想	xiang dou bie xiang	12
+等不及了	deng bu ji le	12
+这可咋整	zhe ke za zheng	12
+怎么说呢	zen me shuo ne	12
+这么回事	zhe me hui shi	12
+原来是这样	yuan lai shi zhe yang	12
+有完没完	you wan mei wan	12
+哪里哪里	na li na li	12
+再等等看	zai deng deng kan	12
+笑不活了	xiao bu huo le	12
+怪不好意思的	guai bu hao yi si de	12
+有事说一声	you shi shuo yi sheng	12
+到了没	dao le mei	12
+早点歇着	zao dian xie zhe	12
+一切顺利	yi qie shun li	12
+假期愉快	jia qi yu kuai	12
+开工大吉	kai gong da ji	12
+红包拿来	hong bao na lai	12
+过年好	guo nian hao	12
+年年有余	nian nian you yu	12
+新婚快乐	xin hun kuai le	12
+毕业快乐	bi ye kuai le	12
+得偿所愿	de chang suo yuan	12
+改天请你吃饭	gai tian qing ni chi fan	12
+到时候再看	dao shi hou zai kan	12
+听你这么一说	ting ni zhe me yi shuo	12
+这么一说	zhe me yi shuo	12
+有一阵子了	you yi zhen zi le	12
+过两天再说	guo liang tian zai shuo	12
+去哪儿吃	qu na er chi	12
+吃点啥	chi dian sha	12
+吃饱了撑的	chi bao le cheng de	12
+不吃白不吃	bu chi bai bu chi	12
+先垫垫肚子	xian dian dian du zi	12
+凑合一下	cou he yi xia	12
+将就一下	jiang jiu yi xia	12
+我请客	wo qing ke	12
+再来一份	zai lai yi fen	12
+一时半会儿	yi shi ban hui er	12
+先忙你的	xian mang ni de	12
+刚下地铁	gang xia di tie	12
+快到楼下了	kuai dao lou xia le	12
+一会儿就到	yi hui er jiu dao	12
+别放心上	bie fang xin shang	12
+一码归一码	yi ma gui yi ma	12
+我先撤了	wo xian che le	12
+真的服了	zhen de fu le	12
+你可真行	ni ke zhen xing	12
+还得是你	hai dei shi ni	12
+且行且珍惜	qie xing qie zhen xi	12
+知道了没	zhi dao le mei	12
+知道就好	zhi dao jiu hao	12
+别提了	bie ti le	12
+那倒不至于	na dao bu zhi yu	12
+放心好了	fang xin hao le	12
+不麻烦	bu ma fan	12
+别想太多	bie xiang tai duo	12
+这都哪跟哪	zhe dou na gen na	12
+不凑巧	bu cou qiao	12
+白跑一趟	bai pao yi tang	12
+说漏嘴了	shuo lou zui le	12
+一不留神	yi bu liu shen	12
+一转眼的工夫	yi zhuan yan de gong fu	12
+差点忘了	cha dian wang le	12
+# 老梗和网络用语
+脑洞大开	nao dong da kai	10
+打酱油	da jiang you	10
+楼上正解	lou shang zheng jie	10
+火星文	huo xing wen	10
+有图有真相	you tu you zhen xiang	10
+求出处	qiu chu chu	10
+神马都是浮云	shen ma dou shi fu yun	10
+不明觉厉	bu ming jue li	10
+喜大普奔	xi da pu ben	10
+人艰不拆	ren jian bu chai	10
+我也是醉了	wo ye shi zui le	10
+臣妾做不到	chen qie zuo bu dao	10
+你开心就好	ni kai xin jiu hao	10
+累觉不爱	lei jue bu ai	10
+躺着也中枪	tang zhe ye zhong qiang	10
+这个可以有	zhe ge ke yi you	10
+羡慕嫉妒恨	xian mu ji du hen	10
+洗洗睡吧	xi xi shui ba	10
+深夜放毒	shen ye fang du	10
+有钱任性	you qian ren xing	10
+也是蛮拼的	ye shi man pin de	10
+风中凌乱	feng zhong ling luan	10
+内牛满面	nei niu man mian	10
+吐槽无力	tu cao wu li	10
+无力吐槽	wu li tu cao	10
+抢车位	qiang che wei	10
+抢沙发	qiang sha fa	10
+挖坟帖	wa fen tie	10
+神回复	shen hui fu	10
+围观群众	wei guan qun zhong	10
+不明真相的群众	bu ming zhen xiang de qun zhong	10
+吃瓜群众	chi gua qun zhong	10
+前排围观	qian pai wei guan	10
+路过留名	lu guo liu ming	10
+留个脚印	liu ge jiao yin	10
+看帖不回	kan tie bu hui	10
+见光死	jian guang si	10
+暴露年龄	bao lu nian ling	10
+时代的眼泪	shi dai de yan lei	10
+满满的回忆	man man de hui yi	10
+青春回来了	qing chun hui lai le	10
+杀马特	sha ma te	10
+空间留言	kong jian liu yan	10
+空间说说	kong jian shuo shuo	10
+踩空间	cai kong jian	10
+加我好友	jia wo hao you	10
+隐身可见	yin shen ke jian	10
+特别关心	te bie guan xin	10
+好友验证	hao you yan zheng	10
+自拍神器	zi pai shen qi	10
+网吧包夜	wang ba bao ye	10
+通宵上网	tong xiao shang wang	10
+拨号上网	bo hao shang wang	10
+复读机	fu du ji	10
+外焦里嫩	wai jiao li nen	10
+秒杀全场	miao sha quan chang	10
+被迫营业	bei po ying ye	10
+前方高能	qian fang gao neng	10
+细思恐极	xi si kong ji	10
+不要在意这些细节	bu yao zai yi zhe xie xi jie	10
+有钱就是任性	you qian jiu shi ren xing	10
+节操碎一地	jie cao sui yi di	10
+整个人都不好了	zheng ge ren dou bu hao le	10
+深藏功与名	shen cang gong yu ming	10
+心好累	xin hao lei	10
+感觉不会再爱了	gan jue bu hui zai ai le	10
+莫名喜感	mo ming xi gan	10
+键盘侠	jian pan xia	10
+亲测有效	qin ce you xiao	10
+画面太美	hua mian tai mei	10
+毁三观	hui san guan	10
+三观尽毁	san guan jin hui	10
+真香定律	zhen xiang ding lv	10
+我就笑笑不说话	wo jiu xiao xiao bu shuo hua	10
+坐等更新	zuo deng geng xin	10
+在线等挺急的	zai xian deng ting ji de	10
+我太难了	wo tai nan le	10
+求心理阴影面积	qiu xin li yin ying mian ji	10
+说多了都是泪	shuo duo le dou shi lei	10
+太有才了	tai you cai le	10
+吓死宝宝了	xia si bao bao le	10

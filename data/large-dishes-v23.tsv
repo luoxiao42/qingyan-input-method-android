@@ -1,0 +1,202 @@
+# Qingyan v23. Original additions MIT. Editorial scores. See NOTICE.md.
+# 肉类与分切
+鸡边腿	ji bian tui	56
+梅头肉	mei tou rou	8
+梅花瘦肉	mei hua shou rou	56
+猪前腿肉	zhu qian tui rou	56
+猪后腿肉	zhu hou tui rou	56
+后臀尖	hou tun jian	56
+前臀尖	qian tun jian	56
+猪里脊	zhu li ji	56
+猪里脊肉	zhu li ji rou	56
+大里脊	da li ji	56
+猪柳肉	zhu liu rou	56
+猪展肉	zhu zhan rou	56
+猪脊骨	zhu ji gu	56
+猪龙骨	zhu long gu	8
+猪软骨	zhu ruan gu	56
+猪月牙骨	zhu yue ya gu	56
+月牙骨	yue ya gu	8
+猪网油	zhu wang you	8
+猪油渣	zhu you zha	8
+带皮五花肉	dai pi wu hua rou	56
+去皮五花肉	qu pi wu hua rou	56
+二刀肉	er dao rou	8
+夹心肉	jia xin rou	56
+护心肉	hu xin rou	56
+猪口条	zhu kou tiao	56
+猪肚丝	zhu du si	8
+猪脚圈	zhu jiao quan	56
+肥瘦相间	fei shou xiang jian	56
+三肥七瘦	san fei qi shou	16
+牛前腱	niu qian jian	56
+牛后腱	niu hou jian	56
+牛坑腩	niu keng nan	56
+牛筋腩	niu jin nan	8
+牛肋骨	niu lei gu	8
+牛仔骨	niu zai gu	8
+牛肋排	niu lei pai	56
+胸口油	xiong kou you	56
+牛腩煲	niu nan bao	8
+五花趾	wu hua zhi	56
+三花趾	san hua zhi	56
+兔腿肉	tu tui rou	56
+鸡全腿	ji quan tui	56
+鸡琵琶腿	ji pi pa tui	56
+去骨鸡腿肉	qu gu ji tui rou	56
+去皮鸡腿	qu pi ji tui	56
+鸡胸脯	ji xiong pu	56
+鸡里脊	ji li ji	56
+鸡全翅	ji quan chi	8
+鸡锁骨	ji suo gu	56
+鸡脆骨	ji cui gu	56
+无骨凤爪	wu gu feng zhao	56
+鸭边腿	ya bian tui	56
+鸭翅膀	ya chi bang	8
+鲜鸭血	xian ya xue	56
+鹅翅膀	e chi bang	56
+鹅掌翼	e zhang yi	8
+鸽子肉	ge zi rou	56
+# 川渝家常
+乐山钵钵鸡	le shan bo bo ji	16
+红油钵钵鸡	hong you bo bo ji	56
+藤椒钵钵鸡	teng jiao bo bo ji	56
+重庆老火锅	chong qing lao huo guo	56
+清油火锅	qing you huo guo	16
+牛肉小面	niu rou xiao mian	56
+甜皮鸭	tian pi ya	56
+口水兔	kou shui tu	8
+自贡冷吃兔	zi gong leng chi tu	56
+冷吃牛肉	leng chi niu rou	56
+椒麻鱼	jiao ma yu	56
+冒烤鸭	mao kao ya	56
+冒脑花	mao nao hua	8
+冒肥肠	mao fei chang	56
+麻辣香肠	ma la xiang chang	56
+川味香肠	chuan wei xiang chang	56
+干煸肥肠	gan bian fei chang	16
+干煸牛肉丝	gan bian niu rou si	56
+干锅排骨	gan guo pai gu	16
+干锅鸡翅	gan guo ji chi	56
+干锅牛蛙	gan guo niu wa	56
+干锅虾	gan guo xia	56
+麻辣干锅	ma la gan guo	56
+乐山跷脚牛肉	le shan qiao jiao niu rou	56
+跷脚牛肉	qiao jiao niu rou	56
+川味回锅肉	chuan wei hui guo rou	56
+蒜苗回锅肉	suan miao hui guo rou	56
+青椒回锅肉	qing jiao hui guo rou	56
+歌乐山辣子鸡	ge le shan la zi ji	56
+辣子鸡块	la zi ji kuai	56
+豆瓣鱼	dou ban yu	56
+水煮鱼片	shui zhu yu pian	16
+鱼香茄盒	yu xiang jia he	56
+鱼香茄饼	yu xiang jia bing	56
+鱼香肉末	yu xiang rou mo	56
+肉末豇豆	rou mo jiang dou	16
+酸豆角炒肉末	suan dou jiao chao rou mo	56
+烂肉豇豆	lan rou jiang dou	56
+泡椒猪肝	pao jiao zhu gan	56
+泡椒腰花	pao jiao yao hua	56
+火爆肥肠	huo bao fei chang	16
+火爆肝尖	huo bao gan jian	56
+泡椒鸡杂	pao jiao ji za	56
+酸菜鱼片	suan cai yu pian	56
+酸菜肥肠	suan cai fei chang	16
+酸菜肉丝	suan cai rou si	56
+酸汤肥牛	suan tang fei niu	56
+青花椒鱼	qing hua jiao yu	56
+藤椒鱼	teng jiao yu	56
+来凤鱼	lai feng yu	56
+豆花牛肉	dou hua niu rou	16
+竹笋烧牛肉	zhu sun shao niu rou	56
+萝卜烧牛肉	luo bo shao niu rou	56
+肥肠鸡	fei chang ji	8
+芋儿鸡	yu er ji	56
+酸萝卜老鸭汤	suan luo bo lao ya tang	56
+砂锅米线	sha guo mi xian	56
+现炸酥肉	xian zha su rou	56
+夹沙肉	jia sha rou	56
+酥肉汤	su rou tang	8
+冰汤圆	bing tang yuan	8
+# 广东菜与茶点
+酱油鸡	jiang you ji	56
+盐焗鸡翅	yan ju ji chi	56
+沙姜鸡	sha jiang ji	8
+沙姜猪手	sha jiang zhu shou	56
+胡椒猪肚鸡	hu jiao zhu du ji	56
+啫啫鸡煲	zhe zhe ji bao	16
+啫啫排骨	zhe zhe pai gu	56
+豉汁排骨	chi zhi pai gu	56
+豉汁凤爪	chi zhi feng zhao	56
+蒸凤爪	zheng feng zhao	56
+虎皮凤爪	hu pi feng zhao	56
+鲜虾烧卖	xian xia shao mai	56
+蟹籽烧卖	xie zi shao mai	56
+蜜汁叉烧包	mi zhi cha shao bao	56
+叉烧肠	cha shao chang	56
+肠粉酱汁	chang fen jiang zhi	56
+鲜虾肠粉	xian xia chang fen	56
+牛肉肠粉	niu rou chang fen	56
+鸡蛋肠粉	ji dan chang fen	56
+叉烧肠粉	cha shao chang fen	56
+布拉肠	bu la chang	56
+陈村粉	chen cun fen	8
+陈皮牛肉丸	chen pi niu rou wan	56
+潮汕牛肉丸	chao shan niu rou wan	56
+鱼皮饺	yu pi jiao	56
+上汤娃娃菜	shang tang wa wa cai	56
+上汤菠菜	shang tang bo cai	16
+蒜蓉蒸虾	suan rong zheng xia	56
+避风塘炒蟹	bi feng tang chao xie	56
+避风塘炒虾	bi feng tang chao xia	56
+姜葱焗蟹	jiang cong ju xie	56
+椒盐濑尿虾	jiao yan lai niao xia	56
+椒盐鱿鱼	jiao yan you yu	56
+椒盐九肚鱼	jiao yan jiu du yu	56
+豉椒炒花甲	chi jiao chao hua jia	56
+豉椒排骨	chi jiao pai gu	56
+豉汁蒸鱼	chi zhi zheng yu	56
+清蒸石斑鱼	qing zheng shi ban yu	56
+客家酿豆腐	ke jia niang dou fu	56
+客家咸鸡	ke jia xian ji	56
+客家小炒	ke jia xiao chao	56
+菠萝咕咾肉	bo luo gu lao rou	56
+酸甜排骨	suan tian pai gu	16
+脆皮烧肉	cui pi shao rou	56
+脆皮烧鹅	cui pi shao e	16
+深井烧鹅	shen jing shao e	56
+广式烧鹅	guang shi shao e	56
+烧鹅饭	shao e fan	8
+烧鸭饭	shao ya fan	56
+烧腊饭	shao la fan	56
+烧腊双拼	shao la shuang pin	56
+双拼饭	shuang pin fan	8
+烧味拼盘	shao wei pin pan	56
+明炉烧鸭	ming lu shao ya	56
+烧乳猪	shao ru zhu	56
+红烧乳鸽	hong shao ru ge	56
+豉油皇炒面	chi you huang chao mian	16
+湿炒牛河	shi chao niu he	56
+星洲炒米	xing zhou chao mi	56
+广东炒饭	guang dong chao fan	56
+腊味煲仔饭	la wei bao zai fan	56
+排骨煲仔饭	pai gu bao zai fan	56
+窝蛋牛肉饭	wo dan niu rou fan	16
+咸鱼鸡粒炒饭	xian yu ji li chao fan	56
+猪杂汤	zhu za tang	56
+牛杂煲	niu za bao	8
+柱侯牛腩	zhu hou niu nan	56
+鲜虾云吞	xian xia yun tun	56
+牛腩面	niu nan mian	8
+炒牛河	chao niu he	8
+汤河粉	tang he fen	8
+生滚粥	sheng gun zhou	56
+潮汕砂锅粥	chao shan sha guo zhou	56
+砂锅海鲜粥	sha guo hai xian zhou	56
+五指毛桃鸡	wu zhi mao tao ji	56
+冬瓜薏米汤	dong gua yi mi tang	56
+菜干猪骨汤	cai gan zhu gu tang	16
+杏仁糊	xing ren hu	56
+陈皮红豆沙	chen pi hong dou sha	56
+腐竹鸡蛋糖水	fu zhu ji dan tang shui	56
