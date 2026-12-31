@@ -295,7 +295,7 @@ public:
     // candidates share the exact same context at a position.
     int rerank(const int* prefix,int prefixLen,const int* tokens,const int* decScores,
                int count,int seqLen,float lambda,int maxEvals=28,unsigned char* recent=nullptr,
-               int* runner=nullptr,void* scratch=nullptr) const {
+               int* runner=nullptr,void* scratch=nullptr,float* lead=nullptr) const {
         if(count<2 || count>8 || seqLen<1 || seqLen>48 || prefixLen<0 || prefixLen>4) return 0;
         if(prefixLen && (!prefix || !valid(prefix,prefixLen))) return 0;
         if(!tokens || !decScores || !valid(tokens,count*seqLen)) return 0;
@@ -478,6 +478,7 @@ public:
                 second=k; nextVal=val;
             }
         }
+        if(lead && second>=0) *lead=bestVal-nextVal;
         if(runner) *runner=second;
         return best;
     }

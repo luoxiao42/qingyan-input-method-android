@@ -259,7 +259,7 @@ bool Decoder::push(char key) {
     graph.begin(length);
     // Only the model-backed keypad search needs extra competing paths.
     // Keep the eight independent reading slots and the foreground beam intact.
-    frame.limit=wide && layout==Layout::Digits && primary && primary->keypad ? beam : normalBeam;
+    frame.limit=exactOnly ? 6 : wide && layout==Layout::Digits && primary && primary->keypad ? beam : normalBeam;
     frame.count = frame.active = 0;
     frame.carried=false;
     frame.mixedCount=0;
@@ -298,6 +298,7 @@ bool Decoder::push(char key) {
             const int bonus=(sorted && contextual ? model->maxGain : 0)+
                 (layout==Layout::Digits && start ? ranking::maxJoin : 0);
             for (unsigned j = 0; j < n.exact; ++j) {
+                if(exactOnly && sorted && j>=16) break;
                 unsigned id = index.ids[n.ids + j];
                 const auto& word = words.entry(img, id);
                 if (!matches(start, word)) continue;
@@ -350,6 +351,7 @@ bool Decoder::push(char key) {
             }
         }
     }
+    if(exactOnly) return true;
     if(fuzzyMask && layout==Layout::Letters && !locked) fuzzyExpand(frame);
     if(layout==Layout::Letters && !locked && !strchr(keys,'\'')) mix(frame);
     if(layout==Layout::Letters && !frame.count && length>=2 && !frame.node(length)) {
@@ -452,7 +454,7 @@ int Decoder::segments(Results& output,int offset,const char* sound) const {
     return -1;
 }
 
-bool Decoder::sync(Layout l, const char *s, const char *reading, History seed, unsigned fuzzy) {
+bool Decoder::sync(Layout l, const char *s, const char *reading, History seed, unsigned fuzzy, bool exact) {
     int n = 0;
     while (s[n]) {
         if (n == kLimit) return false;
@@ -480,9 +482,11 @@ bool Decoder::sync(Layout l, const char *s, const char *reading, History seed, u
     }
     if (!model || !n) seed=0;
     if (l != Layout::Letters || used > 0) fuzzy=0;
-    if (frames[0].paths[0].context != seed || layout != l || fuzzyMask != fuzzy || used != locked || (used && (memcmp(lock, letters, used)
+    exact=exact && l==Layout::Letters && !fuzzy && !used;
+    if (exactOnly!=exact || frames[0].paths[0].context != seed || layout != l || fuzzyMask != fuzzy || used != locked || (used && (memcmp(lock, letters, used)
             || memcmp(ends, cuts, used * sizeof(bool))))) {
         clear(l);
+        exactOnly=exact;
         fuzzyMask=fuzzy;
         frames[0].paths[0].context=seed;
         locked = used;
@@ -604,7 +608,7 @@ void Decoder::suggest(Results& out, bool standalone) const {
                         whole.exact==1 || w.weight>=words.entry(img, index.ids[whole.ids+1]).weight+8));
                 // Reserve one slot for a frequent continuation of the exact
                 // text AND reading. Never promote unrelated T9 collisions.
-                if(!locked && !strchr(keys,39)) {
+                if(!exactOnly && !locked && !strchr(keys,39)) {
                     int best=w.weight;
                     unsigned choice=0;
                     size_t bytes=strlen(w.reading);
@@ -638,6 +642,13 @@ void Decoder::suggest(Results& out, bool standalone) const {
         ranked.insert(p);
     }
 
+    if(exactOnly) {
+        // Preserve the anchor and existing first path. The repair worker can
+        // compare homophones from the same completed beam without a second search.
+        int limit=layout==Layout::Letters ? 6 : 1;
+        for(int i=0;i<ranked.count && out.count<limit;i++) emit(ranked.paths[i],out);
+        return;
+    }
     // Predict the unfinished last syllable, including when earlier words are complete.
     for (int start = length>48?length-48:0; start < length; ++start) {
         unsigned node = frame.node(length-start);

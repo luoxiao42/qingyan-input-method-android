@@ -25,7 +25,6 @@ public final class QingyanService extends InputMethodService {
             java.util.concurrent.Executors.newSingleThreadExecutor();
     private volatile Neural neural;
     private volatile int generation;
-    private boolean scoring;
     // Invalidate pending callbacks immediately. Wipe on the same FIFO as
     // inference so an in-flight write cannot repopulate a cleared window.
     private void clearNeuralContext() {
@@ -52,15 +51,16 @@ public final class QingyanService extends InputMethodService {
                 readings.locked() || !pending.fixed().isEmpty() || pending.moving() ||
                 pending.tail().indexOf(39)>=0) return;
         int ticket=generation;
-        // Leave the main .gram result immediately usable. No queued inference
-        // during a burst, and never apply a late change to a touched list.
+        // Count time spent waiting for the grammar worker toward the same
+        // quiet period. Never change a list after another key or selection.
         long start=android.os.SystemClock.uptimeMillis();
         ui.postDelayed(()->{
-            if(ticket!=generation || network!=neural || !plainField() || scoring) return;
+            if(ticket!=generation || network!=neural || !plainField() || scorer.isShutdown()) return;
             boolean digits=nine, reuse=learning();
             String raw=pending.tail(),previous=localTail();
             if(anchored && previous.isEmpty()) return;
-            scoring=true;
+            // A previous prefix may still be scoring. Keep the latest request
+            // on the serial worker and reject superseded tickets before inference.
             scorer.execute(()->{
                 String[] result=pairs;
                 try {
@@ -69,7 +69,6 @@ public final class QingyanService extends InputMethodService {
                 } finally {
                     String[] finalResult=result;
                     ui.post(()->{
-                        scoring=false;
                         if(finalResult==pairs || ticket!=generation || network!=neural || !plainField() ||
                                 board==null || android.os.SystemClock.uptimeMillis()-start>180) return;
                         choices=mixed(pending.refine(finalResult),ranked);
@@ -78,7 +77,7 @@ public final class QingyanService extends InputMethodService {
                     });
                 }
             });
-        },42);
+        },ranked==null ? 42L : Math.max(0L,42L-(start-lastSearch)));
     }
     void spaceDown() {
         generation++;
@@ -99,21 +98,32 @@ public final class QingyanService extends InputMethodService {
     private void retire(Session old) {
         ranker.execute(old::close);
     }
-    private void improve() {
+    private Runnable prepareRanking(String[] direct) {
         Session source=session;
         Session.Request request=source.request();
-        if(request==null || restricted || board==null) return;
+        if(request==null || restricted || board==null) return null;
         // 26-key foreground and background share the same beam width and grammar seed;
         // only run background rank when 9-key needs the wider beam or a repair needs scoring.
-        if(!request.digits && repair==null && !request.tryNeighbors) return;
+        if(!request.digits && repair==null && !request.tryNeighbors && request.edges==null) return null;
         lastSearch=android.os.SystemClock.uptimeMillis();
         waiting=request;
+        request.searchStartNanos=System.nanoTime();
         String[] alternate=repair;
-        ranker.execute(() -> {
+        // Only unpinned, unedited full-keyboard requests have edges. The
+        // foreground used the same grammar, beam and history for this literal.
+        // Keep a snapshot before the UI mixes in shortcuts or personal words.
+        String[] literal=request.edges==null ? null : direct.clone();
+        if(literal!=null) {
+            request.scores=source.scores();
+            request.whole=source.wholeMask();
+            request.anchored=source.anchored();
+        }
+        return () -> {
             if(waiting!=request) return;
-            String[] result=neural==null ? source.rank(request) : source.rankForRerank(request);
+            String[] result=literal!=null ? literal :
+                    neural==null ? source.rank(request) : source.rankForRerank(request);
             if(waiting!=request || result==null) return;
-            source.rankRepair(request,alternate);
+            source.rankRepair(request,alternate,()->waiting==request);
             if(waiting!=request || (result.length==0 && request.corrected==null)) return;
             request.completed=result;
             ui.post(() -> {
@@ -128,7 +138,7 @@ public final class QingyanService extends InputMethodService {
                     render();
                 }
             });
-        });
+        };
     }
     private final DictionaryStore.Listener packs = next -> {
         if (staged != null) retire(staged);
@@ -1382,7 +1392,9 @@ public final class QingyanService extends InputMethodService {
         String raw=pending.tail();
         if(!nine) items=Mixed.add(py->session.lookupTop(false,py),dictionary,raw,items);
         if(!readings.locked()) {
-            if(repair!=null) items=RepairPolicy.merge(nine,raw,pending.hints(),items,repair,repairMargin,session.commonReadings());
+            if(repair!=null) items=RepairPolicy.merge(nine,raw,pending.hints(),items,repair,repairMargin,session.commonReadings() || (!nine && (session.wholeMask()&1)!=0),ranked!=null && ranked.joint,ranked!=null && ranked.collapsed);
+            if(ranked!=null && ranked.pool!=null && repair!=null && items.length>=2 &&
+                    items[0].equals(repair[0])) items=ranked.pool.extend(items);
             if(nine && !pending.moving()) items=Mixed.addNine(raw,items);
         }
         if(!readings.locked() && learning())
@@ -1429,6 +1441,7 @@ public final class QingyanService extends InputMethodService {
         if(!readings.locked() && !english && !restricted && pending.canSegment() && pending.fixed().isEmpty()
                 && !pending.moving() && pending.length()>=4) {
             String raw=pending.all(),hints=pending.hints();
+            if(!nine) raw=Revision.pinyinKeys(raw);
             // Fixed trace labels only. Never expose the input or candidate text.
             boolean trace=android.os.Build.VERSION.SDK_INT>=29 && android.os.Trace.isEnabled();
             if(raw.length()<=16) {
@@ -1447,12 +1460,15 @@ public final class QingyanService extends InputMethodService {
                 finally { if(trace) android.os.Trace.endSection(); }
             }
             if(repair==null && session.request()!=null) session.request().considerNeighbors(direct,hints);
+            if(!nine && session.request()!=null && !Mixed.exactTerm(raw)) session.request().considerEdits(direct,hints);
         }
-        improve();
+        Runnable ranking=prepareRanking(direct);
         choices=mixed(direct,null);
         syncInline();
         if(waiting==null) consider(direct,session.scores(),session.hasModel(),session.anchored(),session.wholeMask(),null);
         render();
+        // Publish the literal before waking the CPU-heavy correction worker.
+        if(ranking!=null && !ranker.isShutdown()) ranker.execute(ranking);
     }
 
     void revise(int position, String letter, String reading) {
@@ -1579,6 +1595,7 @@ public final class QingyanService extends InputMethodService {
         return null;
     }
 
+    private int grammarCommits;
     private void sendChoice(String value,boolean explicit) {
         if(traditional() && !english && !restricted) { ensureTraditional(); value=Traditional.convert(value); }
         String keys=pending.all(),last=previousPick,prior=localTail(),recent=recentCommitted;
@@ -1593,6 +1610,8 @@ public final class QingyanService extends InputMethodService {
             forgetInline();
         }
         int prefixCount=pending.prefixCount();
+        boolean learnChoice=eligible && explicit && learning() &&
+                (prefixCount>0 || Personal.compatible(keys,value,choices));
         boundary();
         reset();
         // Smart decimal point: in Chinese mode, typing '。' right after an ASCII digit outputs '.'
@@ -1604,11 +1623,13 @@ public final class QingyanService extends InputMethodService {
             }
         }
         String committed=write(value,composingLen);
+        if(committed!=null && !keys.isEmpty() && session.hasModel() && (++grammarCommits&3)==0)
+            ranker.execute(session::retireGrammar);
         if(committed!=null && eligible) {
             previousTail=Session.tail(value);
             if(prefs.getBoolean("cursorContext",true))
                 cursorTail=value.length()>=4?previousTail:Session.tail(prior+value);
-            if(explicit && learning() && personal.select(keys,value,last,prefixCount)) {
+            if(learnChoice && personal.select(keys,value,last,prefixCount)) {
                 previousPick=value;
                 if(personal.persistentEdit()) persist();
             }

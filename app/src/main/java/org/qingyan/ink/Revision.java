@@ -28,6 +28,30 @@ final class Revision {
     }
     private static final String MAP = "22233344455566677778889999";
 
+    // Lookup spelling only. Keep the original key span for editing, raw commit and English.
+    static String pinyinKeys(String raw) {
+        if (raw.indexOf('v') < 0 && raw.indexOf("ue") < 0) return raw;
+        char[] keys = null;
+        for (int i=1; i<raw.length(); i++) {
+            char prev=raw.charAt(i-1), c=raw.charAt(i);
+            if (c=='v' && "jqxy".indexOf(prev)>=0) {
+                c='u';
+            } else if (c=='u' && (prev=='n' || prev=='l') && raw.startsWith("e",i+1)) {
+                // Preserve a separate er/en/ei after nu or lu. An explicit cut
+                // between u and e already prevents the alias.
+                if (i+2<raw.length()) {
+                    char next=raw.charAt(i+2);
+                    if (next=='i' || ((next=='r' || next=='n') &&
+                            (i+3==raw.length() || "aeiouv".indexOf(raw.charAt(i+3))<0))) continue;
+                }
+                c='v';
+            } else continue;
+            if (keys==null) keys=raw.toCharArray();
+            keys[i]=c;
+        }
+        return keys==null ? raw : new String(keys);
+    }
+
     static String code(boolean nine, String py) {
         if (!nine) return py;
         StringBuilder digits = new StringBuilder();
@@ -38,7 +62,7 @@ final class Revision {
     // Each bit represents a possible number of keys consumed so far.
     // Keep both paths when e.g. "zh" can mean a digraph or two initials.
     static boolean shorthand(String raw,String reading) {
-        if(raw.isEmpty() || raw.length()>48 || reading.indexOf(39)<0) return false;
+        if(raw.isEmpty() || raw.length()>63 || reading.indexOf(39)<0) return false;
         long positions=1;
         for(int start=0;start<reading.length();) {
             int end=reading.indexOf(39,start);
@@ -61,9 +85,61 @@ final class Revision {
         return (positions&(1L<<raw.length()))!=0;
     }
 
+    // A local omission must preserve both ends of its syllable, the
+    // surrounding syllable boundaries and every other Han character.
+    static boolean syllableGap(String text,String reading,String fixed,String spelling) {
+        if(text.length()!=fixed.length() || spelling.length()!=reading.length()+1) return false;
+        int i=0;
+        while(i<reading.length() && reading.charAt(i)==spelling.charAt(i)) i++;
+        if(i==0 || i==reading.length() || reading.charAt(i-1)==39 || reading.charAt(i)==39 ||
+                spelling.charAt(i)==39 || !reading.regionMatches(i,spelling,i+1,reading.length()-i)) return false;
+        int index=0;
+        for(int k=0;k<i;k++) if(reading.charAt(k)==39) index++;
+        int tail=text.length()-index-1;
+        return tail>=0 && text.regionMatches(0,fixed,0,index) && text.charAt(index)!=fixed.charAt(index)
+                && text.regionMatches(index+1,fixed,index+1,tail);
+    }
+
+    static boolean swapped(String a,String b) {
+        if(a.length()!=b.length() || a.length()<4) return false;
+        int i=0;
+        while(i<a.length() && a.charAt(i)==b.charAt(i)) i++;
+        return i+1<a.length() && a.charAt(i)==b.charAt(i+1) && a.charAt(i+1)==b.charAt(i)
+                && a.regionMatches(i+2,b,i+2,a.length()-i-2);
+    }
+
+    static boolean repeatedTap(String raw,String fixed) {
+        if(raw.length()!=fixed.length()+1) return false;
+        int i=0;
+        while(i<fixed.length() && raw.charAt(i)==fixed.charAt(i)) i++;
+        return i>0 && raw.charAt(i)==raw.charAt(i-1) && fixed.regionMatches(i,raw,i+1,fixed.length()-i);
+    }
+
+    // Cost for an existing proposal that missed the native shortlist.
+    // Reject multi-edit guesses outside the search alphabet.
+    static int editCost(String raw,String fixed,String hints) {
+        if(fixed.isEmpty() || raw.equals(fixed)) return 0;
+        if(swapped(raw,fixed)) return 28;
+        if(repeatedTap(raw,fixed)) return 16;
+        if(raw.length()!=fixed.length()) {
+            String a=raw.length()<fixed.length()?raw:fixed;
+            String b=raw.length()<fixed.length()?fixed:raw;
+            if(b.length()!=a.length()+1) return 0;
+            int i=0;
+            while(i<a.length() && a.charAt(i)==b.charAt(i)) i++;
+            return a.regionMatches(i,b,i+1,a.length()-i)?28:0;
+        }
+        int cost=0,changes=0;
+        for(int i=0;i<fixed.length();i++) if(raw.charAt(i)!=fixed.charAt(i)) {
+            if(++changes>2) return 0;
+            cost+=i<hints.length() && hints.charAt(i)==fixed.charAt(i)?16:28;
+        }
+        return cost;
+    }
+
     static boolean editable(boolean nine, String raw, String[] choices) {
         return choices.length >= 2 && choices[0].length() > 1 &&
-                code(nine, choices[1].replace("'", "")).equals(raw.replace("'", ""));
+                code(nine, choices[1].replace("'", "")).equals((nine ? raw : pinyinKeys(raw)).replace("'", ""));
     }
 
     // A completion or a shorter spelling must not crowd out prefix selection.

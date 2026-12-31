@@ -175,6 +175,11 @@ static jint pairSupport(const Gram& gram,History seed,const Results& out) {
     return static_cast<jint>(mask);
 }
 
+extern "C" JNIEXPORT void JNICALL
+Java_org_qingyan_ink_Session_retireGrammar(JNIEnv*,jclass,jlong handle,jint slice) {
+    if(handle) reinterpret_cast<Local*>(handle)->gram.retireSlice(static_cast<unsigned>(slice));
+}
+
 extern "C" JNIEXPORT jobjectArray JNICALL
 Java_org_qingyan_ink_Session_decode(JNIEnv* env, jclass, jlong handle, jboolean digits, jstring raw, jstring pinned,
                                     jboolean contextual, jlong seed, jintArray scores, jint fuzzy, jboolean standalone) {
@@ -183,7 +188,7 @@ Java_org_qingyan_ink_Session_decode(JNIEnv* env, jclass, jlong handle, jboolean 
     const char* code = env->GetStringUTFChars(raw, nullptr);
     if (!code) return nullptr;
     const char* reading = pinned ? env->GetStringUTFChars(pinned, nullptr) : "";
-    bool ok = reading && session->sync(digits ? Layout::Digits : Layout::Letters, code, reading, static_cast<History>(seed), static_cast<unsigned>(fuzzy));
+    bool ok = reading && session->sync(digits ? Layout::Digits : Layout::Letters, code, reading, static_cast<History>(seed), static_cast<unsigned>(fuzzy),contextual && !standalone);
     if (pinned && reading) env->ReleaseStringUTFChars(pinned, reading);
     env->ReleaseStringUTFChars(raw, code);
     if (!ok) return nullptr;
@@ -612,6 +617,157 @@ static void swappedPair(const Dictionary& words,const char* base,int size,
     offer(buf,digits ? keypadSwapCost : 85);
 }
 
+// Joint edit and segmentation search. Only the grammar worker calls this.
+// Each state retains distinct corrected spellings, not homophone variants.
+// Reuse the existing 28-point substitution cost and the keyboard-edge discount.
+namespace {
+struct SpellPath {
+    static constexpr int limit=63;
+    int score, cost;
+    char code[limit+2];
+};
+struct SpellBeam {
+    static constexpr int width=4;
+    SpellPath paths[width];
+    int count=0;
+    void add(const SpellPath& path) {
+        int pos=0;
+        while(pos<count && strcmp(paths[pos].code,path.code)) ++pos;
+        if(pos<count && paths[pos].score>=path.score) return;
+        if(pos==width && paths[width-1].score>=path.score) return;
+        if(pos==width) --pos;
+        else if(pos==count) ++count;
+        while(pos>0 && paths[pos-1].score<path.score) {
+            paths[pos]=paths[pos-1];
+            --pos;
+        }
+        paths[pos]=path;
+    }
+};
+struct SpellSearch {
+    const Dictionary& words;
+    const Trie& trie;
+    const char* raw;
+    const char* hints;
+    int size;
+    // 0 literal, 1 one substitution, 2 closed (two slips or one other edit).
+    // Keep insertions out of competition with deletions until the end.
+    // A supplied letter often needs the following word to disambiguate it.
+    static constexpr int insertion=3;
+    SpellBeam states[SpellPath::limit+1][4];
+    static constexpr int cost=28;
+    // A supplied letter has to overcome the word cost of a longer path.
+    // Only compensate on broken input, never on a legal literal.
+    int insertCost=cost;
+    void walk(int start,int pos,unsigned node,int edits,int penalty) {
+        const Node& n=trie.nodes[node];
+        if(n.exact && pos>start) {
+            Word word=words.entry(trie.ids[n.ids]);
+            if(word.length>1 || (*word.reading!='n' && *word.reading!='m')) {
+                for(int state=0;state<=insertion;state++) {
+                    if(edits && state && (edits!=1 || state!=1)) continue;
+                    const auto& src=states[start][state];
+                    for(int k=0;k<src.count;k++) {
+                        SpellPath path=src.paths[k];
+                        path.score+=ranking::exact(word,Layout::Letters)-penalty;
+                        path.cost+=penalty;
+                        int len=int(strlen(path.code));
+                        for(auto c=word.reading;*c;c++) if(*c!=39) path.code[len++]=*c;
+                        path.code[len]=0;
+                        states[pos][state+edits].add(path);
+                    }
+                }
+            }
+        }
+        bool fresh=states[start][0].count!=0;
+        bool change=edits<2 && (fresh || (!edits && states[start][1].count));
+        if(pos<size) {
+            unsigned next=trie.step(node,raw[pos]);
+            if(next) walk(start,pos+1,next,edits,penalty);
+        }
+        if(!change) return;
+        if(!edits && fresh && pos<size) {
+            // A duplicate is stronger evidence than an arbitrary extra tap.
+            bool bounce=pos && raw[pos]==raw[pos-1];
+            walk(start,pos+1,node,2,bounce?adjacentSlipCost:cost);
+            if(pos+1<size && raw[pos]!=raw[pos+1]) {
+                unsigned next=trie.step(node,raw[pos+1]);
+                if(next && (next=trie.step(next,raw[pos])))
+                    walk(start,pos+2,next,2,cost);
+            }
+        }
+        for(unsigned a=n.arcs;a<n.arcs+n.degree;a++) {
+            Arc arc=trie.arcs[a];
+            if(pos<size && qwertyNeighbor(raw[pos],arc.symbol))
+                walk(start,pos+1,arc.child,edits+1,penalty+(arc.symbol==hints[pos]?adjacentSlipCost:cost));
+            if(!edits && fresh) walk(start,pos,arc.child,insertion,insertCost);
+        }
+    }
+    SpellBeam run(bool weakLiteral=false) {
+        insertCost=weakLiteral ? cost : adjacentSlipCost;
+        states[0][0].add({});
+        for(int start=0;start<size;start++)
+            if(states[start][0].count || states[start][1].count || states[start][2].count || states[start][insertion].count)
+                walk(start,start,0,0,0);
+        SpellBeam result;
+        if(!weakLiteral && states[size][0].count) return result;
+        for(int e=1;e<=insertion;e++)
+            for(int i=0;i<states[size][e].count;i++) result.add(states[size][e].paths[i]);
+        return result;
+    }
+
+    // One insertion can survive even if substitutions filled the shortlist.
+    const SpellPath* supplemental(const SpellBeam& result) const {
+        if(!result.count) return nullptr;
+        const auto& extra=states[size][insertion];
+        for(int j=0;j<extra.count;j++) {
+            int i=0;
+            while(i<result.count && strcmp(result.paths[i].code,extra.paths[j].code)) ++i;
+            if(i==result.count) return &extra.paths[j];
+        }
+        return nullptr;
+    }
+};
+}
+
+extern "C" JNIEXPORT jobjectArray JNICALL
+Java_org_qingyan_ink_Session_spellings(JNIEnv* env,jclass,jlong handle,jstring raw,jstring hints,jintArray costs,jboolean weakLiteral) {
+    auto* decoder=get(handle);
+    if(!decoder || !decoder->words.ready() || !raw || !hints || !costs ||
+            env->GetArrayLength(costs)<SpellBeam::width) return nullptr;
+    int size=env->GetStringLength(raw);
+    if(size<4 || size>SpellPath::limit || env->GetStringLength(hints)!=size) return nullptr;
+    char code[SpellPath::limit+1],edges[SpellPath::limit];
+    jchar buffer[SpellPath::limit];
+    env->GetStringRegion(raw,0,size,buffer);
+    for(int i=0;i<size;i++) {
+        if(buffer[i]<'a'||buffer[i]>'z') return nullptr;
+        code[i]=char(buffer[i]);
+    }
+    code[size]=0;
+    env->GetStringRegion(hints,0,size,buffer);
+    for(int i=0;i<size;i++) edges[i]=char(buffer[i]);
+    const auto& words=decoder->words;
+    SpellSearch search{words,words.dictionary(Layout::Letters),code,edges,size,{}};
+    SpellBeam beam=search.run(weakLiteral);
+    if(!beam.count) return nullptr;
+    const SpellPath* extra=beam.count<env->GetArrayLength(costs) ? search.supplemental(beam) : nullptr;
+    int count=beam.count+(extra?1:0);
+    auto result=env->NewObjectArray(count,strings,nullptr);
+    if(!result) return nullptr;
+    jint weights[SpellBeam::width+1];
+    for(int i=0;i<count;i++) {
+        const auto& path=i<beam.count?beam.paths[i]:*extra;
+        auto s=env->NewStringUTF(path.code);
+        if(!s) return nullptr;
+        env->SetObjectArrayElement(result,i,s);
+        env->DeleteLocalRef(s);
+        weights[i]=path.cost;
+    }
+    env->SetIntArrayRegion(costs,0,count,weights);
+    return result;
+}
+
 // No touch evidence. Only consider a broken spelling. Find the best
 // segmentation with at most one substitution per word and two overall.
 // Each surviving prefix is walked once, not once per alternative sentence.
@@ -836,7 +992,7 @@ Java_org_qingyan_ink_Session_repairSentence(JNIEnv* env,jclass,jlong handle,jboo
     bool found=false;
     for(int c=0;c<candCount;c++) {
         int len=int(strlen(cands[c]));
-        if(!probe->sync(layout, cands[c], "", 0)) continue;
+        if(!probe->sync(layout, cands[c], "", 0, 0, !digits)) continue;
         probe->suggest(res,false);
         if(res.count==0 || !isFullParse(res.items[0], cands[c], len)) continue;
         int adjusted=res.items[0].score - candPenalty[c];
@@ -928,6 +1084,8 @@ Java_org_qingyan_ink_SentenceRanker_best(JNIEnv* env,jclass,jobject weights,jint
         if(p && (reinterpret_cast<uintptr_t>(p)&3)==0) work=p;
     }
     int second=-1;
-    int best=NextChar(base).rerank(prefixLen?pre:nullptr,prefixLen,flat,scores,count,seqLen,lambda,28,cache,&second,work);
-    return best | ((second+1)<<4);
+    float lead=0;
+    int best=NextChar(base).rerank(prefixLen?pre:nullptr,prefixLen,flat,scores,count,seqLen,lambda,28,cache,&second,work,&lead);
+    // Two four-bit indices, then a flag for a lead below one fused score unit.
+    return best | ((second+1)<<4) | (best>0 && lead<1.f ? 256 : 0);
 }

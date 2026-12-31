@@ -385,6 +385,23 @@ public:
         }
         return found;
     }
+    // The LTS trie is large and immutable. Retire a slice of its read-only
+    // mapping on the rank worker between committed phrases. The file cache
+    // remains available and every node can still be faulted back on demand.
+    void retireSlice(unsigned slice) const {
+#if defined(__ANDROID__) && defined(MADV_DONTNEED)
+        constexpr size_t slices=16;
+        if(mapping==MAP_FAILED || bytes<64u*1024*1024) return;
+        long page=sysconf(_SC_PAGESIZE);
+        if(page<=0) return;
+        size_t span=bytes/slices/page*page;
+        size_t at=slice%slices*span;
+        (void)madvise(static_cast<char*>(mapping)+at,span,MADV_DONTNEED);
+#else
+        (void)slice;
+#endif
+    }
+
     bool load(const char* path) {
         if(!path || table) return false;
         int fd=open(path,O_RDONLY|O_CLOEXEC);

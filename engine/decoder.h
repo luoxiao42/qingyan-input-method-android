@@ -51,7 +51,7 @@ public:
     void clear(Layout l);
     bool push(char key);
     bool pop();
-    bool sync(Layout l,const char* s,const char* reading="",History seed=0,unsigned fuzzy=0);
+    bool sync(Layout l,const char* s,const char* reading="",History seed=0,unsigned fuzzy=0, bool exactOnly=false);
     int syllables(const char** dest, int capacity,bool segmentOnly=false) const;
     // A proposed replacement is not an explicitly typed standalone word.
     void suggest(Results& output, bool standalone=true) const;
@@ -107,6 +107,9 @@ private:
     const LanguageModel* model;
     unsigned fuzzyMask=0;
     bool wide=true;
+    // A repair proposal already has a complete reading. Never allow a
+    // second speculative edit or a completion to change its score.
+    bool exactOnly=false;
     Layout layout;
     int length,locked;
     char lock[kLimit+1];

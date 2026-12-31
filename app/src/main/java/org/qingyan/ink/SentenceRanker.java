@@ -57,6 +57,7 @@ class SentenceRanker {
     String[] rerank(String[] pairs,int[] decScores,String previous,String raw,boolean nine,boolean hasGram,
                     boolean reuse,int whole,int pairSupport) {
         if(pairs.length<4) return pairs;
+        if(!nine) raw=Revision.pinyinKeys(raw);
         boolean single=pairs[0].length()==1;
         boolean abbreviated=false;
         // Editing a phrase still requires multiple syllables. Ranking a
@@ -143,7 +144,11 @@ class SentenceRanker {
                     if(reuse && scratch==null) scratch=ByteBuffer.allocateDirect(SCRATCH_BYTES);
                     int order=best(weights,preOk?pre:null,flat,candScores,count,maxLen,decoderWeight,
                             reuse?windows:null,reuse?scratch:null);
+                    boolean close=(order&256)!=0;
+                    order&=255;
                     String[] ranked=orderCandidates(pairs,origIdx,count,order,previous.isEmpty()?whole:0,pair);
+                    if(close && nine && hasGram && previous.isEmpty() && ranked!=pairs)
+                        protectCloseReading(ranked,pairs[0]);
                     if(nine && hasGram && length==2 && preLen>=2 && preOk && (pairSupport&1)!=0)
                         keepSupportedLeader(ranked,origIdx,count,order,whole,pairSupport,raw);
                     return ranked;
@@ -152,6 +157,19 @@ class SentenceRanker {
             }
         }
         return rerankPair(pairs,previous,raw,nine);
+    }
+
+    // Preserve the grammar winner on a near tie that would rewrite multiple
+    // characters without changing the number of syllables. The neural choice
+    // remains second. Different length parses still compete on segmentation.
+    static void protectCloseReading(String[] ranked,String leader) {
+        if(ranked.length<4 || !leader.equals(ranked[2]) || ranked[0].length()!=leader.length()) return;
+        int changes=0;
+        for(int i=0;i<leader.length();i++) if(leader.charAt(i)!=ranked[0].charAt(i)) changes++;
+        if(changes<2) return;
+        for(int i=0;i<2;i++) {
+            String v=ranked[i]; ranked[i]=ranked[i+2]; ranked[i+2]=v;
+        }
     }
 
     // orderCandidates clones when it promotes a challenger. Only swap the

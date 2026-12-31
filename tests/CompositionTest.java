@@ -41,6 +41,36 @@ final class CompositionTest {
         }
         throw new AssertionError(c.tail()+" missing "+text);
     }
+    static void umlautTests(Session s) {
+        for (String raw : new String[]{"nu","mu","lu","nv","lv","nuer","nusheng","luxing",
+                "luyou","xiaolu","lu'e","nu'er","luen","vue","nuan","luo","yingyong"}) {
+            assert Revision.pinyinKeys(raw)==raw : raw;
+        }
+        for (String pair : new String[]{"nue nve","lue lve","celue celve","zhanlue zhanlve",
+                "nuedai nvedai","qv qu","jv ju","xv xu","yv yu","xve xue","yvan yuan",
+                "qvn qun","xvan xuan","jvan juan","yve yue","jve jue","qve que",
+                "qvxvexiao quxuexiao","xve'xi xue'xi","lue' lve'"}) {
+            String[] keys=pair.split(" ");
+            assert Revision.pinyinKeys(keys[0]).equals(keys[1]) : pair;
+            String[] actual=s.suggest(false,keys[0],null);
+            assert actual.length>=2 && Arrays.equals(actual,s.suggest(false,keys[1],null)) : pair;
+        }
+        Composition c=new Composition();
+        for(char key:"celue".toCharArray()) assert c.append(key);
+        String[] items=c.update(false,s);
+        assert items[0].equals("策略") && c.all().equals("celue");
+        assert Revision.editable(false,c.tail(),items);
+        c.erase();
+        assert c.all().equals("celu");
+        assert Arrays.equals(c.update(false,s),s.suggest(false,"celu",null));
+        c.clear();
+        for(char key:"nue".toCharArray()) assert c.append(key);
+        assert c.update(false,s)[0].equals("虐");
+        assert c.append('r');
+        assert c.all().equals("nuer") && !has(c.update(false,s),"女儿");
+        c.erase();
+        assert c.update(false,s)[0].equals("虐");
+    }
     static void cursorTests(Session s) {
         Composition c=new Composition();
         for(char k : "niho".toCharArray()) assert c.append(k);
@@ -191,6 +221,11 @@ final class CompositionTest {
     static void grammarTests(String file) {
         try(Session s=new Session(null,file)) {
             assert s.ready() && s.hasModel();
+            s.suggest(false,"plue",null);
+            assert s.request().raw.equals("plve");
+            assert Revision.swapped(s.request().physicalKeys,"pule");
+            s.suggest(false,"pule",null);
+            assert s.request().physicalKeys==null;
             Composition c=input(s,"6442692674264");
             assert s.rank(s.request())[0].equals("你好晚上");
             choosePrefix(c,s,"你好");
@@ -223,6 +258,24 @@ final class CompositionTest {
             s.rank(q);
             s.rankRepair(q,null);
             assert q.corrected!=null && q.corrected[0].equals("你好晚上");
+            // The joint search can consume two slips within a phrase,
+            // across word boundaries, or one insertion/deletion/swap.
+            for(String code:new String[]{"nohaowansjang","nihaowanshng","nihaowanshhang","nihaowanshnag"}) {
+                direct=s.suggest(false,code,null);
+                q=s.request();
+                q.edges=".".repeat(code.length());
+                s.rank(q);
+                s.rankRepair(q,null);
+                assert q.joint && q.corrected[0].equals("你好晚上") : code;
+            }
+            for(String code:new String[]{"nihaowanshang","ni'hao","n".repeat(49)}) {
+                direct=s.suggest(false,code,null);
+                q=s.request();
+                q.edges=".".repeat(code.length());
+                s.rank(q);
+                s.rankRepair(q,null);
+                assert !q.joint;
+            }
             direct=s.suggest(false,"nihaowanshang",null);
             q=s.request();
             q.considerNeighbors(direct,".............");
@@ -316,6 +369,16 @@ final class CompositionTest {
     }
 
     static void editOrder() {
+        String[] tied={"旅行","lv'xing","履行","lv'xing","旅行社","lv'xing'she"};
+        SentenceRanker.protectCloseReading(tied,"履行");
+        assert tied[0].equals("旅行"); // only a single character changed
+        String[] nearTie={"流星","liu'xing","旅行","lv'xing"};
+        SentenceRanker.protectCloseReading(nearTie,"旅行");
+        assert nearTie[0].equals("旅行") && nearTie[1].equals("lv'xing") && nearTie[2].equals("流星");
+        String[] split={"公案","gong'an","关","guan"};
+        SentenceRanker.protectCloseReading(split,"关");
+        assert split[0].equals("公案");
+
         String[] raw={"晚wan","碗wan","早zao","造zao","要yao"};
         String[] pairs={"晚上","wan'shang","早饭","zao'fan","要上","yao'shang",
                         "枣上","zao'shang","早上","zao'shang","早上","zao'shang"};
@@ -399,6 +462,7 @@ final class CompositionTest {
         if(args.length==1 && args[0].equals("--builtin")) {
             try(Session s=new Session()) {
                 assert s.size()>81000;
+                umlautTests(s);
                 s.suggest(true,code("kuai'di'gui"),null);
                 assert s.anchored() && !s.commonReadings();
                 s.suggest(false,"xian",null);

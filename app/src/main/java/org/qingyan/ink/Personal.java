@@ -260,6 +260,21 @@ final class Personal {
         return at==key.length();
     }
 
+    // A repaired candidate is not evidence that the user prefers this word for
+    // the mistyped code. Preserve user-created words lacking a dictionary reading.
+    static boolean compatible(String keys,String word,String[] items) {
+        if(keys.isEmpty() || Character.isDigit(keys.charAt(0))) return true;
+        String normalized=Revision.pinyinKeys(keys);
+        boolean known=false;
+        for(int i=0;i+1<items.length;i+=2) {
+            if(!word.equals(items[i]) || items[i+1].isEmpty()) continue;
+            known=true;
+            String py=items[i+1];
+            if(matchesExact(false,normalized,py) || matchesMixed(normalized,py)) return true;
+        }
+        return !known;
+    }
+
     private static boolean matchesMixed(String key,String spelling) {
         if(spelling==null || spelling.isEmpty() || key.length()<2 || key.length()>32) return false;
         String[] parts=spelling.split("'");
@@ -389,6 +404,9 @@ final class Personal {
         if(fromCode) word=codes.best(key);
         if(fromCode && word.length()==1) return items;
         if (word.isEmpty()) return items;
+        // Ignore incompatible preferences already saved by older versions.
+        // Explicit pins and contextual pairs keep their own rules.
+        if(fromCode && !compatible(key,word,items)) return items;
         // A weak preference can surface an obscure choice, but does not
         // displace a model winner from far down the list until confirmed again.
         int pos=0;

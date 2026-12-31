@@ -22,7 +22,7 @@ final class RepairPolicy {
             }
         }
         if(changes==1 || changes==2) return true;
-        if(vowels>=2 && !Mixed.exactTerm(raw) && swapped(raw,fixed)) return true;
+        if(vowels>=2 && !Mixed.exactTerm(raw) && Revision.swapped(raw,fixed)) return true;
         if(vowels<2 || raw.length()<4 || (raw.equals(direct) && !fragment)) return false;
         if(raw.length()==4 && !fragment) return false;
         // A single skipped or extra key. Keep a partial final syllable stable.
@@ -34,12 +34,13 @@ final class RepairPolicy {
         return i<a.length() && a.regionMatches(i,b,i+1,a.length()-i);
     }
 
-    static boolean swapped(String a,String b) {
-        if(a.length()!=b.length() || a.length()<4) return false;
+    private static boolean interiorEdit(String raw,String fixed) {
+        if(Math.abs(raw.length()-fixed.length())!=1) return false;
+        String a=raw.length()<fixed.length()?raw:fixed;
+        String b=raw.length()<fixed.length()?fixed:raw;
         int i=0;
         while(i<a.length() && a.charAt(i)==b.charAt(i)) i++;
-        return i+1<a.length() && a.charAt(i)==b.charAt(i+1) && a.charAt(i+1)==b.charAt(i)
-                && a.regionMatches(i+2,b,i+2,a.length()-i-2);
+        return i>0 && i<a.length() && a.regionMatches(i,b,i+1,a.length()-i);
     }
 
     private static boolean oneSubstitution(String raw,String reading) {
@@ -94,7 +95,7 @@ final class RepairPolicy {
         if(fixed.length()!=raw.length()) return false;
         // Two quick keys reversed can still form valid syllables. Keep
         // a higher bar than a pair supported by both touch coordinates.
-        if(nine && margin>=Math.max(60,floor) && swapped(raw,fixed)) return true;
+        if(nine && margin>=Math.max(60,floor) && Revision.swapped(raw,fixed)) return true;
         int first=-1,changes=0;
         for(int i=0;i<raw.length();i++) if(raw.charAt(i)!=fixed.charAt(i)) {
             if(hints.charAt(i)!=fixed.charAt(i)) return false;
@@ -110,9 +111,18 @@ final class RepairPolicy {
 
     static String[] merge(boolean nine,String raw,String hints,String[] items,String[] repair,int margin,
                           boolean common) {
+        return merge(nine,raw,hints,items,repair,margin,common,false);
+    }
+    static String[] merge(boolean nine,String raw,String hints,String[] items,String[] repair,int margin,
+                          boolean common,boolean joint) {
+        return merge(nine,raw,hints,items,repair,margin,common,joint,false);
+    }
+    static String[] merge(boolean nine,String raw,String hints,String[] items,String[] repair,int margin,
+                          boolean common,boolean joint,boolean collapsed) {
         if(repair==null) return items;
         if(items.length==0) return repair;
         if(items[0].equals(repair[0])) return items;
+        if(!nine) raw=Revision.pinyinKeys(raw);
         // Extra splits can inflate a grammatical score. A longer
         // replacement needs more evidence than a same-length one.
         int adjusted=margin-16*Math.max(0,repair[0].length()-items[0].length());
@@ -120,13 +130,37 @@ final class RepairPolicy {
                 : promote(raw,hints,items[1],repair[1]);
         if(!first && (nine || !Mixed.exactTerm(raw)))
             first=strongPair(nine,raw,hints,repair[1],adjusted);
+        if(!nine && !Mixed.exactTerm(raw)) {
+            if(joint) {
+                // A literal abbreviation can also look like a missing key.
+                // Protect unfinished readings and compact shorthand unless
+                // the grammar advantage covers another substitution.
+                boolean compact=items[0].length()<=repair[0].length()+1 &&
+                        Revision.shorthand(raw,items[1]);
+                String fixed=repair[1].replace("'","");
+                boolean physical=supported(raw,hints,repair[1]) || Revision.swapped(raw,fixed) ||
+                        Revision.repeatedTap(raw,fixed);
+                String literal=items[1].replace("'","");
+                first=physical || (!literal.startsWith(raw) && (!compact || margin>=28)) ||
+                        (!common && literal.equals(raw) && (margin>=56 || collapsed));
+            }
+            // For a fully legal literal, require the grammar gain alone to
+            // cover the native missing-letter cost. Protect whole homophones.
+            if(!joint && !first && !common && raw.length()>=6 && items[0].length()==repair[0].length() &&
+                    raw.equals(items[1].replace("'",""))) {
+                String fixed=repair[1].replace("'","");
+                if(margin>=90 && interiorEdit(raw,fixed)) first=true;
+                else if(margin>=40 && oneSubstitution(raw,repair[1]) &&
+                        supported(raw,hints,repair[1])) first=true;
+            }
+        }
         int target=first?0:2;
         if(!nine && !supported(raw,hints,repair[1])) {
             // Avoid replacing a better native neighbor correction with a
             // speculative insertion/deletion rejected by the grammar model.
             // A skipped vowel can fan out into several stray initials.
             // Don't protect that oversegmentation as intentional shorthand.
-            if(first && margin<=0 && ((items[0].length()<=repair[0].length()+1 && Revision.shorthand(raw,items[1])) ||
+            if(first && !joint && margin<=0 && ((items[0].length()<=repair[0].length()+1 && Revision.shorthand(raw,items[1])) ||
                     (margin<0 && oneSubstitution(raw,items[1])))) target=2;
             // Weak edits must not evict homophones when the user typed a
             // complete reading. Keep the proposal nearby for deliberate taps.

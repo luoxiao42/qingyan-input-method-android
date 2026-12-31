@@ -2,6 +2,32 @@
 package org.qingyan.ink;
 
 public final class ToolsTest {
+    private static void repairPool() {
+        Session.RepairPool p=new Session.RepairPool();
+        for(int i=0;i<9;i++) p.offer("w"+i,"r"+i,-i);
+        assert p.size==6 && p.pairs[10].equals("w5");
+        p.offer("w3","alternate",1);
+        assert p.size==6 && p.pairs[0].equals("w3") && p.pairs[1].equals("alternate");
+        p.offer("w3","lower",0);
+        assert p.scores[0]==1 && p.pairs[1].equals("alternate");
+        String[] items={"w3","alternate","literal","reading","w1","r1"};
+        String[] out=p.extend(items);
+        assert out.length==14 && items.length==6 && items[4].equals("w1");
+        assert out[0].equals("w3") && out[2].equals("literal") && out[4].equals("w0");
+        assert p.extend(out)==out;
+        String[] full=new String[32];
+        for(int i=0;i<32;i++) full[i]="a"+i;
+        out=p.extend(full);
+        assert out.length==32 && out[2].equals("a2") && out[4].equals("w3");
+        assert !Session.RepairPool.consensusDrop(0,200) && !Session.RepairPool.consensusDrop(1,41);
+        assert Session.RepairPool.consensusDrop(1,42) && !Session.RepairPool.consensusDrop(1,56);
+        assert !Session.RepairPool.consensusDrop(2,83) && Session.RepairPool.consensusDrop(2,84);
+        assert !Session.RepairPool.consensusDrop(3,300);
+        String[] literal={"西安人","xi'an'ren"}, fix={"新人","xin'ren"};
+        assert RepairPolicy.merge(false,"xianren",".......",literal,fix,45,false,true)[0].equals("西安人");
+        assert RepairPolicy.merge(false,"xianren",".......",literal,fix,45,false,true,true)[0].equals("新人");
+        assert RepairPolicy.merge(false,"xianren",".......",literal,fix,45,true,true,true)[0].equals("西安人");
+    }
     private static void contextPairs() {
         String key="426426", before="大家叫";
         String[] items={"好好","hao'hao","憨憨","han'han","干干","gan'gan",
@@ -60,6 +86,7 @@ public final class ToolsTest {
         assert KeyMotion.pickRate(90,119.88f)==119.88f && KeyMotion.pickRate(120,90)==120;
 
         contextPairs();
+        repairPool();
         // While recording canSpeak() is false. UP must still reach the stop logic.
         assert SpaceHold.silent(new byte[32000*60]);
         assert SpaceHold.silent(new byte[]{31,0,-31,-1});
@@ -238,6 +265,25 @@ public final class ToolsTest {
         for(String invalid:new String[]{null,"","123","1234567","验证码 1234567","订单 123456",
                 "OTP: a1234b","验证码 1234 或 4321","15555555555","code 3456","动态密码"+"1".repeat(450)})
             assert CodeHint.find(invalid)==null;
+        for(String[] row:new String[][]{
+                {"taiji","太极","tai'ji","台阶","tai'jie"},
+                {"fapao","发泡","fa'pao","发票","fa'piao"},
+                {"ciwu","此物","ci'wu","财务","cai'wu"},
+                {"menka","门卡","men'ka","门吗","men'ma"}}) {
+            String[] a={row[1],row[2],row[3],row[4]};
+            assert Personal.compatible(row[0],row[1],a);
+            assert !Personal.compatible(row[0],row[3],a);
+            Personal stale=new Personal();
+            stale.load(row[0]+" 5:"+row[3]+"\n");
+            assert stale.promote(row[0],a)==a;
+            assert stale.pin(row[0],row[3]) && stale.promote(row[0],a)[0].equals(row[3]);
+        }
+        assert Personal.compatible("celue","策略",new String[]{"策略","ce'lve"});
+        assert Personal.compatible("xvexi","学习",new String[]{"学习","xue'xi"});
+        assert Personal.compatible("xx","学习",new String[]{"学习","xue'xi"});
+        assert Personal.compatible("xuex","学习",new String[]{"学习","xue'xi"});
+        assert Personal.compatible("linmo","林默",new String[]{"林默",""});
+        assert Personal.compatible("54666","林默",new String[]{"林默","lin'mo"});
         Personal personal=new Personal();
         String[] bare={"这些","zhe'xie","谢谢","xie'xie"};
         assert !personal.select("1234","密码","");
@@ -361,9 +407,36 @@ public final class ToolsTest {
         assert Mixed.addNine("24",chinese)[0].equals("爱");
         String[] homophones={"先","xian","县","xian","现","xian"};
         String[] nearby={"西南","xi'nan"};
+        assert Revision.editCost("bai","bai","...")==0;
+        assert Revision.editCost("baaai","baai",".....")==16;
+        assert Revision.editCost("bai","ban","..n")==16;
+        assert Revision.editCost("bai","bao","...")==28;
+        assert Revision.editCost("bain","bian","....")==28;
+        assert Revision.editCost("ban","bian","...")==28;
+        assert Revision.editCost("bai","maiang","...")==0;
+        assert Revision.editCost("bai","nan","...")==56;
         String[] stable=RepairPolicy.merge(false,"xian","....",homophones,nearby,0,true);
         assert stable[4].equals("现") && stable[6].equals("西南");
         assert RepairPolicy.merge(false,"xian","....",homophones,nearby,0,false)[2].equals("西南");
+        String[] literal={"你好","ni'hao","拟好","ni'hao"};
+        assert RepairPolicy.merge(false,"nihao",".....",literal,new String[]{"您好","nin'hao"},200,false)[0].equals("你好");
+        String[] originalPhrase={"行李箱","xing'li'xiang"};
+        String[] alternative={"心里想","xin'li'xiang"};
+        assert RepairPolicy.merge(false,"xinglixiang","...........",originalPhrase,alternative,89,false)[0].equals("行李箱");
+        assert RepairPolicy.merge(false,"xinglixiang","...........",originalPhrase,alternative,150,true)[0].equals("行李箱");
+        assert RepairPolicy.merge(false,"xinglixiang","...........",originalPhrase,alternative,55,false,true)[0].equals("行李箱");
+        assert RepairPolicy.merge(false,"xinglixiang","...........",originalPhrase,alternative,56,true,true)[0].equals("行李箱");
+        String[] promoted=RepairPolicy.merge(false,"xinglixiang","...........",originalPhrase,alternative,56,false,true);
+        assert promoted[0].equals(alternative[0]) && promoted[2].equals(originalPhrase[0]);
+        String[] pair=RepairPolicy.merge(false,"xinglixiang","...........",originalPhrase,alternative,100,false);
+        assert pair[0].equals(alternative[0]) && pair[2].equals(originalPhrase[0]);
+        assert RepairPolicy.merge(false,"nijiuh","......",new String[]{"你就好","ni'jiu'hao"},
+                new String[]{"你就","ni'jiu"},20,false,true)[0].equals("你就好");
+        assert Revision.syllableGap("走末","zou'mo","周末","zhou'mo");
+        assert !Revision.syllableGap("走吗","zou'ma","周末","zhou'mo");
+        assert !Revision.syllableGap("走末","zou'mo","周末","zou'mou");
+        assert !Revision.syllableGap("压","ya","呀","yan");
+        assert !Revision.syllableGap("马上","ma'shang","门上","man'shang");
         assert Revision.shorthand("zhh","zhong'hua");
         assert Revision.shorthand("zh","zhong'hua");
         assert Revision.shorthand("shanghaih","shang'hai'hua");
@@ -377,9 +450,9 @@ public final class ToolsTest {
         assert reactions[4].equals("哈啊") && reactions[6].equals("😄");
         String[] hello={"你好","ni'hao"};
         assert RepairPolicy.merge(false,"nihoa",".....",new String[]{"你","ni"},hello)[0].equals("你好");
-        assert RepairPolicy.swapped("woxinagni","woxiangni");
-        assert !RepairPolicy.swapped("nihao","nihao");
-        assert !RepairPolicy.swapped("nihao","inoah");
+        assert Revision.swapped("woxinagni","woxiangni");
+        assert !Revision.swapped("nihao","nihao");
+        assert !Revision.swapped("nihao","inoah");
         assert RepairPolicy.merge(false,"nohao",".i...",new String[]{"嗯哦好","n'o'hao"},hello)[0].equals("你好");
         assert RepairPolicy.merge(false,"niao","....",new String[]{"鸟","niao"},hello)[0].equals("鸟");
         assert RepairPolicy.merge(false,"nijhao","......",new String[]{"您好","nin'hao"},hello)[0].equals("你好");
