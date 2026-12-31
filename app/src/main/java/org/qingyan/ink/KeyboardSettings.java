@@ -166,7 +166,7 @@ final class KeyboardSettings {
         ui.toggle(clip,"临时保留最近 12 条复制记录","clips",false);
         ui.note(clip,"记录只保存在本机内存，进程结束后清空。复制后的 AI 回复提示可在「文A 翻译」关闭。");
         LinearLayout network=card("online","什么时候会联网？");
-        ui.note(network,"下载文件会联网。翻译和 AI 整理会发送相关文字，实时听写会发送录音。完全离线听写在手机上处理。");
+        ui.note(network,"下载文件会联网。翻译和 AI 整理会发送相关文字，实时听写会发送录音。本机听写默认离线。开启 DeepSeek 智能纠错后会发送存疑的英文拼法和附近听写文字。");
         button(network,"查看听写方式  ›",v->ui.open(SPEAK));
         button(network,"查看翻译设置  ›",v->ui.open(TRANSLATE));
         LinearLayout clear=card("clear","清理本机数据");

@@ -7,7 +7,7 @@ import large
 
 root = Path(__file__).resolve().parents[1]
 patterns = (
-    ".gitignore", "LICENSE", "NOTICE.md", "README.md", "RIME-BOUNDARIES.md",
+    ".gitignore", "LICENSE", "NOTICE.md", "README.md", "README.en.md", "RIME-BOUNDARIES.md",
     "AGENTS.md", "GUIDE.md", "ROADMAP.md", "docs/*.md", "docs/images/*.png",
     "engine/*.cpp", "engine/*.h", "data/*.txt", "data/*.tsv", "data/licenses/*.txt",
     "app/src/main/AndroidManifest.xml", "app/src/main/res/*/*.xml",

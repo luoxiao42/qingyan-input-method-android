@@ -294,7 +294,7 @@ public class MainActivity extends Activity {
         },"ink-profile").start();
     }
     private static final int IMPORT_PROFILE=16,EXPORT_PROFILE=17,EXPORT_PROFILE_TEXT=18;
-    static final int PICK_PACK = 4, PICK_NEURAL=15, PICK_QWEN=19;
+    static final int PICK_PACK = 4, PICK_NEURAL=15, PICK_QWEN=19, PICK_QWEN17=37;
     private VoiceSettings voiceSettings;
     private LinearLayout saveBar;
     Runnable refreshOffline;
@@ -383,8 +383,8 @@ public class MainActivity extends Activity {
             if(result==RESULT_OK && data!=null) profileResult(request,data.getData());
             return;
         }
-        if(request==PICK_QWEN && voiceSettings!=null && result==RESULT_OK && data!=null){
-            voiceSettings.importQwen(data.getData());
+        if((request==PICK_QWEN || request==PICK_QWEN17) && voiceSettings!=null && result==RESULT_OK && data!=null){
+            voiceSettings.importQwen(data.getData(),request==PICK_QWEN17);
             return;
         }
         if(section!=PACKS) return;

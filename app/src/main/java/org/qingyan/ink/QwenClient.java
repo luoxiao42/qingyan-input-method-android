@@ -2,6 +2,7 @@
 package org.qingyan.ink;
 
 import android.content.*;
+import org.qingyan.offline.VoiceModel;
 import android.os.*;
 import java.util.ArrayDeque;
 import java.util.function.Consumer;
@@ -15,12 +16,14 @@ final class QwenClient {
     private final Runnable timeout=()->end(null);
     private ServiceConnection conn;
     private Messenger worker,reply;
-    private Consumer<String> interim,result;
+    private Consumer<String> interim;
+    private java.util.function.BiConsumer<String,String> result;
     private int bytes,sequence;
-    private boolean ended,sent;
-    QwenClient(Context c){app=c.getApplicationContext();}
+    private boolean ended,sent,draining;
+    private final VoiceModel model;
+    QwenClient(Context c,VoiceModel model){app=c.getApplicationContext();this.model=model;}
     boolean warm(){
-        if(!OfflineVoice.hasLocalModel(app,org.qingyan.offline.VoiceModel.QWEN))return false;
+        if(!OfflineVoice.hasLocalModel(app,model))return false;
         ui.removeCallbacks(idle);
         if(result==null)ui.postDelayed(idle,60000);
         if(conn!=null)return true;
@@ -28,6 +31,7 @@ final class QwenClient {
             @Override public void onServiceConnected(ComponentName name,IBinder binder){
                 if(conn!=this)return;
                 worker=new Messenger(binder);
+                try{send(5,null);}catch(RemoteException|RuntimeException e){end(null);return;}
                 flush();
             }
             void gone(){if(conn==this)end(null);}
@@ -36,20 +40,23 @@ final class QwenClient {
             @Override public void onNullBinding(ComponentName name){gone();}
         };
         try {
-            if(app.bindService(new Intent(app,QwenService.class),binding,Context.BIND_AUTO_CREATE)){
+            if(app.bindService(new Intent(app,QwenService.class),binding,Context.BIND_AUTO_CREATE|Context.BIND_IMPORTANT)){
                 conn=binding;return true;
             }
         }catch(RuntimeException ignored){}
         return false;
     }
     void start(Consumer<String> preview,Consumer<String> done){
+        start(preview,(text,hints)->done.accept(text));
+    }
+    void start(Consumer<String> preview,java.util.function.BiConsumer<String,String> done){
         cancel();
         interim=preview;result=done;final int ticket=++sequence;
         reply=new Messenger(new Handler(ui.getLooper()){
             @Override public void handleMessage(Message m){
                 if(result==null || ticket!=sequence || m.sendingUid!=android.os.Process.myUid())return;
                 String s=m.getData().getString("text");
-                if(m.what==2)end(s);
+                if(m.what==2)end(s,m.getData().getString("hints"));
                 else if(m.what==1 && !ended && s!=null && !s.isEmpty())interim.accept(s);
             }
         });
@@ -65,6 +72,12 @@ final class QwenClient {
             queue.add(java.util.Arrays.copyOfRange(pcm,i,Math.min(pcm.length,i+8192)));
         flush();
     }
+    // Stop speculative work immediately. PCM still arrives until finish().
+    void draining(){
+        if(result==null || ended || draining)return;
+        draining=true;
+        if(sent && worker!=null)try{send(6,null);}catch(RemoteException|RuntimeException e){end(null);}
+    }
     void finish(){
         if(ended||result==null)return;
         ended=true;
@@ -75,26 +88,32 @@ final class QwenClient {
     private void send(int what,byte[] data)throws RemoteException {
         Message m=Message.obtain(null,what);
         if(data!=null)m.getData().putByteArray("pcm",data);
+        m.arg1=model==VoiceModel.QWEN17?17:6;
+        if((what==5 || what==1) && model==VoiceModel.QWEN17 && Cloud.Target.correction(Cloud.prefs(app))!=null)
+            m.arg2=1;
         m.replyTo=reply;
         worker.send(m);
     }
     private void flush(){
         if(result==null||worker==null)return;
         try{
-            if(!sent){send(1,null);sent=true;}
+            if(!sent){send(1,null);sent=true;if(draining)send(6,null);}
             while(!queue.isEmpty())send(2,queue.remove());
             if(ended)send(3,null);
         }catch(RemoteException | RuntimeException e){end(null);}
     }
     private void end(String text){
-        Consumer<String> callback=result;
+        end(text,null);
+    }
+    private void end(String text,String hints){
+        java.util.function.BiConsumer<String,String> callback=result;
         if(text==null)close();else cancel();
-        if(callback!=null)callback.accept(text);
+        if(callback!=null)callback.accept(text,hints);
     }
     void cancel(){
         ui.removeCallbacks(timeout);ui.removeCallbacks(idle);
         if(sent&&worker!=null)try{send(4,null);}catch(RemoteException|RuntimeException ignored){}
-        reply=null;interim=null;result=null;bytes=0;ended=sent=false;queue.clear();
+        reply=null;interim=null;result=null;bytes=0;draining=ended=sent=false;queue.clear();
         if(conn!=null)ui.postDelayed(idle,60000);
     }
     void close(){

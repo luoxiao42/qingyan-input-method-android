@@ -7,8 +7,13 @@ public enum VoiceModel {
             "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"),
     PARA("Paraformer", "paraformer.int8.onnx", "para-tokens.txt", 8404, 232,
             "f36a0433bcf096bd6d6f11b80a3ac8bed110bdca632fe0d731df8d1a84475945"),
-    QWEN("Qwen", "qwen-73728.gguf", "", 73728, 719,
-            "81e547279a654472fd0de1ca4e8f45699e8fc341ae64ff1d23bc37188d053792");
+    QWEN("Qwen 0.6B", "qwen-73728.gguf", "", 73728, 719,
+            "81e547279a654472fd0de1ca4e8f45699e8fc341ae64ff1d23bc37188d053792"),
+    QWEN17("Qwen 1.7B", "qwen17-73728.gguf", "", 73728, 1502,
+            "6795683181950c155b1064a98b63f0dbc436fe8cf9d5b1e597351d27905d1c91");
+
+    public boolean qwen(){return this==QWEN || this==QWEN17;}
+    public static final long LARGE_BYTES=1575290016L;
 
     public final String label, file, vocabulary, sha;
     public final int size, mib;

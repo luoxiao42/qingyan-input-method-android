@@ -89,8 +89,18 @@ final class Cloud {
                 key=base.equals(shared.base)?shared.secret:"";
             return new Target(i,base,p.getString(prefix+"model",shared.model),key);
         }
+        static Target deepSeek(SharedPreferences p){
+            String key=p.getString("qwenCheckSecret","");
+            if(!key.isEmpty())return new Target(1,BASES[1],MODELS[1],key);
+            for(Target t:new Target[]{saved(p,1),translation(p,1)})
+                if(t.ready() && BASES[1].equals(t.base))return new Target(1,t.base,MODELS[1],t.secret);
+            return null;
+        }
+        static Target correction(SharedPreferences p){
+            return p.getBoolean(QwenCorrection.ENABLED,false) ? deepSeek(p) : null;
+        }
         static Target dictation(SharedPreferences p) {
-            if(!OfflineVoice.enabled(p) || OfflineVoice.selected(p)==org.qingyan.offline.VoiceModel.QWEN
+            if(!OfflineVoice.enabled(p) || OfflineVoice.selected(p).qwen()
                     || !p.getBoolean("offlinePolish",false))return null;
             // 0.3.6 and earlier used the active translation provider.
             int i=p.getInt("polishProvider",-1);
@@ -144,6 +154,9 @@ final class Cloud {
                     return response;
                 }
             } finally { active=null; if(!reusable) h.disconnect(); }
+        }
+        boolean recommends(Target target,QwenCorrection choice) throws Exception {
+            return choice.accepted(chat(target,QwenCorrection.PROMPT,choice.question,0.15,true));
         }
         private String chat(SharedPreferences p,String prompt,String input,double temp) throws Exception {
             return chat(Target.translation(p,p.getInt("provider",0)),prompt,input,temp,false);

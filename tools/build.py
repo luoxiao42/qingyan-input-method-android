@@ -100,8 +100,8 @@ def para_table(vocabulary, output):
 
 
 QWEN_LIBS = {
-    "libqyqwen.so": "e16e47ddc23b038014d0cdb9f0bd64e0ba21eb74b2b7b7f96c6a12b7b4395ca2",
-    "libqyqwendot.so": "17ff64e8703b1b5fce158b4640ada251e95e0ebf3a822141b8cedf7dc6322a2d",
+    "libqyqwen.so": "de9367b16978735efee4d9fc2d70161ea4175a9790be352b663b81c1ddd8a54c",
+    "libqyqwendot.so": "f8955b29418995ab562d0419d0f8db8589bdac17270ea77fb633c51b53720624",
 }
 QWEN_ROWS = "8c59a5864093e1e5aa25dfbd349e67a6becc0315ab2814cf05c22ac76a598948"
 

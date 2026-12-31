@@ -73,7 +73,7 @@ final class SpeechNumbers {
     }
 
     // Explicit units must descend. Do not guess omitted places in 两千八 or ranges like 两三天.
-    private static String integer(String s,boolean sequence) {
+    static String integer(String s,boolean sequence) {
         if(s.indexOf('十')<0 && s.indexOf('百')<0 && s.indexOf('千')<0) {
             StringBuilder out=new StringBuilder();
             for(int i=0;i<s.length();i++) {

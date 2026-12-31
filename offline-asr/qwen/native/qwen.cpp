@@ -20,7 +20,9 @@ struct Placement {
         int fast=0;
         for(int i=2;i<8;i++)if(CPU_ISSET(i,&allowed))fast++;
         if(fast<2)return;
-        options=ggml_threadpool_params_default(min(fast,4));
+        // Leave a scheduling slot on narrow Android foreground cpusets.
+        // A preempted worker otherwise holds up every attention barrier.
+        options=ggml_threadpool_params_default(min(4,max(2,fast-1)));
         for(int i=2;i<8;i++)options.cpumask[i]=CPU_ISSET(i,&allowed);
     }
 };
@@ -29,7 +31,7 @@ struct Workers {
     ggml_backend_t cpu;
     ggml_threadpool_t pool;
     Workers(ggml_backend_t b,ggml_threadpool_params options):cpu(b),pool(nullptr){
-        options.poll=10;
+        options.poll=2;
         pool=ggml_threadpool_new(&options);
         if(!pool)throw runtime_error("CPU thread pool");
         ggml_backend_cpu_set_threadpool(cpu,pool);
@@ -46,16 +48,16 @@ struct Model {
     unique_ptr<ggml_backend,decltype(&ggml_backend_free)> backend{start_device(find_device("cpu"),placement.options.n_threads),ggml_backend_free};
     Workers workers{backend.get(),placement.options};
     Inference engine;
-    Model(const string& path,bool vivo):placement(vivo),engine(backend.get(),path){}
+    Model(const string& path,bool vivo,bool check):placement(vivo),engine(backend.get(),path,check){}
 };
 struct Sample { Feed pipe; };
 }
 #define METHOD(name) Java_org_qingyan_ink_QwenService_##name
-extern "C" JNIEXPORT jlong JNICALL METHOD(load)(JNIEnv* env,jclass,jstring path,jboolean vivo){
+extern "C" JNIEXPORT jlong JNICALL METHOD(load)(JNIEnv* env,jclass,jstring path,jboolean vivo,jboolean check){
     const char* p=env->GetStringUTFChars(path,nullptr);
     if(!p)return 0;
     jlong model=0;
-    try{model=reinterpret_cast<jlong>(new Model(p,vivo));}catch(...){}
+    try{model=reinterpret_cast<jlong>(new Model(p,vivo,check));}catch(...){}
     env->ReleaseStringUTFChars(path,p);
     return model;
 }
@@ -75,11 +77,14 @@ extern "C" JNIEXPORT void JNICALL METHOD(push)(JNIEnv* env,jclass,jlong s,jbyteA
     if(env->ExceptionCheck()){feed.abort();return;}
     try{feed.append(data,n/2,end);}catch(...){feed.abort();}
 }
+extern "C" JNIEXPORT void JNICALL METHOD(drain)(JNIEnv*,jclass,jlong s){
+    reinterpret_cast<Sample*>(s)->pipe.draining=true;
+}
 extern "C" JNIEXPORT jboolean JNICALL METHOD(run)(JNIEnv* env,jobject self,jlong m,jlong s,jint ticket){
     auto& model=*reinterpret_cast<Model*>(m);
     auto& feed=reinterpret_cast<Sample*>(s)->pipe;
     jclass cl=env->GetObjectClass(self);
-    jmethodID send=env->GetMethodID(cl,"event","(I[BZ)V");
+    jmethodID send=env->GetMethodID(cl,"event","(I[BZLjava/lang/String;)V");
     if(!send)return false;
     try{
         bool finished=false;
@@ -89,7 +94,11 @@ extern "C" JNIEXPORT jboolean JNICALL METHOD(run)(JNIEnv* env,jobject self,jlong
             jbyteArray bytes=env->NewByteArray(text.size());
             if(!bytes){feed.abort();return;}
             env->SetByteArrayRegion(bytes,0,text.size(),reinterpret_cast<const jbyte*>(text.data()));
-            env->CallVoidMethod(self,send,ticket,bytes,jboolean(e.final));
+            jstring hints=nullptr;
+            if(e.final && !e.r.evidence.empty() && e.r.evidence.size()<=32000)
+                hints=env->NewStringUTF(e.r.evidence.c_str()); // ASCII only
+            if(!env->ExceptionCheck())env->CallVoidMethod(self,send,ticket,bytes,jboolean(e.final),hints);
+            if(hints)env->DeleteLocalRef(hints);
             env->DeleteLocalRef(bytes);
             if(env->ExceptionCheck()){feed.abort();return;}
             finished=e.final;

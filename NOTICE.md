@@ -14,7 +14,7 @@ Android 框架、字体和系统输入服务由设备提供。构建使用 JDK�
 
 轻言支持从本地导入或按用户指令通过 HTTPS 下载外部 QYD1 词典和 Rime::Grammar/1.0 语法模型。外部文件在应用私有目录独立保存，不参与源码归档或构建，也不因导入而改用本项目的许可。
 
-句内模型适配器按公开的 [Octagram 文件格式](https://github.com/lotem/librime-octagram/tree/57d18b9f58e5284bd891d559f6bdd16cf60341e9/src)独立实现，采用轻言自有的搜索和计分规则。外部模型示例为 amzxyz 的[万象 LTS](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)，可查阅[作者授权答复](https://github.com/amzxyz/rime-wanxiang/discussions/1318)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。应用预设了万象简体 LTS 的上游下载地址及 SHA-256 校验值，用户主动确认下载后才获取文件。模型本体未随 APK 或源码包分发。0.3.9 两版 APK 均内置轻言大词典 v15，基于 v4、轻言增量词表与下述排序数据构建，保留原始许可和署名，详见 APK 中的 assets/legal/dictionary/LARGE-NOTICES.txt 及 [构建说明](GUIDE.md#构建与验证)。另行托管或分发时请核对所选版本的数据许可、署名与分发要求。
+句内模型适配器按公开的 [Octagram 文件格式](https://github.com/lotem/librime-octagram/tree/57d18b9f58e5284bd891d559f6bdd16cf60341e9/src)独立实现，采用轻言自有的搜索和计分规则。外部模型示例为 amzxyz 的[万象 LTS](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)，可查阅[作者授权答复](https://github.com/amzxyz/rime-wanxiang/discussions/1318)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。应用预设了万象简体 LTS 的上游下载地址及 SHA-256 校验值，用户主动确认下载后才获取文件。模型本体未随 APK 或源码包分发。0.4.0 两版 APK 均内置轻言大词典 v15，基于 v4、轻言增量词表与下述排序数据构建，保留原始许可和署名，详见 APK 中的 assets/legal/dictionary/LARGE-NOTICES.txt 及 [构建说明](GUIDE.md#构建与验证)。另行托管或分发时请核对所选版本的数据许可、署名与分发要求。
 
 v9 在 v8 上新增口语词和读音，并用 [LCCC-base](https://github.com/thu-coai/CDial-GPT) 训练集的分词计数校准部分词频。仓库只附[校准后的权重](data/large-dialogue.tsv)、[生成脚本](tools/dialogue.py)与 [MIT 声明](data/licenses/LCCC-MIT.txt)，不附原始对话。轻言的词条与读音保留各自的授权。
 
@@ -44,3 +44,5 @@ tests/device/ 中的 context、mixed、t9 三组评测样本来自 [LCCC 验证�
 
 
 离线版的 Qwen 引擎基于 [speech.cpp](https://github.com/nyosegawa/speech.cpp/tree/d4b53e6091d28e0f127e718aec06eaa433f407dd) 和 ggml，使用各自的 MIT 许可。轻言增加增量编码、模型裁剪与 Android 接口，相关版本及声明见 `assets/legal/qwen/`。用户主动下载 [Qwen3-ASR-0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) 的 [sakasegawa Q8_0 GGUF](https://huggingface.co/sakasegawa/Qwen3-ASR-0.6B-GGUF/tree/e6744a19008a6296a361d58868077101e85d210b)，轻言在本机裁剪词表、合并规则和对应权重行，生成修改版。权重沿用 Apache-2.0，未放入 APK 或源码包。上游许可独立保留。
+
+当前源码另支持本地导入 [Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) 的轻言中英裁剪版。该权重采用 Apache-2.0，独立于主项目授权，未打包进 APK。修改与校验信息见 [Qwen.txt](offline-asr/qwen/Qwen.txt)。

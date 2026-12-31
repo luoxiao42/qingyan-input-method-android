@@ -44,23 +44,24 @@ final class OfflineVoice {
         }
     }
     OfflineVoice(Context context){this(context,selected(Cloud.prefs(context)));}
-    OfflineVoice(Context context, VoiceModel model){app=context.getApplicationContext();this.model=model;qwen=model==VoiceModel.QWEN?new QwenClient(app):null;}
+    OfflineVoice(Context context, VoiceModel model){app=context.getApplicationContext();this.model=model;qwen=model.qwen()?new QwenClient(app,model):null;}
     static VoiceModel selected(SharedPreferences p){
+        if(VoiceModel.QWEN17.name().equals(p.getString(MODEL,"")))return VoiceModel.QWEN17;
         if(VoiceModel.QWEN.name().equals(p.getString(MODEL,"")))return VoiceModel.QWEN;
         return VoiceModel.PARA.name().equals(p.getString(MODEL,""))?VoiceModel.PARA:VoiceModel.SENSE;
     }
     static SharedPreferences.Editor select(SharedPreferences.Editor edit, VoiceModel model, boolean polish){
         return edit.putString(MODEL,model.name()).putBoolean(KEY,true)
-                .putBoolean("offlinePolish",polish && model!=VoiceModel.QWEN);
+                .putBoolean("offlinePolish",polish && !model.qwen());
     }
     static File modelFile(Context c, VoiceModel model){return new File(c.getFilesDir(),"voice/"+model.file);}
     static boolean hasLocalModel(Context c, VoiceModel model){
-        if(model==VoiceModel.QWEN && !QwenService.supported(c))return false;
+        if(model.qwen() && !QwenService.supported(c))return false;
         return hasFile(c,model);
     }
     static boolean hasFile(Context c,VoiceModel model){
         File f=modelFile(c,model);
-        return f.isFile() && (model==VoiceModel.QWEN?f.length()==QwenPack.INSTALLED:f.length()>=MIN_MODEL_BYTES);
+        return f.isFile() && (model==VoiceModel.QWEN17?f.length()==VoiceModel.LARGE_BYTES:model==VoiceModel.QWEN?f.length()==QwenPack.INSTALLED:f.length()>=MIN_MODEL_BYTES);
     }
     static boolean removeLocalModel(Context c, VoiceModel model){
         File f=modelFile(c,model);

@@ -13,7 +13,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.stream.IntStream;
 
-/** Owns voice capture, live transcript composing, recovery prompts, and 3s post-speech actions. */
+/** Owns voice capture, live transcript composing, recovery prompts, and post-speech actions. */
 final class SpeechController {
     private static final String[] SPEECH_ACTIONS = {"撤回", "标点", "精简"};
     private static final String[] TRANSLATE_ACTIONS = {"撤回", "标点", "润色", "译成英文"};
@@ -165,6 +165,13 @@ final class SpeechController {
         }
     }
     private String receipt;
+    // Bound to one receipt, separate from the blocking dictation/translation jobs.
+    private Cloud.Job review;
+    private QwenCorrection suggestion;
+    private String[] reviewLabels;
+    private final Runnable expireReview=()->{
+        if(review!=null){ review.cancel(); review=null; }
+    };
     private String rawBeforePolish;
     private InputConnection receiptEditor;
     private int receiptEnd;
@@ -194,14 +201,25 @@ final class SpeechController {
     void releaseSpace(boolean cancel) {
         if (!activeSpace()) return;
         if (cancel || clip.cancelHint) { ime.cancelVoice(); return; }
-        clip.released = true;
+        releaseRecording();
         ime.refreshTools();
+    }
+
+    private void releaseRecording() {
+        if(clip.released)return;
+        clip.released=true;
+        if(clip.offline && streamSession!=null && offline!=null && offline.qwen!=null)
+            offline.qwen.draining();
+    }
+    boolean finalizingQwen(){
+        return clip!=null && clip.offline && clip.released && offline!=null && offline.qwen!=null;
     }
 
     boolean startingSpace() { return clip != null && clip.fromSpace && !clip.ready; }
 
     String[] receiptLabels(SharedPreferences prefs) {
         if (receipt == null) return canRecover() ? RECOVER : null;
+        if (reviewLabels != null) return reviewLabels;
         if (rawBeforePolish != null) return POLISHED;
         if (hintActions != null) return hintActions;
         return cloudActions(prefs) ? TRANSLATE_ACTIONS : SPEECH_ACTIONS;
@@ -229,7 +247,16 @@ final class SpeechController {
         prefs.edit().putInt("speechLang", id).apply();
     }
 
+    void forgetReview(){
+        if(review==null && suggestion==null)return;
+        ui.removeCallbacks(expireReview);
+        expireReview.run();
+        suggestion=null;
+        reviewLabels=null;
+    }
+
     void dropReceipt() {
+        forgetReview();
         ui.removeCallbacks(doneSpeech);
         hint = null;
         hintActions = null;
@@ -346,7 +373,7 @@ final class SpeechController {
         if (!down) {
             if (clip == null) return;
             if (cancel) { ime.cancelVoice(); return; }
-            clip.released = true;
+            releaseRecording();
             ime.refreshTools();
             return;
         }
@@ -368,6 +395,9 @@ final class SpeechController {
             ui.removeCallbacks(expireWarm);
             warm = null;
         } else discardWarm();
+        // Capture permission before installing clip: active capture disables toolsAllowed().
+        Cloud.Target check=local && OfflineVoice.selected(prefs)==VoiceModel.QWEN17
+                && ime.canReviewSpeech() ? Cloud.Target.correction(prefs) : null;
         clip = recording;
         recording.language = Dictation.outputLanguage(fromSpace, ime.translating(), language(prefs));
         if (recording.language < 0 && prefs.getBoolean("speechPunctuation", false))
@@ -394,7 +424,13 @@ final class SpeechController {
                     public void cancel(){q.cancel();}
                 };
                 streamSession=current;
-                q.start(text->previewOffline(recording,text),text->finishOffline(prefs,recording,text,null));
+                q.start(text->previewOffline(recording,text),(text,hints)->{
+                    if(clip!=recording || recording.cancelled)return;
+                    finishOffline(prefs,recording,text,null);
+                    // No vocabulary lookup, network wait or editor round trip before commit.
+                    if(check!=null && hints!=null && receipt!=null && hint==null && ime.canReviewSpeech())
+                        reviewSpelling(prefs,check,hints);
+                });
                 recording.localFrames=frame->ui.post(()->{
                     if(clip==recording && !recording.cancelled && streamSession==current)current.accept(frame);
                 });
@@ -456,6 +492,20 @@ final class SpeechController {
         String source = receipt;
         int end = receiptEnd;
         InputConnection c = receiptEditor;
+        if(suggestion!=null){
+            if(index==0){
+                String next=suggestion.applyTo(source);
+                dropReceipt();
+                ime.refreshTools();
+                replaceSpeech(c,source,end,next);
+                if(next.equals(receipt)){
+                    rawBeforePolish=source;
+                    ime.refreshTools();
+                }
+                return;
+            }
+            index--;
+        }
         String origRaw = rawBeforePolish;
         VoiceHints choice = index == 0 ? hint : null;
         if (hintActions != null) index--;
@@ -691,12 +741,17 @@ final class SpeechController {
         }
         // Keep composing active until commitText replaces it, including the last syllable.
         dropReceipt();
-        // Short utterances still skip the network. Only format for the selected AI path.
-        String shortText = skipShort && cleanup.provider == 1 ? SpeechNumbers.format(text) : text;
-        commitSpeech(prefs, shortText);
+        // Format only a completed Qwen transcript, never the changing preview.
+        String finalText = text;
+        if (offline.model.qwen() && prefs.getBoolean("qwenNumbers", true))
+            finalText = QwenNumbers.format(text);
+        else if (skipShort && cleanup.provider == 1)
+            finalText = SpeechNumbers.format(text);
+        commitSpeech(prefs, finalText);
         if (receipt != null) {
-            if (!shortText.equals(text)) rememberOriginal(prefs, text);
-            hint = VoiceHints.find(receipt, prefs.getString("offlineChoices", ""), readings);
+            if (!finalText.equals(text)) rememberOriginal(prefs, text);
+            // The original and a homophone suggestion both occupy slot zero.
+            hint = rawBeforePolish != null ? null : VoiceHints.find(receipt, prefs.getString("offlineChoices", ""), readings);
             if (hint != null) {
                 String[] base = receiptLabels(prefs);
                 hintActions = new String[base.length + 1];
@@ -706,6 +761,39 @@ final class SpeechController {
         }
         resetVoiceState();
         ime.render();
+    }
+
+    private static boolean mayReview(SharedPreferences prefs,Cloud.Target target){
+        return OfflineVoice.enabled(prefs) && OfflineVoice.selected(prefs)==VoiceModel.QWEN17
+                && target.matches(Cloud.Target.correction(prefs));
+    }
+
+    private void reviewSpelling(SharedPreferences prefs,Cloud.Target target,String hints){
+        English english=ime.englishWords();
+        if(english==null || !mayReview(prefs,target) || hints.indexOf(',')<0)return;
+        String text=receipt;
+        Cloud.Job task=new Cloud.Job();
+        review=task;
+        ui.postDelayed(expireReview,2200);
+        new Thread(()->{
+            try{
+                QwenCorrection choice=QwenCorrection.find(text,hints,Mixed::displayTerm,key->english.exactWord(key)!=null);
+                if(choice==null || !mayReview(prefs,target) || !task.recommends(target,choice))return;
+                ui.post(()->{
+                    if(review!=task || !mayReview(prefs,target) || ime.translating() || !ime.isShowing()
+                            || !ime.toolsAllowed() || receiptEditor!=ime.getCurrentInputConnection()
+                            || !ime.cursorAt(receiptEnd) || !text.equals(receipt))return;
+                    ui.removeCallbacks(expireReview);
+                    review=null;
+                    String[] actions=receiptLabels(prefs);
+                    suggestion=choice;
+                    reviewLabels=new String[actions.length+1];
+                    reviewLabels[0]=choice.label();
+                    System.arraycopy(actions,0,reviewLabels,1,actions.length);
+                    ime.refreshTools();
+                });
+            }catch(Exception unavailable){ /* Optional advice never blocks or changes the transcript. */ }
+        },"qy-spelling").start();
     }
 
     private void startPolish(SharedPreferences prefs, String raw, String anchor, String hotwords, String candidates) {

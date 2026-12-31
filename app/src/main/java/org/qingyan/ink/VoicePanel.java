@@ -50,7 +50,27 @@ final class VoicePanel extends LinearLayout {
         return s;
     }
     private TextView side(LinearLayout column,String name,int size,int icon,Runnable action) {
-        TextView t=icon==0 ? label(name,size,theme.ink) : new TextView(ime) {
+        TextView t;
+        if("，".equals(name)){
+            t=new TextView(ime){
+                final Paint legend=new Paint(Paint.ANTI_ALIAS_FLAG);
+                @Override protected void onDraw(Canvas c){
+                    super.onDraw(c);
+                    if(!isSelected()){
+                        legend.setColor(theme.ink);
+                        legend.setAlpha(180);
+                        legend.setStrokeWidth(Math.max(1,dp(1)));
+                        boolean chinese="，".contentEquals(getText());
+                        legend.setStyle(chinese?Paint.Style.STROKE:Paint.Style.FILL);
+                        c.drawCircle(getWidth()-dp(12),dp(11),chinese?dp(3):dp(2),legend);
+                    }
+                }
+            };
+            t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP,size);
+            t.setGravity(Gravity.CENTER);
+            t.setIncludeFontPadding(false);
+            t.setTextColor(theme.ink);
+        }else t=icon==0 ? label(name,size,theme.ink) : new TextView(ime) {
             @Override protected void onDraw(Canvas c) {
                 art.icon(c,icon,getWidth()*.5f,getHeight()*.5f,dp(21),theme.ink);
             }
@@ -81,6 +101,8 @@ final class VoicePanel extends LinearLayout {
         LinearLayout left=column(height);
         back=side(left,"键盘",15,0,()->{ if(active) ime.cancelVoice(); exit.run(); });
         punctuation=side(left,"，",22,0,()->ime.editSpeech(comma(false)));
+        // Separate top-right legend, keeping the entire key as one touch target.
+        punctuation.setContentDescription("逗号，上划输入句号");
         punctuation.setOnTouchListener(new OnTouchListener(){
             float origin; boolean period;
             public boolean onTouch(View v,MotionEvent e) {
@@ -88,10 +110,13 @@ final class VoicePanel extends LinearLayout {
                     case ACTION_DOWN: v.setPressed(true); origin=e.getRawY(); period=false; KeyGrid.feedback(v); break;
                     case ACTION_MOVE:
                         boolean next=origin-e.getRawY()>=dp(period?16:22);
-                        if(next!=period) { period=next; punctuation.setText(comma(period)); }
+                        if(next!=period) { period=next; punctuation.setSelected(next); punctuation.setText(comma(period)); }
                         break;
-                    case ACTION_UP: v.setPressed(false); ime.editSpeech(comma(period)); punctuation.setText(comma(false)); break;
-                    case ACTION_CANCEL: v.setPressed(false); punctuation.setText(comma(false)); break;
+                    case ACTION_UP:
+                        v.setPressed(false); v.setSelected(false);
+                        ime.editSpeech(comma(origin-e.getRawY()>=dp(period?16:22)));
+                        punctuation.setText(comma(false)); break;
+                    case ACTION_CANCEL: v.setPressed(false); v.setSelected(false); punctuation.setText(comma(false)); break;
                 }
                 return true;
             }
@@ -127,7 +152,7 @@ final class VoicePanel extends LinearLayout {
         labels.setGravity(Gravity.CENTER);
         top.addView(labels,new LayoutParams(0,-1,1));
         hint=label("",13,colors.muted); labels.addView(hint,-1,-2);
-        preview=label("",11,colors.ink);
+        preview=label("",13,colors.ink);
         preview.setEllipsize(TextUtils.TruncateAt.START);
         preview.setVisibility(GONE);
         labels.addView(preview,-1,-2);
@@ -251,6 +276,12 @@ final class VoicePanel extends LinearLayout {
     }
     void transcript(String text) {
         if(!ime.panelSpeech() && !ime.polishingVoice()) return;
+        if(TextUtils.equals(text,preview.getText()))return;
+        if(!text.isEmpty() && android.animation.ValueAnimator.areAnimatorsEnabled()){
+            preview.animate().cancel();
+            preview.setTranslationY(dp(2));
+            preview.animate().translationY(0).setDuration(115).start();
+        }
         preview.setText(text);
         preview.setVisibility(text.isEmpty()?GONE:VISIBLE);
     }
@@ -320,7 +351,7 @@ final class VoicePanel extends LinearLayout {
         boolean polish=ime.polishingVoice();
         cancel.setText(polish?"原稿":"");
         cancel.setContentDescription(polish?"停止整理，使用听写原稿":"取消听写");
-        hint.setText(polish?"AI 整理中":busy?"处理中…":armed?"松开取消":active?(pressing && !second?(holding?"松手结束":"按住说话"):"点击停止"):"轻点或按住说话");
+        hint.setText(polish?"AI 整理中":ime.finalizingQwen()?"本机定稿中":busy?"处理中…":armed?"松开取消":active?(pressing && !second?(holding?"松手结束":"按住说话"):"点击停止"):"轻点或按住说话");
         hint.setTextColor(armed?0xffd14343:theme.muted);
         orb.setContentDescription(idle?(ime.canSpeak()?"开始录音":"设置语音"):hint.getText());
         orb.invalidate();
@@ -441,7 +472,7 @@ final class VoicePanel extends LinearLayout {
                 paint.setStyle(Paint.Style.FILL);
                 float side=r*.34f;
                 canvas.drawRoundRect(-side,-side,side,side,side*.28f,side*.28f,paint);
-            } else if(ime.polishingVoice()) {
+            } else if(ime.polishingVoice() || ime.finalizingQwen()) {
                 VoiceOverlay.drawThinking(canvas,paint,0,0,r,(android.os.SystemClock.uptimeMillis()-startMs)/1000f);
             } else if(live || busy) {
                 paint.setStyle(Paint.Style.STROKE);

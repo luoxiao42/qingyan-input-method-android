@@ -56,6 +56,7 @@ final class Mixed {
         active = book;
     }
 
+    static String displayTerm(String key) { return active.terms.get(key); }
     static boolean exactTerm(String raw) { return active.terms.containsKey(raw); }
 
     static String[] addNine(String digits,String[] pairs) {

@@ -8,3 +8,11 @@ Modified GGUF SHA-256 81e547279a654472fd0de1ca4e8f45699e8fc341ae64ff1d23bc37188d
 speech.cpp d4b53e6091d28e0f127e718aec06eaa433f407dd with experimental split-encoder interfaces
 ggml 2e0321200c448d94b3528ff69e432125967a8430
 See the accompanying MIT and Apache license texts. No API credentials or model included.
+
+Optional local pack for Qwen3-ASR 1.7B (Qwen, Apache-2.0).
+https://huggingface.co/Qwen/Qwen3-ASR-1.7B/tree/7278e1e70fe206f11671096ffdd38061171dd6e5
+Modified by Qingyan: mixed Q8_0 and Q4_0 matrices, reduced Chinese/English
+vocabulary of 73,728 rows, remapped merges, embeddings and special tokens.
+GGUF size 1575290016 bytes. SHA-256:
+6795683181950c155b1064a98b63f0dbc436fe8cf9d5b1e597351d27905d1c91
+The token IDs differ from those of the 0.6B pack.

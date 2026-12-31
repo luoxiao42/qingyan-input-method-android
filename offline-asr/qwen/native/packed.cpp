@@ -250,8 +250,8 @@ void ModelFile::allocate(const std::function<ggml_backend_t(const std::string & 
         if (!backend) continue;
         const auto * src = ggml_get_tensor(ctx_.get(), name);
         // Exclude embeddings (GET_ROWS), anything but 2D matmuls and any
-        // matrix not representable by the pinned Q8_0 4-row layout.
-        const bool repack = ggml_backend_dev_type(ggml_backend_get_device(backend)) == GGML_BACKEND_DEVICE_TYPE_CPU && src->type == GGML_TYPE_Q8_0 &&
+        // matrix not representable by the pinned Q8_0 or Q4_0 4-row layout.
+        const bool repack = ggml_backend_dev_type(ggml_backend_get_device(backend)) == GGML_BACKEND_DEVICE_TYPE_CPU && (src->type == GGML_TYPE_Q8_0 || src->type == GGML_TYPE_Q4_0) &&
                             ggml_n_dims(src) == 2 && src->ne[1] % 4 == 0 &&
                             std::strcmp(name, "dec.token_embd") != 0;
         size_t at = 0;

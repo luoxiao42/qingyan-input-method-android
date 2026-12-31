@@ -107,6 +107,15 @@ public final class DownloadTest {
             assert voice.voice && !voice.grammar && !voice.neural && voice.voiceModel()==null;
             assert new PackDownload(base+"/model.onnx",VoiceModel.PARA.sha).voiceModel()==VoiceModel.PARA;
             assert new PackDownload(base+"/model.onnx",VoiceModel.QWEN.sha).voiceModel()==null;
+            assert new PackDownload(base+"/model.onnx",VoiceModel.QWEN17.sha).voiceModel()==null;
+            PackDownload large=new PackDownload(()->new ByteArrayInputStream(data));
+            assert large.importing() && large.voiceModel()==VoiceModel.QWEN17;
+            assert !VoiceModel.QWEN17.file.equals(VoiceModel.QWEN.file);
+            int localRequests=requests.get();
+            reject(()->large.fetch(target,VoiceModel.LARGE_BYTES,ignore));
+            assert !target.exists() && localRequests==requests.get();
+            large.cancel();
+            reject(()->large.fetch(target,VoiceModel.LARGE_BYTES,ignore));
             reject(() -> new PackDownload(base+"/model.gguf",QwenPack.SOURCE));
             if(Files.isRegularFile(Path.of("offline-asr/qwen/rows.txt"))){
                 QwenPack converter=QwenPackTest.converter();

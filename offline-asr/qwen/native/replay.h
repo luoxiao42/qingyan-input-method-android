@@ -4,6 +4,7 @@
 #include "pause.h"
 #include "display.h"
 #include "consistent.h"
+#include "preview_gate.h"
 #include <thread>
 #include <mutex>
 #include <condition_variable>
@@ -17,7 +18,7 @@ struct Feed{
     mutex m;
     condition_variable cv;
     vector<float> samples;
-    atomic<bool> done{false},cancel{false};
+    atomic<bool> done{false},cancel{false},draining{false};
     void append(const int16_t* data,size_t length,bool last){
         lock_guard<mutex> guard(m);
         if(done||cancel)return;
@@ -48,21 +49,30 @@ inline void decode(Inference& engine,Feed& feed,int mode,const function<void(con
     engine.reset();
     bool final=false;
     vector<float> audio;
-    string shown,confirmed;
+    string shown,confirmed,evidence;
     int base=0;
     int target=mode>=4?16320:mode==0?INT32_MAX:(mode>=3?13120:15360);
     const bool incremental=mode==7;
+    if(incremental && engine.large())target=9600;
     int arm=target,known=0,warmed=-1;
     bool havePreview=false;
     while(feed.next(incremental?min(arm,target):target,audio,final)){
         const int pos=int(audio.size()), tail=pos-base;
+        engine.continuation=base>0;
         // Follow the actual input clock. Wake on newly complete one-second
         // convolution blocks, and scan for a pause more often near a break.
         arm=base+((tail-320)/16000+1)*16000+320;
         if(tail>=118400)arm=min(arm,pos+2560);
+        // Release is not EOF: yield immediately, then wait for the last PCM.
+        // Do not dequeue text or finalize against a partial snapshot.
+        if(!final && feed.draining){arm=target=INT32_MAX;continue;}
         if(base)audio.erase(audio.begin(),audio.begin()+base);
-        int split=acousticBreak(audio);
-        if(!split && tail>=acousticMin && tail<=acousticLast+acousticGuard)arm=min(arm,pos+3840);
+        if(!final && engine.large() && !havePreview && !previewReady(audio)){
+            arm=target=pos+3840;
+            continue;
+        }
+        int split=engine.splitAt(audio);
+        if(!split && tail>=(engine.large()?3400*16:acousticMin) && tail<=acousticLast+acousticGuard)arm=min(arm,pos+3840);
         if(split>0){
             arm=min(arm,base+acousticLimit+1);
             int remaining=tail-split;
@@ -83,9 +93,9 @@ inline void decode(Inference& engine,Feed& feed,int mode,const function<void(con
         if(incremental&&!final&&!cut&&pos<target){
             if(havePreview && split && tail>=7*16000+320 && warmed!=base){
                 warmed=base;
-                engine.prepare(audio,[&]{return feed.cancel||feed.done;},true);
+                engine.prepare(audio,[&]{return feed.cancel||feed.done||feed.draining;},true);
             }else if(havePreview&&(tail-split)%16000<=3200){
-                engine.prepare(audio,[&]{return feed.cancel||feed.done;});
+                engine.prepare(audio,[&]{return feed.cancel||feed.done||feed.draining;});
             }
             continue;
         }
@@ -94,6 +104,7 @@ inline void decode(Inference& engine,Feed& feed,int mode,const function<void(con
             bool checked=false,discard=false;
             auto part=engine.pass(vector<float>(audio.begin(),audio.begin()+cut),mode,true,[&]{
                 if(feed.cancel)return true;
+                if(provisional && feed.draining && !feed.done)return true;
                 if(!provisional||!feed.done)return false;
                 if(!checked){
                     // done publishes the only producer's last append. No more
@@ -104,6 +115,7 @@ inline void decode(Inference& engine,Feed& feed,int mode,const function<void(con
                 }
                 return discard;
             });
+            if(provisional && part.cut && feed.draining){arm=target=INT32_MAX;continue;}
             if(provisional&&!feed.cancel){
                 // A pause can span many frames. Wait for the original boundary
                 // condition before publishing anything or consuming samples.
@@ -121,9 +133,11 @@ inline void decode(Inference& engine,Feed& feed,int mode,const function<void(con
             }
             if(feed.cancel)break;
             if(!part.text.empty()){
+                if(!part.evidence.empty() && evidence.size()<=32000)evidence+=part.evidence+"#;";
                 confirmed=joinSpeech(confirmed,part.text);
                 base+=cut;
                 engine.reset();
+                engine.continuation=true;
                 target=arm=base+16320;
                 havePreview=false;
                 // A completed clause remains provisional until release. Never
@@ -139,11 +153,12 @@ inline void decode(Inference& engine,Feed& feed,int mode,const function<void(con
 #ifdef LAB_PROFILE
         struct rusage usage{};getrusage(RUSAGE_SELF,&usage);
 #endif
-        Result r=engine.pass(audio,mode,final,[&]{return feed.cancel||(!final&&feed.done);});
+        Result r=engine.pass(audio,mode,final,[&]{return feed.cancel||(!final&&(feed.done||feed.draining));});
         if(feed.cancel)break;
-        if(!final&&feed.done)r.cut=true;
+        if(!final&&(feed.done||feed.draining))r.cut=true;
         if(!r.cut){
             if(final && !confirmed.empty() && r.text.empty())throw runtime_error("unrecognized tail");
+            if(final && !evidence.empty())r.evidence.insert(0,evidence);
             r.text=joinSpeech(confirmed,r.text);
         }
         if(mode>=4&&!final&&!r.cut){
@@ -166,8 +181,9 @@ inline void decode(Inference& engine,Feed& feed,int mode,const function<void(con
             int step=seconds<4||seconds%8==0||seconds%8==1?1:2;
             // Conserve work when slow. Never jump past the next complete encoder window.
             if(end-started>1550&&step==1&&seconds>=2)step=2;
-            if(incremental)step=2;
-            int next=min(seconds+step,((seconds/8)+1)*8);
+            if(incremental)step=engine.large() && seconds<3 && end-started<700?1:2;
+            int stride=engine.large()?4:8;
+            int next=min(seconds+step,((seconds/stride)+1)*stride);
             target=base+max(int(audio.size())+12000,split+next*16000+320);
         }else if(mode>=3){
             // A completed second, with 20ms lookahead, makes reusable convolution blocks.

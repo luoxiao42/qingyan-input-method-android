@@ -243,6 +243,7 @@ public final class QingyanService extends InputMethodService {
         return showing && !privateField && !restricted && job==null &&
                 !speech.active() && !hasPending() && OfflineVoice.configured(prefs);
     }
+    boolean canReviewSpeech() { return toolsAllowed() && normalTextVariation() && cursorCollapsed(); }
     boolean toolsAllowed() { return !privateField && layoutAllowed(); }
     boolean layoutAllowed() {
         return showing && !restricted && draft==null && job==null && !speech.active() && !hasPending();
@@ -309,6 +310,7 @@ public final class QingyanService extends InputMethodService {
     }
     private boolean learning() { return plainField() && prefs.getBoolean("learn",true); }
     private volatile English dictionary;
+    English englishWords(){ return dictionary; }
     private static final String[] NONE=new String[0];
     private String prefix="", previousEnglish="";
     private String[] tips=NONE;
@@ -535,6 +537,11 @@ public final class QingyanService extends InputMethodService {
             if(hasPending()) update();
         }
         if("keySound".equals(k) && keySound!=null) keySound.configure(p.getInt("keySound",0));
+        if(QwenCorrection.ENABLED.equals(k) || "qwenCheckSecret".equals(k)
+                || OfflineVoice.MODEL.equals(k) || (k!=null && (k.startsWith("polish.1.") || k.startsWith("secret")))){
+            speech.forgetReview();
+            refreshTools();
+        }
         if(OfflineVoice.MODEL.equals(k)) {
             if(speech.active()) stopTools();
             speech.releaseIdleModel();
@@ -992,6 +999,7 @@ public final class QingyanService extends InputMethodService {
         speech.handleReceiptAction(prefs,index);
     }
     boolean editableSpeech(){ return speech.editable(); }
+    boolean finalizingQwen(){return speech.finalizingQwen();}
     boolean polishingVoice(){ return speech.polishing(); }
     boolean panelSpeech(){ return speech.panelPreview(); }
     boolean hybridRecording(){ return speech.hybridRecording(); }

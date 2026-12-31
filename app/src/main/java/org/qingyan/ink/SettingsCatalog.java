@@ -29,7 +29,7 @@ final class SettingsCatalog {
         new Link(LOOK,"layout","全拼与九键","拼音布局 键盘切换 9键 九宫格 9宫格 九宫键盘 9键拼音 切换九键 全键盘 26键 二十六键 T9 pinyin quanpin jiujian"),
         new Link(LOOK,"theme","键盘主题","皮肤 颜色 深色 浅色 夜间 黑色 跟随系统 青玉白 墨玉夜 拟态 马卡龙 光核 AI生成 pifu theme skin"),
         new Link(TOUCH,"touch","键盘高度与震动","大小 高低 键盘太大 键盘太小 按键手感 震动强度 振动反馈 键盘声音 按键声音 音效 按键音 反馈 zhendong shengyin vibration sound"),
-        new Link(SPEAK,"","语音输入","录音 听写 麦克风 说话 语音转文字 豆包 腾讯 混元 DeepSeek 智能整理 完全离线 免密钥 不用联网 APIKey Qwen Paraformer 热词 yuyin tingxie voice"),
+        new Link(SPEAK,"","语音输入","录音 听写 麦克风 说话 语音转文字 豆包 腾讯 混元 DeepSeek 智能整理 完全离线 本机听写 智能纠错 纠错建议 DS纠错 免密钥 不用联网 APIKey Qwen Paraformer 热词 yuyin tingxie voice"),
         new Link(TRANSLATE,"","文A 翻译","翻译语言 跨语种 目标语言 英语 日语 日文 韩语 西班牙语 外语 风格 自定义提示词 prompt Gemini OpenAI DeepSeek 密钥 APIKey 润色 fanyi translate"),
         new Link(PRIVACY,"learning","管理已学词","忘记 删除 词频 学习 个人词库 错词 删词 记住"),
         new Link(LOOK,"font","键盘和候选字号","字体大小 字号 放大 缩小 看不清 大字 zihao font"),

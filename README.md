@@ -10,13 +10,13 @@
 
 <p align="center">
   Android · 全拼 / 九键 · 无广告 · 免注册<br>
-  <a href="#下载与安装">下载轻言</a> · <a href="GUIDE.md">使用手册</a> · <a href="docs/hello.md">为什么自己做输入法</a>
+  <a href="README.en.md">English</a> · <a href="#下载与安装">下载轻言</a> · <a href="GUIDE.md">使用手册</a> · <a href="docs/benchmarks.md">打字与语音实测</a> · <a href="docs/hello.md">为什么自己做输入法</a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-typing.png" width="31%" alt="浅色全拼，输入 luying 首选露营">
-  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-nine.png" width="31%" alt="深色九键，输入 52334 出现咖啡和咖啡表情">
-  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-pink.png" width="31%" alt="马卡龙主题，连打 wifimima 得到 WiFi密码">
+  <img src="docs/images/show-typing.png" width="31%" alt="浅色全拼，输入 luying 首选露营">
+  <img src="docs/images/show-nine.png" width="31%" alt="深色九键，输入 52334 出现咖啡和咖啡表情">
+  <img src="docs/images/show-pink.png" width="31%" alt="马卡龙主题，连打 wifimima 得到 WiFi密码">
 </p>
 <p align="center"><sub>全拼 · 今天去露营　 / 　九键 · 我想喝咖啡　 / 　中英混输 · WiFi 密码</sub></p>
 
@@ -26,12 +26,21 @@
 
 至于每天用得最多的中文打字，**我的标准是，从大厂输入法换过来，手感不能打折。** 为了这个目标，从拇指落在键缝时算哪个字母，到空格多长、删除键多高、按下去震几分，我们都来回试过。
 
+同样的 82 句，断网用全拼打完，按一次空格，轻言整句打对了 **75 句**，搜狗 71 句，微信 69 句。换成九键，微信和搜狗都领先。我们也故意按错、漏按，看看有多少句能救回来。[看完整对照](docs/benchmarks.md) · Android 14 模拟器，轻言 0.3.8 开启万象和 4M，开发者自测。
+
+![0.3.8 开启万象和 4M，正常全拼和九键离线同题测试](docs/images/compare-typing.png)
+
 ## 放心打快一点
 
 - **全拼打偏了，先别急着删。** 轻言会慢慢适应你拇指的落点。连着按偏两次，或者隔几个字母又按偏了，拼音切不开时也会尝试纠正。中文里夹英文，直接打 `wifimima` 就能选「WiFi密码」。
+- **英文不用来回切。** 中文状态下可以补全英文单词，切到英文还能纠正换序、漏键和邻键。想连打英文，双击 Shift 锁定大写，选词后的自动空格也能关。
 - **九键少翻几页。** 同一串数字可以是好几个词。比如打完「明天早上」再按 `22694`，装好可选的语言模型，前面的字就能帮「包子」往前排。想自己定读音，左边直接选。
 - **记得住，也忘得掉。** 两到四个字的生僻人名，逐字选出来一次就能记住。学错了，长按候选点「忘记这个词」。
 - **删多了，滑回来。** 全拼和英文没有待选内容时，左滑删除键预选文字，松手删除。误删了，3 秒内上滑删除键撤销。横滑空格还能微调光标。
+
+**0.4 新增**　打「策略」时，`celue` 和 `celve` 都行。选对了误触后的候选，也尽量避免把错拼记成你的偏好。下面是 0.4 开发期间的同题回放，和上面的三家对比使用不同的测试工具。
+
+![全拼 92 个错键用例，首选整句命中从 23 增至 51](docs/images/compare-repair.png)
 
 ## 语音输入
 
@@ -43,7 +52,13 @@
 | --- | --- | --- |
 | 回消息，边说边出字，尽量少等 | **实时听写** · 腾讯混元 Hy-ASR 或豆包 Seed-ASR，还能接翻译 | 发给所选语音服务 |
 | 给 AI 讲需求，一口气说完再断句 | **智能整理** · 手机上的 Paraformer 先听写，DeepSeek 再补标点、理数字、校对英文。随时可选「用原稿」 | 录音留在手机，整理时发送文字和相关提示 |
-| 飞行模式下记灵感，或者不想把话发给任何服务 | **完全离线** · 选 Qwen 离线版，或用标准版的 Paraformer | 模型装好后，录音和文字都留在手机，失败也不转云端 |
+| 飞行模式下记灵感，或者不想把话发给任何服务 | **本机听写** · 选 Qwen 离线版，或用标准版的 Paraformer | 默认完全离线，录音和文字都留在手机 |
+
+**整理这一步值不值得开？** 我们拿 187 段合成语音回放，其中 125 段夹了英文。按忽略标点、大小写等差异后的整句匹配算，Paraformer 原稿对了 127 段。把听写文字和备选交给 DeepSeek，救回 45 段，也改错了 3 段，最后对了 **169 段**。[听写准确率与等待时间](docs/benchmarks.md#语音)
+
+![187 段合成录音听写实测，豆包 2.5 为接口单测，Qwen 1.7B 需专用权重](docs/images/compare-speech.png)
+
+Qwen 离线版导入专用的 1.7B 模型后，可以单独开启「DeepSeek 智能纠错」。原文先上屏，遇到拿不准的英文词，候选栏可能提示「JetLab → GitLab」。点一下才换。仅发送两种拼法和附近的听写文字，不发送录音。[设置与隐私说明](GUIDE.md#qwen-check)
 
 ## 你说中文，输入框里直接出英文
 
@@ -64,9 +79,9 @@
 在输入法里就能生成、预览和保存配色。也能让 AI 帮你做快捷短语和翻译风格。平时还可以自己调按键回弹、震动、字号和工具栏，折叠屏展开后支持左右分体。
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-speech.png" width="31%" alt="实时听写、智能整理和完全离线">
-  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-styles.png" width="31%" alt="文A 翻译语气，从好友聊天到自定义">
-  <img src="https://raw.githubusercontent.com/luoxiao42/qingyan-input-method-android/91d7dce0185dade1b121be62247f66e2c0234e53/docs/images/show-theme.png" width="31%" alt="键盘配色与用 AI 设计皮肤入口">
+  <img src="docs/images/show-speech.png" width="31%" alt="实时听写、智能整理和完全离线">
+  <img src="docs/images/show-styles.png" width="31%" alt="文A 翻译语气，从好友聊天到自定义">
+  <img src="docs/images/show-theme.png" width="31%" alt="键盘配色与用 AI 设计皮肤入口">
 </p>
 <p align="center"><sub>三种听写方式　 / 　自选翻译语气　 / 　键盘主题与 AI 定制</sub></p>
 
@@ -80,10 +95,10 @@
 
 ## 下载与安装
 
-**0.3.9 预览版 · Android 8.0 及以上 · ARM64**　[更新日志与文件校验](docs/release.md)
+**0.4.0 预览版 · Android 8.0 及以上 · ARM64**　[更新日志与文件校验](docs/release.md)
 
-- [**下载标准版（推荐）**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.9-preview/qingyan-arm64-preview.apk)　日常打字、实时 ASR、语音直译、DeepSeek 整理都选这版。断网也能用 Paraformer 听写。
-- [**下载 Qwen 离线版**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.3.9-preview/qingyan-qwen-arm64-preview.apk)　保留标准版全部功能，额外支持 Qwen 本机听写。Qwen 需要 Android 9 及以上和兼容处理器，模型另下约 803 MiB。[设备要求与备用下载](offline-asr/qwen/README.md#备用下载)
+- [**下载标准版（推荐）**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.0-preview/qingyan-arm64-preview.apk)　日常打字、实时 ASR、语音直译、DeepSeek 整理都选这版。断网也能用 Paraformer 听写。
+- [**下载 Qwen 离线版**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.0-preview/qingyan-qwen-arm64-preview.apk)　保留标准版全部功能，额外支持 Qwen 本机听写。Qwen 需要 Android 9 及以上和兼容处理器，0.6B 模型另下约 803 MiB。1.7B 仅支持导入轻言专用模型（约 1.47 GiB），暂无公开权重下载。[设备要求与备用下载](offline-asr/qwen/README.md#mirrors)
 
 安装后打开轻言，点「去系统设置开启」，再回来点「选择轻言输入法」。两版可互相覆盖安装，打字无需下载模型。之前装过外挂词典的用户，想用新版内置词典，请先留好自己的原文件，再到「词典与增强」点「恢复内置词典」。
 
@@ -113,7 +128,7 @@
 
 内置 v15 词典，含 **163,886 条词语与读音记录**。前台先给候选，可选的万象语法模型和 4M 神经模型在后台重排。按空格就确认眼前的候选，迟到的结果不会追改。
 
-在 Android 14 离线模拟器上，90 道有上文的九键同码题，双模型 **65 道首选命中，89 道在前五找到目标**。单开万象首选命中 67 道。不同场景各有优势。[数据与计时方法](docs/spoken.md#九键实测) · [全拼与九键回放](docs/typing-review.md)
+在 Android 14 离线模拟器上，90 道有上文的九键同码题，双模型 **65 道首选命中，89 道在前五找到目标**。单开万象首选命中 67 道。不同场景各有优势。[按键和上屏延迟](docs/benchmarks.md#打字延迟) · [九键实测](docs/spoken.md#九键实测) · [全拼与九键回放](docs/typing-review.md)
 
 <details>
 <summary><strong>自己构建，或让 AI Agent 接着改</strong></summary>

@@ -11,9 +11,11 @@ constexpr int acousticMin=4*16000, acousticLast=6600*16, acousticGuard=320*16;
 // keep the original long-form attention. Recheck at this transition even
 // when the next preview would have waited for another two seconds.
 constexpr int acousticLimit=8*16000+180*16;
-inline int acousticBreak(const std::vector<float>& audio) {
-    if(audio.size()<acousticMin+acousticGuard || audio.size()>acousticLimit)return 0;
-    constexpr int hop=320, silence=220*16;
+inline int acousticBreak(const std::vector<float>& audio,bool large=false) {
+    const int minimum=large?3400*16:acousticMin;
+    if(audio.size()<minimum+acousticGuard || audio.size()>acousticLimit)return 0;
+    constexpr int hop=320;
+    const int silence=(large?200:220)*16;
     constexpr float threshold=90.f/32768;
     auto voiced=[&](int i){
         float sum=0;
@@ -24,7 +26,7 @@ inline int acousticBreak(const std::vector<float>& audio) {
     for(int i=0;i+acousticGuard<=int(audio.size())&&i<=acousticLast;i+=hop){
         if(!voiced(i))continue;
         int center=(i+last)/2;
-        if(last>0 && center>=acousticMin && i-last>=silence){
+        if(last>0 && center>=minimum && i-last>=silence){
             int count=0;
             for(int j=i;j<i+300*16;j+=hop)if(voiced(j))++count;
             if(count>=4)return center;

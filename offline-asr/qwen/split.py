@@ -3,6 +3,15 @@
 import sys
 from pathlib import Path
 p=Path(sys.argv[1])/'src/families/qwen3-asr'
+# Our pinned 1.7B GGUF has Q4_0 matrices alongside the Q8_0 majority.
+# Teach the isolated reader this storage choice without changing the writer.
+layout=p/'layout.cpp'
+matrix=layout.read_text()
+if 'GGML_TYPE_Q4_0' not in matrix:
+    key='{GGML_TYPE_Q8_0, kFirstLayoutRelease},'
+    assert matrix.count(key)==1
+    layout.write_text(matrix.replace(key,key+'\n                                           {GGML_TYPE_Q4_0, "0.8.0"},'))
+
 h=p/'encoder.h'; c=p/'encoder.cpp'
 s=h.read_text(); t=c.read_text()
 # Re-apply on an existing lab checkout without stacking copies of the patch.
@@ -82,8 +91,32 @@ if c.read_text()!=t:c.write_text(t)
 # the full dynamic range floor for every snapshot, including final audio.
 h=p/'frontend.h'; c=p/'frontend.cpp'
 s=h.read_text(); t=c.read_text()
+def add_windows(s,t):
+    if 'size_t window_frames = 0;' not in s:
+        key='std::vector<double> raw;'
+        assert s.count(key)==1
+        s=s.replace(key,key+'\n        size_t window_frames = 0;')
+    if 'if(cache.window_frames)' not in t:
+        key='    const double floor = largest - dynamic_range_;'
+        assert t.count(key)==1
+        t=t.replace(key,"""    // Only 1.7B opts in. Seal normalization at each attention boundary,
+    // preserving the peak from all preceding windows, including partial tails.
+    if(cache.window_frames){
+        size_t stride=cache.window_frames*mels_;
+        double peak=-INFINITY;
+        for(size_t i=0;i<mel.size();i+=stride){
+            size_t end=std::min(mel.size(),i+stride);
+            peak=std::max(peak,*std::max_element(mel.begin()+i,mel.begin()+end));
+            for(size_t j=i;j<end;++j)out[j]=float((std::max(mel[j],peak-dynamic_range_)+log_offset_)/log_divisor_);
+        }
+        return out;
+    }
+""" + key)
+    if h.read_text()!=s:h.write_text(s)
+    if c.read_text()!=t:c.write_text(t)
 if 'Frontend::live_features(' in t:
     assert 'struct FrameCache' in s
+    add_windows(s,t)
     sys.exit(0)
 def once(text,old,new):
     if text.count(old)!=1:
@@ -115,4 +148,4 @@ t=once(t,'    std::vector<double> mel((size_t) (frames * mels_));','''    const 
     mel.resize(size_t(frames*mels_));''')
 t=once(t,'    for (int64_t f = 0; f < frames; f++) {','''    for(int64_t i=0;i<reuse*mels_;++i)largest=std::max(largest,mel[i]);
     for (int64_t f = reuse; f < frames; f++) {''')
-h.write_text(s);c.write_text(t)
+add_windows(s,t)

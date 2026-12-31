@@ -86,11 +86,21 @@ final class PackDownload {
         voice=true;
         expected=QwenPack.SOURCE;
     }
+    // A pre-trimmed large pack must match the exact token map and tensor layout.
+    PackDownload(LocalSource large) {
+        local=java.util.Objects.requireNonNull(large);
+        qwen=null;
+        sources=new URI[0];
+        grammar=neural=false;
+        voice=true;
+        expected=VoiceModel.QWEN17.sha;
+    }
     boolean importing() { return local!=null; }
 
     VoiceModel voiceModel() {
         if(!voice)return null;
         if(qwen!=null)return VoiceModel.QWEN;
+        if(local!=null && VoiceModel.QWEN17.sha.equals(expected))return VoiceModel.QWEN17;
         return VoiceModel.PARA.sha.equalsIgnoreCase(expected)
                 ?VoiceModel.PARA:null;
     }
@@ -127,7 +137,8 @@ final class PackDownload {
             checkCancelled();
             try(InputStream in=local.open()){
                 if(in==null)throw new Failure("无法读取本地文件");
-                convert(in,target,progress);
+                if(qwen!=null)convert(in,target,progress);
+                else copyVerified(in,target,limit,VoiceModel.LARGE_BYTES,progress);
             }catch(IOException error){
                 target.delete();
                 if(cancelled)throw new Failure("导入已取消");
@@ -219,6 +230,10 @@ final class PackDownload {
             try(InputStream in=http.getInputStream()){ convert(in,target,progress); }
             return;
         }
+        try(InputStream in=http.getInputStream()){copyVerified(in,target,limit,total,progress);}
+    }
+
+    private void copyVerified(InputStream in, File target,long limit,long total,Progress progress) throws IOException {
         MessageDigest sha = null;
         if (!expected.isEmpty()) {
             try { sha = MessageDigest.getInstance("SHA-256"); }
@@ -227,7 +242,7 @@ final class PackDownload {
         long bytes=0, last=0;
         byte[] block = new byte[65536];
         checkCancelled();
-        try (InputStream in=http.getInputStream(); FileOutputStream out=new FileOutputStream(target)) {
+        try (FileOutputStream out=new FileOutputStream(target)) {
             for (int n; (n=in.read(block))!=-1;) {
                 checkCancelled();
                 if (n==0 || n>limit-bytes || (total>=0 && n>total-bytes)) throw new Failure("文件异常或超过大小限制");

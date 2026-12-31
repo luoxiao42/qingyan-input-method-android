@@ -130,7 +130,7 @@ final class DictionaryStore {
                     String base=item.voice?item.voiceModel().label:(item.neural?"4M 模型":(item.grammar?"语法模型":"大词典"));
                     String label=totalSteps>1 ? base+" "+step+"/"+totalSteps : base;
                     File dest=item.voice ? voiceStage(app) : staging(app,item.grammar,item.neural);
-                    long limit=item.voice ? (item.voiceModel()==VoiceModel.QWEN?QwenPack.DOWNLOAD:OfflineVoice.MODEL_LIMIT) : (item.neural?Neural.SIZE:LIMIT[item.grammar ? GRAMMAR : LEXICON]);
+                    long limit=item.voice ? (item.voiceModel()==VoiceModel.QWEN17?VoiceModel.LARGE_BYTES:item.voiceModel()==VoiceModel.QWEN?QwenPack.DOWNLOAD:OfflineVoice.MODEL_LIMIT) : (item.neural?Neural.SIZE:LIMIT[item.grammar ? GRAMMAR : LEXICON]);
                     item.fetch(dest,limit,new PackDownload.Progress(){
                         String route=job.importing()?" · 本地导入":"";
                         public void connecting(String host,int attempt,int count){

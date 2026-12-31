@@ -33,6 +33,7 @@ public final class SettingsTest {
         route("剪切板",PRIVACY,"clip");
         route("API Key",TRANSLATE,"");
         route("QwEn",SPEAK,"");
+        route("纠错建议",SPEAK,"");
         route("词库下载",PACKS,"");
         route("导出",MORE,"profile");
         System.out.println("Settings sections, IME links and local search aliases OK");

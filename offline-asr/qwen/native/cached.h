@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
 #pragma once
 #include "acoustic.h"
+#include "noise_floor.h"
 #include "backend.h"
 #include "qwen3-asr/recognizer.h"
 #include <chrono>
@@ -14,7 +15,7 @@ using namespace qwen3_asr;
 using namespace std;
 inline double clockMs(){return chrono::duration<double,milli>(chrono::steady_clock::now().time_since_epoch()).count();}
 struct Result {
-    string text;
+    string text, evidence;
     vector<int32_t> ids;
     double enc=0,pre=0,dec=0;
     int reused=0,kv=0,kept=0,conv=0;
@@ -24,7 +25,7 @@ class Inference {
     Recognizer model;
     Qwen3Decoder stack;
     ggml_tensor* vocab;
-    vector<int32_t> eos, draft;
+    vector<int32_t> eos, draft, zh;
     struct Window {vector<float> features,projected;};
     vector<Window> windows, chunks, whole;
     Frontend::FrameCache head, tail;
@@ -77,7 +78,7 @@ class Inference {
         stack.rewind(common);
         previous=std::move(rows);
         for(int64_t from=common;from<n;){
-            int64_t count=min<int64_t>(n-from,48);
+            int64_t count=min<int64_t>(n-from,large()?64:48);
             stack.run(count,[&](Graph& g,int64_t offset,int64_t len){
                 auto first=previous.begin()+h*(from+offset);
                 return g.input(vector<float>(first,first+h*len),h,len);
@@ -87,11 +88,47 @@ class Inference {
         }
         return true;
     }
+    // Only a completed Latin token needs alternatives. Keep token boundaries
+    // but never export a Chinese token or a logits tensor from the decoder.
+    string latin(int id) {
+        string token=model.tokenizer().decode(vector<int32_t>{id});
+        if(token.size()>25 || token.find_first_not_of(
+            " abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")!=string::npos)return "#";
+        return token;
+    }
+    void note(Result& r,int id,const float* scores) {
+        if(r.evidence.size()>32000)return;
+        auto token=latin(id);
+        r.evidence+=token;
+        if(token!="#" && !token.empty() && token!=" "){
+            int second=-1,third=-1;
+            for(int i=0;i<vocab->ne[1];++i){
+                if(i==id || !(scores[i]>=scores[id]-3.51f))continue;
+                if(second<0 || scores[i]>scores[second]){third=second;second=i;}
+                else if(third<0 || scores[i]>scores[third])third=i;
+            }
+            for(int k:{second,third})if(k>=0){
+                auto other=latin(k);
+                if(other!="#" && !other.empty())
+                    r.evidence+=","+other+":"+to_string(lround((scores[id]-scores[k])*100));
+            }
+        }
+        r.evidence+=';';
+    }
     // Verify a previous hypothesis. Never append unverified tokens to the output.
-    bool generate(Result& result,int width,const function<bool()>& stop){
+    bool generate(Result& result,bool final,int width,const function<bool()>& stop){
         auto& ids=result.ids;
         size_t cursor=0;
-        int32_t id=stack.pick();
+        const bool collect=final && stack.readback()==Qwen3Readback::Logits;
+        auto pick=[&](){
+            if(stack.readback()==Qwen3Readback::Pick)return stack.pick();
+            const auto& scores=stack.logits();
+            auto id=int32_t(max_element(scores.begin(),scores.end())-scores.begin());
+            if(collect)note(result,id,scores.data());
+            return id;
+        };
+        int32_t id=pick();
+        vector<float> scores;
         auto old=std::move(draft);
         const size_t maxLen=size_t(model.decoder().max_new_tokens());
         while(ids.size()<maxLen){
@@ -112,14 +149,15 @@ class Inference {
             size_t ahead=min({size_t(width),old.size()-cursor,maxLen-ids.size()});
             if(ahead<2){
                 stack.step(id,vocab,vocab);
-                id=stack.pick();continue;
+                id=pick();continue;
             }
             vector<int32_t> block{id};
             block.insert(block.end(),old.begin()+cursor,old.begin()+cursor+ahead);
             auto past=stack.n_past();
-            auto picks=stack.verify(block,vocab,vocab);
+            auto picks=stack.verify(block,vocab,vocab,collect?&scores:nullptr);
             size_t ok=0;
             while(ok<ahead&&picks[ok]==block[ok+1])++ok;
+            if(collect)for(size_t j=0;j<=ok;++j)note(result,picks[j],scores.data()+j*vocab->ne[1]);
             stack.rewind(past+1+ok);
             ids.insert(ids.end(),block.begin()+1,block.begin()+1+ok);
             cursor+=ok;
@@ -129,16 +167,31 @@ class Inference {
         throw runtime_error("decoder token limit");
     }
 public:
-    Inference(ggml_backend_t b,const string& path):model(path,b),
+    Inference(ggml_backend_t b,const string& path,bool suggestions=false):model(path,b),
         stack(model.model(),b,"dec",read_qwen3_shape(model.model(),"qwen3-asr.decoder"),
-              model.model().u32("qwen3-asr.decoder.max_position_embeddings"),kCacheType,Qwen3Readback::Pick),
-        vocab(model.model().tensor("dec.token_embd")),eos(model.model().i32_array("qwen3-asr.generation.eos_ids")){}
+              model.model().u32("qwen3-asr.decoder.max_position_embeddings"),kCacheType,suggestions?Qwen3Readback::Logits:Qwen3Readback::Pick),
+        vocab(model.model().tensor("dec.token_embd")),eos(model.model().i32_array("qwen3-asr.generation.eos_ids")){
+        if(!large())return;
+        auto langs=model.model().str_array("general.languages");
+        auto it=find(langs.begin(),langs.end(),"zh");
+        if(it==langs.end())return;
+        auto plain=model.prompt().ids("",nullopt,1).ids;
+        auto local=model.prompt().ids("",size_t(it-langs.begin()),1).ids;
+        if(local.size()>plain.size() && equal(plain.begin(),plain.end(),local.begin()))
+            zh.assign(local.begin()+plain.size(),local.end());
+    }
     // The full mel computation still runs on final audio and must compare
     // byte for byte. No rolling intensity approximation or reused logits.
+    bool continuation=false;
+    int splitAt(const vector<float>& pcm)const{
+        return large() && continuation?0:acousticBreak(pcm,large());
+    }
+    bool large()const{return vocab->ne[0]==2048;}
     void prepare(const vector<float>& input,const function<bool()>& stop,bool original=false){
         auto& enc=model.encoder();
         auto& fe=model.frontend();
-        int at=original?0:acousticBreak(input);
+        int at=original?0:splitAt(input);
+        if(large())head.window_frames=tail.window_frames=400;
         if(at && int(input.size())<at+16320)return;
         auto features=at?fe.live_features(vector<float>(input.begin()+at,input.end()),tail):fe.live_features(input,head);
         size_t skip=at?(fe.frames(at)+enc.chunk_frames()-1)/enc.chunk_frames():0;
@@ -160,7 +213,7 @@ public:
             c={std::move(f),std::move(v)};
         }
     }
-    void reset(){head={};tail={};windows.clear();chunks.clear();whole.clear();draft.clear();previous.clear();started=false;}
+    void reset(){continuation=false;head={};tail={};windows.clear();chunks.clear();whole.clear();draft.clear();previous.clear();started=false;}
     Result pass(const vector<float>& input,int mode,bool final,const function<bool()>& stop){
         if(mode<=1)return reference(input,stop);
         Result result;
@@ -168,7 +221,19 @@ public:
         const auto& fe=model.frontend();
         const int m=fe.mels();
         auto& enc=model.encoder();
-        const int at=acousticBreak(input);
+        const int at=splitAt(input);
+        const bool wide=large() && !at && fe.frames(input.size())>820 && persistentFloor(input);
+        if(large())head.window_frames=tail.window_frames=wide?800:400;
+        auto planFor=[&](int64_t frames){
+            if(!large())return enc.windows(frames);
+            vector<EncoderWindow> out;
+            const int64_t width=wide?800:400;
+            for(int64_t first=0;first<frames;first+=width){
+                int64_t end=min(frames,first+width);
+                out.push_back({first,end-first,enc.tokens(first),enc.tokens(end)-enc.tokens(first)});
+            }
+            return out;
+        };
         if(!at && !whole.empty()){
             if(chunks.size()<whole.size())chunks.resize(whole.size());
             for(size_t k=0;k<whole.size();++k)if(!whole[k].features.empty())chunks[k]=std::move(whole[k]);
@@ -176,13 +241,13 @@ public:
         }
         auto mel=at?fe.live_features(vector<float>(input.begin(),input.begin()+at),head):fe.live_features(input,head);
         const int frames=int(mel.size()/m);
-        auto plan=enc.windows(frames);
+        auto plan=planFor(frames);
         // The partial convolution at a pause has its own round-up. Count
         // projected audio tokens independently, including partial seconds.
         int tokens=enc.tokens(frames);
         if(at){
             auto more=fe.live_features(vector<float>(input.begin()+at,input.end()),tail);
-            auto next=enc.windows(more.size()/m);
+            auto next=planFor(more.size()/m);
             for(auto w:next){w.first_frame+=frames; plan.push_back(w);}
             tokens+=enc.tokens(more.size()/m);
             mel.insert(mel.end(),more.begin(),more.end());
@@ -208,9 +273,27 @@ public:
         result.enc=clockMs()-when;
         if(joined.size()!=size_t(tokens)*enc.output_dim())throw runtime_error("audio token count");
         auto p=model.prompt().ids("",nullopt,tokens);
-        if(!prime(model.decoder().embeddings(p,joined),result,stop)){result.cut=true;return result;}
+        // The short preview can skip language detection. Always rewind to
+        // the unforced prompt and verify all IDs, including language, on final.
+        bool early=!final && !zh.empty() && input.size()<48000;
+        vector<int32_t> saved;
+        if(early){
+            saved=draft;
+            p.ids.insert(p.ids.end(),zh.begin(),zh.end());
+            if(draft.size()>=zh.size() && equal(zh.begin(),zh.end(),draft.begin()))
+                draft.erase(draft.begin(),draft.begin()+zh.size());
+            else draft.clear();
+        }else if(draft.empty())draft=zh;
+        if(!prime(model.decoder().embeddings(p,joined),result,stop)){if(early)draft=std::move(saved);result.cut=true;return result;}
         result.pre=clockMs()-when-result.enc;
-        if(!generate(result,mode>=4?11:7,stop)){result.cut=true;return result;}
+        if(!generate(result,final,mode>=4?(large()?7:11):7,stop)){
+            if(early)draft=std::move(saved);
+            result.cut=true;return result;
+        }
+        if(early){
+            result.ids.insert(result.ids.begin(),zh.begin(),zh.end());
+            draft.insert(draft.begin(),zh.begin(),zh.end());
+        }
         result.dec=clockMs()-when-result.enc-result.pre;
         result.text=model.transcript().parse(model.tokenizer().decode(result.ids),nullopt).text;
         return result;

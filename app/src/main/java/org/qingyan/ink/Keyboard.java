@@ -85,10 +85,15 @@ final class Keyboard extends LinearLayout {
                 if(labels!=ime.quickLabels()) return;
                 if(close) ime.dismissQuick(); else ime.quickAction(labels,index);
             });
-            boolean suggestion=!close && i==0 && labels[i].startsWith("→");
+            boolean comparison=!close && !reply && i==0 && labels[i].contains(" → ");
+            boolean suggestion=comparison || (!close && i==0 && labels[i].startsWith("→"));
+            if(comparison) {
+                item.setContentDescription("点按替换 "+labels[i]);
+                item.setBackground(new InsetDrawable(pillState(accentSoft,active,12,0),dp(3),dp(5),dp(3),dp(5)));
+            }
             if(suggestion) item.setAutoSizeTextTypeUniformWithConfiguration(9,13,1,android.util.TypedValue.COMPLEX_UNIT_DIP);
             quickBar.addView(item,close?new LayoutParams(dp(40),-1):
-                    reply && !preview?new LayoutParams(dp(84),-1):new LayoutParams(0,-1,suggestion?1.6f:1));
+                    reply && !preview?new LayoutParams(dp(84),-1):new LayoutParams(0,-1,comparison?2.2f:suggestion?1.6f:1));
         }
     }
 
@@ -222,6 +227,7 @@ final class Keyboard extends LinearLayout {
     }
     private String voiceLabel() {
         return ime.polishingVoice() ? "AI 整理中…"
+            : ime.finalizingQwen() ? "本机定稿中"
             : ime.waitingVoice() ? "识别中…"
             : ime.cancellingVoice() ? "松开取消"
             : ime.startingSpaceSpeech() ? "准备中…"
@@ -234,7 +240,7 @@ final class Keyboard extends LinearLayout {
             if(text!=null) {
                 status.setText(text);
                 if(spaceKey!=null) spaceKey.setText(text);
-            } else if(spaceKey!=null && ime.waitingVoice()) spaceKey.setText("识别中…");
+            } else if(spaceKey!=null && ime.waitingVoice()) spaceKey.setText(voiceLabel());
         }
     }
     void voiceState() {

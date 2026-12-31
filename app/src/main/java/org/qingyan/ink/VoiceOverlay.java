@@ -36,7 +36,8 @@ final class VoiceOverlay extends View {
     private long startedAt;
     private String transcript = "";
     private boolean animating, polishing, hybrid;
-    private long polishStarted;
+    private long polishStarted,finalStarted,previewAt,lastFrame;
+    private boolean localFinal;
     private int transcriptWidth;
     private String shown = "";
     private int shaderW, shaderH, shaderMixKey = -1;
@@ -45,7 +46,9 @@ final class VoiceOverlay extends View {
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             if (!animating || !isShown()) { animating = false; return; }
-            phase += 0.052f;
+            long now=SystemClock.uptimeMillis();
+            phase += 0.00312f*Math.min(50,now-lastFrame);
+            lastFrame=now;
             amp += (targetAmp - amp) * 0.18f;
             float wantCancel = cancelling ? 1f : 0f;
             cancelMix += (wantCancel - cancelMix) * 0.22f;
@@ -72,20 +75,22 @@ final class VoiceOverlay extends View {
         boolean newlyShown = !active;
         active = true;
         cancelling = cancel;
+        if(wait && (!waiting || newlyShown))finalStarted=SystemClock.uptimeMillis();
         waiting = wait;
+        localFinal = wait && ime.finalizingQwen();
         starting = start;
         if (!polishing && ime.polishingVoice()) polishStarted = SystemClock.uptimeMillis();
         polishing = ime.polishingVoice();
         hybrid = ime.hybridRecording();
         if (wait) targetAmp = 0.08f;
-        setContentDescription(polishing ? "AI 整理中，可点用原稿" : wait ? "正在识别"
+        setContentDescription(polishing ? "AI 整理中，可点用原稿" : localFinal ? "正在本机定稿" : wait ? "正在识别"
                 : cancel ? "松开取消" : ime.translating() ? "松手填入草稿，上滑取消" : hybrid ? "松手整理，上滑取消" : "松手上屏，上滑取消");
         if (newlyShown) {
             transcript = "";
             targetAmp = 0.22f;
             amp = 0.22f;
             cancelMix = cancel ? 1f : 0f;
-            startedAt = SystemClock.uptimeMillis();
+            lastFrame=startedAt = SystemClock.uptimeMillis();
             setVisibility(VISIBLE);
             animate().cancel();
             if (ValueAnimator.areAnimatorsEnabled()) {
@@ -132,6 +137,7 @@ final class VoiceOverlay extends View {
         if (!active) return;
         String next = text == null ? "" : text;
         if (!next.equals(transcript)) {
+            previewAt=SystemClock.uptimeMillis();
             transcript = next;
             transcriptWidth = 0;
             invalidate();
@@ -243,7 +249,7 @@ final class VoiceOverlay extends View {
         paint.setColor(Color.WHITE);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeWidth(orbR * 0.11f);
-        if (polishing) {
+        if (polishing || localFinal) {
             drawThinking(c, paint, cx, cy, orbR, elapsed);
         } else for (int i = -2; i <= 2; i++) {
             float weight = 1f - Math.abs(i) * 0.22f;
@@ -265,12 +271,20 @@ final class VoiceOverlay extends View {
                         Math.max(0f, w - unit * 36f), android.text.TextUtils.TruncateAt.START).toString();
             }
             float ty = Math.max(unit * 22f, cy - orbR - unit * 16f);
+            // Ease in new text without ever blanking an existing hypothesis.
+            if(animating && !waiting){
+                float t=Math.min(1f,(SystemClock.uptimeMillis()-previewAt)/130f);
+                ty+=unit*2f*(1-t)*(1-t);
+                textPaint.setAlpha(206+Math.round(49*t));
+            }
             c.drawText(shown, cx, ty, textPaint);
+            textPaint.setAlpha(255);
         }
 
         // 5. Status pill below orb
         String pillText = polishing ? (SystemClock.uptimeMillis() - polishStarted < 2500
                 ? "AI 正在整理" : "仍在整理 · 可用原稿")
+                : localFinal ? (SystemClock.uptimeMillis()-finalStarted<1600?"本机定稿中":"仍在本机处理，请稍候")
                 : waiting ? "正在识别…"
                 : cancelling ? "松开取消录音"
                 : starting ? "正在启动麦克风…"
