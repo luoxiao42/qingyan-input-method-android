@@ -53,6 +53,14 @@ final class PackSources {
         },
         "https://huggingface.co"+QWEN_PATH
     );
+    private static final String LARGE_URL = "https://github.com/luoxiao42/qingyan-input-method-android/releases/download/qwen17-v1/qingyan-qwen3-asr-1.7b-zh-en-v1.gguf";
+    static final PackSources QWEN17 = new PackSources(
+        "qwen17", "Qwen3-ASR 1.7B", "轻言中英精简包 · 1.47 GiB",
+        VoiceModel.QWEN17.sha, new String[]{
+            "https://gh-proxy.com/"+LARGE_URL,
+            "https://ghproxy.net/"+LARGE_URL
+        }, LARGE_URL
+    );
     private static final String PARA_PATH = "/csukuangfj/sherpa-onnx-paraformer-zh-2023-09-14/resolve/def027084691107096b5ebba69785756d63de6c5/model.int8.onnx";
     static final PackSources PARA = new PackSources(
         "paraformer", "Paraformer 离线语音（约 232 MiB）", "中英混说，配合 AI 整理补标点",

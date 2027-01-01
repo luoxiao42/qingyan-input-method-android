@@ -1,15 +1,8 @@
-# 轻言使用与构建手册 · 0.4.5 预览版
+# 轻言使用与构建手册 · 0.4.6 预览版
 
-[下载 0.4.5](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.4.5-preview) · [版本变化与文件校验](docs/release.md)
+[下载 0.4.6](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.4.6-preview) · [版本变化与文件校验](docs/release.md)
 
-Android 8.0 及以上，ARM64。两版均支持全拼、九键、英文、翻译、云端听写、Paraformer 和 AI 整理，0.4.5 发布包内置轻言大词典 v30，首次打字无需下载。日常推荐标准版，语音优先试实时 ASR。Qwen 离线版保留标准版全部功能，另含 Qwen 引擎。语音模型按需下载。
-
-| 安装包 | 系统显示的版本 | 离线听写 |
-| --- | --- | --- |
-| 离线版 `qingyan-qwen-arm64-preview.apk` | `0.4.5-qwen-incremental` | 兼容设备可选 Qwen3-ASR |
-| 标准版 `qingyan-arm64-preview.apk` | `0.4.5-preview` | Paraformer |
-
-包名均为 `org.qingyan.ink`。来自本次发布的两版可相互覆盖，无法同时安装。覆盖通常保留原有配置。若从离线版换到标准版，原先使用 Qwen 的用户请在「语音输入」选择可用方式。仅切换安装包不会移除已下载的模型。
+Android 8.0 及以上，ARM64。安装 `qingyan-arm64-preview.apk` 即可。内置 v30 大词典。原标准版与 Qwen 离线版沿用同一包名 `org.qingyan.ink` 和签名，直接覆盖通常会保留配置与已装模型。无需卸载。语音模型由你选择后另行下载。
 
 ## 开始输入
 
@@ -60,12 +53,12 @@ Android 8.0 及以上，ARM64。两版均支持全拼、九键、英文、翻译
 
 1. **实时听写**使用腾讯混元 Hy-ASR 或豆包 Seed-ASR，录音发给服务商。腾讯需 AppID、SecretId、SecretKey。豆包新版只填 API Key，旧版 App Key 和资源 ID 在「接口与模型」中。腾讯整句复识与热词在「听写偏好与热词」中。兼容选项中的豆包极速、Whisper 在停止后上传。
 2. **智能整理**先下载 Paraformer（约 232 MiB）在手机听写，再用 DeepSeek 整理文字。也可选择 Gemini、OpenAI 或兼容接口。首次可单独填 Key，或按提示留空引用同一接口的翻译密钥。更换整理模型不会切换文A。整理密钥可在「接口与模型」清除。
-3. **本机听写**默认完全离线，无需密钥。离线版在 Android 9 及以上且具备 FP16、dotprod 等 CPU 特性的 ARM64 设备上提供 Qwen3-ASR 中英版。选 0.6B，点「下载并启用离线听写」后下载约 803 MiB，边接收边精简，保留约 719 MiB。建议使用 Wi-Fi。下载失败会自动换线路，也可以点「备用线路与本地导入」[手动获取模型](offline-asr/qwen/README.md#mirrors)。标准版和不支持的设备可选择 Paraformer 原稿。0.6B 和 Paraformer 原稿不请求 AI。
+3. **本机听写**默认完全离线，无需密钥。在 Android 9 及以上且具备 FP16、dotprod 等 CPU 特性的 ARM64 设备上提供 Qwen3-ASR 中英版。选 0.6B，点「下载并启用离线听写」后下载约 803 MiB，边接收边精简，保留约 719 MiB。建议使用 Wi-Fi。下载失败会自动换线路，也可以点「备用线路与本地导入」[手动获取模型](offline-asr/qwen/README.md#mirrors)。所有设备均可选择 Paraformer 原稿。0.6B 和 Paraformer 原稿不请求 AI。
 
-Qwen 离线版也支持「1.7B → 导入并启用」。只接受[轻言专用混合量化包](offline-asr/qwen/Qwen.txt)，约 1.47 GiB，暂未提供公共下载。没有该文件请选 0.6B。两档都能在本机把日期、时间、版本号和技术单位整理成数字，可点「原稿」恢复。
+在「本机听写」选 **1.7B → 下载并启用 1.7B**，下载约 1.47 GiB。可通过「备用线路与本地导入」切换线路或导入[轻言专用 GGUF](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/qwen17-v1/qingyan-qwen3-asr-1.7b-zh-en-v1.gguf)。校验通过才启用，失败保留原来的听写设置。[镜像与校验值](offline-asr/qwen/README.md#mirrors)。两档都能在本机把日期、时间、版本号和技术单位整理成数字，可点「原稿」恢复。
 
 <a id="qwen-check"></a>
-**DeepSeek 智能纠错**只用于导入的 Qwen 1.7B。在「语音输入 → 本机听写 → 1.7B」单独开启，默认关闭。可复用已保存的 DeepSeek 官方接口密钥，也可在没有密钥时填写。关掉后恢复纯离线。录音在本机识别，定稿立即上屏。若候选栏出现「JetLab → GitLab」，点一下才替换，点「原稿」可以恢复。继续打字、移动光标或切换输入框会让建议失效。
+**DeepSeek 智能纠错**只用于 Qwen 1.7B。在「语音输入 → 本机听写 → 1.7B」单独开启，默认关闭。可复用已保存的 DeepSeek 官方接口密钥，也可在没有密钥时填写。关掉后恢复纯离线。录音在本机识别，定稿立即上屏。若候选栏出现「JetLab → GitLab」，点一下才替换，点「原稿」可以恢复。继续打字、移动光标或切换输入框会让建议失效。
 
 开启后，每段听写最多请求一次。仅在英文备选和本机词表指向同一个候选时，才把两种拼法和本次听写中前后各最多 35 个 UTF-16 单元发给 DeepSeek，可能按量收费。不会发送音频、剪贴板或输入框里的前文。密码、禁止学习的输入框、文A 草稿不参与。断网、超时或结果不明确时保留原文。已经发出的请求无法撤回。
 
@@ -180,7 +173,7 @@ Paraformer 默认在本机优先识别这些中文词，预览和原稿都会用
 
 ## 隐私与许可
 
-**为什么换了新版，语音和翻译还能直接用？** 同包名、同签名覆盖安装时，手机通常保留轻言原有的应用数据。其他人下载公开 APK 不会获得你手机里配置的密钥。本次发布的[安装包与源码核验方法](docs/release.md#源码与核验)也适用于检查两版对应关系。
+**为什么换了新版，语音和翻译还能直接用？** 同包名、同签名覆盖安装时，手机通常保留轻言原有的应用数据。其他人下载公开 APK 不会获得你手机里配置的密钥。本次发布的[安装包与源码核验方法](docs/release.md#源码与核验)也适用于检查 APK 与源码的对应关系。
 
 从 0.3.1 起，「文A 翻译」和「语音输入」按服务分别加密保存密钥。首次切换会保留原来的配置。切回已配置的服务时，密钥栏显示「已加密保存」，留空并点「保存并启用」即可。更换接口地址或鉴权标识需要重新填写密钥。语音整理和翻译各自保留每个服务的一套配置。引用翻译密钥时，删除该密钥或更换对应翻译接口地址会使引用失效，听写将只输出本机原稿。
 
@@ -232,6 +225,8 @@ build/core-test --dictionary local.qyd nihao 64426
 
 已在 macOS arm64 上使用 Python 3.12、Clang、JDK 21、Android SDK Platform 35、Build Tools 36.0.0、NDK 28.0.13004108 验证。将 `ANDROID_HOME`、`JAVA_HOME` 指向本地安装目录，把 JDK 的 bin 加入 PATH。首次构建 APK 需要联网获取固定版本的依赖和词典基线，已有校验通过的缓存时可离线构建。
 
+首次打包如无本地 Qwen 引擎，会下载并校验 0.4.5 的 Qwen APK，仅提取两套固定摘要的 ARM64 引擎。[从源码构建引擎](offline-asr/qwen/README.md)。
+
 ```sh
 python3 tools/build.py sanitize
 python3 tools/build.py test
@@ -243,8 +238,8 @@ python3 tools/build.py apk
 
 * `sanitize` 检查 C++ 地址和未定义行为。`test` 已包含 `tests/composition.py`、引擎回归、损坏文件以及在 127.0.0.1 上运行的临时 HTTPS 下载测试。测试证书只在临时测试进程中使用。
 * `composition.py` 通过真实 JNI 检查选音、改字、回删、切换和模型排序。`scale.py` 默认生成 25 万条合成数据，独立进程运行三次，输出映射、校验和建索引的合计耗时、进程峰值 RSS，以及全拼和九键的单键解码 P50/P95/P99。宿主机基准不含 UI、存储复制、网络或额外模型，不代表真机端到端延迟。
-* Python 3.11+。首次构建 APK 时，tools/voice.py 会获取并核验 ONNX Runtime Android 1.25.1、两套词表及声明，缓存到 build/asr。主 APK 不含模型权重。`apk` 生成标准版。按 [Qwen 构建说明](offline-asr/qwen/README.md) 准备两套 ARM64 引擎后，`python3 tools/build.py release` 或 `python3 tools/build.py qwen` 生成离线版。只有 `legacy` 会另行下载并打包旧版 SenseVoice 数据扩展。覆盖安装须用同一签名，切勿提交签名文件。
-* `apk` 生成本地测试签名 APK、匹配的源码包和 SHA256SUMS。正式发布需使用自己的发布签名。离线版对应 QWEN-SHA256SUMS，标准版对应 SHA256SUMS。APK 的 `assets/legal/SOURCE.sha256` 与源码包内的 `SOURCE.sha256` 相同。解压后在项目根目录执行 `shasum -a 256 -c SOURCE.sha256` 可核对源码。
+* Python 3.11+。首次构建 APK 时，tools/voice.py 会获取并核验 ONNX Runtime Android 1.25.1、两套词表及声明，缓存到 build/asr。主 APK 不含模型权重。`apk`、`release` 和旧的 `qwen` 命令均生成同一份 APK。只有 `legacy` 会另行下载并打包旧版 SenseVoice 数据扩展。覆盖安装须用同一签名，切勿提交签名文件。
+* `apk` 生成本地测试签名 APK、匹配的源码包和 SHA256SUMS。正式发布需使用自己的发布签名。APK 的 `assets/legal/SOURCE.sha256` 与源码包内的 `SOURCE.sha256` 相同。解压后在项目根目录执行 `shasum -a 256 -c SOURCE.sha256` 可核对源码。
 * 使用 `python3 tests/scale.py --dictionary local.qyd --grammar local.gram --runs 3` 分别测完整打开、热身后逐键延迟、进程峰值 RSS 和私有索引重开。重开测试只操作临时副本。
 * 可选运行 `tests/coverage.py`、`tests/perturb.py`、`tests/diagnose.py`，分别看词表覆盖、模拟误触和候选路径。桌面可运行 `build/core-test --dictionary local.qyd --grammar local.gram nihao 64426`。
 
@@ -254,7 +249,7 @@ python3 tools/build.py apk
 
 * 上屏后先读取一个本机搭配，再把词和前文交给后台。万象联想与 4M 重排各用一个线程。三字续写要求同时匹配内置词表和语法模型，每次最多补一个，原有二字首选保留。0.26.0 安装包的万象分支仅生成二字词。
 * Android 10 及以上可用系统跟踪选择轻言进程，查看 `QY.alternative`、`QY.repairSentence`、`QY.tailRepair`。只标记执行区间，无输入文本。这三项分别是候选改拼、整句修复和尾段修复，不包含渲染或手指触屏等待。按布局分别比较相同按键轨迹的耗时和立即空格上屏结果。
-* `tests/settings_device.py` 仅用于断网的 Android 14 专用模拟器 `QingyanMenu`，1080×2240、440 dpi、默认字号。安装干净的离线版，先选轻言为默认键盘，用 ANDROID_SERIAL 指定这台模拟器。脚本会暂时停用再启用轻言，验证首次引导、切换布局、查找设置、三种听写方式和取消下载。不调用付费服务。
+* `tests/settings_device.py` 仅用于断网的 Android 14 专用模拟器 `QingyanMenu`，1080×2240、440 dpi、默认字号。安装干净的统一版，先选轻言为默认键盘，用 ANDROID_SERIAL 指定这台模拟器。脚本会暂时停用再启用轻言，验证首次引导、切换布局、查找设置、三种听写方式和取消下载。不调用付费服务。
 * `tests/learning_device.py` 仅用于新建的离线 Android 14 默认系统镜像模拟器 `QingyanAssocLab` 或 `QingyanMenu`。设分辨率 1080×2184、密度 420，开启飞行模式，关闭 Wi-Fi，执行 `adb root`。全新安装测试包，使用内置词典，选轻言全拼。指定 `ANDROID_SERIAL` 后运行 `python3 tests/learning_device.py`。它会重启测试应用并核对主动点选、立即退格、持久化、候选提升及设置页删除，不读取真机。
 
 ## 模拟器回放

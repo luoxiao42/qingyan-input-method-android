@@ -22,30 +22,33 @@ patterns = (
 )
 
 
-trial = ("offline-asr/qwen/*.txt", "offline-asr/qwen/*-LICENSE", "offline-asr/qwen/*.md",
+qwen_sources = ("offline-asr/qwen/*.txt", "offline-asr/qwen/*-LICENSE", "offline-asr/qwen/*.md",
          "offline-asr/qwen/*.py", "offline-asr/qwen/*.sh", "offline-asr/qwen/native/*.cpp",
          "offline-asr/qwen/native/*.h", "offline-asr/qwen/native/*.sh")
 
 
-def files(qwen=False):
-    return sorted(p.relative_to(root) for pattern in (patterns + trial if qwen else patterns)
-                  for p in root.glob(pattern) if p.is_file() and not p.is_symlink())
+def files():
+    return sorted({p.relative_to(root) for pattern in (patterns + qwen_sources)
+                   for p in root.glob(pattern) if p.is_file() and not p.is_symlink()})
 
 
-def manifest(qwen=False):
+def manifest():
     return "".join(f"{sha256((root/p).read_bytes()).hexdigest()}  {p.as_posix()}\n"
-                   for p in files(qwen)).encode()
+                   for p in files()).encode()
 
 
-def snapshot(with_model=False, qwen=False):
+def snapshot(with_model=False):
     build = root/"build"
-    apk = build/("qingyan-qwen-arm64-preview.apk" if qwen else "qingyan-arm64-preview.apk")
-    source = build/("qingyan-qwen-source.zip" if qwen else "qingyan-source.zip")
-    expected = manifest(qwen)
+    apk = build/"qingyan-arm64-preview.apk"
+    source = build/"qingyan-source.zip"
+    expected = manifest()
     with ZipFile(apk) as package:
         extra = ("lib/arm64-v8a/libqyqwen.so","lib/arm64-v8a/libqyqwendot.so","assets/qwen.rows")
-        if any((p in package.namelist()) != qwen for p in extra) or any(n.endswith(".gguf") for n in package.namelist()):
-            raise SystemExit("Wrong Qwen build variant")
+        if not all(p in package.namelist() for p in extra) or any(n.lower().endswith((".gguf", ".onnx", ".safetensors", ".gram")) for n in package.namelist()):
+            raise SystemExit("Missing Qwen engine or unexpected bundled model")
+        for name in ("speech.cpp-LICENSE","ggml-LICENSE","Apache-2.0.txt","Qwen.txt"):
+            if package.read("assets/legal/qwen/"+name)!=(root/"offline-asr/qwen"/name).read_bytes():
+                raise SystemExit("Qwen notice mismatch: "+name)
         if package.read("assets/legal/SOURCE.sha256") != expected:
             raise SystemExit("Sources changed since assembly. Rebuild before packaging.")
         if package.read("assets/legal/MITNC-1.0.txt") != (root/"LICENSE").read_bytes():
@@ -67,7 +70,7 @@ def snapshot(with_model=False, qwen=False):
             if package.read("assets/legal/dictionary/"+path.name) != path.read_bytes():
                 raise SystemExit("Dictionary notice mismatch: "+path.name)
     with ZipFile(source, "w", ZIP_DEFLATED) as bundle:
-        for path in files(qwen):
+        for path in files():
             bundle.write(root/path, "qingyan-android/"+path.as_posix())
         bundle.writestr("qingyan-android/SOURCE.sha256", expected)
     artifacts = [apk, source]
@@ -85,9 +88,9 @@ def snapshot(with_model=False, qwen=False):
             if package.read("assets/legal/SOURCE.sha256") != expected:
                 raise SystemExit("Offline source snapshot mismatch")
         artifacts.append(model)
-    (build/("QWEN-SHA256SUMS" if qwen else "SHA256SUMS")).write_text("".join(
+    (build/"SHA256SUMS").write_text("".join(
         f"{sha256(path.read_bytes()).hexdigest()}  {path.name}\n" for path in artifacts))
-    print("Matched", len(files(qwen)), "source files")
+    print("Matched", len(files()), "source files")
 
 
 if __name__ == "__main__":

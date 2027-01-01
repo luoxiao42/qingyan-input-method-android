@@ -130,7 +130,7 @@ final class VoiceSettings {
             if(state.equals(previous[0]))return;
             previous[0]=state;
             cards.removeAllViews();
-            String local=QwenService.supported(ui)?"Qwen 0.6B / 1.7B · "+(qwen || large?"已下载":"下载 803 MiB")
+            String local=QwenService.supported(ui)?"Paraformer / Qwen 0.6B / 1.7B"
                     :"Paraformer · "+(para?"已下载":"下载 232 MiB");
             card(cards,CLOUD,KeyArt.MIC,0x337dbf,"音频发往云端，边说边出字。",
                     "腾讯混元 / 豆包",now);
@@ -343,18 +343,24 @@ final class VoiceSettings {
 
     private void local(){
         boolean supported=QwenService.supported(ui);
-        choice=!supported?VoiceModel.PARA:OfflineVoice.selected(p)==VoiceModel.QWEN17
-                ?VoiceModel.QWEN17:VoiceModel.QWEN;
-        LinearLayout card=ui.card(body,supported?"Qwen3-ASR · 中英版":"Paraformer · 轻量版");
+        VoiceModel selected=OfflineVoice.selected(p);
+        choice=!supported || (selected==VoiceModel.PARA && OfflineVoice.installed(ui,selected))
+                ?VoiceModel.PARA:selected==VoiceModel.QWEN17?selected:VoiceModel.QWEN;
+        LinearLayout card=ui.card(body,supported?"选择本机模型":"Paraformer · 轻量版");
+        TextView para=ui.action("",false,v->{choice=VoiceModel.PARA;refresh();});
         TextView quick=ui.action("",false,v->{choice=VoiceModel.QWEN;refresh();});
         TextView precise=ui.action("",false,v->{choice=VoiceModel.QWEN17;refresh();});
         LinearLayout checks=new LinearLayout(ui);
         checks.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout numbers=new LinearLayout(ui);
+        numbers.setOrientation(LinearLayout.VERTICAL);
         if(supported){
+            card.addView(para,-1,ui.dp(48));
             card.addView(quick,-1,ui.dp(48));
             card.addView(precise,-1,ui.dp(48));
-            ui.toggle(card,"智能数字格式","qwenNumbers",true);
-            ui.note(card,"两档 Qwen 共用。松手后在本机转换日期、时间、版本号和单位，可点「原稿」还原。");
+            card.addView(numbers,-1,-2);
+            ui.toggle(numbers,"智能数字格式","qwenNumbers",true);
+            ui.note(numbers,"自动转换日期、时间和单位，可点「原稿」还原。");
         }else{
             ui.note(card,(QwenService.bundled(ui)?"这台设备不支持 Qwen。":"当前安装包未包含 Qwen 引擎。")
                     +"可用 Paraformer 离线听写，直接输出原稿，不做 AI 整理。");
@@ -375,33 +381,30 @@ final class VoiceSettings {
         ui.note(help,"首次允许麦克风权限后，再长按一次。");
         TextView inactive=ui.action("长按空格已关闭，去开启  ›",false,v->ui.open(MainActivity.TOUCH,"space"));
         help.addView(inactive,-1,-2);
-        action=ui.action("",true,v->{
-            if(choice==VoiceModel.QWEN17 && !OfflineVoice.installed(ui,choice)){
-                Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType("*/*").putExtra(Intent.EXTRA_LOCAL_ONLY,true);
-                try{ui.startActivityForResult(pick,MainActivity.PICK_QWEN17);}
-                catch(ActivityNotFoundException e){toast("找不到系统文件选择器");}
-            }else enable(p.edit());
-        });
+        action=ui.action("",true,v->enable(p.edit()));
         update=()->{
-            boolean large=choice==VoiceModel.QWEN17;
+            boolean large=choice==VoiceModel.QWEN17, small=choice==VoiceModel.QWEN;
             checks.setVisibility(large?View.VISIBLE:View.GONE);
-            quick.setText((large?"":"✓  ")+"0.6B  ·  轻快省电");
-            precise.setText((large?"✓  ":"")+"1.7B  ·  中英混说与长句");
-            quick.setSelected(!large);precise.setSelected(large);
+            numbers.setVisibility(choice.qwen()?View.VISIBLE:View.GONE);
+            para.setText((choice==VoiceModel.PARA?"✓  ":"")+"Paraformer  ·  轻量中文");
+            quick.setText((small?"✓  ":"")+"Qwen 0.6B  ·  轻快省电");
+            precise.setText((large?"✓  ":"")+"Qwen 1.7B  ·  中英混说与长句");
+            para.setSelected(choice==VoiceModel.PARA);
+            quick.setSelected(small);precise.setSelected(large);
+            para.setEnabled(!DictionaryStore.downloading());
             quick.setEnabled(!DictionaryStore.downloading());
             precise.setEnabled(!DictionaryStore.downloading());
             boolean ready=OfflineVoice.installed(ui,choice);
             inactive.setVisibility(p.getBoolean("spaceSpeech",true)?View.GONE:View.VISIBLE);
-            alternate.setVisibility(!large && !ready && !DictionaryStore.downloading()?View.VISIBLE:View.GONE);
+            alternate.setVisibility(choice.qwen() && !ready && !DictionaryStore.downloading()?View.VISIBLE:View.GONE);
             if(large){
-                size.setText((ready?"已导入 · 1.47 GiB":"需导入轻言专用 1.7B 中英精简包（1.47 GiB，GGUF）")
+                size.setText((ready?"已安装 · 1.47 GiB":"下载 1.47 GiB，建议使用 Wi-Fi")
                         +"。适合高性能手机，连续听写更耗电。");
-                action.setText(ready?"启用 Qwen 1.7B":"导入并启用 1.7B");
+                action.setText(ready?"启用 Qwen 1.7B":"下载并启用 1.7B");
                 return;
             }
             size.setText(ready?"已下载  ·  "+choice.mib+" MiB"
-                    :(supported?"下载 803 MiB，安装后约占 719 MiB":"下载 232 MiB")+"，建议使用 Wi-Fi。"+(supported?"下载失败会自动换线路。":""));
+                    :(small?"下载 803 MiB，安装后约占 719 MiB":"下载 232 MiB")+"，建议使用 Wi-Fi。"+(small?"下载失败会自动换线路。":""));
             action.setText(ready?"启用离线听写":"下载并启用离线听写");
         };
     }
@@ -452,18 +455,20 @@ final class VoiceSettings {
     }
 
     private void qwenSources(){
-        String[] urls=PackSources.QWEN.urlsForMirror(PackSources.mirror(ui));
+        boolean large=choice==VoiceModel.QWEN17;
+        PackSources source=large?PackSources.QWEN17:PackSources.QWEN;
+        String[] urls=source.urlsForMirror(PackSources.mirror(ui));
         String[] options=new String[urls.length+1];
         for(int i=0;i<urls.length;i++){
             String host=Uri.parse(urls[i]).getHost();
-            options[i]=("huggingface.co".equals(host)?"原站":"镜像")+"  ·  "+host;
+            options[i]=(source.url.equals(urls[i])?"原站":"镜像")+"  ·  "+host;
         }
-        options[urls.length]="导入本地 Q8_0 原件（.gguf）";
-        ui.showDialog(DialogStyle.menu(ui,"选择线路，下载并启用 Qwen",options,index->{
+        options[urls.length]=large?"导入轻言 1.7B 模型（.gguf）":"导入本地 Q8_0 原件（.gguf）";
+        ui.showDialog(DialogStyle.menu(ui,"下载并启用 "+choice.label,options,index->{
             if(index==urls.length){
                 Intent pick=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                         .setType("*/*").putExtra(Intent.EXTRA_LOCAL_ONLY,true);
-                try{ui.startActivityForResult(pick,MainActivity.PICK_QWEN);}
+                try{ui.startActivityForResult(pick,large?MainActivity.PICK_QWEN17:MainActivity.PICK_QWEN);}
                 catch(ActivityNotFoundException e){toast("找不到系统文件选择器");}
             }else{
                 // Prefer this endpoint once. Keep the other two as fallbacks.
@@ -497,12 +502,13 @@ final class VoiceSettings {
             return;
         }
         try{
-            PackSources source=choice==VoiceModel.QWEN?PackSources.QWEN:PackSources.PARA;
+            PackSources source=choice==VoiceModel.QWEN17?PackSources.QWEN17:
+                    choice==VoiceModel.QWEN?PackSources.QWEN:PackSources.PARA;
             QwenPack qwen=null;
             if(choice==VoiceModel.QWEN){
                 try(InputStream rows=ui.getAssets().open("qwen.rows")){qwen=new QwenPack(rows);}
             }
-            PackDownload job=choice==VoiceModel.QWEN17?new PackDownload(local):local!=null?new PackDownload(qwen,local):
+            PackDownload job=local!=null?(choice==VoiceModel.QWEN17?new PackDownload(local):new PackDownload(qwen,local)):
                     new PackDownload(urls!=null?urls:source.urlsForMirror(PackSources.mirror(ui)),source.sha256,qwen);
             awaitingModel=DictionaryStore.download(ui,job,edit);
             if(!awaitingModel)toast("正在准备，请稍后重试");

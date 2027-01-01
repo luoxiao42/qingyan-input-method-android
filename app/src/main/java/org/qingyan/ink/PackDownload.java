@@ -26,6 +26,7 @@ final class PackDownload {
     final boolean grammar,neural,voice;
     private final QwenPack qwen;
     private final LocalSource local;
+    private final boolean large;
     private final URI[] sources;
     final String expected;
     private volatile HttpURLConnection connection;
@@ -45,6 +46,8 @@ final class PackDownload {
         if(qwen!=null && !QwenPack.SOURCE.equals(sha))throw new Failure("Qwen 源版本不匹配");
         if (urls==null || urls.length==0) throw new Failure("请填写有效的 HTTPS 直链");
         sources = new URI[urls.length];
+        // The dedicated 1.7B pack is already trimmed. Never run the 0.6B converter on it.
+        boolean isLarge=false;
         boolean isGrammar=false, isNeural=false, isOnnx=false;
         for (int i=0; i<urls.length; i++) {
             if (urls[i]==null) throw new Failure("请填写有效的 HTTPS 直链");
@@ -59,6 +62,10 @@ final class PackDownload {
             boolean g = path.endsWith(".gram");
             boolean n = path.endsWith(".safetensors");
             boolean o = path.endsWith(".onnx");
+            boolean pinnedLarge=path.endsWith(".gguf") && VoiceModel.QWEN17.sha.equals(sha);
+            if(i==0) isLarge=pinnedLarge;
+            else if(isLarge!=pinnedLarge) throw new Failure("镜像地址文件类型不一致");
+            if(pinnedLarge) o=true;
             if(qwen!=null) {
                 if(!path.endsWith(".gguf"))throw new Failure("Qwen 下载地址无效");
                 o=true;
@@ -69,6 +76,7 @@ final class PackDownload {
             else if (g!=isGrammar || n!=isNeural || o!=isOnnx) throw new Failure("镜像地址文件类型不一致");
             sources[i] = uri;
         }
+        large = isLarge;
         grammar = isGrammar;
         neural = isNeural;
         voice = isOnnx;
@@ -79,6 +87,7 @@ final class PackDownload {
 
     // A local import can never fall through to an online source.
     PackDownload(QwenPack qwen, LocalSource source) {
+        large=false;
         this.qwen=java.util.Objects.requireNonNull(qwen);
         local=java.util.Objects.requireNonNull(source);
         sources=new URI[0];
@@ -88,6 +97,7 @@ final class PackDownload {
     }
     // A pre-trimmed large pack must match the exact token map and tensor layout.
     PackDownload(LocalSource large) {
+        this.large=true;
         local=java.util.Objects.requireNonNull(large);
         qwen=null;
         sources=new URI[0];
@@ -100,7 +110,7 @@ final class PackDownload {
     VoiceModel voiceModel() {
         if(!voice)return null;
         if(qwen!=null)return VoiceModel.QWEN;
-        if(local!=null && VoiceModel.QWEN17.sha.equals(expected))return VoiceModel.QWEN17;
+        if(large)return VoiceModel.QWEN17;
         return VoiceModel.PARA.sha.equalsIgnoreCase(expected)
                 ?VoiceModel.PARA:null;
     }
@@ -224,6 +234,10 @@ final class PackDownload {
 
     private void stream(HttpURLConnection http, File target, long limit, Progress progress) throws IOException {
         long total = http.getContentLengthLong();
+        if(large) {
+            if(total>=0 && total!=VoiceModel.LARGE_BYTES)throw new Failure("Qwen 1.7B 文件大小不符");
+            total=VoiceModel.LARGE_BYTES;
+        }
         if (total>limit) throw new Failure("文件超过大小限制");
         if(qwen!=null) {
             if(total>=0 && total!=QwenPack.DOWNLOAD)throw new Failure("Qwen 下载文件大小不符");

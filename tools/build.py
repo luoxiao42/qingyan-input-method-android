@@ -106,7 +106,25 @@ QWEN_LIBS = {
 QWEN_ROWS = "8c59a5864093e1e5aa25dfbd349e67a6becc0315ab2814cf05c22ac76a598948"
 
 
-def apk(with_model, qwen=False):
+def qwen_engines():
+    # Reuse only the two verified native libraries, never an old manifest,
+    # classes or settings. Local source builds take priority.
+    folder = dest/"qwen"
+    libs = [folder/lib for lib in QWEN_LIBS]
+    if not any(lib.exists() for lib in libs):
+        name = "qingyan-qwen-arm64-preview.apk"
+        cache = folder/"v0.4.5"
+        voice.fetch(name, "https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.5-preview/"+name,
+                    "2c5d8e2c31fe524ecaec8de1c9c3bd767d0a25d40a1964b7aaf63f2e96834973",cache)
+        with zipfile.ZipFile(cache/name) as package:
+            for lib in libs:
+                lib.write_bytes(package.read("lib/arm64-v8a/"+lib.name))
+    for lib in libs:
+        if not lib.is_file() or voice.digest(lib) != QWEN_LIBS[lib.name]:
+            raise SystemExit("Missing or unexpected " + lib.name + ". See offline-asr/qwen/README.md")
+
+
+def apk(with_model):
     work = dest / "android"
     if work.is_dir():
         shutil.rmtree(work)
@@ -115,21 +133,10 @@ def apk(with_model, qwen=False):
     tools = next((ndk / "toolchains/llvm/prebuilt").glob("*/bin"))
     run(bt/"aapt2", "compile", "--dir", app/"res", "-o", work/"res.zip")
     manifest = app/"AndroidManifest.xml"
-    if qwen:
-        for lib, expected in QWEN_LIBS.items():
-            library = dest/"qwen"/lib
-            if not library.is_file() or voice.digest(library) != expected:
-                raise SystemExit("Missing or unexpected " + lib + ". See offline-asr/qwen/README.md")
-        rows = bytes.fromhex((root/"offline-asr/qwen/rows.txt").read_text())
-        if hashlib.sha256(rows).hexdigest()!=QWEN_ROWS:
-            raise SystemExit("Unexpected Qwen row selection")
-        xml = manifest.read_text()
-        marker = '        <service android:name="org.qingyan.offline.DecoderService"'
-        if xml.count(marker) != 1 or '-preview"' not in xml:
-            raise SystemExit("Unexpected trial manifest")
-        manifest = work/"AndroidManifest.xml"
-        manifest.write_text(xml.replace('-preview"', '-qwen-incremental"').replace(marker,
-            '        <service android:name=".QwenService" android:process=":qwen" android:exported="false"/>\n'+marker))
+    qwen_engines()
+    rows = bytes.fromhex((root/"offline-asr/qwen/rows.txt").read_text())
+    if hashlib.sha256(rows).hexdigest()!=QWEN_ROWS:
+        raise SystemExit("Unexpected Qwen row selection")
     run(bt/"aapt2", "link", "-I", jar, "--manifest", manifest,
         "-o", work/"base.apk", "--java", work/"gen", work/"res.zip")
     run("javac", "--release", "11", "-encoding", "UTF-8", "-classpath", jar,
@@ -162,12 +169,11 @@ def apk(with_model, qwen=False):
         package.write(dict_path, "assets/ink.qyd", compress_type=zipfile.ZIP_STORED)
         notices = dict_path.with_name(dict_path.stem+"-NOTICES.txt")
         package.write(notices, "assets/legal/dictionary/LARGE-NOTICES.txt")
-        if qwen:
-            for lib in QWEN_LIBS:
-                package.write(dest/"qwen"/lib, "lib/arm64-v8a/"+lib)
-            package.writestr("assets/qwen.rows",rows)
-            for name in ("speech.cpp-LICENSE", "ggml-LICENSE", "Apache-2.0.txt", "Qwen.txt"):
-                package.write(root/"offline-asr/qwen"/name, "assets/legal/qwen/"+name)
+        for lib in QWEN_LIBS:
+            package.write(dest/"qwen"/lib, "lib/arm64-v8a/"+lib)
+        package.writestr("assets/qwen.rows",rows)
+        for name in ("speech.cpp-LICENSE", "ggml-LICENSE", "Apache-2.0.txt", "Qwen.txt"):
+            package.write(root/"offline-asr/qwen"/name, "assets/legal/qwen/"+name)
         package.write(native, "lib/arm64-v8a/libink.so")
         for lib in (libs/"libonnxruntime.so",work/"libqyvoice.so"):
             package.write(lib,"lib/arm64-v8a/"+lib.name)
@@ -180,7 +186,7 @@ def apk(with_model, qwen=False):
         package.write("NOTICE.md", "assets/legal/NOTICE.md")
         for name in ("NOTICE", "NOTICE.toolchain"):
             package.write(ndk/name, "assets/legal/NDK-" + name + ".txt")
-    sign(work/"base.apk", dest/("qingyan-qwen-arm64-preview.apk" if qwen else "qingyan-arm64-preview.apk"))
+    sign(work/"base.apk", dest/"qingyan-arm64-preview.apk")
     if with_model:
         data = work/"model.apk"
         run(bt/"aapt2","link","-I",jar,"--manifest",root/"offline-asr/pack/AndroidManifest.xml","-o",data)
@@ -216,11 +222,11 @@ if __name__ == "__main__":
         raise SystemExit("Choose test | sanitize | apk | qwen | release | legacy | all")
     # New releases offer all three voice modes. The SenseVoice data APK
     # is built only when explicitly reproducing a legacy installation.
-    qwen = target in ("qwen", "release")
-    sources = snapshot.manifest(qwen)
+    # apk, release and the former qwen target all build the same package.
+    sources = snapshot.manifest()
     builtin.generate(dest/"ink.qyd")
     if target not in ("apk","qwen","release","legacy"):
         check(target == "sanitize")
     if target in ("apk", "qwen", "release", "legacy", "all"):
-        apk(target=="legacy", qwen)
-        snapshot.snapshot(target=="legacy", qwen)
+        apk(target=="legacy")
+        snapshot.snapshot(target=="legacy")

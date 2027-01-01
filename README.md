@@ -44,7 +44,7 @@
 
 ## 语音输入
 
-**想体验轻言最完整的语音功能，我推荐先用实时 ASR。** 在「语音输入 → 实时听写」里选腾讯混元 Hy-ASR 或豆包 Seed-ASR。边说边出字，常用的人名可以加进热词。再配好「文A」，左右滑动切换语言，说中文就能直接打出英文或日文。两版都支持。
+**想体验轻言最完整的语音功能，我推荐先用实时 ASR。** 在「语音输入 → 实时听写」里选腾讯混元 Hy-ASR 或豆包 Seed-ASR。边说边出字，常用的人名可以加进热词。再配好「文A」，左右滑动切换语言，说中文就能直接打出英文或日文。
 
 **短句按住空格，震一下就说，松手结束。** 想说一长段，切到语音键盘，点一下开始，再点一下停止。
 
@@ -52,13 +52,13 @@
 | --- | --- | --- |
 | 回消息，边说边出字，尽量少等 | **实时听写** · 腾讯混元 Hy-ASR 或豆包 Seed-ASR，还能接翻译 | 发给所选语音服务 |
 | 给 AI 讲需求，一口气说完再断句 | **智能整理** · 手机上的 Paraformer 先听写，DeepSeek 再补标点、理数字、校对英文。随时可选「用原稿」 | 录音留在手机，整理时发送文字和相关提示 |
-| 飞行模式下记灵感，或者不想把话发给任何服务 | **本机听写** · 选 Qwen 离线版，或用标准版的 Paraformer | 默认完全离线，录音和文字都留在手机 |
+| 飞行模式下记灵感，或者不想把话发给任何服务 | **本机听写** · 按需下载 Paraformer 或 Qwen | 默认完全离线，录音和文字都留在手机 |
 
 **整理这一步值不值得开？** 我们拿 187 段合成语音回放，其中 125 段夹了英文。按忽略标点、大小写等差异后的整句匹配算，Paraformer 原稿对了 127 段。把听写文字和备选交给 DeepSeek，救回 45 段，也改错了 3 段，最后对了 **169 段**。[听写准确率与等待时间](docs/benchmarks.md#语音)
 
 ![187 段合成录音听写实测，豆包 2.5 为接口单测，Qwen 1.7B 需专用权重](docs/images/compare-speech.png)
 
-Qwen 离线版导入专用的 1.7B 模型后，可以单独开启「DeepSeek 智能纠错」。原文先上屏，遇到拿不准的英文词，候选栏可能提示「JetLab → GitLab」。点一下才换。仅发送两种拼法和附近的听写文字，不发送录音。[设置与隐私说明](GUIDE.md#qwen-check)
+装好 Qwen 1.7B 后，可以单独开启「DeepSeek 智能纠错」。原文先上屏，遇到拿不准的英文词，候选栏可能提示「JetLab → GitLab」。点一下才换。仅发送两种拼法和附近的听写文字，不发送录音。[设置与隐私说明](GUIDE.md#qwen-check)
 
 ## 你说中文，输入框里直接出英文
 
@@ -95,12 +95,20 @@ Qwen 离线版导入专用的 1.7B 模型后，可以单独开启「DeepSeek 智
 
 ## 下载与安装
 
-**0.4.5 预览版 · Android 8.0 及以上 · ARM64**　[更新日志与文件校验](docs/release.md)
+**[下载轻言 0.4.6 预览版](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.6-preview/qingyan-arm64-preview.apk)**　Android 8.0 及以上 · ARM64　[更新日志与文件校验](docs/release.md)
 
-- [**下载标准版（推荐）**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.5-preview/qingyan-arm64-preview.apk)　日常打字、实时 ASR、语音直译、DeepSeek 整理都选这版。断网也能用 Paraformer 听写。
-- [**下载 Qwen 离线版**](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.5-preview/qingyan-qwen-arm64-preview.apk)　保留标准版全部功能，额外支持 Qwen 本机听写。Qwen 需要 Android 9 及以上和兼容处理器，0.6B 模型另下约 803 MiB。1.7B 仅支持导入轻言专用模型（约 1.47 GiB），暂无公开权重下载。[设备要求与备用下载](offline-asr/qwen/README.md#mirrors)
+只装一个 APK。旧标准版和 Qwen 离线版都可以直接覆盖升级。打字开箱即用，离线语音模型按需下载。
 
-安装后打开轻言，点「去系统设置开启」，再回来点「选择轻言输入法」。两版可互相覆盖安装，打字无需下载模型。之前装过外挂词典的用户，想用新版内置词典，请先留好自己的原文件，再到「词典与增强」点「恢复内置词典」。
+| 想怎么说 | 在「语音输入」里选 | 额外下载 |
+| --- | --- | ---: |
+| 实时出字、语音直译 | 实时听写 · 腾讯混元或豆包，需要自己的 API 凭据 | 无 |
+| 轻量中文听写，或搭配 DeepSeek 整理 | 本机听写 · Paraformer，或选智能整理 | 232 MiB |
+| 中英混说，优先轻快 | 本机听写 · Qwen 0.6B | 803 MiB |
+| 中英混说和长句，优先精度 | 本机听写 · Qwen 1.7B | 1.47 GiB |
+
+Qwen 需要 Android 9 及以上和兼容的 ARM64 处理器。点选模型后再确认下载。也可手动下载 [1.7B 专用模型](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/qwen17-v1/qingyan-qwen3-asr-1.7b-zh-en-v1.gguf)，在「备用线路与本地导入」中选择文件。[备用镜像与校验值](offline-asr/qwen/README.md#mirrors) · [模型声明](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/qwen17-v1)
+
+安装后打开轻言，点「去系统设置开启」，再回来点「选择轻言输入法」。之前装过外挂词典的用户，想用新版内置词典，请先留好自己的原文件，再到「词典与增强」点「恢复内置词典」。
 
 <details>
 <summary><strong>想开通语音、翻译或 AI 皮肤？点这里看接口和密钥</strong></summary>
@@ -126,7 +134,7 @@ Qwen 离线版导入专用的 1.7B 模型后，可以单独开启「DeepSeek 智
 
 ## 技术与实测
 
-0.4.5 两版都内置 [v30 词典](docs/spoken.md#v30-日常口语和搭配)，收录 **184,180 个不同词形**。这次补了 3,569 个表达，从「别瞎想了」到「替你着想」「重启路由器」。前台先给候选，可选的万象语法模型和 4M 神经模型在后台重排。按空格就确认眼前的候选，迟到的结果不会追改。
+轻言内置 [v30 词典](docs/spoken.md#v30-日常口语和搭配)，收录 **184,180 个不同词形**。v30 补了 3,569 个表达，从「别瞎想了」到「替你着想」「重启路由器」。前台先给候选，可选的万象语法模型和 4M 神经模型在后台重排。按空格就确认眼前的候选，迟到的结果不会追改。
 
 九键连打时，手指落在两键边缘，语法模型有足够把握才会把单次误触的修正提到首位，原首选仍可点选。中文 26 键支持 288 个混输组合，连打 `yongclaudecode` 可选「用Claude Code」。
 
@@ -137,12 +145,14 @@ Qwen 离线版导入专用的 1.7B 模型后，可以单独开启「DeepSeek 智
 
 纯 Java + C++17，直接用 Android SDK、NDK 和 Python 标准库构建。想改主题、手势、词表或提示词默认值，把仓库和 [AGENTS.md](AGENTS.md) 交给你喜欢的 AI。
 
+首次打包会自动获取并核验 Qwen 引擎，也可[自行编译](offline-asr/qwen/README.md)。运行测试无需下载语音模型。
+
 ```sh
 python3 tools/build.py test
 python3 tools/build.py apk
 ```
 
-上面生成标准版。带 Qwen 引擎的离线版请按 [Qwen 构建说明](offline-asr/qwen/README.md) 准备引擎，再执行 `python3 tools/build.py release`。
+`apk` 与 `release` 生成同一个安装包。
 
 [构建环境与校验](GUIDE.md#构建与验证) · [解码引擎](engine) · [Android 端](app/src/main/java/org/qingyan/ink) · [解码设计记录](RIME-BOUNDARIES.md)
 

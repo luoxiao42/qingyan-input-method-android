@@ -18,12 +18,13 @@ Today Qingyan is an Android keyboard for full Pinyin, nine-key Pinyin and Englis
 
 ## Install
 
-Choose one APK for an ARM64 Android phone. Both builds use the same package name and signing certificate. Install over an earlier preview to keep your settings.
+**[Download Qingyan 0.4.6 preview](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.6-preview/qingyan-arm64-preview.apk)** · Android 8+ · ARM64. One APK upgrades both previous editions in place. Keep the old app installed to preserve settings and downloaded models.
 
-- **[Standard · 0.4.5 preview](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.5-preview/qingyan-arm64-preview.apk)** · Recommended for most people. Android 8+. Includes live ASR, speech translation, AI cleanup and the Paraformer engine.
-- **[Qwen offline edition · 0.4.5 preview](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/v0.4.5-preview/qingyan-qwen-arm64-preview.apk)** · Adds Qwen3-ASR. Qwen requires Android 9+ and a compatible CPU with FP16 and dot-product support. Download 0.6B in the app, about 803 MiB before local trimming. The optional 1.7B tier only accepts a [specific 1.47 GiB mixed-precision GGUF](offline-asr/qwen/Qwen.txt). That file has no public download at present.
+Typing and cloud ASR require no model downloads. For offline speech, open **语音输入 → 本机听写** and choose Paraformer (232 MiB), Qwen 0.6B (803 MiB, trimmed locally to 719 MiB) or Qwen 1.7B (1.47 GiB). Qwen requires Android 9+ and an ARM64 CPU with FP16 and dot-product support. Downloads start only after confirmation.
 
-Open 轻言, tap **去系统设置开启** to enable the keyboard, then **选择轻言输入法** to select it. Both editions include [dictionary v30](docs/spoken.md#v30-日常口语和搭配) with **184,180 distinct Chinese words and phrases**. This update adds 3,569 expressions for conversations, daily life abroad and technology. Speech models are separate downloads or imports.
+For manual installation, download [Qingyan’s 1.7B GGUF](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/qwen17-v1/qingyan-qwen3-asr-1.7b-zh-en-v1.gguf), select **1.7B → 备用线路与本地导入** and choose the file. [Mirrors and verification](offline-asr/qwen/README.md#mirrors) · [Model license and changes](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/qwen17-v1)
+
+Open 轻言, tap **去系统设置开启** to enable the keyboard, then **选择轻言输入法** to select it. The APK includes [dictionary v30](docs/spoken.md#v30-日常口语和搭配) with **184,180 distinct Chinese words and phrases**. Dictionary v30 added 3,569 expressions for conversations, daily life abroad and technology. Speech models are separate downloads or imports.
 
 For longer T9 input, a touch near the edge of a key and strong grammar evidence can move a correction to the first position. The original candidate stays available. Chinese QWERTY supports 288 mixed Chinese-English phrases. Type `yongclaudecode` to get 用Claude Code without switching keyboards.
 
@@ -75,4 +76,4 @@ These developer tests use different builds and workloads. The numbers describe t
 
 ## Build and inspect
 
-The core uses Java and C++17 with a direct Android SDK/NDK build. See the [build guide](GUIDE.md#构建与验证), [optional Qwen engine](offline-asr/qwen/README.md), [agent instructions](AGENTS.md) and [third-party notices](NOTICE.md). Original project code and documentation use [MITNC-1.0](LICENSE), a source-available license with a specific exclusion. Dictionaries, engines and model weights retain their own licenses.
+The core uses Java and C++17 with a direct Android SDK/NDK build. See the [build guide](GUIDE.md#构建与验证), [Qwen engine build steps](offline-asr/qwen/README.md), [agent instructions](AGENTS.md) and [third-party notices](NOTICE.md). Original project code and documentation use [MITNC-1.0](LICENSE), a source-available license with a specific exclusion. Dictionaries, engines and model weights retain their own licenses.

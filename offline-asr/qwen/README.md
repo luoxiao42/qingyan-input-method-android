@@ -1,18 +1,26 @@
 # Qwen 本机增量听写
 
-离线版 `qingyan-qwen-arm64-preview.apk` 内含两套 ARM64 引擎和选行位图，模型权重单独下载或导入。要求 Android 9 及以上、FP16 和 dotprod 等 CPU 特性。支持 i8mm 时优先使用对应版本。基线库先检查能力，条件不符或安装了标准版时，完全离线档提供 Paraformer。只有 vivo V2337A / SM8650 采用专门的线程调度。其他设备由系统调度，速度和内存压力需要分别验证。
+轻言 `qingyan-arm64-preview.apk` 内含两套 ARM64 引擎和选行位图，模型权重单独下载或导入。要求 Android 9 及以上、FP16 和 dotprod 等 CPU 特性。支持 i8mm 时优先使用对应版本。基线库先检查能力，条件不符时，完全离线档提供 Paraformer。只有 vivo V2337A / SM8650 采用专门的线程调度。其他设备由系统调度，速度和内存压力需要分别验证。
 
 ## 1.7B 中英混说与长句
 
-0.4 离线版已支持导入。选择「语音输入 → 本机听写 → 1.7B → 导入并启用」，选取轻言专用混合量化 GGUF（1,575,290,016 字节，约 1.47 GiB）。校验值见 [Qwen.txt](Qwen.txt)。普通 GGUF、0.6B 原件以及其他裁剪版都无法替代。尚未提供公共下载地址。可在「语音输入」底部切换已安装的模型，两个档位共用一个推理进程，切换时先释放旧权重。
-
-1.7B 在短暂换气处保留独立声学窗口，通常按 4 秒处理，较长录音遇到稳定底噪时使用 8 秒窗口。预览可优先显示中文，定稿重新自动判断语言，核验每个预览词元。松手时停止新预览，等尾音到齐再定稿。两档默认都完全离线。1.7B 单独开启[智能纠错](../../GUIDE.md#qwen-check)后，定稿时额外提取英文备选，上屏后才可请求 DeepSeek 在两种拼法中选择。仅点选建议会替换原词。
+轻言 0.4.6 起可在「语音输入 → 本机听写 → 1.7B」点「下载并启用 1.7B」。也可通过「备用线路与本地导入」选择轻言专用混合量化 GGUF。普通 GGUF、0.6B 原件及其他裁剪版不能替代。在「语音输入」底部切换已安装的模型，两档默认都完全离线。1.7B 单独开启[智能纠错](../../GUIDE.md#qwen-check)后，定稿时额外提取英文备选，上屏后才可请求 DeepSeek 在两种拼法中选择。仅点选建议会替换原词。
 
 ## 0.6B 轻快档
 
 在「语音输入 → 本机听写」选 0.6B 下载。只接受 Qwen.txt 记录的固定源版本。QwenPack 核对头部指纹后按 `rows.txt` 的位图保留 73,728 行（原始 token ID 从低位起，每字节 8 个）。同步更新词表、合并规则、特殊 ID 和张量偏移。原件和精简文件均按流计算 SHA-256。仅在两份摘要均匹配时将私有临时文件替换为 `voice/qwen-73728.gguf` 并启用。之前已安装的相同精简版可继续使用。用户取消或切换输入框会让本轮听写作废。
 
 <a id="mirrors"></a>
+
+### 1.7B 下载与校验
+
+[GitHub 原站](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/qwen17-v1/qingyan-qwen3-asr-1.7b-zh-en-v1.gguf) · [GH-Proxy 镜像](https://gh-proxy.com/https://github.com/luoxiao42/qingyan-input-method-android/releases/download/qwen17-v1/qingyan-qwen3-asr-1.7b-zh-en-v1.gguf) · [GHProxy.net 镜像](https://ghproxy.net/https://github.com/luoxiao42/qingyan-input-method-android/releases/download/qwen17-v1/qingyan-qwen3-asr-1.7b-zh-en-v1.gguf) · [许可及修改说明](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/qwen17-v1)
+
+原站与两条第三方代理线路共用同一份文件。应用会按照线路偏好依次尝试，某条失败会从下一条重新下载。手动导入失败不会自动联网。请预留至少 1.5 GiB 可用空间。
+
+- 文件名 `qingyan-qwen3-asr-1.7b-zh-en-v1.gguf`
+- 长度 1,575,290,016 字节
+- SHA-256 `6795683181950c155b1064a98b63f0dbc436fe8cf9d5b1e597351d27905d1c91`
 
 ### 0.6B 备用下载
 
@@ -30,18 +38,23 @@
 
 开发验证可将 `QY_QWEN_SOURCE` 指向原件的绝对路径，再执行 `python3 tests/download.py`，在本机模拟前两条线路失败、第三条成功以及本地导入。
 
-## 构建离线版
+## 构建统一版
 
-在项目根目录准备专用源码副本。脚本会在副本内给音频编码器增加分块接口。使用工程 JDK、Android SDK、CMake、Ninja 和 macOS NDK 28.0.13004108。已准备的源码目录可跳过前四条命令。
+运行 `python3 tools/build.py apk` 即可。如 `build/qwen` 中没有引擎，构建脚本会下载 0.4.5 离线版，校验 APK 的 SHA-256，仅提取并再次核验两个 Qwen 动态库。构建不会下载 Qwen 模型。已有的引擎若缺少一份或摘要不符，构建会停止，避免混用不同版本。
+
+### 从源码重新编译引擎
+
+在项目根目录准备专用源码副本。脚本会在副本内给音频编码器增加分块接口。使用工程 JDK、Android SDK、CMake、Ninja 和 macOS NDK 28.0.13004108。已有对应源码的开发者可直接从 build.sh 开始。
 
 ```sh
+mkdir -p build
 git clone --no-checkout https://github.com/nyosegawa/speech.cpp.git build/qwen/src
 git -C build/qwen/src checkout --detach d4b53e6091d28e0f127e718aec06eaa433f407dd
 git -C build/qwen/src submodule update --init ggml
 git -C build/qwen/src/ggml rev-parse HEAD
 bash offline-asr/qwen/build.sh
 python3 tools/build.py release
-(cd build && shasum -a 256 -c QWEN-SHA256SUMS)
+(cd build && shasum -a 256 -c SHA256SUMS)
 ```
 
 二进制摘要对应本机试验环境。换编译器或修改后端后需要核对产物与真机表现。默认按 8 秒注意力窗口编码，缓存完整卷积块，较早尝试计算候选断句。最终切点和草稿仍需验证。启动时重排 Q8 权重，空闲约一分钟解绑。模型文件、依赖源码树、编译产物、密钥均不在源码归档中。

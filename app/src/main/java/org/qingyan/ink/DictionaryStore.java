@@ -131,6 +131,12 @@ final class DictionaryStore {
                     String label=totalSteps>1 ? base+" "+step+"/"+totalSteps : base;
                     File dest=item.voice ? voiceStage(app) : staging(app,item.grammar,item.neural);
                     long limit=item.voice ? (item.voiceModel()==VoiceModel.QWEN17?VoiceModel.LARGE_BYTES:item.voiceModel()==VoiceModel.QWEN?QwenPack.DOWNLOAD:OfflineVoice.MODEL_LIMIT) : (item.neural?Neural.SIZE:LIMIT[item.grammar ? GRAMMAR : LEXICON]);
+                    if(item.voiceModel()==VoiceModel.QWEN17) {
+                        long free=stageDir.getUsableSpace();
+                        // An interrupted attempt may already occupy the staging file.
+                        if(free>0 && free+dest.length()<VoiceModel.LARGE_BYTES)
+                            throw new PackDownload.Failure("空间不足，请为 1.7B 模型预留 1.5 GiB");
+                    }
                     item.fetch(dest,limit,new PackDownload.Progress(){
                         String route=job.importing()?" · 本地导入":"";
                         public void connecting(String host,int attempt,int count){

@@ -39,6 +39,7 @@ public final class DownloadTest {
         server.setHttpsConfigurator(new HttpsConfigurator(tls));
         AtomicInteger requests=new AtomicInteger();
         String qwenFile=System.getenv("QY_QWEN_SOURCE");
+        String largeFile=System.getenv("QY_QWEN17_SOURCE");
         byte[] data=new byte[250000];
         data[0]='Q';
         String digest=HexFormat.of().withUpperCase().formatHex(MessageDigest.getInstance("SHA-256").digest(data));
@@ -55,6 +56,10 @@ public final class DownloadTest {
                 else if(path.equals("/bad.gguf")){
                     exchange.sendResponseHeaders(200,0);
                     exchange.getResponseBody().write(new byte[5354496]);
+                }else if(path.equals("/qingyan.gguf") && largeFile!=null){
+                    Path source=Path.of(largeFile);
+                    exchange.sendResponseHeaders(200,Files.size(source));
+                    Files.copy(source,exchange.getResponseBody());
                 }else if(path.equals("/original.gguf") && qwenFile!=null){
                     Path source=Path.of(qwenFile);
                     exchange.sendResponseHeaders(200,Files.size(source));
@@ -108,6 +113,25 @@ public final class DownloadTest {
             assert new PackDownload(base+"/model.onnx",VoiceModel.PARA.sha).voiceModel()==VoiceModel.PARA;
             assert new PackDownload(base+"/model.onnx",VoiceModel.QWEN.sha).voiceModel()==null;
             assert new PackDownload(base+"/model.onnx",VoiceModel.QWEN17.sha).voiceModel()==null;
+            reject(()->new PackDownload(base+"/wrong.gguf",VoiceModel.QWEN.sha));
+            reject(()->new PackDownload(new String[]{base+"/a.gguf",base+"/model.onnx"},VoiceModel.QWEN17.sha));
+            PackDownload online=new PackDownload(new String[]{base+"/error.gguf",base+"/bad.gguf",base+"/qingyan.gguf"},VoiceModel.QWEN17.sha);
+            assert !online.importing() && online.voiceModel()==VoiceModel.QWEN17;
+            int beforeLarge=requests.get();
+            if(largeFile==null){
+                reject(()->online.fetch(target,VoiceModel.LARGE_BYTES,ignore));
+                assert !target.exists();
+            }else{
+                online.fetch(target,VoiceModel.LARGE_BYTES,ignore);
+                assert Files.size(target.toPath())==VoiceModel.LARGE_BYTES;
+                Files.delete(target.toPath());
+            }
+            assert requests.get()==beforeLarge+3;
+            PackDownload stopped=new PackDownload(base+"/qingyan.gguf",VoiceModel.QWEN17.sha);
+            stopped.cancel();
+            reject(()->stopped.fetch(target,VoiceModel.LARGE_BYTES,ignore));
+            assert requests.get()==beforeLarge+3;
+            System.out.println("Qwen 1.7B pinned routes, size, fallback and cancel OK; full model="+(largeFile!=null));
             PackDownload large=new PackDownload(()->new ByteArrayInputStream(data));
             assert large.importing() && large.voiceModel()==VoiceModel.QWEN17;
             assert !VoiceModel.QWEN17.file.equals(VoiceModel.QWEN.file);
