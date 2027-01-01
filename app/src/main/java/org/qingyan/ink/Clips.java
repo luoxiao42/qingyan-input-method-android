@@ -32,7 +32,7 @@ final class Clips {
     private static final Pattern TRACK=Pattern.compile("(?:快递|运单|物流|单号)[号单：: ]{0,6}([A-Z0-9]{8,24})(?![A-Z0-9])|(?<![A-Z0-9])((?:SF|YT|JD|ZTO)[0-9]{10,18})(?![A-Z0-9])",Pattern.CASE_INSENSITIVE);
     static Hint hint(CharSequence value) {
         if(value==null || value.length()>1024 || SECRET.matcher(value).find() || CodeHint.find(value)!=null) return null;
-        String full=value.toString().trim();
+        String full=value.toString();
         java.util.regex.Matcher m=LINK.matcher(full);
         if(m.find()) {
             String part=m.group().replaceFirst("[.,;!]+$","");

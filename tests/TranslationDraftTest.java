@@ -22,6 +22,7 @@ public final class TranslationDraftTest {
         TranslationDraft d=new TranslationDraft("我去");
         assert d.publish(f,f,4,1,"I'll go",false);
         assert f.text.equals("A: [I'll go]") && d.current(1) && !d.current(2);
+        assert d.owns(f) && !d.owns(null) && !d.owns(new Object());
         d.move(1);
         d.insert("明天");
         assert d.source.equals("我明天去") && !d.current(1);

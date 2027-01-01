@@ -16,6 +16,7 @@ final class VoicePanel extends LinearLayout {
     private final KeyArt art=new KeyArt();
     private final TextView language, cancel, hint, preview, punctuation, back, delete, enter;
     private final Orb orb;
+    private final LinearLayout labels;
     private final Runnable repeat=this::erase;
     private android.app.AlertDialog langMenu;
     private boolean armed, active, busy, second, pressing, setupPress;
@@ -24,9 +25,7 @@ final class VoicePanel extends LinearLayout {
     private final Runnable markHold=()->{
         if(pressing && active && !second) { holding=true; refresh(); }
     };
-    private float wavePhase, waveEnergy, waveAlpha, cancelMix;
-    private final Paint wavePaint=new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Path waveBack=new Path(), waveFront=new Path();
+    private float wavePhase, waveAlpha, cancelMix;
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private TextView label(String s,int size,int color) {
         TextView t=new TextView(ime);
@@ -94,7 +93,6 @@ final class VoicePanel extends LinearLayout {
         this.ime=service; this.theme=colors; this.setup=setup;
         setGravity(Gravity.CENTER);
         setBackgroundColor(colors.surface);
-        setWillNotDraw(false);
         setClipChildren(false);
         setClipToPadding(false);
         setPadding(dp(8),dp(4),dp(8),dp(6));
@@ -129,16 +127,7 @@ final class VoicePanel extends LinearLayout {
         language.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
         language.setBackground(card(colors.paper,colors.active,18));
         language.setOnTouchListener(this::languageEvent);
-        cancel=new TextView(ime) {
-            @Override protected void onDraw(Canvas c) {
-                if(length()>0) { super.onDraw(c); return; }
-                art.icon(c,KeyArt.CLOSE,getWidth()*.5f,getHeight()*.5f,dp(18),colors.muted);
-            }
-        };
-        cancel.setGravity(Gravity.CENTER);
-        cancel.setTextColor(theme.accent);
-        cancel.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP,12);
-        cancel.setSingleLine();
+        cancel=label("取消",12,colors.accent);
         cancel.setBackground(card(colors.paper,colors.active,18));
         cancel.setContentDescription("取消听写");
         cancel.setOnClickListener(v->{ KeyGrid.feedback(v); if(ime.polishingVoice()) ime.useOriginalVoice(); else ime.cancelVoice(); });
@@ -147,10 +136,11 @@ final class VoicePanel extends LinearLayout {
         top.setGravity(Gravity.CENTER);
         middle.addView(top,-1,bar);
         top.addView(language,dp(102),Math.min(bar,dp(32)));
-        LinearLayout labels=new LinearLayout(ime);
+        labels=new LinearLayout(ime);
         labels.setOrientation(VERTICAL);
         labels.setGravity(Gravity.CENTER);
         top.addView(labels,new LayoutParams(0,-1,1));
+        labels.setVisibility(GONE);
         hint=label("",13,colors.muted); labels.addView(hint,-1,-2);
         preview=label("",13,colors.ink);
         preview.setEllipsize(TextUtils.TruncateAt.START);
@@ -230,7 +220,8 @@ final class VoicePanel extends LinearLayout {
             float target=a==ACTION_DOWN && !busy ? .94f : 1f;
             v.animate().cancel();
             if(android.animation.ValueAnimator.areAnimatorsEnabled())
-                v.animate().scaleX(target).scaleY(target).setDuration(target==1f?90:48).start();
+                v.animate().scaleX(target).scaleY(target).setDuration(target==1f?145:76)
+                        .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
             else { v.setScaleX(1); v.setScaleY(1); }
         }
         if(a!=ACTION_DOWN && a!=ACTION_MOVE) removeCallbacks(markHold);
@@ -277,7 +268,7 @@ final class VoicePanel extends LinearLayout {
     void transcript(String text) {
         if(!ime.panelSpeech() && !ime.polishingVoice()) return;
         if(TextUtils.equals(text,preview.getText()))return;
-        if(!text.isEmpty() && android.animation.ValueAnimator.areAnimatorsEnabled()){
+        if(preview.length()==0 && !text.isEmpty() && android.animation.ValueAnimator.areAnimatorsEnabled()){
             preview.animate().cancel();
             preview.setTranslationY(dp(2));
             preview.animate().translationY(0).setDuration(115).start();
@@ -294,6 +285,7 @@ final class VoicePanel extends LinearLayout {
         active=listening; busy=waiting;
         if(!listening) armed=pressing=false;
         if(changed) {
+            if(!listening) orb.level=0;
             removeCallbacks(repeat);
             delete.setPressed(false);
             punctuation.setPressed(false);
@@ -309,39 +301,10 @@ final class VoicePanel extends LinearLayout {
                 | (Math.round(ag+(bg-ag)*t)<<8)
                 | Math.round(ab+(bb-ab)*t);
     }
-    @Override protected void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        if(waveAlpha<=0.01f) return;
-        int w=getWidth(), h=getHeight();
-        if(w<=0 || h<=0) return;
-        int baseColor=blendColor(theme.accent,0xffd14343,cancelMix);
-        float amp=dp(12)*(0.35f+0.95f*waveEnergy);
-        float baseY=h*0.72f;
-        drawAmbientWave(canvas,waveBack,w,h,baseY-dp(4),amp*0.85f,wavePhase*0.82f+1.1f,2.1f,
-                (baseColor & 0x00ffffff) | (Math.round(28*waveAlpha)<<24));
-        drawAmbientWave(canvas,waveFront,w,h,baseY+dp(3),amp,wavePhase*1.15f,2.8f,
-                (baseColor & 0x00ffffff) | (Math.round(46*waveAlpha)<<24));
-    }
-    private void drawAmbientWave(Canvas canvas,Path path,int w,int h,float baseY,float amp,float ph,float freq,int color) {
-        path.reset();
-        path.moveTo(0,h);
-        int steps=28;
-        for(int i=0;i<=steps;i++) {
-            float frac=(float)i/steps;
-            float env=(float)Math.sin(frac*Math.PI);
-            float wy=baseY-(float)Math.sin(frac*Math.PI*freq+ph)*amp*(0.35f+0.65f*env);
-            path.lineTo(frac*w,wy);
-        }
-        path.lineTo(w,h);
-        path.close();
-        wavePaint.setStyle(Paint.Style.FILL);
-        wavePaint.setColor(color);
-        canvas.drawPath(path,wavePaint);
-    }
-    void level(int volume){orb.level=volume; orb.invalidate();}
+    void level(int volume){ if(active && !busy) orb.level=volume; }
     private void refresh(){
         boolean idle=!active && !busy;
-        hint.setVisibility(idle?GONE:VISIBLE); language.setVisibility(idle?VISIBLE:GONE); cancel.setVisibility(idle?GONE:VISIBLE);
+        labels.setVisibility(idle?GONE:VISIBLE); language.setVisibility(idle?VISIBLE:GONE); cancel.setVisibility(idle?GONE:VISIBLE);
         language.setText(idle && !ime.canSpeak()?"设置语音 ›":name(ime.voiceLanguage())+" ▴");
         punctuation.setText(comma(false));
         for(TextView v:new TextView[]{back,delete,enter,punctuation}) {
@@ -349,7 +312,7 @@ final class VoicePanel extends LinearLayout {
             v.setEnabled(enabled); v.setAlpha(enabled?1f:.38f);
         }
         boolean polish=ime.polishingVoice();
-        cancel.setText(polish?"原稿":"");
+        cancel.setText(polish?"原稿":"取消");
         cancel.setContentDescription(polish?"停止整理，使用听写原稿":"取消听写");
         hint.setText(polish?"AI 整理中":ime.finalizingQwen()?"本机定稿中":busy?"处理中…":armed?"松开取消":active?(pressing && !second?(holding?"松手结束":"按住说话"):"点击停止"):"轻点或按住说话");
         hint.setTextColor(armed?0xffd14343:theme.muted);
@@ -368,26 +331,28 @@ final class VoicePanel extends LinearLayout {
         private Shader orbShader, armedShader;
         private float lastRadius, smoothEnergy;
         private boolean looping;
-        private long startMs=android.os.SystemClock.uptimeMillis();
+        private long startMs, lastFrame;
+        private float haloPhase;
+        private float ease(float ms,float tau) { return 1f-(float)Math.exp(-ms/tau); }
         private final Runnable frame=new Runnable() {
             @Override public void run() {
                 if(!looping || !isShown()) { looping=false; return; }
                 boolean live=active || pressing || busy;
-                float target=active && !busy ? Math.max(0.22f,Math.min(1f,level/9000f))
-                        : (pressing || busy ? 0.28f : 0f);
-                smoothEnergy+=(target-smoothEnergy)*0.22f;
-                wavePhase+=busy ? 0.085f : (0.065f+smoothEnergy*0.055f);
-                waveEnergy=smoothEnergy;
-                float wantAlpha=live ? 1f : 0f;
-                waveAlpha+=(wantAlpha-waveAlpha)*0.18f;
-                float wantCancel=armed ? 1f : 0f;
-                cancelMix+=(wantCancel-cancelMix)*0.22f;
-                VoicePanel.this.invalidate();
+                // Integrate elapsed time, not frame count. A louder syllable
+                // changes ring speed without jumping forward in its cycle.
+                long now=android.os.SystemClock.uptimeMillis();
+                float ms=Math.min(50,now-lastFrame);
+                lastFrame=now;
+                float target=active && !busy ? Math.min(1f,level/7500f) : 0f;
+                smoothEnergy+=(target-smoothEnergy)*ease(ms,target>smoothEnergy?42:155);
+                wavePhase+=ms*(busy ? .0035f : .004f+smoothEnergy*.003f);
+                haloPhase=(haloPhase+ms*(busy ? .00042f : .00065f+smoothEnergy*.0005f))%1f;
+                waveAlpha+=((live?1f:0f)-waveAlpha)*ease(ms,58);
+                cancelMix+=((armed?1f:0f)-cancelMix)*ease(ms,55);
                 invalidate();
                 if(!live && waveAlpha<0.015f) {
-                    waveAlpha=0f;
+                    waveAlpha=cancelMix=smoothEnergy=0f;
                     looping=false;
-                    VoicePanel.this.invalidate();
                     return;
                 }
                 postOnAnimation(this);
@@ -408,14 +373,13 @@ final class VoicePanel extends LinearLayout {
             if(want && android.animation.ValueAnimator.areAnimatorsEnabled()) {
                 if(!looping) {
                     looping=true;
-                    startMs=android.os.SystemClock.uptimeMillis();
+                    startMs=lastFrame=android.os.SystemClock.uptimeMillis();
                     postOnAnimation(frame);
                 }
             } else {
                 looping=false;
                 waveAlpha=0f;
                 removeCallbacks(frame);
-                VoicePanel.this.invalidate();
                 invalidate();
             }
         }
@@ -431,26 +395,21 @@ final class VoicePanel extends LinearLayout {
             if(r<=0) return;
             canvas.translate(getWidth()/2f,getHeight()/2f);
             boolean live=active || pressing;
-            if(live || busy) {
-                float energy=Math.max(smoothEnergy,active && !busy ? Math.min(1f,level/9000f) : 0.25f);
-                float elapsed=(android.os.SystemClock.uptimeMillis()-startMs)/1000f;
-                float speed=busy ? 0.72f : (0.95f+energy*0.65f);
-                int haloBase=blendColor(theme.accent,0xffd14343,cancelMix);
+            if(waveAlpha>0f) {
+                int rgb=blendColor(theme.accent,0xffd14343,cancelMix)&0xffffff;
+                float breath=(float)Math.sin(wavePhase)*dp(1);
                 paint.setShader(null);
-                paint.setStyle(Paint.Style.STROKE);
-                for(int i=0;i<3;i++) {
-                    float t=(elapsed*speed+i/3f)%1f;
-                    float progress=armed ? (1f-t) : t;
-                    float rr=r+progress*dp(26);
-                    int alpha=Math.round((1f-progress)*(120+65*energy));
-                    paint.setColor((haloBase & 0x00ffffff) | (alpha<<24));
-                    paint.setStrokeWidth(dp(2)*(1.35f-0.75f*progress));
-                    canvas.drawCircle(0,0,rr,paint);
-                }
                 paint.setStyle(Paint.Style.FILL);
-                float breath=(float)Math.sin(wavePhase*1.6f)*dp(2);
-                paint.setColor((haloBase & 0x00ffffff) | (Math.round((36+52*energy))<<24));
-                canvas.drawCircle(0,0,r+dp(3)+dp(6)*energy+breath,paint);
+                paint.setColor(rgb | (Math.round(waveAlpha*(36+36*smoothEnergy))<<24));
+                canvas.drawCircle(0,0,r+dp(4)+dp(5)*smoothEnergy+breath,paint);
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(Math.max(1,dp(1)));
+                for(int i=0;i<2;i++){
+                    float t=(haloPhase+i*.5f)%1f;
+                    float fade=(1-t)*(1-t);
+                    paint.setColor(rgb | (Math.round(waveAlpha*fade*(135+80*smoothEnergy))<<24));
+                    canvas.drawCircle(0,0,r+dp(2)+t*dp(11),paint);
+                }
             }
             if(r!=lastRadius) {
                 lastRadius=r;
@@ -476,7 +435,7 @@ final class VoicePanel extends LinearLayout {
                 VoiceOverlay.drawThinking(canvas,paint,0,0,r,(android.os.SystemClock.uptimeMillis()-startMs)/1000f);
             } else if(live || busy) {
                 paint.setStyle(Paint.Style.STROKE);
-                float e=Math.max(smoothEnergy,active && !busy ? Math.min(1f,level/9000f) : 0.25f);
+                float e=smoothEnergy;
                 for(int i=-2;i<=2;i++) {
                     float centerWeight=1f-Math.abs(i)*0.18f;
                     float wave=(float)Math.sin(wavePhase*(busy ? 2.2f : 2.6f)+i*1.15f)*0.5f+0.5f;

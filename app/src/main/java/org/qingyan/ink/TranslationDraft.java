@@ -34,6 +34,7 @@ final class TranslationDraft {
         source=source.substring(0,caret)+source.substring(old);
         return true;
     }
+    boolean owns(Object editor) { return editor!=null && (owner==null || editor==owner); }
     boolean linked() { return !output.isEmpty(); }
     boolean current(int language) {
         return !paused && linked() && language==target && source.equals(published);

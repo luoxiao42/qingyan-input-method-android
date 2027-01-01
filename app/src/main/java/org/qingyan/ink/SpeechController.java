@@ -107,6 +107,12 @@ final class SpeechController {
         }
     }
 
+    void recoverTranscript(String text) {
+        saveLocal(text);
+        ime.refreshTools();
+        ime.notice("光标已移动，可点取回听写");
+    }
+
     private void saveLocal(String text) {
         EditorInfo info = ime.getCurrentInputEditorInfo();
         if (info == null || info.packageName == null || ime.isPrivate() || text.isEmpty()) return;
@@ -468,7 +474,7 @@ final class SpeechController {
             LiveSpeech stream = new LiveSpeech(prefs, text -> ui.post(() -> {
                 if (clip != recording || recording.cancelled || ime.isPrivate() || !ime.isShowing()
                         || voiceEditor == null || voiceEditor != ime.getCurrentInputConnection()
-                        || text.equals(previewText()) || text.length() > 8000) return;
+                        || text.length() > 8000) return;
                 if (!panelOnly && provisional.isEmpty() && !ime.cursorCollapsed()) return;
                 String changed = recording.edits.revise(text);
                 if (!changed.equals(previewText())) preview(changed);
@@ -643,11 +649,15 @@ final class SpeechController {
     }
 
     private void translateSpeech(SharedPreferences prefs, String text, int lang) {
-        ime.sendCloud(task -> task.translate(prefs, text, lang), hint -> {
+        ime.transcribe(task -> task.translate(prefs, text, lang), hint -> {
             if (!ime.isShowing() || ime.isPrivate()) return;
             ime.openDraft(text, lang);
             ime.notice(hint==null?"翻译失败，已保留听写草稿":hint+"，已保留听写草稿");
-        }, ime::commitDirect);
+        }, translated -> {
+            ime.resetBoundary();
+            if (ime.writeText(translated, 0) == null) saveLocal(translated);
+            ime.refreshTools();
+        });
     }
 
     private void recognize(SharedPreferences prefs, Microphone.Clip recording, byte[] pcm, int lang, boolean retry) {
@@ -723,8 +733,13 @@ final class SpeechController {
         boolean valid = OfflineVoice.enabled(prefs) && !ime.isPrivate() && ime.isShowing()
                 && voiceEditor != null && voiceEditor == ime.getCurrentInputConnection();
         if (!valid || text == null || text.isEmpty()) {
-            if (valid) preservePreview();
+            // Empty is an explicit rejection. A transport failure permits
+            // manual recovery, but never promotes speculative text to final.
+            boolean partialDraft = valid && text == null && !previewText().isEmpty()
+                    && ime.appendDictation(previewText(), false);
+            if (valid && text == null && !partialDraft) saveLocal(previewText());
             clearSpeech();
+            if (valid && !partialDraft) ime.resumeTranslation();
             if (valid && !canRecover()) ime.notice(text == null ? "离线听写未完成，请检查离线包" : "没听清，请再说一次");
             ime.render();
             return;
@@ -962,7 +977,7 @@ final class SpeechController {
                 ui.post(() -> {
                     if (clip != recording) return;
                     clip = null;
-                    preservePreview();
+                    if (!(failure instanceof Microphone.ShortClip)) preservePreview();
                     clearSpeech();
                     ime.render();
                     if (recording.offline) {
@@ -971,7 +986,10 @@ final class SpeechController {
                         offline.close();
                     }
                     // Stop can beat mic startup or the 120 ms minimum clip length.
-                    if (recording.released && failure instanceof Microphone.ShortClip) return;
+                    if (recording.released && failure instanceof Microphone.ShortClip) {
+                        ime.resumeTranslation();
+                        return;
+                    }
                     ime.notice(failure instanceof Microphone.RouteError
                             ? "蓝牙通话占用麦克风，请断开通话音频后重试"
                             : "未能完成听写，请检查麦克风或重试");

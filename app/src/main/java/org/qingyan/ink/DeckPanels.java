@@ -2,6 +2,7 @@
 package org.qingyan.ink;
 
 import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.drawable.InsetDrawable;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -202,9 +203,9 @@ final class DeckPanels {
             kb.orderedTap(hide, v -> kb.ime.requestHideSelf(0));
             header.addView(hide, kb.dp(38), -1);
         }
-        TextView done = kb.text("返回", 14, theme.accent);
+        TextView done = kb.toolIcon(KeyArt.CLOSE, "返回键盘", theme.muted);
         kb.orderedTap(done, v -> kb.closePanel());
-        header.addView(done, kb.dp(54), -1);
+        header.addView(done, kb.dp(44), -1);
         int room = kb.gridHeight - kb.dp(4) - header.getLayoutParams().height;
         LinearLayout first = row(kb, deck, room / 2);
         shortcut(kb, first, KeyArt.KEYS, kb.isKeypad() ? "切到全拼" : "切到九键", () -> kb.ime.key("mode"));
@@ -212,10 +213,10 @@ final class DeckPanels {
         shortcut(kb, first, KeyArt.SMILE, "表情", () -> kb.openPanel(2));
         shortcut(kb, first, KeyArt.EDIT, "编辑", () -> kb.openPanel(0));
         LinearLayout last = row(kb, deck, room - room / 2);
-        shortcut(kb, last, KeyArt.PALETTE, "键盘外观", () -> kb.settings(MainActivity.LOOK));
+        shortcut(kb, last, KeyArt.PALETTE, "外观", () -> kb.settings(MainActivity.LOOK));
         shortcut(kb, last, KeyArt.TOOLS, "工具栏", kb.ime::customize);
-        shortcut(kb, last, KeyArt.SWAP, "切输入法", () -> kb.ime.key("picker"));
-        shortcut(kb, last, KeyArt.SLIDERS, "全部设置", () -> kb.settings(MainActivity.HOME));
+        shortcut(kb, last, KeyArt.SWAP, "换输入法", () -> kb.ime.key("picker"));
+        shortcut(kb, last, KeyArt.SLIDERS, "设置", () -> kb.settings(MainActivity.HOME));
     }
 
     private static void layoutSwitcher(Keyboard kb, LinearLayout deck, LinearLayout header, int bodyHeight) {
@@ -225,18 +226,14 @@ final class DeckPanels {
         title.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         title.setPadding(kb.dp(10), 0, 0, 0);
         header.addView(title, new LayoutParams(0, -1, 1));
-        TextView done = kb.text("返回", 14, theme.accent);
+        TextView done = kb.toolIcon(KeyArt.CLOSE, "返回键盘", theme.muted);
         done.setTypeface(kb.medium);
         kb.orderedTap(done, v -> kb.closePanel());
-        header.addView(done, kb.dp(68), -1);
+        header.addView(done, kb.dp(44), -1);
 
-        int bottomH = Math.min(bodyHeight / 2, Math.max(kb.dp(34), bodyHeight - Math.round(bodyHeight * 0.66f)));
-        int cardsH = Math.max(0, bodyHeight - bottomH);
-        boolean compact = cardsH < kb.dp(78);
-        LinearLayout cards = row(kb, deck, cardsH);
-        String[] names = {"全拼", "九键", "语音键盘"};
-        String[] subs = {"字母键盘", "单手输入", "点按或长按"};
-        String[] badges = {"26", "9"};
+        boolean compact = bodyHeight < kb.dp(92);
+        LinearLayout cards = row(kb, deck, bodyHeight);
+        String[] names = {"全拼", "九键", "语音"};
         for (int i = 0; i < names.length; i++) {
             int choice = i;
             boolean current = i == (kb.isKeypad() ? 1 : 0);
@@ -247,21 +244,36 @@ final class DeckPanels {
                     kb.pillState(current ? theme.accentSoft : theme.paper, theme.active, 16,
                             current ? theme.accent : (theme.dark ? theme.highlight : theme.divider)),
                     kb.dp(4)));
-            int onAccent = android.graphics.Color.luminance(theme.accent) > 0.45f ? 0xff10221d : 0xffffffff;
-            TextView badge = i == 2 ? kb.toolIcon(KeyArt.MIC, "语音键盘", theme.accent)
-                    : kb.text(badges[i], compact ? 16 : 20, current ? onAccent : theme.accent);
-            badge.setTypeface(kb.medium);
-            badge.setBackground(kb.box(current ? theme.accent : theme.accentSoft, compact ? 11 : 14));
-            LayoutParams blp = new LayoutParams(kb.dp(compact ? 38 : 44), kb.dp(compact ? 22 : 28));
-            blp.bottomMargin = kb.dp(compact ? 2 : 6);
-            card.addView(badge, blp);
-            TextView name = kb.text(names[i] + (current ? " ✓" : ""), compact ? 13 : 15, current ? theme.accent : theme.ink);
+            card.setContentDescription(names[i]+"键盘");
+            card.setSelected(current);
+            View keys = new View(kb.ime) {
+                final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG);
+                @Override protected void onDraw(Canvas c) {
+                    int color=current ? theme.accent : theme.muted;
+                    float unit=Math.min(getWidth()/68f,getHeight()/40f);
+                    c.translate(getWidth()*.5f,getHeight()*.5f);
+                    if(choice==2) {
+                        kb.art.icon(c,KeyArt.MIC,0,0,36*unit,color);
+                        return;
+                    }
+                    c.scale(unit,unit);
+                    ink.setColor(color);
+                    for(int y=0;y<3;y++) {
+                        int count=choice==0 ? 10-y : 3;
+                        float pitch=choice==0 ? 6.5f : 14;
+                        float half=choice==0 ? 2.5f : 5.8f;
+                        float top=(y-1)*(choice==0?9:12)-4;
+                        for(int x=0;x<count;x++){
+                            float mid=(x-(count-1)*.5f)*pitch;
+                            c.drawRoundRect(mid-half,top,mid+half,top+8,1.6f,1.6f,ink);
+                        }
+                    }
+                }
+            };
+            card.addView(keys, -1, Math.max(0, Math.min(kb.dp(44),bodyHeight-kb.dp(46))));
+            TextView name = kb.text(names[i], compact ? 13 : 15, current ? theme.accent : theme.ink);
             name.setTypeface(kb.medium);
-            card.addView(name, -1, kb.dp(compact ? 18 : 22));
-            if (!compact) {
-                TextView sub = kb.text(subs[i], 11, theme.muted);
-                card.addView(sub, -1, kb.dp(16));
-            }
+            card.addView(name, -1, kb.dp(compact ? 22 : 32));
             kb.orderedTap(card, v -> {
                 KeyGrid.feedback(v);
                 kb.closePanel();
@@ -270,10 +282,6 @@ final class DeckPanels {
             });
             cards.addView(card, new LayoutParams(0, -1, 1));
         }
-        LinearLayout bottom = row(kb, deck, bottomH);
-        tile(kb, bottom, "数字键盘", false, () -> { kb.closePanel(); kb.ime.key("num"); });
-        tile(kb, bottom, "符号键盘", false, () -> { kb.closePanel(); kb.ime.key("sym"); });
-        tile(kb, bottom, "键盘外观", false, () -> kb.settings(MainActivity.LOOK));
     }
 
     private static void repeatTile(Keyboard kb, LinearLayout row, String label, Runnable action) {
@@ -354,7 +362,7 @@ final class DeckPanels {
             if (items.length == 0) list.addView(kb.text("还没有复制记录", 14, kb.theme.muted), -1, rowH);
             for (String item : items) {
                 LinearLayout r = row(kb, list, rowH);
-                TextView entry = tile(kb, r, item, false, () -> { ime.insert(item); kb.closePanel(); });
+                TextView entry = tile(kb, r, item, false, () -> { ime.pasteLiteral(item); kb.closePanel(); });
                 entry.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
                 entry.setPadding(kb.dp(12), 0, kb.dp(12), 0);
                 if (hasAi) {
@@ -406,7 +414,7 @@ final class DeckPanels {
         header.addView(retry, kb.dp(58), -1);
         TextView done = kb.text("返回", 14, theme.muted);
         kb.orderedTap(done, v -> kb.closePanel());
-        header.addView(done, kb.dp(54), -1);
+        header.addView(done, kb.dp(44), -1);
 
         ScrollView scroll = new ScrollView(kb.ime);
         scroll.setVerticalScrollBarEnabled(false);

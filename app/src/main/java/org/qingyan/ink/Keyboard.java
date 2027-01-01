@@ -431,11 +431,11 @@ final class Keyboard extends LinearLayout {
             target.setVisibility(voice?GONE:VISIBLE);
             target.setText(Cloud.LANG[language].split("（")[0]+" ▾");
             target.setContentDescription("译成"+Cloud.LANG[language]);
-            String hintText=offer?"输入中文或长按空格说话":ime.automatic()?"输入要翻译的中文":"输入中文，点翻译上屏";
+            String hintText=offer?"输入中文或按住空格说话":ime.automatic()?"输入中文":"输入中文，点翻译上屏";
             if(!hintText.contentEquals(draftText.getHint())) draftText.setHint(hintText);
             boolean synced=writing && draft.current(language) && !composing;
             String action=voice?"":synced?"完成":draft.paused?"插入":draft.linked()?"更新":"翻译";
-            draftMode.setText(voice?"听写":draft.paused?"已暂停 · 点插入追加":synced?"已同步 · 可继续改":ime.automatic()?"停顿后自动更新":"手动更新");
+            draftMode.setText(voice?"听写":draft.paused?"已暂停 · 点插入":synced?"已同步":ime.automatic()?"自动翻译":"手动翻译");
             draftText.contents(voice?"正在识别…":draft.source,voice?-1:draft.caret);
             submit.setText(sending && writing?"翻译中":action);
             if(enterKey!=null && writing) { enterKey.setText(action); enterKey.setContentDescription(action); }

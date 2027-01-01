@@ -309,6 +309,16 @@ public class OfflineStreamTest {
         assert softWord.result.equals(Collections.singletonList("好"));
         // Immediate continuous speech triggers both preview and final cleanly.
         byte[] speech=syllables(80,0,900,0,80);
+        // A speculative preview is not a fallback when the final decoder rejects the audio.
+        Test rejected=new Test(false,true,null);
+        for(int n=0;n<3;n++){
+            rejected.feed(speech);
+            while(!rejected.callbacks.isEmpty()) rejected.reply("这是一条预览");
+        }
+        rejected.feed(syllables(5,0,900,0,5));
+        rejected.stream.finish();
+        while(!rejected.callbacks.isEmpty()) rejected.reply("");
+        assert !rejected.shown.isEmpty() && rejected.result.equals(Collections.singletonList(""));
         Test immediate=new Test(false,true,null);
         immediate.feed(speech);
         assert immediate.inputs.size()==1 && !immediate.finals.get(0);

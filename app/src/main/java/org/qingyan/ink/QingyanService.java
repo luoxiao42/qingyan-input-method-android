@@ -177,6 +177,7 @@ public final class QingyanService extends InputMethodService {
     void commitDirect(String text) { commit(text); }
     void openDraft(String text,int lang) {
         if(board!=null) board.closePanel();
+        draftEditor=getCurrentInputConnection();
         draft=new TranslationDraft(text);
         language=lang;
         render();
@@ -240,7 +241,7 @@ public final class QingyanService extends InputMethodService {
         prefs.edit().putString(key,sb.toString()).apply();
     }
     boolean canSpeak() {
-        return showing && !privateField && !restricted && job==null &&
+        return showing && !privateField && !restricted && (job==null || (draft!=null && pendingSpeech==null)) &&
                 !speech.active() && !hasPending() && OfflineVoice.configured(prefs);
     }
     boolean canReviewSpeech() { return toolsAllowed() && normalTextVariation() && cursorCollapsed(); }
@@ -254,6 +255,15 @@ public final class QingyanService extends InputMethodService {
         boundary();
         refreshTools();
         if(c!=null) c.performContextMenuAction(action);
+    }
+    // A literal paste is not a typed key. No pairing, decimal conversion or spacing.
+    void pasteLiteral(String text) {
+        if(!toolsAllowed() || text==null || text.isEmpty()) return;
+        InputConnection editor=getCurrentInputConnection();
+        if(editor==null || !editor.commitText(text,1)) { notice("粘贴失败"); return; }
+        boundary();
+        if(cursor>=0) expectCursor(cursor+text.length());
+        refreshTools();
     }
     void insert(String text) { if(toolsAllowed()) commit(text); }
     void rail(String sound) {
@@ -619,6 +629,7 @@ public final class QingyanService extends InputMethodService {
     }
 
     private TranslationDraft draft;
+    private InputConnection draftEditor;
     private android.app.AlertDialog options;
     void customize() {
         if(toolsAllowed()) {
@@ -643,14 +654,20 @@ public final class QingyanService extends InputMethodService {
                       : key.charAt(0)>='a' && key.charAt(0)<='z')) warmContext();
         if(speech.hasReceipt()) { speech.dropReceipt(); refreshTools(); }
         if(!"delete".equals(key)) deleteDrag.forget();
-        if(draft!=null && !key.equals("enter")) cancelTranslation();
     }
     private void cancelTranslation() {
         ui.removeCallbacks(delayedTranslation);
-        if(draft!=null && job!=null) {
+        if(draft!=null && job!=null && job!=pendingSpeech) {
             job.cancel();
             job=null;
             refreshTools();
+        }
+    }
+    void resumeTranslation() {
+        if(draft!=null && !draft.paused && !draft.current(language) && !hasPending()
+                && job==null && !speech.active() && !draft.source.trim().isEmpty() && automatic()) {
+            ui.removeCallbacks(delayedTranslation);
+            ui.postDelayed(delayedTranslation,1200);
         }
     }
     private void draftChanged() {
@@ -658,9 +675,12 @@ public final class QingyanService extends InputMethodService {
         refreshTools();
         if(draft==null || draft.paused || draft.current(language)) return;
         if(draft.source.isEmpty() && draft.linked()) publishDraft("",false);
-        else if(automatic() && !draft.source.trim().isEmpty()) ui.postDelayed(delayedTranslation,1200);
+        else resumeTranslation();
     }
     private Cloud.Job job;
+    // A cursor move invalidates the destination, not the recording.
+    private Cloud.Job pendingSpeech;
+    private boolean speechMoved;
     private int language;
     void positionDraft(int offset) {
         if(draft==null || speech.active() || hasPending()) return;
@@ -724,9 +744,10 @@ public final class QingyanService extends InputMethodService {
         if(options!=null) { options.dismiss(); options=null; }
         speech.cancelAll();
         if(job!=null) job.cancel();
-        job=null;
+        job=pendingSpeech=null;
         cancelAiReplies();
         draft=null;
+        draftEditor=null;
         refreshTools();
     }
     void notice(String msg) { android.widget.Toast.makeText(this,msg,0).show(); }
@@ -735,13 +756,13 @@ public final class QingyanService extends InputMethodService {
         if(id.equals("otp")) {
             if(clipState.otp()!=null && draft==null && !hasPending() && job==null && !speech.active()) {
                 String code=clipState.consumeOtp();
-                if(code!=null) commit(code);
+                pasteLiteral(code);
             }
             return;
         }
         if(restricted) return;
         if(id.equals("close")) { if(speech.active()) cancelVoice(); else { stopTools(); reset(); } return; }
-        if(id.equals("target")) cancelTranslation();
+        if(id.equals("target") && pendingSpeech==null) cancelTranslation();
         if(job!=null || speech.active()) return;
         if(id.equals("new")) {
             boundary();
@@ -749,6 +770,7 @@ public final class QingyanService extends InputMethodService {
                 if(board!=null && toolsAllowed()) board.offerTranslation();
                 return;
             }
+            draftEditor=getCurrentInputConnection();
             draft=new TranslationDraft("");
             language=prefs.getInt("language",1);
         } else if(id.equals("target") && draft!=null) {
@@ -760,10 +782,10 @@ public final class QingyanService extends InputMethodService {
                 prefs.edit().putInt("language",i).apply();
                 draftChanged();
             });
-            options.setOnDismissListener(d->{ if(options==d) options=null; });
+            options.setOnDismissListener(d->{ if(options==d) { options=null; resumeTranslation(); } });
             Starter.show(options,board);
         } else if(id.equals("translate") && draft!=null) {
-            finish(false);
+            if(!finish(false)) return;
             translateDraft(true);
         }
         refreshTools();
@@ -774,7 +796,15 @@ public final class QingyanService extends InputMethodService {
         sendCloud(work,onFailure,success,false);
     }
     void transcribe(Work work,java.util.function.Consumer<String> failure,java.util.function.Consumer<String> success) {
-        sendCloud(work,failure,success,true);
+        InputConnection owner=getCurrentInputConnection();
+        int anchor=cursor;
+        speechMoved=false;
+        sendCloud(work,failure,text->{
+            if(draft==null && (speechMoved || owner!=getCurrentInputConnection() || !cursorAt(anchor)))
+                speech.recoverTranscript(text);
+            else success.accept(text);
+        },true);
+        pendingSpeech=job;
     }
     private void sendCloud(Work work,java.util.function.Consumer<String> onFailure,java.util.function.Consumer<String> success,boolean keepDraft) {
         Cloud.Job task=new Cloud.Job();
@@ -786,14 +816,16 @@ public final class QingyanService extends InputMethodService {
                 if(result.isEmpty() || result.equals("null")) throw new java.io.IOException();
                 ui.post(() -> {
                     if(job!=task || !showing || privateField) return;
+                    if(task==pendingSpeech) pendingSpeech=null;
                     job=null;
-                    if(!keepDraft) draft=null;
+                    if(!keepDraft) { draft=null; draftEditor=null; }
                     render();
                     success.accept(result);
                 });
             } catch(Exception e) {
                 ui.post(() -> {
                     if(job!=task) return;
+                    if(task==pendingSpeech) pendingSpeech=null;
                     job=null;
                     render();
                     if(onFailure!=null) { onFailure.accept(e instanceof Cloud.Status ? ((Cloud.Status)e).hint : null); return; }
@@ -993,7 +1025,7 @@ public final class QingyanService extends InputMethodService {
         }
         if(!speech.hasReceipt()) {
             String value=clipState.consumeSmart(index);
-            if(value!=null) commit(value);
+            pasteLiteral(value);
             return;
         }
         speech.handleReceiptAction(prefs,index);
@@ -1020,7 +1052,19 @@ public final class QingyanService extends InputMethodService {
         return SpaceHold.delay(prefs.getInt("holdMode",1),start,lastLetter);
     }
     void editSpeech(String insert) { speech.editSpeech(insert); }
-    void cancelVoice(){ speech.cancelAll(); render(); }
+    void cancelVoice(){
+        // After release a cloud transcript or spoken translation can outlive
+        // the microphone. Invalidate its callback before cancelling transport.
+        if(pendingSpeech!=null) {
+            Cloud.Job pendingRequest=pendingSpeech;
+            pendingSpeech=null;
+            if(job==pendingRequest) job=null;
+            pendingRequest.cancel();
+        }
+        speech.cancelAll();
+        render();
+        resumeTranslation();
+    }
     void interruptVoice(){ speech.interrupt(); render(); }
     boolean appendDictation(String text, boolean complete) {
         if(draft==null || !showing || privateField || text.isEmpty()) return false;
@@ -1034,7 +1078,12 @@ public final class QingyanService extends InputMethodService {
     }
     void prepareSpace() { speech.prepareSpace(prefs.getBoolean("spacePreRoll",true), OfflineVoice.enabled(prefs)); }
     void discardWarm() { speech.discardWarm(); }
-    boolean beginSpaceSpeech() { return speech.beginSpaceSpeech(prefs); }
+    boolean beginSpaceSpeech() {
+        if(draft!=null && canSpeak()) cancelTranslation();
+        boolean started=speech.beginSpaceSpeech(prefs);
+        if(!started) resumeTranslation();
+        return started;
+    }
     void voice(boolean down,boolean cancel) { speech.voice(prefs,down,cancel,false); }
 
     @Override public void onCreate() {
@@ -1136,15 +1185,14 @@ public final class QingyanService extends InputMethodService {
         speech.detachEditor();
         speech.leavingEditor();
         if(board!=null) board.closePanel();
-        if(draft!=null) { pending.clear(); choices=new String[0]; freezeRanking(); }
-        stopTools();
         boolean sameField = restarting && info.packageName != null && info.packageName.equals(previousPackage)
                 && info.fieldId == previousField && info.inputType == previousType;
         final boolean wasPrivate=privateField;
         final int previousAction = action;
         boolean reuseKeys = sameField && previousField > 0 && !restricted &&
                 !numeric && !symbols && !shifted;
-        boolean keepBuffer = sameField && previousField > 0 && !restricted && cursor >= 0
+        boolean keepBuffer = sameField && (previousField>0 || (draft!=null && draftEditor!=null
+                && draftEditor==getCurrentInputConnection())) && !restricted && cursor >= 0
                 && cursor == info.initialSelStart && cursor == info.initialSelEnd
                 && (inlineEditor == null || inlineEditor == getCurrentInputConnection());
         if(!keepBuffer) forgetInline();
@@ -1168,6 +1216,19 @@ public final class QingyanService extends InputMethodService {
         privateField = passwordText ||
                 (type==InputType.TYPE_CLASS_NUMBER && variant==InputType.TYPE_NUMBER_VARIATION_PASSWORD)
                 || (info.imeOptions & EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING)!=0;
+        boolean sameEditor=draftEditor!=null && draftEditor==getCurrentInputConnection();
+        TranslationDraft retained=draft!=null && sameField && (previousField>0 || sameEditor) &&
+                !wasPrivate && !privateField && !restricted && showing ? draft : null;
+        if(draft!=null && retained==null) {
+            pending.clear(); choices=new String[0]; freezeRanking();
+        }
+        stopTools();
+        if(retained!=null) {
+            draft=retained;
+            draftEditor=getCurrentInputConnection();
+            if(!keepBuffer || !sameEditor || !draft.owns(draftEditor)) draft.detach();
+            resumeTranslation();
+        }
         clipState.track(showing,privateField);
         if(privateField || restricted) speech.releaseIdleModel();
         if(!sameField) domainDismissed=false;
@@ -1239,7 +1300,10 @@ public final class QingyanService extends InputMethodService {
         }
         if((start!=cursor || end!=selectionEnd) && !speech.active()) {
             if(!deleteDrag.active()) deleteDrag.forget();
-            if(draft!=null) { draft.detach(); cancelTranslation(); }
+            if(job!=null && job==pendingSpeech) {
+                speechMoved=true;
+                if(draft!=null) draft.detach();
+            } else if(draft!=null) { draft.detach(); cancelTranslation(); }
             else if(job!=null && !acknowledgedDelete) { job.cancel(); job=null; }
             if(!acknowledgedDelete) boundary();
             refreshTools();
@@ -1481,6 +1545,10 @@ public final class QingyanService extends InputMethodService {
         Runnable ranking=prepareRanking(direct);
         choices=mixed(direct,null);
         syncInline();
+        if(draft!=null) {
+            if(hasPending()) cancelTranslation();
+            else resumeTranslation();
+        }
         if(waiting==null) consider(direct,session.scores(),session.hasModel(),session.anchored(),session.wholeMask(),null);
         render();
         // Publish the literal before waking the CPU-heavy correction worker.
@@ -1600,19 +1668,16 @@ public final class QingyanService extends InputMethodService {
                 }
                 text=TextPolish.pangu(before,text);
             }
-            if (cursor >= 0 && !speech.hasProvisional()) expectCursor(cursor + text.length());
-            if (!c.commitText(text, 1)) {
-                acknowledgements.clear();
-                cursor = selectionEnd = -1;
-                return null;
-            }
+            int next=cursor>=0 && !speech.hasProvisional() ? cursor+text.length() : -1;
+            if (!c.commitText(text, 1)) return null;
+            expectCursor(next);
             return text;
         }
         return null;
     }
 
     private int grammarCommits;
-    private void sendChoice(String value,boolean explicit) {
+    private boolean sendChoice(String value,boolean explicit) {
         if(traditional() && !english && !restricted) { ensureTraditional(); value=Traditional.convert(value); }
         String keys=pending.all(),last=previousPick,prior=localTail(),recent=recentCommitted;
         boolean eligible=plainField() && HAN.matcher(value).matches();
@@ -1623,13 +1688,10 @@ public final class QingyanService extends InputMethodService {
                 composingLen=inlineText.length();
                 cursor=selectionEnd=inlineStart;
             }
-            forgetInline();
         }
         int prefixCount=pending.prefixCount();
         boolean learnChoice=eligible && explicit && learning() &&
                 (prefixCount>0 || Personal.compatible(keys,value,choices));
-        boundary();
-        reset();
         // Smart decimal point: in Chinese mode, typing '。' right after an ASCII digit outputs '.'
         if("。".equals(value) && !english && !privateField && draft==null && cursor==selectionEnd) {
             InputConnection ic=getCurrentInputConnection();
@@ -1638,7 +1700,16 @@ public final class QingyanService extends InputMethodService {
                 if(b!=null && b.length()==1 && b.charAt(0)>='0' && b.charAt(0)<='9') value=".";
             }
         }
+        boolean intoDraft=draft!=null;
         String committed=write(value,composingLen);
+        if(!intoDraft && committed==null) {
+            if(composingLen>0) cursor=selectionEnd=inlineStart+composingLen;
+            notice("未上屏，请重试");
+            return false;
+        }
+        forgetInline();
+        boundary();
+        reset();
         if(committed!=null && !keys.isEmpty() && session.hasModel() && (++grammarCommits&3)==0)
             ranker.execute(session::retireGrammar);
         if(committed!=null && eligible) {
@@ -1660,12 +1731,13 @@ public final class QingyanService extends InputMethodService {
                 armEnglishCap();
         }
         refreshTools();
+        return true;
     }
 
-    private void finish(boolean raw) {
-        if (pending.length() == 0) return;
+    private boolean finish(boolean raw) {
+        if (pending.length() == 0) return true;
         String value = raw ? pending.all() : pending.fixed() + (choices.length==0 ? pending.tail() : choices[0]);
-        sendChoice(value,false);
+        return sendChoice(value,false);
     }
 
     void choose(String text) {
@@ -1725,12 +1797,11 @@ public final class QingyanService extends InputMethodService {
     void key(String name) {
         InputConnection c = getCurrentInputConnection();
         if (c == null) return;
-        if(draft!=null) {
-            if(job!=null && name.equals("enter")) return;
-            cancelTranslation();
-        }
-        if(job!=null || speech.active()) {
-            if(name.equals("delete")) { if(speech.active()) cancelVoice(); else { stopTools(); render(); } }
+        if(draft!=null && job!=null && name.equals("enter")) return;
+        if((job!=null && (draft==null || job==pendingSpeech)) || speech.active()) {
+            if(name.equals("delete") && pendingSpeech==null) {
+                if(speech.active()) cancelVoice(); else { stopTools(); render(); }
+            }
             return;
         }
         if(!name.equals("space")) lastEngSpaceAt=0;
@@ -1837,8 +1908,8 @@ public final class QingyanService extends InputMethodService {
                 if(nine && !english && hasPending()) {
                     acceptReady();
                     if(choices.length==0) return;
-                    finish(false);
-                } else finish(true);
+                    if(!finish(false)) return;
+                } else if(!finish(true)) return;
                 english = !english;
                 if(!english) warmContext();
                 numeric = symbols = capsLocked = shifted = false;
@@ -1856,7 +1927,7 @@ public final class QingyanService extends InputMethodService {
             case "num":
             case "sym":
             case "back":
-                finish(false);
+                if(!finish(false)) return;
                 numeric = name.equals("num");
                 symbols = name.equals("sym");
                 if(symbols) board.group=english?2:0;
@@ -1865,7 +1936,7 @@ public final class QingyanService extends InputMethodService {
                 return;
             default:
                 if(name.startsWith("literal:")) {
-                    finish(false);
+                    if(!finish(false)) return;
                     commit(name.substring(8));
                     return;
                 }
@@ -1884,7 +1955,7 @@ public final class QingyanService extends InputMethodService {
                     if(pending.append(ch,edge,keyDelta)) update();
                     else board.limitReached();
                 } else {
-                    finish(false);
+                    if(!finish(false)) return;
                     String value=shifted ? name.toUpperCase(java.util.Locale.ROOT) : name;
                     if(english && !numeric && !symbols && name.length()==1 && ch>='a' && ch<='z') letter(value);
                     else {

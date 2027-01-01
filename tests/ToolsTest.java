@@ -169,6 +169,8 @@ public final class ToolsTest {
         assert Clips.hint("看这里 https://example.org/a?q=1。").values[0].equals("https://example.org/a?q=1");
         assert Clips.hint("https://user@example.org/")==null;
         assert Clips.hint("2026年会议")==null;
+        String exactClip="  工单ABC2026\n联系 13800001111  ";
+        assert Clips.hint(exactClip).values[1].equals(exactClip);
         assert Clips.preview("明天\r\n\t 一起去吗？").equals("明天 一起去吗？");
         assert Clips.preview("Hola 👋\u2028你好").equals("Hola 👋 你好");
         SpeechText.Pauses pauses=new SpeechText.Pauses();
@@ -395,6 +397,19 @@ public final class ToolsTest {
         assert singleGuard.promote("de",deList,"说")[0].equals("得");
         assert singleGuard.pin("de","得");
         assert singleGuard.promote("de",deList)[0].equals("得");
+        for(String prefix:new String[]{"","😀","这是较长的语音识别前文".repeat(8)}) {
+            for(String[] revision:new String[][]{
+                    {"打开微信","打开了微信"},{"打开了微信","打开微信"},
+                    {"去公司开会","去公司，开会"},{"发给小明","发给小明"}}) {
+                Dictation live=new Dictation();
+                String before=prefix+revision[0],after=prefix+revision[1];
+                live.revise(before);
+                live.edit("，");
+                assert live.revise(after+"然后登录").equals(before+"，然后登录");
+                live.edit("。");
+                assert live.revise(after+"然后登录明天见").equals(before+"，然后登录。明天见");
+            }
+        }
         Dictation speech=new Dictation();
         assert speech.revise("今天😀").equals("今天😀");
         assert speech.edit(null).equals("今天");

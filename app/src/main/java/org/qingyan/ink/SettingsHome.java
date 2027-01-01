@@ -158,7 +158,7 @@ final class SettingsHome {
         TextView title=ui.label(step==0?"先在系统里开启轻言":"再选轻言作为键盘",21,ui.textColor,true);
         title.setPadding(0,ui.dp(8),0,ui.dp(6));
         box.addView(title);
-        TextView detail=ui.label(step==0?"打开「轻言输入法」右侧的开关，按系统提示确认，再返回这里。":"在弹出的键盘列表里点「轻言输入法」。选好就可以在这里试打。",15,ui.subtleColor,false);
+        TextView detail=ui.label(step==0?"打开「轻言输入法」开关，确认后返回。":"在列表里选「轻言输入法」，即可试打。",15,ui.subtleColor,false);
         detail.setLineSpacing(ui.dp(3),1);
         box.addView(detail);
         TextView next=ui.action(step==0?"去系统设置开启":"选择轻言输入法",true,v->ui.activate());
@@ -166,7 +166,7 @@ final class SettingsHome {
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
         lp.topMargin=ui.dp(15);
         box.addView(next,lp);
-        ui.note(box,"拼音打字无需注册或下载模型，断网也能用。");
+        ui.note(box,"拼音离线可用，无需注册。");
         hero.addView(box);
         if(step==0){
             TextView tip=ui.label("为什么系统会提示输入风险？",13,ui.accentColor,true);

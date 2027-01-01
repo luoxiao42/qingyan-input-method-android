@@ -112,7 +112,7 @@ final class VoiceSettings {
         TextView hold=ui.action("",false,v->ui.open(MainActivity.TOUCH,"space"));
         hold.setMinHeight(ui.dp(48));
         common.addView(hold,-1,-2);
-        ui.note(common,"长按空格说话，松手转成文字，上滑松手取消。长段听写可用语音键盘。");
+        ui.note(common,"按住说话，松手上屏，上滑取消。");
         LinearLayout manage=advanced(ui,body,"管理本机模型");
         LinearLayout models=new LinearLayout(ui);
         models.setOrientation(LinearLayout.VERTICAL);
@@ -120,7 +120,7 @@ final class VoiceSettings {
         editWords(manage,false);
         String[] previous={null};
         update=()->{
-            hold.setText(p.getBoolean("spaceSpeech",true)?"长按空格听写设置  ›":"长按空格听写 · 已关闭  ›");
+            hold.setText(p.getBoolean("spaceSpeech",true)?"长按空格  ›":"长按空格听写 · 已关闭  ›");
             boolean para=OfflineVoice.installed(ui,VoiceModel.PARA);
             boolean qwen=OfflineVoice.installed(ui,VoiceModel.QWEN);
             boolean large=OfflineVoice.installed(ui,VoiceModel.QWEN17);
@@ -130,21 +130,14 @@ final class VoiceSettings {
             if(state.equals(previous[0]))return;
             previous[0]=state;
             cards.removeAllViews();
-            if(now==LIST && !OfflineVoice.enabled(p)){
-                TextView hint=ui.label("没有密钥？查看本机听写  ›",14,ui.accentColor,true);
-                hint.setMinHeight(ui.dp(48));
-                hint.setGravity(Gravity.CENTER_VERTICAL);
-                hint.setOnClickListener(v->openPage(ui,LOCAL));
-                cards.addView(hint,-1,-2);
-            }
             String local=QwenService.supported(ui)?"Qwen 0.6B / 1.7B · "+(qwen || large?"已下载":"下载 803 MiB")
                     :"Paraformer · "+(para?"已下载":"下载 232 MiB");
-            card(cards,CLOUD,KeyArt.MIC,0x337dbf,"录音发给服务商，支持边说边出字。",
+            card(cards,CLOUD,KeyArt.MIC,0x337dbf,"音频发往云端，边说边出字。",
                     "腾讯混元 / 豆包",now);
-            card(cards,CLEAN,KeyArt.EDIT,0x10785d,"录音留在手机，文字发给 AI 补标点、理顺长句。",
+            card(cards,CLEAN,KeyArt.EDIT,0x10785d,"手机听写，文字交给 AI 整理。",
                     "DeepSeek 等",now);
             card(cards,LOCAL,KeyArt.PRIVACY,0x8552bb,Cloud.Target.correction(p)!=null && QwenService.bundled(ui)
-                    ?"1.7B 已开联网纠错建议。0.6B 完全离线。":"默认完全离线，录音和文字都留在手机。",
+                    ?"1.7B 已开联网纠错建议。0.6B 完全离线。":"默认离线，录音和文字留在手机。",
                     local,now);
             if(now==LIST && OfflineVoice.enabled(p)){
                 if(!OfflineVoice.installed(ui))ui.note(cards,"原语音模型不可用，请重新选择听写方式。");
@@ -166,7 +159,7 @@ final class VoiceSettings {
         boolean selected=id==now;
         LinearLayout box=new LinearLayout(ui);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(ui.dp(17),ui.dp(16),ui.dp(17),ui.dp(15));
+        box.setPadding(ui.dp(16),ui.dp(12),ui.dp(16),ui.dp(12));
         box.setBackground(DialogStyle.pill(ui.cardColor,ui.tintColor,ui.dp(20),
                 selected?ui.accentColor:ui.lineColor,ui.dp(1)));
         LinearLayout top=new LinearLayout(ui);
@@ -190,9 +183,9 @@ final class VoiceSettings {
         box.addView(top);
         TextView desc=ui.label(description,14,ui.subtleColor,false);
         desc.setLineSpacing(ui.dp(2),1);
-        desc.setPadding(0,ui.dp(10),0,ui.dp(8));
+        desc.setPadding(0,ui.dp(6),0,ui.dp(4));
         box.addView(desc);
-        String cost=id==LOCAL?"本机识别免费":"需密钥 · 可能收费";
+        String cost=id==LOCAL?"本机免费":"需密钥，可能收费";
         box.addView(ui.label(cost+"  ·  "+(selected?summary(ui):caption),13,
                 selected?ui.accentColor:ui.subtleColor,true));
         box.setOnClickListener(v->openPage(ui,id));
@@ -378,8 +371,8 @@ final class VoiceSettings {
         alternate.setMinHeight(ui.dp(48));
         if(supported)card.addView(alternate,-1,-2);
         LinearLayout help=ui.card(body,"启用后怎么说？");
-        ui.note(help,"点开聊天输入框，按住轻言的空格键说话，松手转成文字。检查后自己点发送。");
-        ui.note(help,"第一次使用时需要麦克风权限。允许后，请再长按一次。");
+        ui.note(help,"按住空格说话，松手上屏。");
+        ui.note(help,"首次允许麦克风权限后，再长按一次。");
         TextView inactive=ui.action("长按空格已关闭，去开启  ›",false,v->ui.open(MainActivity.TOUCH,"space"));
         help.addView(inactive,-1,-2);
         action=ui.action("",true,v->{
