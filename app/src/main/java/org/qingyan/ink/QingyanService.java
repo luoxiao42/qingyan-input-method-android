@@ -1043,7 +1043,10 @@ public final class QingyanService extends InputMethodService {
         final boolean needTrad = prefs.getBoolean("traditional",false);
         new Thread(()->{
             try {
-                Mixed.load(getAssets().open("en_mixed.tsv"));
+                try (java.io.InputStream terms = getAssets().open("en_mixed.tsv");
+                     java.io.InputStream phrases = getAssets().open("en_phrases.tsv")) {
+                    Mixed.load(terms, phrases);
+                }
                 try(java.io.InputStream words=getAssets().open("en_words.tsv")) {
                     dictionary=new English(words,getAssets().open("en_shortcuts.tsv"));
                 }
@@ -1400,7 +1403,12 @@ public final class QingyanService extends InputMethodService {
         String raw=pending.tail();
         if(!nine) items=Mixed.add(py->session.lookupTop(false,py),dictionary,raw,items);
         if(!readings.locked()) {
-            if(repair!=null) items=RepairPolicy.merge(nine,raw,pending.hints(),items,repair,repairMargin,session.commonReadings() || (!nine && (session.wholeMask()&1)!=0),ranked!=null && ranked.joint,ranked!=null && ranked.collapsed);
+            if(repair!=null) {
+                boolean protect=session.commonReadings() || (session.wholeMask()&1)!=0 ||
+                        (nine && ranked!=null && items.length>0 && ranked.wholeWord(items[0]));
+                items=RepairPolicy.merge(nine,raw,pending.hints(),items,repair,repairMargin,
+                        protect,ranked!=null && ranked.joint,ranked!=null && ranked.collapsed);
+            }
             if(ranked!=null && ranked.pool!=null && repair!=null && items.length>=2 &&
                     items[0].equals(repair[0])) items=ranked.pool.extend(items);
             if(nine && !pending.moving()) items=Mixed.addNine(raw,items);

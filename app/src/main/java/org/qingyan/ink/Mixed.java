@@ -8,6 +8,9 @@ import java.util.Map;
 // Never feeds Latin letters back into the Han decoder.
 final class Mixed {
     private static final class Book {
+        // Exact 26-key phrases are not Latin tokens. Keep them out of the
+        // substring, prefix-completion, speech and nine-key indexes.
+        final HashMap<String, String> phrases = new HashMap<>();
         final HashMap<String, String> digits = new HashMap<>();
         final HashMap<String, String> terms = new HashMap<>();
         final java.util.HashSet<String> ambiguous = new java.util.HashSet<>();
@@ -19,6 +22,10 @@ final class Mixed {
     private static volatile Book active = new Book();
 
     static void load(java.io.InputStream source) throws java.io.IOException {
+        load(source, null);
+    }
+
+    static void load(java.io.InputStream source, java.io.InputStream phrases) throws java.io.IOException {
         Book book = new Book();
         java.util.ArrayList<String[]> ordered = new java.util.ArrayList<>(512);
         boolean[] sorted = {true};
@@ -53,11 +60,19 @@ final class Mixed {
         int rank = 0;
         for (String key : book.terms.keySet())
             book.order[java.util.Arrays.binarySearch(book.sortedKeys, key)] = rank++;
+        if (phrases != null) English.rows(phrases, 3, row -> {
+            book.phrases.put(row[0], row[1]);
+            if (row[2].equals("1")) book.ambiguous.add(row[0]);
+        });
         active = book;
     }
 
     static String displayTerm(String key) { return active.terms.get(key); }
-    static boolean exactTerm(String raw) { return active.terms.containsKey(raw); }
+    static boolean exactTerm(String raw) {
+        Book book = active;
+        return book.terms.containsKey(raw) ||
+                (book.phrases.containsKey(raw) && !book.ambiguous.contains(raw));
+    }
 
     static String[] addNine(String digits,String[] pairs) {
         String term=active.digits.get(digits);
@@ -109,10 +124,13 @@ final class Mixed {
         if (raw.length() < 2 || raw.length() > 36) return pairs;
         Book book = active;
         HashMap<String, String> terms = book.terms;
-        String word = terms.get(raw);
+        String phrase = book.phrases.get(raw);
+        String word = phrase == null ? terms.get(raw) : phrase;
         boolean fullHan = pairs.length > 1 && !pairs[1].isEmpty() && raw.equals(pairs[1].replace("'", ""));
         boolean singleSyl = fullHan && pairs[1].indexOf('\'') < 0;
-        boolean ambiguous = word != null && (book.ambiguous.contains(raw) || fullHan);
+        // A curated phrase may beat a compositional parse (AI时代 vs 爱时代).
+        // Ambiguous phrases such as 用AI still leave the first Han choice intact.
+        boolean ambiguous = word != null && (book.ambiguous.contains(raw) || (phrase == null && fullHan));
         int insertAt = ambiguous && pairs.length > 0 ? 2 : 0;
 
         // 1. Chinese prefix + English term + Chinese suffix (using fast parts + Session Trie lookup)

@@ -67,12 +67,25 @@ class StandalonePairs(unittest.TestCase):
 
 
 class SpokenOverlay(unittest.TestCase):
+    def test_colloquial_readings(self):
+        # Each syllable can be valid in isolation but wrong in the phrase.
+        for overlay, expected in (
+            ("colloquial-v28", {"走不了了": "zou'bu'liao'le", "替你着想": "ti'ni'zhuo'xiang",
+                                 "一时语塞": "yi'shi'yu'se", "我得回家了": "wo'dei'hui'jia'le"}),
+            ("routines-v29", {"系上安全带": "ji'shang'an'quan'dai", "不重样": "bu'chong'yang",
+                               "进行微调": "jin'xing'wei'tiao", "小心扒手": "xiao'xin'pa'shou"}),
+            ("collocations-v30", {"行业壁垒": "hang'ye'bi'lei", "重新洗牌": "chong'xin'xi'pai"}),
+        ):
+            readings = pack.load(root / "data" / f"large-{overlay}.tsv")
+            for item in expected.items():
+                self.assertIn(item, readings)
+
     def test_extended_phrase_limits(self):
         # Even a phrase with a higher ceiling cannot reuse a full T9 code.
         base = [('晚','wan',50,0), ('安','an',50,0), ('燕','yan',50,0)]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/'links.tsv'
-            for cap in (56,64):
+            for cap in (56,60,64):
                 rows = base.copy()
                 path.write_text(f'晚安晚\twan an wan\t{cap+1}\n')
                 with self.assertRaises(ValueError):

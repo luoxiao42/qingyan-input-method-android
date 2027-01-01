@@ -14,7 +14,7 @@ Android 框架、字体和系统输入服务由设备提供。构建使用 JDK�
 
 轻言支持从本地导入或按用户指令通过 HTTPS 下载外部 QYD1 词典和 Rime::Grammar/1.0 语法模型。外部文件在应用私有目录独立保存，不参与源码归档或构建，也不因导入而改用本项目的许可。
 
-句内模型适配器按公开的 [Octagram 文件格式](https://github.com/lotem/librime-octagram/tree/57d18b9f58e5284bd891d559f6bdd16cf60341e9/src)独立实现，采用轻言自有的搜索和计分规则。外部模型示例为 amzxyz 的[万象 LTS](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)，可查阅[作者授权答复](https://github.com/amzxyz/rime-wanxiang/discussions/1318)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。应用预设了万象简体 LTS 的上游下载地址及 SHA-256 校验值，用户主动确认下载后才获取文件。模型本体未随 APK 或源码包分发。0.4.4 两版 APK 均内置轻言大词典 v23，基于 v4、轻言增量词表与下述排序数据构建，保留原始许可和署名，详见 APK 中的 assets/legal/dictionary/LARGE-NOTICES.txt 及 [构建说明](GUIDE.md#构建与验证)。另行托管或分发时请核对所选版本的数据许可、署名与分发要求。
+句内模型适配器按公开的 [Octagram 文件格式](https://github.com/lotem/librime-octagram/tree/57d18b9f58e5284bd891d559f6bdd16cf60341e9/src)独立实现，采用轻言自有的搜索和计分规则。外部模型示例为 amzxyz 的[万象 LTS](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)，可查阅[作者授权答复](https://github.com/amzxyz/rime-wanxiang/discussions/1318)和 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。应用预设了万象简体 LTS 的上游下载地址及 SHA-256 校验值，用户主动确认下载后才获取文件。模型本体未随 APK 或源码包分发。0.4.5 两版 APK 均内置轻言大词典 v30，基于 v4、轻言增量词表与下述排序数据构建，保留原始许可和署名，详见 APK 中的 assets/legal/dictionary/LARGE-NOTICES.txt 及 [构建说明](GUIDE.md#构建与验证)。另行托管或分发时请核对所选版本的数据许可、署名与分发要求。
 
 v9 在 v8 上新增口语词和读音，并用 [LCCC-base](https://github.com/thu-coai/CDial-GPT) 训练集的分词计数校准部分词频。仓库只附[校准后的权重](data/large-dialogue.tsv)、[生成脚本](tools/dialogue.py)与 [MIT 声明](data/licenses/LCCC-MIT.txt)，不附原始对话。轻言的词条与读音保留各自的授权。
 
@@ -33,6 +33,12 @@ v12 的[口语审校表](data/large-mined-spoken.tsv)使用 LCCC-base、[CrossWO
 [v18 日常生活](data/large-living-v18.tsv)的原创选词与编辑分沿用[轻言词表 MIT 许可](data/licenses/Qingyan-MIT.txt)。沿用已有读音数据和训练集统计核对拼音、筛查同码风险，未新增第三方词表。
 
 [v19 生活服务](data/large-services-v19.tsv)、[v20 聊天短回复](data/large-replies-v20.tsv)和 [v21 日常搭配](data/large-phrases-v21.tsv)的原创部分沿用[轻言词表 MIT 许可](data/licenses/Qingyan-MIT.txt)。选词参考 v12 已列的 LCCC-base、CrossWOZ、KdConv 训练集的汇总统计，沿用已有拼音数据并校读多音字。使用编辑分，未附带原始对话或个人输入记录。
+
+[v28 接话与补语](data/large-colloquial-v28.tsv)、[v29 生活和科技](data/large-routines-v29.tsv)、[v30 日常搭配](data/large-collocations-v30.tsv)的原创部分适用[轻言词表 MIT 许可](data/licenses/Qingyan-MIT.txt)。根据用户提供的 Gemini、Grok 候选和编辑补充选编，使用轻言编辑分。构建和安装包均不包含原始压缩包、社交帖子或上下文统计表。
+
+[v25 社交与海外生活](data/large-social-v25.tsv)、[v26 评论接话和海外生活](data/large-exchange-v26.tsv)、[v27 评论接话、海外办事和科技表达](data/large-global-v27.tsv)和[26 键混输组合](data/en_phrases.tsv)的原创部分适用[轻言词表 MIT 许可](data/licenses/Qingyan-MIT.txt)。根据用户提供的 X 短语汇总和日常使用场景选编，读音、分值和显示优先级由轻言整理。未打包原帖、帐号或来源统计。
+
+[v24 日常口语组合](data/large-conversation-v24.tsv)的原创部分适用[轻言词表 MIT 许可](data/licenses/Qingyan-MIT.txt)。参考LCCC-base、CrossWOZ、KdConv 训练集的汇总计数，另按日常和海外生活场景编写。仅核对候选在[雾凇](https://github.com/iDvel/rime-ice)、[白霜](https://github.com/gaboolic/rime-frost)和 [jieba](https://github.com/fxsjy/jieba) 本地词表中的收录情况。未导入外部词表、读音分值或原始对话。
 
 [v22 口语搭配](data/large-links-v22.tsv)和 [v23 肉类与川粤菜](data/large-dishes-v23.tsv)的原创部分沿用[轻言词表 MIT 许可](data/licenses/Qingyan-MIT.txt)。编辑选词、标音、定分，读音与已有单字表核对。仅对照其他输入法词库的收录情况，未导入其词表或权重。
 

@@ -86,7 +86,8 @@ final class RepairPolicy {
     static String[] merge(boolean nine,String raw,String hints,String[] items,String[] repair) {
         return merge(nine,raw,hints,items,repair,0);
     }
-    static boolean strongPair(boolean nine,String raw,String hints,String proposed,int margin) {
+    static boolean strongEdit(boolean nine,String raw,String hints,String proposed,int margin,
+                              boolean allowSingle) {
         // A changed keypad prefix can redirect every later syllable. Require
         // the gain to cover the length of the competing parses.
         int floor=nine ? Math.max(48,4*raw.length()) : 50;
@@ -103,6 +104,10 @@ final class RepairPolicy {
             else if(i!=first+1) return false;
             changes++;
         }
+        // One edge tap is weaker evidence than two. On a longer keypad
+        // sequence require both physical agreement and a clear grammar win.
+        if(changes==1 && nine && allowSingle && raw.length()>=12 && margin>=80)
+            return true;
         return changes==2;
     }
     static String[] merge(boolean nine,String raw,String hints,String[] items,String[] repair,int margin) {
@@ -129,7 +134,8 @@ final class RepairPolicy {
         boolean first=nine ? items[1].replace("'","").length()<raw.length()
                 : promote(raw,hints,items[1],repair[1]);
         if(!first && (nine || !Mixed.exactTerm(raw)))
-            first=strongPair(nine,raw,hints,repair[1],adjusted);
+            first=strongEdit(nine,raw,hints,repair[1],adjusted,
+                    nine && !common && repair[0].length()>=4 && repair[0].length()<=items[0].length());
         if(!nine && !Mixed.exactTerm(raw)) {
             if(joint) {
                 // A literal abbreviation can also look like a missing key.

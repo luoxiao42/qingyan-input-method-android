@@ -4,7 +4,7 @@
 
 ## 从哪里改
 
-APK 的中文拼音词典来自 `tools/large.py` 和 `data/large-*.tsv`，构建会核对 v4 基线和声明。改动增量词条后核对生成的 SHA-256 和条数，同步更新 `tools/build.py`、版本及说明。已公开的版本号不可复用。`build/ink.qyd` 是基础回归词典，不能代替 APK 实际内置的 v23 做验收。v12、v13 和 v16 至 v23 的词表只追加。v16 起不允许与旧词或本批其他读音的完整九键编码冲突，候选挖掘与审批分开，见 [口语词库](docs/spoken.md)。词频调整仅使用训练集，不能从验证集或模拟器错题回填词条。
+APK 的中文拼音词典来自 `tools/large.py` 和 `data/large-*.tsv`，构建会核对 v4 基线和声明。改动增量词条后核对生成的 SHA-256 和条数，同步更新 `tools/build.py`、版本及说明。已公开的版本号不可复用。`build/ink.qyd` 是基础回归词典，不能代替 APK 实际内置的 v30 做验收。v12、v13 和 v16 至 v30 的词表只追加。v16 起不允许与旧词或本批其他读音的完整九键编码冲突，候选挖掘与审批分开，见 [口语词库](docs/spoken.md)。词频调整仅使用训练集，不能从验证集或模拟器错题回填词条。
 
 下表的 Java 文件都在 [org.qingyan.ink](app/src/main/java/org/qingyan/ink)。
 
@@ -17,7 +17,7 @@ APK 的中文拼音词典来自 `tools/large.py` 和 `data/large-*.tsv`，构建
 | Paraformer 热词与声学备选 | offline-asr/para_bias.h、offline-asr/pack/decoder.cpp、DecoderService.java、AcousticHints.java、Hotwords.java | 中文使用本次请求的显式热词，英文只提供备选，不写进常驻词表。预览与定稿都要验证。用同音普通词、两个人名冲突及纯中文对照回归。 |
 | 语音链路与后处理 | SpeechController.java、Microphone.java、SpeechFrames.java、LiveSpeech.java、TencentSentence.java、Dictation.java、SpeechText.java、DictatedTerms.java、VoicePanel.java、VoiceOverlay.java | 保留首帧，取消和切换输入框后丢弃迟到的结果。真实录音与云端测试须由用户授权。 |
 | 中文词、简繁、排版、算式、学习与表情 | data/chat.tsv、readings.tsv、keypad.tsv、zh_s2t.tsv，Personal.java、LearningStore.java、NextWord.java、EmojiSuggest.java、SmartCandidate.java、Traditional.java、TextPolish.java、RepairPolicy.java，tools/builtin.py | 一个词的多种读音可共存。别用整句硬编码修一条测试。词库更新先保留原始频次，改读音时指定旧音。 |
-| 英文补全与混输 | data/en_*.tsv、English.java、Mixed.java | 词表按小写键排序，检查中文简拼与完整读音冲突。补全要点选，空格不代替用户改词。 |
+| 英文补全与混输 | data/en_*.tsv、English.java、Mixed.java | 词表按小写键排序，检查中文简拼与完整读音冲突。`en_phrases.tsv` 只用于 26 键完整编码，末列 1 表示保留中文首选，不得接入九键简拼、语音提示或英文自动补全。补全要点选，空格不代替用户改词。 |
 | 拼音切分、重排与候选 | engine/decoder.cpp、keypad.h、ranking.h、gram.h、neural.h，app/src/main/cpp/session.cpp，Neural.java、SentenceRanker.java | 分开测全拼、九键。比较开关语法模型与 4M 重排前后的首选、前五和尾延迟。 |
 | 包导入与构建 | PackSettings.java、DictionaryStore.java、PackDownload.java、PackSources.java、tools/build.py、tools/snapshot.py | 验证、索引和下载放后台。新增源码或资源后检查源码归档白名单。 |
 

@@ -24,3 +24,7 @@ d04394c729fc9fda050d5733d8ee11663fb54fe54d94532de968cf85c1cc42fb  aosp_latinime_
 c604e1121e398ae7c7fbf777f11e0a0f2fa66eda932cb9fba1321466cf3acd7b  symspell_en_82k / symspell_en_82k.txt
 858e5c7e7a38824f33cf466719509884f2ee5e35992dbfce377fec0656545814  symspell_LICENSE / symspell_LICENSE
 22b45ba7735fc9a4efbae3f711f5fd65adfe958057b350e34392c1a15a88ee79  curated_en_tech_creator / curated_en_tech_creator.tsv
+
+Qingyan exact Chinese-English phrases (en_phrases.tsv)
+Original editorial additions under Qingyan-MIT.txt. Selected using supplied
+phrase summaries and everyday usage. No posts or source counts are bundled.

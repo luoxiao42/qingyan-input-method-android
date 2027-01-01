@@ -144,7 +144,7 @@ with tempfile.TemporaryDirectory() as folder:
             rows=[]
             special=("life53","scenes60","everyday36","kitchen40","spoken_guard12",
                      "living60","living_terms48","services48",
-                     "links72","connect48","meals36")
+                     "links72","connect48","meals36","dialog96","abroad48","replies64","xchat72","exchange80","global64","spoken64")
             for suite in ("chat40","chat60","daily80","heldout","cases",*special):
                 group=suite if suite in special else "base"
                 for line in Path(f"tests/device/{suite}.txt").read_text().splitlines():

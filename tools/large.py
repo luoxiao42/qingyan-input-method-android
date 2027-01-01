@@ -24,7 +24,7 @@ def records(data):
         yield text(w),text(p),weight,bias
 
 SPOKEN = ('large-mined-spoken.tsv', 'large-modern-spoken.tsv')
-VERSION = 23
+VERSION = 30
 FILENAME = f'qingyan-large-v{VERSION}.qyd'
 
 def append_spoken(rows, path, *, guard_keypad=False, max_score=16):
@@ -118,7 +118,9 @@ def build(folder, version=VERSION):
     for name in SPOKEN[:max(0, version-11)]:
         extra.update(append_spoken(rows, lexicon.ROOT/'data'/name))
     overlays = (("everyday", 16), ("kitchen", 16), ("living", 16), ("services", 16),
-                ("replies", 16), ("phrases", 16), ("links", 64), ("dishes", 56))
+                ("replies", 16), ("phrases", 16), ("links", 64), ("dishes", 56),
+                ("conversation", 60), ("social", 60), ("exchange", 60), ("global", 60),
+                ("colloquial", 60), ("routines", 60), ("collocations", 60))
     for v, (name, ceiling) in enumerate(overlays, 16):
         if version < v:
             break
@@ -162,6 +164,20 @@ def build(folder, version=VERSION):
             header += "Qingyan everyday phrase combinations (MIT). Editorial scores only.\n"
         if version >= 23:
             header += "Qingyan meat cuts and Sichuan and Cantonese dishes (MIT). Editorial scores only.\n"
+        if version >= 24:
+            header += "Qingyan conversational phrases, overseas life and online communication (original additions MIT). Editorial scores only.\n"
+        if version >= 25:
+            header += "Qingyan social, travel and everyday phrases (original additions MIT). Editorial scores only.\n"
+        if version >= 26:
+            header += "Qingyan conversational replies and everyday life abroad (original additions MIT). Editorial scores only.\n"
+        if version >= 27:
+            header += "Qingyan conversations, technology and everyday services (original additions MIT). Editorial scores only.\n"
+        if version >= 28:
+            header += "Qingyan spoken complements and conversational replies (original additions MIT). Editorial scores only.\n"
+        if version >= 29:
+            header += "Qingyan daily tasks and technology (original additions MIT). Editorial scores only.\n"
+        if version >= 30:
+            header += "Qingyan everyday collocations (original additions MIT). Editorial scores only.\n"
         for name in ('Apache-2.0.txt','mozillazg-phrase-pinyin-data.txt','Unicode-3.0.txt'):
             text = (lexicon.ROOT/'data/licenses'/name).read_text()
             if text.strip() not in notices:

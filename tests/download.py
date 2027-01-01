@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as folder:
                     "app/src/main/java/org/qingyan/ink/Personal.java",
                     "tests/SettingsTest.java","app/src/main/java/org/qingyan/ink/SettingsCatalog.java",
                     "tests/TranslationDraftTest.java","app/src/main/java/org/qingyan/ink/TranslationDraft.java",
-                    "tests/ToolsTest.java","app/src/main/java/org/qingyan/ink/Dictation.java","tests/SocketTest.java","app/src/main/java/org/qingyan/ink/SpeechSocket.java","app/src/main/java/org/qingyan/ink/CodeHint.java",
+                    "tests/ToolsTest.java","app/src/main/java/org/qingyan/ink/Traditional.java","app/src/main/java/org/qingyan/ink/Dictation.java","tests/SocketTest.java","app/src/main/java/org/qingyan/ink/SpeechSocket.java","app/src/main/java/org/qingyan/ink/CodeHint.java",
                     *(root/"app/src/main/java/org/qingyan/ink"/(name+".java")
                       for name in ("KeyMotion","Session","Readings","Revision","RepairPolicy","SmartCandidate","NextWord")),
                     "app/src/main/java/org/qingyan/ink/Mixed.java","app/src/main/java/org/qingyan/ink/English.java",

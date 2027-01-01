@@ -27,7 +27,7 @@ compile_options = ["-std=c++17", "-O2", "-Wall", "-Wextra", "-Werror", "-Iengine
 native_options = ["-std=c++17", "-O3", "-flto", "-fno-math-errno", "-ffunction-sections", "-fdata-sections",
                   "-Wall", "-Wextra", "-Werror", "-Iengine", "-Ibuild"]
 LARGE_DICT = dest / "daily" / large.FILENAME
-LARGE_SHA = "85b0fdf6a81367210bb90598b8542461a8a483a49947f6754b567931c67ea51c"
+LARGE_SHA = "4e3695ab5838dc224eac50f475d1fdae4622104f207aa43170244ad6066e4a24"
 
 
 def apk_dictionary():
@@ -152,7 +152,7 @@ def apk(with_model, qwen=False):
         "engine/decoder.cpp", "engine/lexicon.cpp", app/"cpp/session.cpp", app/"cpp/qwen_cpu.cpp", "-o", native)
     with zipfile.ZipFile(work/"base.apk", "a", compression=zipfile.ZIP_DEFLATED) as package:
         package.write(work/"dex/classes.dex", "classes.dex")
-        for name in ("en_words.tsv","en_shortcuts.tsv","en_mixed.tsv","zh_s2t.tsv"):
+        for name in ("en_words.tsv","en_shortcuts.tsv","en_mixed.tsv","en_phrases.tsv","zh_s2t.tsv"):
             package.write(root/"data"/name,"assets/"+name,compress_type=zipfile.ZIP_DEFLATED)
         package.writestr("assets/voice.bin", voice_readings(), compress_type=zipfile.ZIP_DEFLATED)
         package.write(asr/"tokens.txt", "assets/tokens.txt", compress_type=zipfile.ZIP_DEFLATED)

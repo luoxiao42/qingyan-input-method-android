@@ -28,13 +28,16 @@ final class PairReplay {
         if(q!=null) {
             if(alt==null) q.considerNeighbors(items,hints);
             items=s.rank(q);
+            q.completed=items;
             s.rankRepair(q,alt);
             if(q.corrected!=null) alt=q.corrected;
         }
-        return RepairPolicy.merge(nine,code,hints,items,alt,q==null?0:q.margin,s.commonReadings());
+        boolean protect=s.commonReadings() || (s.wholeMask()&1)!=0 ||
+                (nine && q!=null && items.length>0 && q.wholeWord(items[0]));
+        return RepairPolicy.merge(nine,code,hints,items,alt,q==null?0:q.margin,protect);
     }
     public static void main(String[] args) throws Exception {
-        Mixed.load(new FileInputStream("data/en_mixed.tsv"));
+        Mixed.load(new FileInputStream("data/en_mixed.tsv"), new FileInputStream("data/en_phrases.tsv"));
         try(Session s=new Session("build/ink.qyd",args.length>0?args[0]:null)) {
             if(!s.ready()) throw new IllegalStateException("dictionary or model unavailable");
             for(boolean nine:new boolean[]{false,true}) {

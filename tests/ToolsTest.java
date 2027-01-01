@@ -2,6 +2,50 @@
 package org.qingyan.ink;
 
 public final class ToolsTest {
+    private static void mixedPhrases() throws Exception {
+        String last = "";
+        int count = 0;
+        String[] han = {"用爱","yong'ai","永爱","yong'ai"};
+        for (String line : java.nio.file.Files.readAllLines(java.nio.file.Paths.get("data/en_phrases.tsv"))) {
+            if (line.startsWith("#") || line.isEmpty()) continue;
+            String[] fields = line.split("\t", -1);
+            assert fields.length == 3 && fields[2].matches("[01]") : line;
+            String key = fields[0], display = fields[1];
+            assert last.compareTo(key) < 0 && key.matches("[a-z]{4,36}") : key;
+            assert display.matches(".*[A-Za-z].*") && display.matches(".*[一-龥].*") : display;
+            assert Mixed.displayTerm(key) == null : key;
+            boolean protect = fields[2].equals("1");
+            assert Mixed.exactTerm(key) == !protect : key;
+            String[] hits = Mixed.add(key, han);
+            assert hits[protect ? 2 : 0].equals(display) : line;
+            assert hits[protect ? 0 : 2].equals(han[0]) : line;
+            assert Mixed.add(key, hits) == hits : key;
+            last = key;
+            count++;
+        }
+        assert count > 0;
+        assert Mixed.add("aishidai", new String[]{"爱时代","ai'shi'dai"})[0].equals("AI时代");
+        assert Mixed.add("yongai", han)[0].equals("用爱");
+        assert Mixed.add("yongai", han)[2].equals("用AI");
+        assert Mixed.add("nadaooffer", new String[0])[0].equals("拿到offer");
+        String[] refresh = Mixed.add("shuax", new String[]{"刷新","shua'xin"});
+        assert refresh[0].equals("刷新") && refresh[2].equals("刷X");
+        String[] coding = Mixed.add("aixiedaima", new String[]{"爱写代码","ai'xie'dai'ma"});
+        assert coding[0].equals("爱写代码") && coding[2].equals("AI写代码");
+        assert Mixed.add("douzaiyongai", new String[]{"都在用爱","dou'zai'yong'ai"})[0].equals("都在用AI");
+        String[] circle = Mixed.add("aiquan", new String[]{"爱犬","ai'quan"});
+        assert circle[0].equals("爱犬") && circle[2].equals("AI圈");
+        String[] wifi = Mixed.add("meiyouwifi", new String[]{"没有我的","mei'you'wo'de"});
+        assert wifi[0].equals("没有我的") && wifi[2].equals("没有WiFi");
+        assert Mixed.add("yongclaudecode", new String[0])[0].equals("用Claude Code");
+        assert Mixed.add("meiquappleid", new String[0])[0].equals("美区Apple ID");
+        assert !java.util.Arrays.asList(Mixed.add("nadaooff", han)).contains("拿到offer");
+        assert !java.util.Arrays.asList(Mixed.addNine("24744324", han)).contains("AI时代");
+        Traditional.load(new java.io.FileInputStream("data/zh_s2t.tsv"));
+        assert Traditional.convert("搭捷运来台湾").equals("搭捷運來台灣");
+        assert Traditional.convert("AI时代").equals("AI時代");
+    }
+
     private static void repairPool() {
         Session.RepairPool p=new Session.RepairPool();
         for(int i=0;i<9;i++) p.offer("w"+i,"r"+i,-i);
@@ -207,13 +251,26 @@ public final class ToolsTest {
         String[] phrases=RepairPolicy.front(new String[]{"你好","ni'hao","您好","nin'hao"},"您好");
         assert phrases.length==4 && phrases[0].equals("您好") && phrases[2].equals("你好");
         System.out.println("Offline suggestion keys "+EmojiSuggest.keywordCount());
-        Mixed.load(new java.io.FileInputStream("data/en_mixed.tsv"));
-        assert RepairPolicy.strongPair(true,"46326542","........","ni'dao'jia",80);
-        assert !RepairPolicy.strongPair(true,"46326542","........","ni'dao'jia",55);
-        assert RepairPolicy.strongPair(true,"73326542","64......","ni'dao'jia",55);
-        assert !RepairPolicy.strongPair(true,"73326542","64......","ni'dao'jia",20);
-        assert !RepairPolicy.strongPair(true,"73326542","6.......","ni'dao'jia",55);
-        assert !RepairPolicy.strongPair(true,"74336542","6..2....","ni'dao'jia",80);
+        Mixed.load(new java.io.FileInputStream("data/en_mixed.tsv"),new java.io.FileInputStream("data/en_phrases.tsv"));
+        mixedPhrases();
+        // Only one wrong digit, with a real edge hint. Never leapfrog a
+        // protected reading, a short literal, or an unsupported key.
+        String typed="966274265326568942";
+        String edgeHint="........4.........";
+        String[] rawNine={"我拿钱了按楼下","wo'na'qian'le'an'lou'xia"};
+        String[] nearNine={"我马上到楼下","wo'ma'shang'dao'lou'xia"};
+        String[] promotedNine=RepairPolicy.merge(true,typed,edgeHint,rawNine,nearNine,141,false);
+        assert promotedNine[0].equals(nearNine[0]) && promotedNine[2].equals(rawNine[0]);
+        assert RepairPolicy.merge(true,typed,edgeHint,rawNine,nearNine,141,true)[0].equals(rawNine[0]);
+        assert RepairPolicy.merge(true,typed,edgeHint,rawNine,nearNine,50,false)[0].equals(rawNine[0]);
+        assert RepairPolicy.merge(true,typed,"........6.........",rawNine,nearNine,141,false)[0].equals(rawNine[0]);
+        assert !RepairPolicy.strongEdit(true,"64326543",".......2","ni'dao'jia",141,true);
+        assert RepairPolicy.strongEdit(true,"46326542","........","ni'dao'jia",80,false);
+        assert !RepairPolicy.strongEdit(true,"46326542","........","ni'dao'jia",55,false);
+        assert RepairPolicy.strongEdit(true,"73326542","64......","ni'dao'jia",55,false);
+        assert !RepairPolicy.strongEdit(true,"73326542","64......","ni'dao'jia",20,false);
+        assert !RepairPolicy.strongEdit(true,"73326542","6.......","ni'dao'jia",55,false);
+        assert !RepairPolicy.strongEdit(true,"74336542","6..2....","ni'dao'jia",80,false);
         assert English.completion("Hello",true,"").equals("Hello ");
         assert English.completion("can't",true,"").equals("can't ");
         assert English.completion("hello",false,"").equals("hello");

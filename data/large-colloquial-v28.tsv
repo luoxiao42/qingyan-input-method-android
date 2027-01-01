@@ -1,0 +1,664 @@
+# Qingyan v28. Editorial additions (MIT). See NOTICE.md.
+# 动词补语
+看不进去	kan bu jin qu	54
+看得进去	kan de jin qu	54
+看准了	kan zhun le	30
+听不出来	ting bu chu lai	54
+听得出来	ting de chu lai	54
+听不出	ting bu chu	30
+听得懂	ting de dong	30
+听得见	ting de jian	30
+听不进去	ting bu jin qu	54
+听得进去	ting de jin qu	54
+没听见	mei ting jian	30
+没听出来	mei ting chu lai	54
+听得下去	ting de xia qu	54
+想得起来	xiang de qi lai	54
+想不起	xiang bu qi	30
+想通了	xiang tong le	30
+没想明白	mei xiang ming bai	54
+没想起来	mei xiang qi lai	54
+想不出来	xiang bu chu lai	54
+记得住	ji de zhu	30
+搞不明白	gao bu ming bai	54
+搞不清楚	gao bu qing chu	5
+弄不明白	nong bu ming bai	54
+弄不清楚	nong bu qing chu	5
+说不明白	shuo bu ming bai	54
+认得出来	ren de chu lai	54
+认不出来了	ren bu chu lai le	60
+猜得出来	cai de chu lai	54
+猜得到	cai de dao	30
+没猜出来	mei cai chu lai	54
+分不出来	fen bu chu lai	54
+分得出来	fen de chu lai	54
+摸不着	mo bu zhao	30
+还没看出来	hai mei kan chu lai	60
+还没想明白	hai mei xiang ming bai	60
+还没想起来	hai mei xiang qi lai	60
+拿不出来	na bu chu lai	54
+拿不出	na bu chu	30
+拿不起来	na bu qi lai	54
+拿不动了	na bu dong le	54
+拿不下来	na bu xia lai	54
+记得拿	ji de na	30
+放不出来	fang bu chu lai	54
+放进去	fang jin qu	30
+放不进去	fang bu jin qu	54
+放得下	fang de xia	30
+放不下去	fang bu xia qu	54
+放不下来	fang bu xia lai	54
+放不下心	fang bu xia xin	54
+装不进去	zhuang bu jin qu	54
+装得进去	zhuang de jin qu	5
+装不出来	zhuang bu chu lai	54
+塞不进去	sai bu jin qu	54
+塞得进去	sai de jin qu	54
+塞进去了	sai jin qu le	5
+挂不住	gua bu zhu	30
+收不起来	shou bu qi lai	54
+收干净了	shou gan jing le	54
+带不出来	dai bu chu lai	54
+带不进去	dai bu jin qu	54
+拎不起来	lin bu qi lai	54
+提不起来	ti bu qi lai	54
+扛不住了	kang bu zhu le	54
+走不动	zou bu dong	30
+走不动了	zou bu dong le	54
+走不过去	zou bu guo qu	54
+走不过来	zou bu guo lai	54
+走不了了	zou bu liao le	54
+走不出去	zou bu chu qu	54
+走不进去	zou bu jin qu	54
+赶不过来	gan bu guo lai	54
+赶不及了	gan bu ji le	54
+还没来	hai mei lai	30
+回不来	hui bu lai	30
+回不来了	hui bu lai le	54
+出不去	chu bu qu	30
+出不去了	chu bu qu le	54
+出不来了	chu bu lai le	54
+进不来	jin bu lai	30
+起不来了	qi bu lai le	54
+下不去	xia bu qu	30
+下不去了	xia bu qu le	54
+下不来了	xia bu lai le	54
+过不去了	guo bu qu le	54
+过不来了	guo bu lai le	54
+去得了吗	qu de liao ma	54
+跟不上了	gen bu shang le	54
+跟得上	gen de shang	30
+等不起了	deng bu qi le	54
+等不了了	deng bu liao le	54
+停不住了	ting bu zhu le	54
+吃不了了	chi bu liao le	54
+喝不下了	he bu xia le	54
+睡得着觉	shui de zhao jiao	54
+睡不了觉	shui bu liao jiao	54
+醒不过来	xing bu guo lai	54
+醒过来	xing guo lai	30
+醒过来了	xing guo lai le	54
+累得不行	lei de bu xing	5
+受得了吗	shou de liao ma	54
+忍不了了	ren bu liao le	54
+买贵了	mai gui le	30
+用得着吗	yong de zhao ma	5
+# 口语搭配
+说到这个	shuo dao zhe ge	5
+说到这	shuo dao zhe	30
+说到这儿	shuo dao zhe er	5
+客观来说	ke guan lai shuo	54
+严格来说	yan ge lai shuo	54
+准确来说	zhun que lai shuo	54
+具体来说	ju ti lai shuo	54
+简单来说	jian dan lai shuo	54
+简单点说	jian dan dian shuo	54
+直白点说	zhi bai dian shuo	5
+凭良心说	ping liang xin shuo	54
+补充一点	bu chong yi dian	5
+突然想到	tu ran xiang dao	54
+刚想起来	gang xiang qi lai	5
+提到这个	ti dao zhe ge	5
+聊到这个	liao dao zhe ge	54
+怎么讲呢	zen me jiang ne	54
+往好处想	wang hao chu xiang	54
+从长远来看	cong chang yuan lai kan	60
+一定程度上	yi ding cheng du shang	60
+按理来说	an li lai shuo	54
+一般情况下	yi ban qing kuang xia	60
+通常来说	tong chang lai shuo	54
+核心在于	he xin zai yu	54
+尴尬的是	gan ga de shi	54
+搞笑的是	gao xiao de shi	54
+离谱的是	li pu de shi	54
+神奇的是	shen qi de shi	54
+奇怪的是	qi guai de shi	54
+我本以为	wo ben yi wei	5
+我就猜到	wo jiu cai dao	54
+不出我所料	bu chu wo suo liao	60
+果然没错	guo ran mei cuo	54
+据我了解	ju wo liao jie	54
+据我观察	ju wo guan cha	5
+感觉好像	gan jue hao xiang	54
+隐约记得	yin yue ji de	54
+大概记得	da gai ji de	54
+我总感觉	wo zong gan jue	54
+至少我觉得	zhi shao wo jue de	60
+换成是我	huan cheng shi wo	54
+我说不好	wo shuo bu hao	5
+我拿不准	wo na bu zhun	54
+话别说太满	hua bie shuo tai man	60
+心里没谱	xin li mei pu	54
+心里有底	xin li you di	54
+八成是	ba cheng shi	30
+十有八九是	shi you ba jiu shi	60
+大概率会	da gai lv hui	5
+极有可能	ji you ke neng	54
+搞不好会	gao bu hao hui	5
+搞不好是	gao bu hao shi	54
+指不定会	zhi bu ding hui	54
+多半是	duo ban shi	30
+多半会	duo ban hui	5
+估摸着	gu mo zhe	30
+算算时间	suan suan shi jian	54
+照这么看	zhao zhe me kan	54
+照这么说	zhao zhe me shuo	54
+说多了	shuo duo le	30
+扯远了	che yuan le	30
+拉回正题	la hui zheng ti	5
+说回正题	shuo hui zheng ti	54
+回到正题	hui dao zheng ti	54
+说到哪了	shuo dao na le	54
+聊到哪了	liao dao na le	54
+说到一半	shuo dao yi ban	54
+被打断了	bei da duan le	54
+打断一下	da duan yi xia	54
+先放一边	xian fang yi bian	54
+先放一放	xian fang yi fang	54
+暂且不说	zan qie bu shuo	54
+冲着这一点	chong zhe zhe yi dian	60
+冲着这个	chong zhe zhe ge	54
+退一万步讲	tui yi wan bu jiang	60
+退一万步说	tui yi wan bu shuo	60
+退一步讲	tui yi bu jiang	54
+大不了就	da bu liao jiu	54
+真要不行	zhen yao bu xing	54
+也谈不上	ye tan bu shang	54
+反过来看	fan guo lai kan	54
+就算这样	jiu suan zhe yang	54
+即便如此	ji bian ru ci	5
+哪怕这样	na pa zhe yang	54
+再怎么说	zai zen me shuo	54
+迟早都得	chi zao dou dei	54
+不是我说	bu shi wo shuo	54
+还别说	hai bie shuo	30
+做起来难	zuo qi lai nan	54
+早知如此	zao zhi ru ci	54
+多亏了	duo kui le	5
+否则的话	fou ze de hua	5
+只要不是	zhi yao bu shi	54
+免得麻烦	mian de ma fan	54
+免得尴尬	mian de gan ga	54
+免得误会	mian de wu hui	54
+白跑了一趟	bai pao le yi tang	60
+绕了一大圈	rao le yi da quan	60
+绕来绕去	rao lai rao qu	54
+结果还是	jie guo hai shi	54
+这么一来	zhe me yi lai	54
+时间一长	shi jian yi chang	54
+时间久了	shi jian jiu le	54
+至少目前	zhi shao mu qian	54
+暂时来看	zan shi lai kan	54
+整体来看	zheng ti lai kan	54
+总体来看	zong ti lai kan	5
+总体来说	zong ti lai shuo	5
+整体来说	zheng ti lai shuo	54
+到现在为止	dao xian zai wei zhi	60
+截至目前	jie zhi mu qian	54
+短期之内	duan qi zhi nei	5
+长期来看	chang qi lai kan	54
+长远来看	chang yuan lai kan	5
+说多不多	shuo duo bu duo	54
+总归是	zong gui shi	30
+毕竟也是	bi jing ye shi	54
+再说了	zai shuo le	30
+更别说	geng bie shuo	30
+更别提	geng bie ti	30
+不止如此	bu zhi ru ci	54
+另外还有	ling wai hai you	54
+还有就是	hai you jiu shi	54
+其次就是	qi ci jiu shi	54
+一眨眼	yi zha yan	30
+好端端的	hao duan duan de	54
+一方面是	yi fang mian shi	54
+一是因为	yi shi yin wei	54
+二是因为	er shi yin wei	54
+正好赶上	zheng hao gan shang	54
+碰巧遇上	peng qiao yu shang	54
+好巧不巧	hao qiao bu qiao	54
+偏偏赶上	pian pian gan shang	54
+没过多久	mei guo duo jiu	54
+没过两天	mei guo liang tian	54
+过了一阵	guo le yi zhen	54
+过了两天	guo le liang tian	54
+隔了两三天	ge le liang san tian	60
+隔了一阵	ge le yi zhen	54
+回头联系	hui tou lian xi	54
+回头聊聊	hui tou liao liao	54
+趁着现在	chen zhe xian zai	54
+就在刚才	jiu zai gang cai	5
+就在刚刚	jiu zai gang gang	54
+就在昨天	jiu zai zuo tian	54
+几乎同时	ji hu tong shi	54
+方不方便	fang bu fang bian	54
+打听个事	da ting ge shi	54
+先讲清楚	xian jiang qing chu	54
+先核对一下	xian he dui yi xia	60
+先看清楚	xian kan qing chu	54
+先问清楚	xian wen qing chu	5
+先理清楚	xian li qing chu	54
+先试试水	xian shi shi shui	54
+先缓一缓	xian huan yi huan	54
+先歇一会儿	xian xie yi hui er	60
+先喘口气	xian chuan kou qi	54
+暂时先这样	zan shi xian zhe yang	60
+看情况定	kan qing kuang ding	54
+别提有多	bie ti you duo	54
+忍不住想	ren bu zhu xiang	5
+压根不用	ya gen bu yong	54
+完全不搭边	wan quan bu da bian	60
+懒得解释	lan de jie shi	54
+懒得折腾	lan de zhe teng	54
+懒得计较	lan de ji jiao	54
+懒得做饭	lan de zuo fan	54
+不至于生气	bu zhi yu sheng qi	60
+真不至于	zhen bu zhi yu	54
+难得有空	nan de you kong	54
+难得聚一次	nan de ju yi ci	60
+值不值得	zhi bu zhi de	54
+划不划算	hua bu hua suan	54
+靠不靠谱	kao bu kao pu	54
+合不合适	he bu he shi	54
+麻不麻烦	ma bu ma fan	54
+顺不顺路	shun bu shun lu	54
+撑不撑得住	cheng bu cheng de zhu	60
+顶不顶得住	ding bu ding de zhu	60
+靠不靠得住	kao bu kao de zhu	60
+放不放心	fang bu fang xin	54
+满不满意	man bu man yi	54
+舍不舍得	she bu she de	54
+舒不舒服	shu bu shu fu	54
+合不合理	he bu he li	54
+算不算数	suan bu suan shu	54
+到底有多	dao di you duo	54
+到底图什么	dao di tu shen me	60
+磨磨蹭蹭	mo mo ceng ceng	5
+拖拖拉拉	tuo tuo la la	5
+凑凑合合	cou cou he he	54
+勉勉强强	mian mian qiang qiang	54
+零零散散	ling ling san san	54
+脏兮兮的	zang xi xi de	54
+湿漉漉的	shi lu lu de	54
+空荡荡的	kong dang dang de	54
+暖洋洋的	nuan yang yang de	54
+凉飕飕的	liang sou sou de	5
+冷冰冰的	leng bing bing de	54
+硬邦邦的	ying bang bang de	5
+傻乎乎的	sha hu hu de	54
+一地鸡毛	yi di ji mao	54
+乱成一锅粥	luan cheng yi guo zhou	60
+毫无头绪	hao wu tou xu	54
+图个清静	tu ge qing jing	54
+图个方便	tu ge fang bian	5
+图个热闹	tu ge re nao	5
+图个新鲜	tu ge xin xian	54
+纯属意外	chun shu yi wai	5
+纯属浪费	chun shu lang fei	54
+纯属瞎操心	chun shu xia cao xin	60
+纯粹是	chun cui shi	5
+无非就是	wu fei jiu shi	54
+想开一点	xiang kai yi dian	54
+别太较真	bie tai jiao zhen	5
+别太着急	bie tai zhao ji	5
+别太纠结	bie tai jiu jie	5
+性价比不高	xing jia bi bu gao	5
+货不对板	huo bu dui ban	5
+及时止损	ji shi zhi sun	54
+干脆一点	gan cui yi dian	54
+谨慎一点	jin shen yi dian	54
+稳妥一点	wen tuo yi dian	5
+保险一点	bao xian yi dian	54
+变通一下	bian tong yi xia	5
+# 情绪评价
+感觉一般	gan jue yi ban	54
+感觉挺好	gan jue ting hao	54
+不太对劲	bu tai dui jin	54
+越想越气	yue xiang yue qi	54
+想想也是	xiang xiang ye shi	54
+蛮不错的	man bu cuo de	54
+让人放心	rang ren fang xin	54
+真有你的	zhen you ni de	54
+高兴坏了	gao xing huai le	54
+心情挺好	xin qing ting hao	54
+心情不错	xin qing bu cuo	54
+踏实多了	ta shi duo le	54
+舒服多了	shu fu duo le	54
+没白忙活	mei bai mang huo	54
+还算满意	hai suan man yi	5
+不太看好	bu tai kan hao	54
+不太划算	bu tai hua suan	54
+不太理想	bu tai li xiang	54
+不太满意	bu tai man yi	54
+让人失望	rang ren shi wang	54
+无语透了	wu yu tou le	54
+气得不行	qi de bu xing	54
+烦死我了	fan si wo le	54
+头都大了	tou dou da le	54
+没眼看了	mei yan kan le	54
+没指望了	mei zhi wang le	54
+白折腾了	bai zhe teng le	54
+白费功夫	bai fei gong fu	5
+浪费感情	lang fei gan qing	54
+亏大发了	kui da fa le	54
+被坑惨了	bei keng can le	54
+不好评价	bu hao ping jia	54
+心态崩了	xin tai beng le	54
+看傻眼了	kan sha yan le	54
+脸都红了	lian dou hong le	54
+没太想好	mei tai xiang hao	54
+拿不定主意	na bu ding zhu yi	60
+选不出来	xuan bu chu lai	54
+能用就行	neng yong jiu xing	54
+听不太懂	ting bu tai dong	54
+图什么呢	tu shen me ne	5
+何必呢	he bi ne	30
+听听就好	ting ting jiu hao	54
+净说废话	jing shuo fei hua	5
+光说不练	guang shuo bu lian	54
+老一套了	lao yi tao le	54
+真没办法	zhen mei ban fa	54
+都习惯了	dou xi guan le	54
+我瞎说的	wo xia shuo de	54
+说着玩的	shuo zhe wan de	54
+好说好说	hao shuo hao shuo	5
+不太乐观	bu tai le guan	54
+八成没戏	ba cheng mei xi	54
+怪可惜的	guai ke xi de	54
+怪尴尬的	guai gan ga de	54
+卷不动了	juan bu dong le	54
+没啥新意	mei sha xin yi	54
+没啥亮点	mei sha liang dian	54
+操碎了心	cao sui le xin	54
+吓得够呛	xia de gou qiang	5
+心里一紧	xin li yi jin	54
+心里一沉	xin li yi chen	54
+客观来讲	ke guan lai jiang	54
+不吹不黑	bu chui bu hei	5
+无所谓了	wu suo wei le	54
+都无所谓	dou wu suo wei	54
+问题很大	wen ti hen da	54
+# 日常回应
+我都行	wo dou xing	30
+蛮好的	man hao de	30
+就是就是	jiu shi jiu shi	54
+完全一致	wan quan yi zhi	54
+我明白	wo ming bai	30
+说得在理	shuo de zai li	54
+听着靠谱	ting zhe kao pu	54
+看着靠谱	kan zhe kao pu	54
+看着挺好	kan zhe ting hao	54
+没意见	mei yi jian	30
+我没意见	wo mei yi jian	54
+你拿主意	ni na zhu yi	54
+我无所谓	wo wu suo wei	54
+哪个都行	na ge dou xing	54
+哪天都行	na tian dou xing	54
+几点都行	ji dian dou xing	54
+没区别	mei qu bie	30
+没啥区别	mei sha qu bie	54
+不管了	bu guan le	30
+行了行了	xing le xing le	54
+好了好了	hao le hao le	54
+算了算了	suan le suan le	54
+客气什么	ke qi shen me	54
+真不用了	zhen bu yong le	54
+别麻烦了	bie ma fan le	54
+别破费了	bie po fei le	54
+下回再约	xia hui zai yue	54
+不太行	bu tai xing	30
+我不想去	wo bu xiang qu	54
+绝不可能	jue bu ke neng	54
+少来这套	shao lai zhe tao	5
+忽悠谁呢	hu you shei ne	54
+别忽悠我	bie hu you wo	54
+我的天	wo de tian	30
+吓得不轻	xia de bu qing	5
+惊呆了	jing dai le	30
+一时语塞	yi shi yu se	54
+发生啥了	fa sheng sha le	54
+毫无防备	hao wu fang bei	54
+懂了懂了	dong le dong le	54
+真不好说	zhen bu hao shuo	54
+容我想想	rong wo xiang xiang	54
+等我忙完	deng wo mang wan	54
+拿不准	na bu zhun	30
+不太好办	bu tai hao ban	54
+别伤心了	bie shang xin le	54
+别哭了	bie ku le	30
+别自责了	bie zi ze le	54
+报个平安	bao ge ping an	5
+别着凉了	bie zhao liang le	54
+心疼你	xin teng ni	30
+好样的	hao yang de	30
+不愧是你	bu kui shi ni	5
+帮大忙了	bang da mang le	54
+赶紧的	gan jin de	30
+别磨蹭了	bie mo ceng le	54
+准备出门	zhun bei chu men	5
+马上就好	ma shang jiu hao	54
+来了来了	lai le lai le	5
+气死了	qi si le	30
+饿死了	e si le	30
+社死现场	she si xian chang	54
+过于真实	guo yu zhen shi	54
+确实离谱	que shi li pu	54
+保持联系	bao chi lian xi	54
+起来了吗	qi lai le ma	54
+拉我一下	la wo yi xia	54
+帮我留着	bang wo liu zhe	54
+没问题的	mei wen ti de	5
+别操心了	bie cao xin le	54
+你放心	ni fang xin	30
+马上发你	ma shang fa ni	5
+下架了	xia jia le	30
+失效了	shi xiao le	30
+系统崩了	xi tong beng le	54
+先不说了	xian bu shuo le	54
+我刚落地	wo gang luo di	54
+在地铁上	zai di tie shang	54
+在公交上	zai gong jiao shang	54
+在车上	zai che shang	30
+正吃饭呢	zheng chi fan ne	5
+正在看	zheng zai kan	30
+别太离谱	bie tai li pu	5
+别太过分	bie tai guo fen	5
+没救了	mei jiu le	30
+放弃了	fang qi le	30
+好想辞职	hao xiang ci zhi	54
+不想动弹	bu xiang dong tan	54
+解放了	jie fang le	30
+真好看	zhen hao kan	30
+可爱死了	ke ai si le	54
+无聊透顶	wu liao tou ding	5
+不提也罢	bu ti ye ba	5
+要不你先	yao bu ni xian	54
+要不算了	yao bu suan le	54
+要不改天	yao bu gai tian	54
+不然呢	bu ran ne	30
+必须的	bi xu de	30
+当然了	dang ran le	30
+不用想	bu yong xiang	30
+默契十足	mo qi shi zu	54
+头一次见	tou yi ci jian	54
+# 日常接话
+你别说	ni bie shuo	30
+我差点忘了	wo cha dian wang le	60
+没顾得上	mei gu de shang	5
+那得看	na dei kan	30
+顺手带点	shun shou dai dian	54
+我倒不是	wo dao bu shi	5
+我给你留着	wo gei ni liu zhe	60
+我下楼拿	wo xia lou na	54
+我说怎么	wo shuo zen me	54
+刚没看见	gang mei kan jian	54
+刚出地铁	gang chu di tie	5
+别白跑一趟	bie bai pao yi tang	60
+你看着买	ni kan zhe mai	54
+给我留一份	gei wo liu yi fen	60
+懒得说	lan de shuo	30
+要不等等	yao bu deng deng	5
+再看情况	zai kan qing kuang	54
+能不能行	neng bu neng xing	54
+我都可以	wo dou ke yi	54
+我就纳闷	wo jiu na men	54
+说来也是	shuo lai ye shi	5
+还真有点	hai zhen you dian	54
+不用麻烦了	bu yong ma fan le	60
+怪我没说清	guai wo mei shuo qing	60
+记得跟我说	ji de gen wo shuo	60
+还不赶紧	hai bu gan jin	54
+你要这么说	ni yao zhe me shuo	60
+我都忘了	wo dou wang le	54
+# 时间状态
+那段时间	na duan shi jian	54
+大清早的	da qing zao de	5
+大半夜的	da ban ye de	54
+大白天的	da bai tian de	54
+大周末的	da zhou mo de	54
+过两天	guo liang tian	30
+过一阵子	guo yi zhen zi	54
+明后两天	ming hou liang tian	54
+后天再说	hou tian zai shuo	54
+下周再说	xia zhou zai shuo	54
+年底之前	nian di zhi qian	54
+临近年底	lin jin nian di	54
+从那以后	cong na yi hou	54
+暂时没空	zan shi mei kong	54
+改天再聚	gai tian zai ju	54
+隔一段时间	ge yi duan shi jian	60
+趁早解决	chen zao jie jue	5
+越早越好	yue zao yue hao	54
+越快越好	yue kuai yue hao	54
+进步明显	jin bu ming xian	54
+稍微有点	shao wei you dian	54
+一小部分	yi xiao bu fen	54
+临时起意	lin shi qi yi	54
+临时通知	lin shi tong zhi	54
+说干就干	shuo gan jiu gan	54
+一拖再拖	yi tuo zai tuo	54
+拖到现在	tuo dao xian zai	54
+急不来的	ji bu lai de	54
+越催越慢	yue cui yue man	54
+越忙越乱	yue mang yue luan	54
+到了最后	dao le zui hou	54
+边走边聊	bian zou bian liao	54
+边看边学	bian kan bian xue	54
+随时叫我	sui shi jiao wo	54
+抢先一步	qiang xian yi bu	54
+慢了半拍	man le ban pai	54
+这一阵儿	zhe yi zhen er	54
+平时还好	ping shi hai hao	54
+未来几年	wei lai ji nian	54
+# 易错组合
+写得不错	xie de bu cuo	5
+想得太美	xiang de tai mei	5
+看得明白	kan de ming bai	54
+吃得挺香	chi de ting xiang	54
+走得太急	zou de tai ji	54
+急得直跳脚	ji de zhi tiao jiao	60
+冷得直哆嗦	leng de zhi duo suo	60
+热得受不了	re de shou bu liao	60
+长得真像	zhang de zhen xiang	54
+长短不一	chang duan bu yi	5
+还好没出事	hai hao mei chu shi	60
+还真不错	hai zhen bu cuo	54
+我得回家了	wo dei hui jia le	60
+还得再等等	hai dei zai deng deng	60
+非得这样吗	fei dei zhe yang ma	60
+得到认可	de dao ren ke	54
+算得了什么	suan de liao shen me	60
+走不了太远	zou bu liao tai yuan	60
+说着说着	shuo zhe shuo zhe	54
+想着想着	xiang zhe xiang zhe	54
+躺着刷手机	tang zhe shua shou ji	60
+着急上火	zhao ji shang huo	54
+找不着北	zhao bu zhao bei	54
+以为没事了	yi wei mei shi le	60
+替你着想	ti ni zhuo xiang	54
+还给你了	huan gei ni le	5
+便宜没好货	pian yi mei hao huo	60
+都很不错	dou hen bu cuo	54
+干净整洁	gan jing zheng jie	54
+数字不对	shu zi bu dui	54
+数量不够	shu liang bu gou	54
+还是蛮好的	hai shi man hao de	60
+在不在家	zai bu zai jia	54
+当作没看见	dang zuo mei kan jian	60
+说得好听	shuo de hao ting	54
+中间休息	zhong jian xiu xi	54
+分不清了	fen bu qing le	54
+抹不开面子	mo bu kai mian zi	60
+没法说了	mei fa shuo le	54
+没两把刷子	mei liang ba shua zi	60
+关系不错	guan xi bu cuo	54
+帮得上忙	bang de shang mang	54
+帮不上忙	bang bu shang mang	5
+跟不上节奏	gen bu shang jie zou	60
+看不见了	kan bu jian le	54
+住不习惯	zhu bu xi guan	5
+吃得消吗	chi de xiao ma	5
+吃不消了	chi bu xiao le	54
+放不下了	fang bu xia le	54
+装不下了	zhuang bu xia le	54
+关不上了	guan bu shang le	54
+靠得住吗	kao de zhu ma	54
+划得来吗	hua de lai ma	54
+对得起自己	dui de qi zi ji	60
+经得起考验	jing de qi kao yan	60
+经不起折腾	jing bu qi zhe teng	60
+挡不住了	dang bu zhu le	54
+离得不远	li de bu yuan	54
+玩得尽兴	wan de jin xing	54
+睡得踏实	shui de ta shi	54
+吃得放心	chi de fang xin	54
+用得顺手	yong de shun shou	54
+聊得投机	liao de tou ji	54
+讲得明白	jiang de ming bai	54
+洗得干净	xi de gan jing	54
+# 逻辑连接
+所以你看	suo yi ni kan	54
+所以才说	suo yi cai shuo	54
+结果就是	jie guo jiu shi	54
+搞到最后	gao dao zui hou	54
+弄到最后	nong dao zui hou	5
+照这样看	zhao zhe yang kan	54
+这么看来	zhe me kan lai	54
+往好了想	wang hao le xiang	54
+说直白点	shuo zhi bai dian	54
+说简单点	shuo jian dan dian	54
+总体来讲	zong ti lai jiang	5
+综合来看	zong he lai kan	54
+说起这事	shuo qi zhe shi	54
+顺便一提	shun bian yi ti	54
+说回正事	shuo hui zheng shi	54
+比方说	bi fang shuo	30
+至少还有	zhi shao hai you	54
+就怕万一	jiu pa wan yi	5
+表面上看	biao mian shang kan	54
+实际上呢	shi ji shang ne	54
+说到底是	shuo dao di shi	5
+何必非要	he bi fei yao	54
+在此基础上	zai ci ji chu shang	60
+但现实是	dan xian shi shi	54
+结果证明	jie guo zheng ming	54
+总之就是	zong zhi jiu shi	54

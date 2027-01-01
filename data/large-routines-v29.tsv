@@ -1,0 +1,463 @@
+# Qingyan v29. Editorial additions (MIT). See NOTICE.md.
+# AI编程、Agent与本地部署
+上下文压缩	shang xia wen ya suo	60
+复杂任务	fu za ren wu	54
+模型推理	mo xing tui li	54
+部署大模型	bu shu da mo xing	60
+量化版	liang hua ban	30
+智能体系统	zhi neng ti xi tong	5
+模型部署	mo xing bu shu	54
+工作记忆	gong zuo ji yi	54
+训练模型	xun lian mo xing	54
+长任务	chang ren wu	30
+长期记忆	chang qi ji yi	54
+任务执行	ren wu zhi xing	54
+任务模式	ren wu mo shi	54
+多引擎	duo yin qing	30
+大模型推理	da mo xing tui li	5
+完整代码	wan zheng dai ma	5
+执行能力	zhi xing neng li	54
+直接调用	zhi jie diao yong	54
+调用工具	diao yong gong ju	54
+跑大模型	pao da mo xing	54
+进行微调	jin xing wei tiao	54
+部署方案	bu shu fang an	54
+# 买车用车保养与出行
+买二手	mai er shou	30
+全合成	quan he cheng	30
+上牌费	shang pai fei	5
+早晚高峰	zao wan gao feng	54
+冬季续航	dong ji xu hang	54
+车友交流	che you jiao liu	54
+转向灯	zhuan xiang deng	30
+市区拥堵	shi qu yong du	54
+市区通勤	shi qu tong qin	54
+日常通勤	ri chang tong qin	54
+电子眼	dian zi yan	30
+电机驱动	dian ji qu dong	54
+续航实测	xu hang shi ce	5
+调表车	tiao biao che	30
+费用清单	fei yong qing dan	54
+静谧性	jing mi xing	30
+驾驶位	jia shi wei	30
+事故车	shi gu che	30
+做动平衡	zuo dong ping heng	5
+平均电耗	ping jun dian hao	54
+开暖风	kai nuan feng	30
+洗车液	xi che ye	30
+综合油耗	zong he you hao	54
+走保险	zou bao xian	30
+车管所选号	che guan suo xuan hao	60
+# 亲密关系
+躺下了	tang xia le	30
+午睡一会	wu shui yi hui	5
+你真好	ni zhen hao	30
+我在呢	wo zai ne	30
+笑一个	xiao yi ge	30
+我保证	wo bao zheng	30
+不许反悔	bu xu fan hui	54
+一起去散步	yi qi qu san bu	60
+别老玩手机	bie lao wan shou ji	60
+拿你没办法	na ni mei ban fa	60
+报备一下	bao bei yi xia	54
+你歇着就行	ni xie zhe jiu xing	60
+攒点钱	zan dian qian	30
+先去洗个澡	xian qu xi ge zao	60
+别瞎想了	bie xia xiang le	54
+笑得肚子疼	xiao de du zi teng	60
+# 做菜烘焙咖啡与二手闲置
+出闲置	chu xian zhi	30
+粉水比	fen shui bi	30
+转小火	zhuan xiao huo	30
+加生抽	jia sheng chou	30
+不重样	bu chong yang	30
+中小火	zhong xiao huo	30
+举例来说	ju li lai shuo	54
+大火煮	da huo zhu	30
+糯叽叽	nuo ji ji	30
+# 口语高频四字熟语与活搭配
+不争不抢	bu zheng bu qiang	54
+# 备婚孕产家庭与养宠
+小猫咪	xiao mao mi	30
+小范围	xiao fan wei	30
+隐形消费	yin xing xiao fei	54
+# 备考学习与考证提升
+大作文	da zuo wen	30
+事业编	shi ye bian	30
+考公考编	kao gong kao bian	5
+在职考公	zai zhi kao gong	54
+客观题	ke guan ti	30
+万字长文	wan zi chang wen	54
+主观题	zhu guan ti	30
+学习博主	xue xi bo zhu	54
+小作文	xiao zuo wen	30
+雅思机考	ya si ji kao	54
+# 多模态创作与办公提效
+写周报	xie zhou bao	30
+一键生成	yi jian sheng cheng	54
+人物一致性	ren wu yi zhi xing	60
+角色一致性	jue se yi zhi xing	60
+静态图	jing tai tu	30
+# 大模型对话与效果评价
+长对话	chang dui hua	30
+模型输出	mo xing shu chu	54
+单次输入	dan ci shu ru	54
+推理步骤	tui li bu zhou	54
+推理能力	tui li neng li	54
+思考过程	si kao guo cheng	54
+模型本身	mo xing ben shen	54
+知识检索	zhi shi jian suo	54
+长文档	chang wen dang	30
+一步步思考	yi bu bu si kao	60
+一轮对话	yi lun dui hua	5
+主流模型	zhu liu mo xing	54
+历史对话	li shi dui hua	5
+多人对话	duo ren dui hua	5
+多模态大模型	duo mo tai da mo xing	5
+模型调用	mo xing diao yong	54
+深度推理	shen du tui li	54
+生成摘要	sheng cheng zhai yao	54
+基座模型	ji zuo mo xing	54
+实测数据	shi ce shu ju	54
+最大上下文	zui da shang xia wen	60
+模型回答	mo xing hui da	5
+知识图谱	zhi shi tu pu	54
+算力紧张	suan li jin zhang	54
+缓存读取	huan cun du qu	5
+角色定义	jue se ding yi	54
+角色扮演	jue se ban yan	54
+超出上下文	chao chu shang xia wen	60
+输出质量	shu chu zhi liang	54
+# 家庭生活
+饭做好了	fan zuo hao le	54
+快开饭了	kuai kai fan le	54
+趁热吃	chen re chi	5
+趁热喝	chen re he	5
+没吃饱	mei chi bao	30
+少吃点	shao chi dian	30
+别挑食	bie tiao shi	30
+慢慢吃	man man chi	30
+有点咸	you dian xian	30
+这菜不错	zhe cai bu cuo	5
+不想做饭	bu xiang zuo fan	54
+下碗面	xia wan mian	30
+记得关火	ji de guan huo	54
+小心烫着	xiao xin tang zhao	54
+衣服洗了吗	yi fu xi le ma	60
+衣服还没干	yi fu hai mei gan	5
+有蚊子	you wen zi	30
+开一下门	kai yi xia men	5
+我来开吧	wo lai kai ba	54
+多少度了	duo shao du le	54
+哄娃睡觉	hong wa shui jiao	54
+快去洗漱	kuai qu xi shu	54
+开慢一点	kai man yi dian	54
+系好安全带	ji hao an quan dai	5
+按时吃药	an shi chi yao	54
+去散散步	qu san san bu	54
+随时打给我	sui shi da gei wo	60
+钥匙带了吗	yao shi dai le ma	60
+车快没油了	che kuai mei you le	60
+# 数码家电与居家工具
+研磨度	yan mo du	30
+人体工学	ren ti gong xue	54
+一级能效	yi ji neng xiao	54
+流畅度	liu chang du	30
+装修主材	zhuang xiu zhu cai	5
+主路由	zhu lu you	30
+峰值亮度	feng zhi liang du	54
+新玩意	xin wan yi	30
+洗烘一体	xi hong yi ti	54
+管线机	guan xian ji	30
+全家桶	quan jia tong	30
+全平台	quan ping tai	30
+跨设备	kua she bei	30
+一键切换	yi jian qie huan	54
+上下水	shang xia shui	30
+主界面	zhu jie mian	30
+全屋智能	quan wu zhi neng	54
+加密备份	jia mi bei fen	5
+变频电机	bian pin dian ji	54
+可升降	ke sheng jiang	30
+头戴式	tou dai shi	5
+家居用品	jia ju yong pin	54
+小文件	xiao wen jian	30
+旁路由	pang lu you	30
+月亮椅	yue liang yi	30
+污水箱	wu shui xiang	30
+自动续期	zi dong xu qi	54
+配置单	pei zhi dan	30
+# 旅游攻略与出行避坑
+不能退	bu neng tui	30
+供参考	gong can kao	30
+做攻略	zuo gong lve	30
+寄存点	ji cun dian	30
+行前准备	xing qian zhun bei	54
+住民宿	zhu min su	30
+塞进去	sai jin qu	30
+很出片	hen chu pian	30
+有特色	you te se	30
+第二天早上	di er tian zao shang	5
+购物团	gou wu tuan	30
+# 日常用法与行业讨论
+口语陪练	kou yu pei lian	54
+公益站	gong yi zhan	30
+# 日常补充
+别总熬夜	bie zong ao ye	54
+热锅凉油	re guo liang you	54
+系上安全带	ji shang an quan dai	60
+油价又涨了	you jia you zhang le	60
+续航焦虑	xu hang jiao lv	54
+股市回调	gu shi hui tiao	54
+货比三家	huo bi san jia	54
+交卷了	jiao juan le	30
+随份子钱	sui fen zi qian	54
+发压岁钱	fa ya sui qian	54
+退货运费险	tui huo yun fei xian	60
+该歇歇了	gai xie xie le	54
+# 朋友社交
+能不能吃辣	neng bu neng chi la	5
+正事要紧	zheng shi yao jin	54
+稳得很	wen de hen	30
+展开说说	zhan kai shuo shuo	54
+懂的都懂	dong de dou dong	54
+想开点儿	xiang kai dian er	54
+走了走了	zou le zou le	54
+大家聚一聚	da jia ju yi ju	60
+先接个电话	xian jie ge dian hua	60
+凑个满减	cou ge man jian	54
+别憋在心里	bie bie zai xin li	60
+别理这种人	bie li zhe zhong ren	60
+# 海外生活
+转身份	zhuan shen fen	30
+走自助通道	zou zi zhu tong dao	60
+填入境卡	tian ru jing ka	54
+申根签证	shen gen qian zheng	54
+留学回国	liu xue hui guo	54
+语言成绩	yu yan cheng ji	54
+选课系统	xuan ke xi tong	5
+当助教	dang zhu jiao	30
+延期毕业	yan qi bi ye	54
+单程机票	dan cheng ji piao	54
+提前值机	ti qian zhi ji	5
+行李丢了	xing li diu le	54
+调时差	tiao shi cha	30
+长周末	chang zhou mo	30
+留好小票	liu hao xiao piao	54
+汇率又涨了	hui lv you zhang le	60
+银行购汇	yin hang gou hui	54
+信用卡返现	xin yong ka fan xian	5
+防盗刷	fang dao shua	30
+直接转账	zhi jie zhuan zhang	54
+年度报税	nian du bao shui	54
+税后到手	shui hou dao shou	54
+给多少小费	gei duo shao xiao fei	60
+集运仓	ji yun cang	30
+交关税	jiao guan shui	30
+被税了	bei shui le	30
+机场退税	ji chang tui shui	54
+圣诞促销	sheng dan cu xiao	54
+季末清仓	ji mo qing cang	54
+留着小票	liu zhe xiao piao	54
+海外租房	hai wai zu fang	54
+牙科保险	ya ke bao xian	54
+开处方药	kai chu fang yao	54
+报销医疗费	bao xiao yi liao fei	60
+年度体检	nian du ti jian	54
+买车险	mai che xian	30
+刷交通卡	shua jiao tong ka	54
+高峰加价	gao feng jia jia	54
+各自结账	ge zi jie zhang	54
+提前订位	ti qian ding wei	54
+天黑得早	tian hei de zao	54
+小心扒手	xiao xin pa shou	54
+指纹验证	zhi wen yan zheng	54
+境外取现	jing wai qu xian	54
+海外账号	hai wai zhang hao	54
+二手交易群	er shou jiao yi qun	60
+换门锁	huan men suo	30
+练练口语	lian lian kou yu	54
+外企面试	wai qi mian shi	54
+海外支付	hai wai zhi fu	54
+# 消费比价国补售后与避坑
+值得买	zhi de mai	30
+同价位	tong jia wei	30
+消耗品	xiao hao pin	30
+优惠后	you hui hou	30
+冤枉钱	yuan wang qian	30
+参考价	can kao jia	30
+不用买	bu yong mai	30
+做减法	zuo jian fa	30
+几百块	ji bai kuai	30
+建议买	jian yi mai	30
+收货后	shou huo hou	30
+汽车以旧换新	qi che yi jiu huan xin	60
+消费券	xiao fei quan	30
+# 生活服务
+补个差价	bu ge cha jia	54
+断码了	duan ma le	30
+有点紧	you dian jin	30
+第二件半价	di er jian ban jia	60
+没人接单	mei ren jie dan	54
+有点晕车	you dian yun che	54
+重新叫一辆	chong xin jiao yi liang	60
+坐反方向了	zuo fan fang xiang le	60
+刷码进站	shua ma jin zhan	54
+挤不上去	ji bu shang qu	54
+隔音不太好	ge yin bu tai hao	60
+跳闸了	tiao zha le	30
+换个锁芯	huan ge suo xin	54
+清一下灰	qing yi xia hui	54
+挂专家号	gua zhuan jia hao	54
+挂什么科室	gua shen me ke shi	60
+拍个片子	pai ge pian zi	54
+药怎么吃	yao zen me chi	54
+去打疫苗	qu da yi miao	54
+先点这些吧	xian dian zhe xie ba	60
+先上凉菜	xian shang liang cai	54
+上错菜了	shang cuo cai le	54
+结一下账	jie yi xia zhang	54
+办张银行卡	ban zhang yin hang ka	60
+密码忘了	mi ma wang le	54
+换点零钱	huan dian ling qian	54
+排队等叫号	pai dui deng jiao hao	60
+办个居住证	ban ge ju zhu zheng	60
+盖个公章	gai ge gong zhang	54
+自助机取票	zi zhu ji qu piao	60
+有事再联系	you shi zai lian xi	60
+鞋底开了胶	xie di kai le jiao	60
+# 生活琐事消费纠纷与维权
+格式条款	ge shi tiao kuan	54
+定金罚则	ding jin fa ze	5
+消费欺诈	xiao fei qi zha	54
+网上立案	wang shang li an	54
+诉前调解	su qian tiao jie	54
+调解书	tiao jie shu	30
+# 社区高频接话与实用搭配
+不支持	bu zhi chi	30
+市面上	shi mian shang	30
+算下来	suan xia lai	30
+简单说	jian dan shuo	30
+要提前	yao ti qian	30
+使用频率	shi yong pin lv	54
+说结论	shuo jie lun	30
+使用体验	shi yong ti yan	54
+日常使用	ri chang shi yong	54
+不超过	bu chao guo	30
+理论上	li lun shang	30
+自己买	zi ji mai	30
+会导致	hui dao zhi	30
+会影响	hui ying xiang	30
+有必要	you bi yao	30
+先分清	xian fen qing	30
+先确认	xian que ren	30
+用起来	yong qi lai	30
+经常会	jing chang hui	30
+花多少	hua duo shao	30
+选购指南	xuan gou zhi nan	54
+遇到过	yu dao guo	30
+买的时候	mai de shi hou	54
+二选一	er xuan yi	30
+分享下	fen xiang xia	30
+效率低	xiao lv di	30
+核心功能	he xin gong neng	54
+一段时间后	yi duan shi jian hou	60
+使用起来	shi yong qi lai	54
+明显感觉	ming xian gan jue	54
+更接近	geng jie jin	30
+确认是否	que ren shi fou	54
+要考虑	yao kao lv	30
+# 科技数码
+跑不起来	pao bu qi lai	54
+突然卡了	tu ran ka le	5
+重新生成	chong xin sheng cheng	54
+换个问法	huan ge wen fa	54
+服务器繁忙	fu wu qi fan mang	60
+消除路人	xiao chu lu ren	54
+知识库检索	zhi shi ku jian suo	60
+死循环了	si xun huan le	54
+接口超时	jie kou chao shi	54
+密钥过期了	mi yao guo qi le	60
+屏幕失灵	ping mu shi ling	54
+充不进电	chong bu jin dian	54
+开不了机	kai bu liao ji	5
+无痕模式	wu hen mo shi	5
+音画不同步	yin hua bu tong bu	5
+键盘连击	jian pan lian ji	54
+按键失灵	an jian shi ling	54
+鼠标漂移	shu biao piao yi	54
+外接显示器	wai jie xian shi qi	60
+申诉解封	shen su jie feng	54
+导入素材	dao ru su cai	54
+校对错别字	jiao dui cuo bie zi	60
+评论区置顶	ping lun qu zhi ding	60
+服务器炸了	fu wu qi zha le	60
+摇杆漂移	yao gan piao yi	54
+读档重来	du dang chong lai	54
+开黑上分	kai hei shang fen	5
+氪金抽卡	ke jin chou ka	54
+早买早享受	zao mai zao xiang shou	60
+快充协议	kuai chong xie yi	5
+快捷键失灵	kuai jie jian shi ling	60
+久坐提醒	jiu zuo ti xing	54
+省心了不少	sheng xin le bu shao	60
+一键搞定	yi jian gao ding	54
+自动化流程	zi dong hua liu cheng	5
+# 职场工作
+可以收工了	ke yi shou gong le	60
+# 职场管理创业与人际博弈
+合伙创业	he huo chuang ye	54
+高情商	gao qing shang	30
+体制内	ti zhi nei	30
+职场人	zhi chang ren	30
+市场上	shi chang shang	30
+新项目	xin xiang mu	30
+背调公司	bei diao gong si	54
+# 装修软装与家居收纳
+一门到顶	yi men dao ding	5
+自己家	zi ji jia	30
+颗粒板	ke li ban	30
+拉直器	la zhi qi	30
+好打理	hao da li	30
+小推车	xiao tui che	30
+小细节	xiao xi jie	30
+有氛围	you fen wei	30
+装修笔记	zhuang xiu bi ji	5
+见光板	jian guang ban	30
+记忆棉	ji yi mian	30
+软硬适中	ruan ying shi zhong	54
+黄金期	huang jin qi	30
+# 评论区接话与情绪收尾
+什么是	shen me shi	30
+意思是	yi si shi	30
+这么说	zhe me shuo	30
+为什么说	wei shen me shuo	5
+到底是	dao di shi	30
+本质是	ben zhi shi	30
+理由是	li you shi	30
+不明确	bu ming que	30
+仅仅是	jin jin shi	30
+同样是	tong yang shi	30
+名场面	ming chang mian	30
+希望你能	xi wang ni neng	54
+这其实是	zhe qi shi shi	54
+# 跨代口语
+留得青山在	liu de qing shan zai	60
+不怕没柴烧	bu pa mei chai shao	60
+十年怕井绳	shi nian pa jing sheng	60
+有苦说不出	you ku shuo bu chu	60
+吃得苦中苦	chi de ku zhong ku	60
+赔本赚吆喝	pei ben zhuan yao he	5
+狗咬吕洞宾	gou yao lv dong bin	60
+鸡同鸭讲	ji tong ya jiang	54
+内耗严重	nei hao yan zhong	54
+月光族	yue guang zu	30
+礼多人不怪	li duo ren bu guai	5
+各退一步	ge tui yi bu	5
+点到为止	dian dao wei zhi	54
+凡事留一线	fan shi liu yi xian	60
+日后好相见	ri hou hao xiang jian	60
+# 高复用动宾动补与状态短语
+留一手	liu yi shou	30
+明确告知	ming que gao zhi	5
+达成一致	da cheng yi zhi	54
