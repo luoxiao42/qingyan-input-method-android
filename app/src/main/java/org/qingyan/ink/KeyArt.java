@@ -9,7 +9,7 @@ import android.graphics.Path;
 final class KeyArt {
     static final int ERASE=1, RETURN=2, SHIFT=3, CAPS=4, TOOLS=5, SMILE=6, MIC=7,
             CLIP=8, EDIT=9, HIDE=10, EXPAND=11, COLLAPSE=12, CLOSE=13,
-            KEYS=14, SLIDERS=15, TRANSLATE=16, PRIVACY=17, BOOK=18, PALETTE=19, SWAP=20, BACK=21, SEARCH=22;
+            KEYS=14, SLIDERS=15, TRANSLATE=16, PRIVACY=17, BOOK=18, PALETTE=19, SWAP=20, BACK=21, SEARCH=22, PIN=23, TRASH=24;
     private final Paint pen=new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path erase=new Path(),shift=new Path();
     KeyArt() {
@@ -30,6 +30,18 @@ final class KeyArt {
         pen.setStyle(Paint.Style.STROKE);
         pen.setStrokeWidth(1.8f);
         switch(kind) {
+            case PIN:
+                c.rotate(35,12,12);
+                c.drawLine(8,4,16,4,pen);
+                c.drawLine(9,4,9,11,pen); c.drawLine(15,4,15,11,pen);
+                c.drawLine(9,11,6,14,pen); c.drawLine(15,11,18,14,pen);
+                c.drawLine(6,14,18,14,pen); c.drawLine(12,14,12,21,pen);
+                break;
+            case TRASH:
+                c.drawLine(4,6,20,6,pen); c.drawLine(9,3,15,3,pen);
+                c.drawRoundRect(6,6,18,21,2,2,pen);
+                c.drawLine(10,10,10,17,pen); c.drawLine(14,10,14,17,pen);
+                break;
             case SEARCH:
                 c.drawCircle(10,10,6.5f,pen);
                 c.drawLine(15,15,21,21,pen);

@@ -132,12 +132,12 @@ final class SettingsHome {
         ui.syncLayout();
         if(trial!=null)trial.setHint(ui.nine()?"点这里，按 64426，选「你好」":"点这里，输入 nihao，选「你好」");
         summaries[LOOK].setText((ui.nine()?"九键":"26 键")+" · "+Appearance.themeName(prefs));
-        summaries[TOUCH].setText("高度 · 震动 · 声音");
-        summaries[TYPING].setText("短语 · 繁体 · 模糊音");
+        summaries[TOUCH].setText(prefs.getInt("height",98)+"% · "+(KeyPulse.level(prefs)==0?"无震动":"震动"));
+        summaries[TYPING].setText((prefs.getBoolean("traditional",false)?"繁体":"简体")+" · "+(prefs.getBoolean("wordAssoc",true)?"联想开":"联想关"));
         summaries[TRANSLATE].setText(prefs.contains("secret")?
-                Cloud.LANG[Math.max(0,Math.min(Cloud.LANG.length-1,prefs.getInt("language",1)))].split("（")[0]:"语气 · 怎么回");
-        summaries[PRIVACY].setText("已学词 · 剪贴板");
-        summaries[MORE].setText("使用技巧 · 分享设置");
+                Cloud.LANG[Math.max(0,Math.min(Cloud.LANG.length-1,prefs.getInt("language",1)))].split("（")[0]:"未连接");
+        summaries[PRIVACY].setText(prefs.getBoolean("learn",true)?"本机学习开":"本机学习关");
+        summaries[MORE].setText("技巧 · 分享");
         models();
     }
 
@@ -145,8 +145,8 @@ final class SettingsHome {
         String voice=VoiceSettings.summary(ui);
         summaries[SPEAK].setText("未设置".equals(voice)?"选择听写方式":voice);
         boolean neural=prefs.getBoolean("neural",false), gram=DictionaryStore.selected(DictionaryStore.GRAMMAR);
-        String state=gram && neural?"已全部启用":gram || neural?"已部分启用":"内置词典可用";
-        if(DictionaryStore.selected(DictionaryStore.LEXICON))state="使用外部词典";
+        String state=DictionaryStore.selected(DictionaryStore.LEXICON)?"外部":"内置";
+        state+=gram || neural ? (gram?" · 万象":"")+(neural?" · 4M":"") : "词典";
         summaries[PACKS].setText(DictionaryStore.downloading()&&!DictionaryStore.voiceTransfer()?"下载中":state);
     }
 

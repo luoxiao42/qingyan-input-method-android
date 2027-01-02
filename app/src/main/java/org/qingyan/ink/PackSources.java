@@ -23,7 +23,7 @@ final class PackSources {
     static final PackSources NEURAL = new PackSources(
         "neural",
         "句子排序 · 约 4.3 MiB",
-        "用 4M 模型把更通顺的句子排在前面。",
+        "4M 模型优先选通顺的句子",
         Neural.HASH,
         new String[] {
             "https://hf-mirror.com/msime/pinyin-ime-reranker-4M/resolve/9b1234ccf92e1033ce4b77af0b96e04cfbbd53e7/sentence-model.safetensors"
@@ -34,7 +34,7 @@ final class PackSources {
     static final PackSources GRAMMAR = new PackSources(
         "gram",
         "万象语法 · 约 366 MiB",
-        "根据前后文区分同音词。建议用 Wi-Fi 下载。",
+        "按上下文区分同音词",
         "f524299e34277883f36068ec2cd036bac91d16656c39f66279c91408aa0a742b",
         new String[] {
             "https://cnb.cool/amzxyz/rime-wanxiang/-/releases/download/model/wanxiang-lts-zh-hans.gram",

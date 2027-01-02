@@ -89,11 +89,11 @@ final class ServiceSettings {
         if (!speech) {
             TextView privacy = explanation(ui, translation);
             Runnable describe = () -> privacy.setText(auto.isChecked()
-                    ? "点「文A」输入中文。停顿 1.2 秒后，草稿和语气要求会发给翻译服务。"
-                    : "在键盘点「文A」打字，点「翻译」时才会把草稿和语气要求发给翻译服务。");
+                    ? "停顿 1.2 秒后发送草稿和语气要求。"
+                    : "点「翻译」才发送草稿和语气要求。");
             describe.run();
             auto.setOnCheckedChangeListener((v, on) -> describe.run());
-            ui.note(translation, "译文填进聊天框，由你点发送。");
+            ui.note(translation, "译文填入聊天框，不自动发送。");
         }
         LinearLayout card = ui.card(body, speech ? "选择听写服务" : "连接翻译服务");
         int[] languages = {p.getInt("speechLangs", 3)};
@@ -283,9 +283,9 @@ final class ServiceSettings {
             LinearLayout aiHub = ui.card(body, "更多 AI 功能");
             aiHub.setTag("reply");
             ui.toggle(aiHub, "选中或复制后显示「怎么回」", "aiReply", true);
-            ui.note(aiHub, "点「怎么回」将这段话发给 AI，用对方的语言生成三条回复。选中文字也能润色、精简或翻译。");
+            ui.note(aiHub, "点「怎么回」才把这段话发给 AI。");
             addControl(ui, aiHub, ui.action("AI 一句话定制", false, v -> ui.openAiCustomize()));
-            ui.note(aiHub, "用已保存的翻译服务生成键盘皮肤、翻译语气或快捷短语。");
+            ui.note(aiHub, "用翻译服务生成皮肤、语气或短语。");
         }
         buttons.setBackgroundColor(ui.cardColor);
         buttons.setPadding(body.getPaddingLeft(), ui.dp(10), body.getPaddingRight(), ui.dp(12));
@@ -417,7 +417,7 @@ final class ServiceSettings {
                     save.setEnabled(true);
                     clear.setEnabled(true);
                     if (ok) { token.setText(""); ui.finish(); }
-                    Toast.makeText(ui, ok ? (speech?"已保存，长按空格开始听写":"已保存，在键盘点「文A」试译") : "无法保存，请检查设备密钥库", 0).show();
+                    Toast.makeText(ui, ok ? (speech?"已启用实时听写":"已保存，在键盘点「文A」试译") : "无法保存，请检查设备密钥库", 0).show();
                 });
             }).start();
         });

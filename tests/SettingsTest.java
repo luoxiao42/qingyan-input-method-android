@@ -25,6 +25,11 @@ public final class SettingsTest {
         route(" 9 键 ",LOOK,"layout");
         route("jiu jian",LOOK,"layout");
         route("皮肤",LOOK,"theme");
+        route("键帽字",LOOK,"font");
+        route("靠右",LOOK,"device");
+        route("拆分",LOOK,"device");
+        route("符号手势",TYPING,"input");
+        route("九键数字",MORE,"help");
         route("振动",TOUCH,"touch");
         route("键盘高度",TOUCH,"touch");
         route("长按语音",TOUCH,"space");

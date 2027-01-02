@@ -75,10 +75,34 @@ class SpokenOverlay(unittest.TestCase):
             ("routines-v29", {"系上安全带": "ji'shang'an'quan'dai", "不重样": "bu'chong'yang",
                                "进行微调": "jin'xing'wei'tiao", "小心扒手": "xiao'xin'pa'shou"}),
             ("collocations-v30", {"行业壁垒": "hang'ye'bi'lei", "重新洗牌": "chong'xin'xi'pai"}),
+            ("verbs-v31", {"刷到": "shua'dao", "忘带": "wang'dai", "解绑": "jie'bang",
+                           "嚼不动": "jiao'bu'dong", "接不了": "jie'bu'liao",
+                           "藏着": "cang'zhe", "咽不下": "yan'bu'xia", "充完电": "chong'wan'dian",
+                           "马斯克": "ma'si'ke", "黄仁勋": "huang'ren'xun", "扎克伯格": "zha'ke'bo'ge"}),
         ):
             readings = pack.load(root / "data" / f"large-{overlay}.tsv")
             for item in expected.items():
                 self.assertIn(item, readings)
+
+    def test_guarded_pairs(self):
+        # shua and qi'ta share 7482. dao and dan share 326.
+        base = [('刷','shua',70,0), ('到','dao',91,3), ('单','dan',60,0)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'pairs.tsv'
+            def add(rows):
+                large.append_spoken(rows, path, guard_keypad=True, max_score=54, pair_limit=52)
+            path.write_text('刷到\tshua dao\t52\n')
+            rows = base.copy()
+            add(rows)
+            self.assertEqual(rows[-1], ('刷到',"shua'dao",52,0))
+            with self.assertRaises(ValueError):
+                add(base + [('其他到',"qi'ta'dao",24,0)])
+            for bad in ('刷到\tshua dao\t53\n', '刷到\tshua dao\t52\n刷单\tshua dan\t44\n'):
+                path.write_text(bad)
+                rows = base.copy()
+                with self.assertRaises(ValueError):
+                    add(rows)
+                self.assertEqual(rows, base)
 
     def test_extended_phrase_limits(self):
         # Even a phrase with a higher ceiling cannot reuse a full T9 code.

@@ -180,4 +180,104 @@ final class RepairPolicy {
         result[target]=repair[0]; result[target+1]=repair[1];
         return result;
     }
+
+    private static final String[] QWERTY_ROWS={"qwertyuiop","asdfghjkl","zxcvbnm"};
+
+    private static String horizontalNeighbors(char c) {
+        for(String row:QWERTY_ROWS) {
+            int i=row.indexOf(c);
+            if(i<0) continue;
+            if(i==0) return String.valueOf(row.charAt(1));
+            if(i==row.length()-1) return String.valueOf(row.charAt(i-1));
+            return ""+row.charAt(i-1)+row.charAt(i+1);
+        }
+        return "";
+    }
+
+    // Offer at most one high-frequency single-character candidate from an adjacent
+    // 26-key syllable on short inputs (2..4 letters, e.g. ke -> 了).
+    // Never displaces slot #1 (spacebar) or #2 (top homophone) on valid syllables,
+    // and keeps the true reading so Personal.compatible() blocks mislearning.
+    static String[] shortNeighbor(String raw,String hints,String[] items,
+                                  java.util.function.ToIntFunction<String> singleTop) {
+        if(raw==null || items==null || singleTop==null) return items;
+        if(raw.length()<2 || raw.length()>4 || raw.indexOf('\'')>=0) return items;
+        if(Mixed.exactTerm(raw)) return items;
+        String normalized=Revision.pinyinKeys(raw);
+        boolean hasVowel=false;
+        for(int i=0;i<normalized.length();i++) {
+            char c=normalized.charAt(i);
+            if(c<'a' || c>'z') return items;
+            if("aeiouv".indexOf(c)>=0) hasVowel=true;
+        }
+        int rawPacked=singleTop.applyAsInt(normalized);
+        int rawWeight=rawPacked>>>16;
+        boolean validSyllable=rawPacked!=0;
+
+        String bestPy=null;
+        char bestHan=0;
+        int bestWeight=0;
+
+        // Tier 1: explicit single-position physical edge touch hint.
+        if(hints!=null && hints.length()==raw.length()) {
+            int edgePos=-1, edgeCount=0;
+            for(int i=0;i<hints.length();i++) {
+                char h=hints.charAt(i);
+                if(h>='a' && h<='z' && h!=raw.charAt(i)) {
+                    edgePos=i;
+                    edgeCount++;
+                }
+            }
+            if(edgeCount==1) {
+                char[] alt=normalized.toCharArray();
+                alt[edgePos]=hints.charAt(edgePos);
+                String altPy=Revision.pinyinKeys(new String(alt));
+                if(!altPy.equals(normalized)) {
+                    int packed=singleTop.applyAsInt(altPy);
+                    int weight=packed>>>16;
+                    if(packed!=0 && weight>=80) {
+                        bestPy=altPy;
+                        bestHan=(char)(packed&0xffff);
+                        bestWeight=weight;
+                    }
+                }
+            }
+        }
+
+        // Tier 2 & 3: horizontal QWERTY neighbor without edge touch.
+        // Require a vowel so consonant-only shorthands (e.g. yw=因为, dr=当然) stay clean.
+        if(bestHan==0 && hasVowel && (validSyllable || normalized.length()<=3)) {
+            char[] alt=normalized.toCharArray();
+            int floor=validSyllable ? Math.max(92,rawWeight+6) : 92;
+            for(int i=0;i<alt.length;i++) {
+                char orig=alt[i];
+                String nbs=horizontalNeighbors(orig);
+                for(int k=0;k<nbs.length();k++) {
+                    alt[i]=nbs.charAt(k);
+                    String altPy=Revision.pinyinKeys(new String(alt));
+                    if(altPy.equals(normalized)) continue;
+                    int packed=singleTop.applyAsInt(altPy);
+                    int weight=packed>>>16;
+                    if(packed!=0 && weight>=floor && weight>bestWeight) {
+                        bestPy=altPy;
+                        bestHan=(char)(packed&0xffff);
+                        bestWeight=weight;
+                    }
+                }
+                alt[i]=orig;
+            }
+        }
+
+        if(bestHan==0) return items;
+        String word=String.valueOf(bestHan);
+        for(int i=0;i<items.length;i+=2) if(word.equals(items[i])) return items;
+        int at=Math.min(4,Math.min(items.length,30));
+        at-=at&1;
+        String[] out=new String[Math.min(32,items.length+2)];
+        System.arraycopy(items,0,out,0,at);
+        out[at]=word;
+        out[at+1]=bestPy;
+        System.arraycopy(items,at,out,at+2,out.length-at-2);
+        return out;
+    }
 }

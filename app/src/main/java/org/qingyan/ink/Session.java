@@ -76,7 +76,13 @@ final class Session implements AutoCloseable {
         try { return handle==0 ? null : lookupTop(handle,digits,raw); }
         finally { lock.readLock().unlock(); }
     }
+    int singleTop(String raw) {
+        lock.readLock().lock();
+        try { return handle==0 ? 0 : singleTop(handle,raw); }
+        finally { lock.readLock().unlock(); }
+    }
     private static native String lookupTop(long handle,boolean digits,String raw);
+    private static native int singleTop(long handle,String raw);
     private static native String[] lookup(long handle,boolean digits,String raw);
     private static native String[] commonPairs(long handle,String raw);
     private static native String[] predict(long handle,String tail);

@@ -112,7 +112,10 @@ final class VoiceSettings {
         TextView hold=ui.action("",false,v->ui.open(MainActivity.TOUCH,"space"));
         hold.setMinHeight(ui.dp(48));
         common.addView(hold,-1,-2);
-        ui.note(common,"按住说话，松手上屏，上滑取消。");
+        TextView gesture=ui.label("按住说话 · 松手上屏 · 上滑取消",13,ui.subtleColor,false);
+        gesture.setGravity(Gravity.CENTER);
+        gesture.setPadding(0,ui.dp(8),0,0);
+        common.addView(gesture,-1,-2);
         LinearLayout manage=advanced(ui,body,"管理本机模型");
         LinearLayout models=new LinearLayout(ui);
         models.setOrientation(LinearLayout.VERTICAL);
@@ -120,7 +123,9 @@ final class VoiceSettings {
         editWords(manage,false);
         String[] previous={null};
         update=()->{
-            hold.setText(p.getBoolean("spaceSpeech",true)?"长按空格  ›":"长按空格听写 · 已关闭  ›");
+            boolean enabled=p.getBoolean("spaceSpeech",true);
+            hold.setText(enabled?"长按空格听写  ›":"长按空格听写 · 已关闭  ›");
+            gesture.setVisibility(enabled?View.VISIBLE:View.GONE);
             boolean para=OfflineVoice.installed(ui,VoiceModel.PARA);
             boolean qwen=OfflineVoice.installed(ui,VoiceModel.QWEN);
             boolean large=OfflineVoice.installed(ui,VoiceModel.QWEN17);
@@ -132,12 +137,12 @@ final class VoiceSettings {
             cards.removeAllViews();
             String local=QwenService.supported(ui)?"Paraformer / Qwen 0.6B / 1.7B"
                     :"Paraformer · "+(para?"已下载":"下载 232 MiB");
-            card(cards,CLOUD,KeyArt.MIC,0x337dbf,"音频发往云端，边说边出字。",
+            card(cards,CLOUD,KeyArt.MIC,0x337dbf,"上传录音，边说边出字",
                     "腾讯混元 / 豆包",now);
-            card(cards,CLEAN,KeyArt.EDIT,0x10785d,"手机听写，文字交给 AI 整理。",
+            card(cards,CLEAN,KeyArt.EDIT,0x10785d,"只把听写文字发给 AI",
                     "DeepSeek 等",now);
             card(cards,LOCAL,KeyArt.PRIVACY,0x8552bb,Cloud.Target.correction(p)!=null && QwenService.bundled(ui)
-                    ?"1.7B 已开联网纠错建议。0.6B 完全离线。":"默认离线，录音和文字留在手机。",
+                    ?"1.7B 已开联网纠错，可能收费":"录音和文字留在本机",
                     local,now);
             if(now==LIST && OfflineVoice.enabled(p)){
                 if(!OfflineVoice.installed(ui))ui.note(cards,"原语音模型不可用，请重新选择听写方式。");
@@ -185,8 +190,9 @@ final class VoiceSettings {
         desc.setLineSpacing(ui.dp(2),1);
         desc.setPadding(0,ui.dp(6),0,ui.dp(4));
         box.addView(desc);
-        String cost=id==LOCAL?"本机免费":"需密钥，可能收费";
-        box.addView(ui.label(cost+"  ·  "+(selected?summary(ui):caption),13,
+        box.setSelected(selected);
+        String cost=id==LOCAL?"":"需密钥，可能收费 · ";
+        box.addView(ui.label(cost+(selected?summary(ui):caption),13,
                 selected?ui.accentColor:ui.subtleColor,true));
         box.setOnClickListener(v->openPage(ui,id));
         LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
@@ -355,18 +361,20 @@ final class VoiceSettings {
         LinearLayout numbers=new LinearLayout(ui);
         numbers.setOrientation(LinearLayout.VERTICAL);
         if(supported){
-            card.addView(para,-1,ui.dp(48));
-            card.addView(quick,-1,ui.dp(48));
-            card.addView(precise,-1,ui.dp(48));
+            for(TextView item:new TextView[]{para,quick,precise}){
+                LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);
+                lp.topMargin=ui.dp(4);
+                card.addView(item,lp);
+            }
             card.addView(numbers,-1,-2);
             ui.toggle(numbers,"智能数字格式","qwenNumbers",true);
-            ui.note(numbers,"自动转换日期、时间和单位，可点「原稿」还原。");
+            ui.note(numbers,"转换日期、时间和单位，可还原。");
         }else{
             ui.note(card,(QwenService.bundled(ui)?"这台设备不支持 Qwen。":"当前安装包未包含 Qwen 引擎。")
                     +"可用 Paraformer 离线听写，直接输出原稿，不做 AI 整理。");
         }
         TextView size=ui.label("",14,ui.accentColor,true);
-        size.setPadding(0,ui.dp(14),0,0);
+        size.setPadding(0,ui.dp(12),0,ui.dp(10));
         card.addView(size);
         if(!supported)ui.note(card,"完全离线，不用密钥。");
         if(supported){
@@ -376,42 +384,44 @@ final class VoiceSettings {
         TextView alternate=ui.action("备用线路与本地导入",false,v->qwenSources());
         alternate.setMinHeight(ui.dp(48));
         if(supported)card.addView(alternate,-1,-2);
-        LinearLayout help=ui.card(body,"启用后怎么说？");
-        ui.note(help,"按住空格说话，松手上屏。");
-        ui.note(help,"首次允许麦克风权限后，再长按一次。");
-        TextView inactive=ui.action("长按空格已关闭，去开启  ›",false,v->ui.open(MainActivity.TOUCH,"space"));
-        help.addView(inactive,-1,-2);
+        TextView inactive=ui.action("开启长按空格听写  ›",false,v->ui.open(MainActivity.TOUCH,"space"));
+        body.addView(inactive,-1,-2);
         action=ui.action("",true,v->enable(p.edit()));
         update=()->{
             boolean large=choice==VoiceModel.QWEN17, small=choice==VoiceModel.QWEN;
             checks.setVisibility(large?View.VISIBLE:View.GONE);
             numbers.setVisibility(choice.qwen()?View.VISIBLE:View.GONE);
-            para.setText((choice==VoiceModel.PARA?"✓  ":"")+"Paraformer  ·  轻量中文");
-            quick.setText((small?"✓  ":"")+"Qwen 0.6B  ·  轻快省电");
-            precise.setText((large?"✓  ":"")+"Qwen 1.7B  ·  中英混说与长句");
-            para.setSelected(choice==VoiceModel.PARA);
-            quick.setSelected(small);precise.setSelected(large);
-            para.setEnabled(!DictionaryStore.downloading());
-            quick.setEnabled(!DictionaryStore.downloading());
-            precise.setEnabled(!DictionaryStore.downloading());
+            modelButton(para,choice==VoiceModel.PARA,"Paraformer  ·  轻量中文");
+            modelButton(quick,small,"Qwen 0.6B  ·  轻快省电");
+            modelButton(precise,large,"Qwen 1.7B  ·  中英混说");
             boolean ready=OfflineVoice.installed(ui,choice);
             inactive.setVisibility(p.getBoolean("spaceSpeech",true)?View.GONE:View.VISIBLE);
             alternate.setVisibility(choice.qwen() && !ready && !DictionaryStore.downloading()?View.VISIBLE:View.GONE);
             if(large){
                 size.setText((ready?"已安装 · 1.47 GiB":"下载 1.47 GiB，建议使用 Wi-Fi")
-                        +"。适合高性能手机，连续听写更耗电。");
+                        +" · 高性能手机推荐，较耗电");
                 action.setText(ready?"启用 Qwen 1.7B":"下载并启用 1.7B");
                 return;
             }
             size.setText(ready?"已下载  ·  "+choice.mib+" MiB"
-                    :(small?"下载 803 MiB，安装后约占 719 MiB":"下载 232 MiB")+"，建议使用 Wi-Fi。"+(small?"下载失败会自动换线路。":""));
+                    :(small?"下载 803 MiB，安装约 719 MiB":"下载 232 MiB")+"，建议用 Wi-Fi");
             action.setText(ready?"启用离线听写":"下载并启用离线听写");
         };
     }
 
+    private void modelButton(TextView button,boolean selected,String label){
+        button.setEnabled(!DictionaryStore.downloading());
+        if(button.length()!=0 && button.isSelected()==selected)return;
+        button.setSelected(selected);
+        button.setText(label+(selected?"  ✓":""));
+        button.setTextColor(selected?ui.accentColor:ui.textColor);
+        button.setBackground(DialogStyle.pill(selected?ui.tintColor:ui.fieldColor,ui.lineColor,
+                ui.dp(14),selected?ui.accentColor:0,selected?ui.dp(1):0));
+    }
+
     private void correctionSettings(LinearLayout panel){
         Switch check=ui.option(panel,"DeepSeek 智能纠错",Cloud.Target.correction(p)!=null);
-        ui.note(panel,"默认关闭，完全离线。开启后，先上屏，点建议才替换。仅将存疑的英文拼法和附近的听写文字发给 DeepSeek，不发录音，可能收费。");
+        ui.note(panel,"开启后仅发送存疑的英文拼法和附近文字，不发录音。可能收费，点建议才替换。");
         boolean dedicated=p.contains("qwenCheckSecret");
         if(Cloud.Target.deepSeek(p)!=null){
             ui.note(panel,dedicated?"使用纠错专用密钥。":"使用已保存的 DeepSeek 官方接口密钥。");

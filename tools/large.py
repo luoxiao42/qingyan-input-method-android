@@ -24,10 +24,10 @@ def records(data):
         yield text(w),text(p),weight,bias
 
 SPOKEN = ('large-mined-spoken.tsv', 'large-modern-spoken.tsv')
-VERSION = 30
+VERSION = 31
 FILENAME = f'qingyan-large-v{VERSION}.qyd'
 
-def append_spoken(rows, path, *, guard_keypad=False, max_score=16):
+def append_spoken(rows, path, *, guard_keypad=False, max_score=16, pair_limit=0):
     """Protect prior spellings and tie order. Multiple readings can enter together."""
     additions = pack.load(path)
     lines = path.read_text(encoding='utf8').splitlines()
@@ -57,6 +57,9 @@ def append_spoken(rows, path, *, guard_keypad=False, max_score=16):
                 raise ValueError(f'Keypad collision in {path.name}: {word} {py}')
             occupied.add(digits)
             limit = max_score if 3 <= len(word) <= 8 else 0
+            # Pairs need explicit opt-in and the same full-code collision check.
+            if len(word) == 2:
+                limit = pair_limit
         else:
             limit = {2:60, 3:56, 4:52, 5:52}.get(len(word), 0)
             previous = best.get(code)
@@ -126,6 +129,9 @@ def build(folder, version=VERSION):
             break
         path = lexicon.ROOT / "data" / f"large-{name}-v{v}.tsv"
         extra.update(append_spoken(rows, path, guard_keypad=True, max_score=ceiling))
+    if version >= 31:
+        extra.update(append_spoken(rows, lexicon.ROOT/'data/large-verbs-v31.tsv',
+                                   guard_keypad=True, max_score=54, pair_limit=52))
     lifts = None
     if version>=10:
         table = 'large-keypad-v11.tsv' if version>=11 else 'large-keypad.tsv'
@@ -178,6 +184,8 @@ def build(folder, version=VERSION):
             header += "Qingyan daily tasks and technology (original additions MIT). Editorial scores only.\n"
         if version >= 30:
             header += "Qingyan everyday collocations (original additions MIT). Editorial scores only.\n"
+        if version >= 31:
+            header += "Qingyan verb phrases (MIT). Reviewed training aggregates and editorial scores.\n"
         for name in ('Apache-2.0.txt','mozillazg-phrase-pinyin-data.txt','Unicode-3.0.txt'):
             text = (lexicon.ROOT/'data/licenses'/name).read_text()
             if text.strip() not in notices:

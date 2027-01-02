@@ -42,7 +42,12 @@ def inspect(*labels, shot=None):
     return nodes
 
 def match(nodes, prefix):
-    return next((n for n in nodes if (n.get("text") or n.get("content-desc") or "").startswith(prefix)), None)
+    def label(node):
+        return node.get("text") or node.get("content-desc") or ""
+    for n in nodes:
+        if label(n)==prefix:
+            return n
+    return next((n for n in nodes if label(n).startswith(prefix)), None)
 
 def tap(nodes, prefix):
     node = match(nodes, prefix)
@@ -75,6 +80,22 @@ ui = inspect("换输入法","点这里，输入 nihao","九键拼音",shot="home
 tap(ui, "九键拼音")
 try:
     ui = inspect("点这里，按 64426",shot="nine")
+    tap(ui,"点这里，按 64426")
+    time.sleep(1)
+    assert "mInputShown=true" in shell("dumpsys input_method")
+    # uiautomator dumps the focused activity only. Tap the IME in the fixed AVD
+    # geometry and check the actual editor for both paths, including after collapse.
+    nihao="input tap 770 1730; input tap 293 1730; input tap 293 1730; input tap 528 1600; input tap 770 1730"
+    shell(nihao)
+    inspect("点这里，按 64426",shot="nine-spelling")
+    shell("input tap 1022 1485")
+    inspect("点这里，按 64426",shot="nine-expanded")
+    shell("input tap 433 1485")
+    ui=inspect("64426")
+    tap(ui,"清空")
+    shell(nihao+"; sleep .4; input tap 966 1930")
+    ui=inspect("你好")
+    back()
 finally:
     tap(ui,"全拼 26 键")
 print("Setup, system picker cancellation and 26/9 switch OK",flush=True)
@@ -86,7 +107,7 @@ inspect("联想表情","联想颜文字",shot="typing")
 back()
 # Explicit activity starts make the rest independent of keyboard show/hide state.
 def page(index):
-    shell(f"am start -W -n {package}/.MainActivity --ei section {index}")
+    shell(f"am start -W -f 0x10008000 -n {package}/.MainActivity --ei section {index}")
 page(6)
 tap(inspect("按键手感","试打",shot="feedback"),"试打")
 inspect("试试刚改好的键盘",shot="try")
@@ -137,3 +158,46 @@ inspect("下载后自动启用",shot="packs-confirm")
 back()
 inspect("一起下载")
 print("Translation guidance and optional pack cancellation OK")
+
+
+# Check actual preference round trips and cancellation without reading app storage.
+page(1)
+ui=inspect("键盘主题","候选字","偏大",shot="appearance")
+tap(ui,"偏大")
+page(1)
+ui=inspect("偏大")
+assert match(ui,"偏大").get("selected")=="true"
+tap(ui,"适中")
+shell("input swipe 600 1750 600 460 340")
+ui=inspect("选择常用快捷键","靠右")
+tap(ui,"选择常用快捷键")
+tap(inspect("工具栏快捷键","切换键盘","取消"),"取消")
+ui=inspect("单手模式","靠右")
+tap(ui,"靠右")
+ui=inspect("靠右")
+assert match(ui,"靠右").get("selected")=="true"
+tap(ui,"关闭")
+page(5)
+ui=inspect("本机选词学习","提示刚复制的验证码",shot="privacy")
+tap(ui,"提示刚复制的验证码")
+page(5)
+ui=inspect("提示刚复制的验证码")
+assert match(ui,"提示刚复制的验证码").get("checked")=="false"
+tap(ui,"提示刚复制的验证码")
+shell("input swipe 600 1800 600 320 360")
+tap(inspect("清空学习记录"),"清空学习记录")
+tap(inspect("清空学习记录？","取消"),"取消")
+page(7)
+shell("sleep .7; input swipe 600 1770 600 350 380")
+ui=inspect("符号手势","下滑",shot="gestures")
+tap(ui,"下滑")
+page(8)
+tap(inspect("逗号  ↓","导出设置",shot="more"),"导出设置")
+inspect("只分享外观与预设")
+back()
+page(7)
+shell("sleep .7; input swipe 600 1770 600 350 380")
+ui=inspect("下滑")
+assert match(ui,"下滑").get("selected")=="true"
+tap(ui,"上滑")
+print("Appearance, toolbar, one-hand, privacy, export, gestures and contextual tips OK")

@@ -71,6 +71,49 @@ public final class ToolsTest {
         assert RepairPolicy.merge(false,"xianren",".......",literal,fix,45,false,true)[0].equals("西安人");
         assert RepairPolicy.merge(false,"xianren",".......",literal,fix,45,false,true,true)[0].equals("新人");
         assert RepairPolicy.merge(false,"xianren",".......",literal,fix,45,true,true,true)[0].equals("西安人");
+        shortNeighborTests();
+    }
+    private static void shortNeighborTests() {
+        java.util.function.ToIntFunction<String> mock=py->{
+            switch(py) {
+                case "ke": return (87<<16)|'可';
+                case "le": return (102<<16)|'了';
+                case "se": return (73<<16)|'色';
+                case "de": return (99<<16)|'的';
+                case "ye": return (93<<16)|'也';
+                case "ge": return (89<<16)|'个';
+                case "he": return (96<<16)|'和';
+                case "li": return (86<<16)|'里';
+                case "ji": return (79<<16)|'及';
+                default: return 0;
+            }
+        };
+        // Valid syllable without edge hint: ke inserts 了 at slot #3 (index 4), never moving #1/#2.
+        String[] keItems={"可","ke","克","ke","科","ke","课","ke"};
+        String[] keOut=RepairPolicy.shortNeighbor("ke","\0\0",keItems,mock);
+        assert keOut.length==10 && keOut[0].equals("可") && keOut[2].equals("克")
+                && keOut[4].equals("了") && keOut[5].equals("le") && keOut[6].equals("科");
+        // True reading prevents Personal.compatible() from learning ke -> 了.
+        assert !Personal.compatible("ke","了",keOut);
+        // High-frequency syllable (le=102) does not pull in lower-weight neighbor (ke=87) without edge touch.
+        String[] leItems={"了","le","乐","le","肋","le"};
+        assert RepairPolicy.shortNeighbor("le","\0\0",leItems,mock)==leItems;
+        // Explicit physical edge hint on le toward k (weight 87 >= 80) surfaces 可 at slot #3.
+        String[] leHint=RepairPolicy.shortNeighbor("le","k\0",leItems,mock);
+        assert leHint[0].equals("了") && leHint[2].equals("乐") && leHint[4].equals("可") && leHint[5].equals("ke");
+        // Consonant-only shorthand without edge touch (e.g. yw=因为) is untouched.
+        String[] ywItems={"因为","yin'wei","以为","yi'wei","原文","yuan'wen"};
+        assert RepairPolicy.shortNeighbor("yw","\0\0",ywItems,mock)==ywItems;
+        // Invalid vowel-containing short typo (e.g. fe -> de) surfaces 的 at slot #3 without moving #1/#2.
+        String[] feItems={"份额","fen'e","反而","fan'er","费","fei"};
+        String[] feOut=RepairPolicy.shortNeighbor("fe","\0\0",feItems,mock);
+        assert feOut[0].equals("份额") && feOut[2].equals("反而") && feOut[4].equals("的") && feOut[5].equals("de");
+        // Duplicate already in list is not inserted again.
+        String[] dup={"可","ke","了","le","科","ke"};
+        assert RepairPolicy.shortNeighbor("ke","\0\0",dup,mock)==dup;
+        // Exact English term (ok) is untouched.
+        String[] okItems={"哦看","o'kan","OK",""};
+        assert RepairPolicy.shortNeighbor("ok","\0\0",okItems,mock)==okItems;
     }
     private static void contextPairs() {
         String key="426426", before="大家叫";

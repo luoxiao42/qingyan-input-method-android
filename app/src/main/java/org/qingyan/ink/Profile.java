@@ -17,6 +17,13 @@ final class Profile {
     private final JSONObject data;
     private Profile(JSONObject data) { this.data=data; }
 
+    static boolean validShortcut(String key) {
+        return key.matches("[a-z]{2,32}|[2-9]{2,32}");
+    }
+    static boolean validPhrase(String value) {
+        return !value.trim().isEmpty() && value.matches("[^\\p{Cc}\\p{Cf}]{1,64}");
+    }
+
     static String export(SharedPreferences p,boolean includeText) throws Exception {
         // Never iterate over the cloud preferences or the learning store.
         int activeTheme=Appearance.theme(p);
@@ -94,8 +101,8 @@ final class Profile {
             if(phrases.length()>128) throw new IOException();
             for(Iterator<String> i=phrases.keys();i.hasNext();) {
                 String key=i.next();
-                if(!key.matches("[a-z]{2,32}|[2-9]{2,32}") || !(phrases.get(key) instanceof String)
-                        || !phrases.getString(key).matches("[^\\p{Cc}\\p{Cf}]{1,64}") || phrases.getString(key).trim().isEmpty())
+                if(!validShortcut(key) || !(phrases.get(key) instanceof String)
+                        || !validPhrase(phrases.getString(key)))
                     throw new IOException();
             }
         }
@@ -176,7 +183,7 @@ final class Profile {
             for(Iterator<String> it=rawPhrases.keys();it.hasNext() && ph.length()<128;) {
                 String k=it.next();
                 String v=rawPhrases.optString(k,"").trim();
-                if(k.matches("[a-z]{2,32}|[2-9]{2,32}") && v.matches("[^\\p{Cc}\\p{Cf}]{1,64}")) ph.put(k,v);
+                if(validShortcut(k) && validPhrase(v)) ph.put(k,v);
             }
             if(ph.length()>0) clean.put("phrases",ph);
         }

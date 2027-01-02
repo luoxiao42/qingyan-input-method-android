@@ -476,6 +476,10 @@ final class CompositionTest {
                         {"huankuan","还款"},{"kuaidigui","快递柜"},{"79773","轻言输入法"}}) {
                     assert s.suggest(Character.isDigit(pair[0].charAt(0)),pair[0],null)[0].equals(pair[1]);
                 }
+                int keTop=s.singleTop("ke"), leTop=s.singleTop("le");
+                assert (keTop&0xffff)=='可' && (keTop>>>16)>0;
+                assert (leTop&0xffff)=='了' && (leTop>>>16)>(keTop>>>16);
+                assert s.singleTop("fe")==0 && s.singleTop("abcdefg")==0 && s.singleTop("")==0;
                 System.out.println("Builtin JNI OK "+s.size());
             }
             return;

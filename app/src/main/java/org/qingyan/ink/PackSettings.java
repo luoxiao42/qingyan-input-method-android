@@ -162,7 +162,7 @@ final class PackSettings {
 
         LinearLayout info = new LinearLayout(ui);
         info.setOrientation(LinearLayout.VERTICAL);
-        info.addView(ui.label(preset.label, 15, ui.textColor, true));
+        info.addView(ui.label(preset.label.replace(" MiB"," MiB"), 15, ui.textColor, true));
         ui.note(info, preset.desc);
         TextView badge = ui.label("已启用", 13, ui.accentColor, true);
         badge.setPadding(0, ui.dp(2), 0, 0);
@@ -183,7 +183,6 @@ final class PackSettings {
 
     void build(LinearLayout root) {
         LinearLayout dictionary = ui.card(root, "拼音词典");
-        dictionary.addView(ui.label("全拼和九键都能直接用，无需下载。", 14, ui.textColor, false));
         status = ui.label("", 13, ui.subtleColor, false);
         status.setPadding(0, ui.dp(6), 0, 0);
         dictionary.addView(status);
@@ -192,7 +191,7 @@ final class PackSettings {
         addWide(dictionary, restoreDictBtn, 10);
 
         LinearLayout body = ui.card(root, "离线长句增强（可选）");
-        ui.note(body, "可以只选一项，下载后自动启用。");
+        ui.note(body, "可单独下载，完成后自动启用。");
 
         TextView[] n = addPackRow(body, PackSources.NEURAL, () -> {
             if (Cloud.prefs(ui).getBoolean("neural", false)) confirmRemoval("移除句子排序？", () -> changeNeural(null));
@@ -220,7 +219,7 @@ final class PackSettings {
         LinearLayout advanced = new LinearLayout(ui);
         advanced.setOrientation(LinearLayout.VERTICAL);
         advanced.setVisibility(View.GONE);
-        String advancedLabel = "下载线路、本地导入与链接";
+        String advancedLabel = "下载线路与导入";
         TextView advancedToggle = ui.action(advancedLabel + "  ﹀", false, v -> {
             boolean show = advanced.getVisibility() != View.VISIBLE;
             ((TextView)v).setText(advancedLabel + (show ? "  ︿" : "  ﹀"));

@@ -41,10 +41,13 @@ public class MainActivity extends Activity {
     }
     private final android.content.SharedPreferences.OnSharedPreferenceChangeListener neuralWatch=this::onNeuralPrefChanged;
     private void onNeuralPrefChanged(android.content.SharedPreferences p,String k) {
-        if("nine".equals(k) && !isDestroyed() && !isFinishing()){
-            if(home!=null)home.refresh();else syncLayout();
-        }
-        if("neural".equals(k) && !isDestroyed() && !isFinishing()) {
+        if(isDestroyed() || isFinishing())return;
+        if(controls!=null && ("traditional".equals(k) || "oneHand".equals(k) || "clips".equals(k)))
+            controls.syncQuickSettings();
+        if(home!=null && ("nine".equals(k) || "traditional".equals(k) || "language".equals(k)))
+            home.refresh();
+        else if("nine".equals(k))syncLayout();
+        if("neural".equals(k)) {
             if(home!=null) home.models();
             else if(section==PACKS) packUi.refreshNeuralState();
         }
@@ -360,6 +363,7 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if(refreshOffline!=null) refreshOffline.run();
+        if(controls!=null)controls.syncQuickSettings();
         if(section==HOME) {
             getContentResolver().registerContentObserver(Settings.Secure.getUriFor(Settings.Secure.DEFAULT_INPUT_METHOD),false,imeChange);
             getContentResolver().registerContentObserver(Settings.Secure.getUriFor(Settings.Secure.ENABLED_INPUT_METHODS),false,imeChange);
@@ -515,7 +519,7 @@ public class MainActivity extends Activity {
         row.setPadding(dp(2),dp(6),dp(2),dp(6));
         TextView left=label(title,15,textColor,false);
         row.addView(left,new LinearLayout.LayoutParams(0,-2,1));
-        TextView val=label(values[cur[0]]+"  ▾",13,accentColor,true);
+        TextView val=label(values[cur[0]]+" ▾",13,accentColor,true);
         val.setBackground(DialogStyle.pill(tintColor,lineColor,dp(11),0,0));
         val.setPadding(dp(11),dp(7),dp(11),dp(7));
         val.setMaxWidth(Math.max(dp(116),Math.min(dp(200),getResources().getDisplayMetrics().widthPixels/2-dp(30))));
@@ -525,7 +529,7 @@ public class MainActivity extends Activity {
             for(int i=0;i<values.length;i++) menuItems[i]=i==cur[0] ? values[i]+"  ✓" : values[i];
             showDialog(DialogStyle.menu(this,title,menuItems,i->{
                 cur[0]=i;
-                val.setText(values[i]+"  ▾");
+                val.setText(values[i]+" ▾");
                 onPick.accept(i);
             }));
         });
@@ -697,10 +701,13 @@ public class MainActivity extends Activity {
         panel.addView(v,-1,-2);
         return v;
     }
-    void toggle(LinearLayout panel,String text,String key,boolean initial) {
+    Switch toggle(LinearLayout panel,String text,String key,boolean initial) {
         android.content.SharedPreferences p=Cloud.prefs(this);
-        option(panel,text,p.getBoolean(key,initial)).setOnCheckedChangeListener(
-                (v,on)->p.edit().putBoolean(key,on).apply());
+        Switch control=option(panel,text,p.getBoolean(key,initial));
+        control.setOnCheckedChangeListener((v,on)->{
+            if(p.getBoolean(key,initial)!=on)p.edit().putBoolean(key,on).apply();
+        });
+        return control;
     }
 
     int dp(int value) {
@@ -756,38 +763,44 @@ public class MainActivity extends Activity {
         return c.screenWidthDp<360 || c.fontScale>1.15f;
     }
 
-    private TextView[] layoutOptions;
+    private LinearLayout layoutOptions;
     boolean nine(){
         return Cloud.prefs(this).getBoolean("nine",getSharedPreferences("layout",MODE_PRIVATE).getBoolean("nine",false));
     }
     LinearLayout layoutChoice(){
+        layoutOptions=segments(new String[]{"全拼 26 键","九键拼音"},nine()?1:0,index->{
+            boolean want=index==1;
+            Cloud.prefs(this).edit().putBoolean("nine",want).apply();
+            getSharedPreferences("layout",MODE_PRIVATE).edit().putBoolean("nine",want).apply();
+        });
+        return layoutOptions;
+    }
+    void syncLayout(){
+        if(layoutOptions!=null)selectSegment(layoutOptions,nine()?1:0);
+    }
+    LinearLayout segments(String[] labels,int initial,java.util.function.IntConsumer change){
         LinearLayout group=new LinearLayout(this);
         group.setPadding(dp(4),dp(4),dp(4),dp(4));
         group.setBackground(shape(night?0xff22372f:0xffe3efea,17));
-        layoutOptions=new TextView[2];
-        for(int i=0;i<2;i++){
-            boolean want=i==1;
-            TextView button=label(want?"九键拼音":"全拼 26 键",15,textColor,true);
+        for(int i=0;i<labels.length;i++){
+            int index=i;
+            TextView button=label(labels[i],labels.length==2?15:14,textColor,true);
             button.setGravity(Gravity.CENTER);
             button.setMinHeight(dp(48));
             button.setOnClickListener(v->{
-                if(nine()==want)return;
-                Cloud.prefs(this).edit().putBoolean("nine",want).apply();
-                getSharedPreferences("layout",MODE_PRIVATE).edit().putBoolean("nine",want).apply();
-                syncLayout();
+                if(v.isSelected())return;
+                selectSegment(group,index);
+                change.accept(index);
             });
-            group.addView(button,new LinearLayout.LayoutParams(0,-2,1));
-            layoutOptions[i]=button;
+            group.addView(button,new LinearLayout.LayoutParams(0,-1,1));
         }
-        syncLayout();
+        selectSegment(group,initial);
         return group;
     }
-    void syncLayout(){
-        if(layoutOptions==null)return;
-        boolean nine=nine();
-        for(int i=0;i<2;i++){
-            boolean selected=(i==1)==nine;
-            TextView v=layoutOptions[i];
+    void selectSegment(LinearLayout group,int index){
+        for(int i=0;i<group.getChildCount();i++){
+            boolean selected=i==index;
+            TextView v=(TextView)group.getChildAt(i);
             if(v.getBackground()!=null && v.isSelected()==selected)continue;
             v.setSelected(selected);
             v.setTextColor(selected?accentColor:subtleColor);
@@ -837,33 +850,53 @@ public class MainActivity extends Activity {
         LinearLayout box=new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(20),dp(12),dp(20),dp(4));
-        EditText abbr=field("缩写（2–12 位小写字母，如 yx / dz）",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-        EditText text=field("展开文本（如邮箱、地址、常用语）",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-        text.setMinLines(2);
-        box.addView(abbr,-1,dp(48));
+        EditText abbr=field("缩写，如 dz 或 39",InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+        EditText text=field("短语，如收货地址",0);
+        box.addView(abbr,-1,-2);
         box.addView(new View(this),1,dp(10));
         box.addView(text,-1,-2);
-        showDialog(new AlertDialog.Builder(this)
-                .setTitle("新增快捷短语")
-                .setView(box)
-                .setNegativeButton("取消",null)
-                .setPositiveButton("保存",(d,w)->{
-                    String k=abbr.getText().toString().trim().toLowerCase(java.util.Locale.ROOT);
-                    String v=text.getText().toString().trim();
-                    if(!k.matches("[a-z]{2,12}")) { Toast.makeText(this,"缩写需为 2–12 位小写字母",Toast.LENGTH_SHORT).show(); return; }
-                    if(!v.matches("[^\\p{Cc}\\p{Cf}]{1,64}")) {
-                        Toast.makeText(this,"请输入 1～64 字的单行短语",Toast.LENGTH_SHORT).show(); return;
-                    }
-                    if(!store.has(k) && store.length()>=128) {
-                        Toast.makeText(this,"最多保存 128 条短语",Toast.LENGTH_SHORT).show(); return;
-                    }
-                    try {
-                        store.put(k,v);
-                        p.edit().putString("phrases",store.toString()).apply();
-                        Toast.makeText(this,"已保存快捷短语："+k,Toast.LENGTH_SHORT).show();
-                        openPhrasesManager();
-                    } catch(Exception ignored) {}
-                }).create());
+        ScrollView scroll=new ScrollView(this);
+        scroll.addView(box);
+        AlertDialog dialog=new AlertDialog.Builder(this)
+                .setTitle("新增快捷短语").setView(scroll)
+                .setNegativeButton("取消",null).setPositiveButton("保存",null).create();
+        showDialog(dialog);
+        if(!dialog.isShowing())return;
+        // The default AlertDialog action dismisses even when validation fails.
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(button->{
+            String key=abbr.getText().toString().trim().toLowerCase(java.util.Locale.ROOT);
+            String value=text.getText().toString().trim();
+            if(!Profile.validShortcut(key)){
+                abbr.requestFocus();
+                abbr.setError("用 2～32 个字母，或九键数字 2～9");
+                return;
+            }
+            if(!Profile.validPhrase(value)){
+                text.requestFocus();
+                text.setError("请输入 1～64 字的单行短语");
+                return;
+            }
+            if(!store.has(key) && store.length()>=128){
+                abbr.setError("最多保存 128 条短语");
+                return;
+            }
+            Runnable save=()->{
+                try {
+                    store.put(key,value);
+                    p.edit().putString("phrases",store.toString()).apply();
+                    openPhrasesManager();
+                } catch(org.json.JSONException error) {
+                    Toast.makeText(this,"未能保存短语",Toast.LENGTH_SHORT).show();
+                }
+            };
+            if(store.has(key) && !value.equals(store.optString(key))){
+                showDialog(new AlertDialog.Builder(this)
+                        .setTitle("替换「"+key+"」的短语？").setMessage(store.optString(key)+"  →  "+value)
+                        .setNegativeButton("取消",(d,w)->showDialog(dialog))
+                        .setOnCancelListener(d->showDialog(dialog))
+                        .setPositiveButton("替换",(d,w)->save.run()).create());
+            }else save.run();
+        });
     }
     int canvasColor, cardColor, fieldColor, textColor, subtleColor, accentColor, lineColor, tintColor;
     boolean night;

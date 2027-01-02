@@ -2,7 +2,7 @@
 
 [下载 0.4.6](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.4.6-preview) · [版本变化与文件校验](docs/release.md)
 
-Android 8.0 及以上，ARM64。安装 `qingyan-arm64-preview.apk` 即可。内置 v30 大词典。原标准版与 Qwen 离线版沿用同一包名 `org.qingyan.ink` 和签名，直接覆盖通常会保留配置与已装模型。无需卸载。语音模型由你选择后另行下载。
+Android 8.0 及以上，ARM64。安装 `qingyan-arm64-preview.apk` 即可。0.4.6 内置 v30 词典，当前源码构建内置 v31。原标准版与 Qwen 离线版沿用同一包名 `org.qingyan.ink` 和签名，直接覆盖通常会保留配置与已装模型。无需卸载。语音模型由你选择后另行下载。
 
 ## 开始输入
 
@@ -32,10 +32,11 @@ Android 8.0 及以上，ARM64。安装 `qingyan-arm64-preview.apk` 即可。内�
 * 开启万象和「用光标前四个字帮助选词」后，若九键首选是完整匹配的双字词，轻言会给第四、第五位补同码整词。开启个人学习时优先留一个位置给反复点过的搭配，其余位置先保留已有整词，再补常用词。没有额外读取输入框或记录新内容。关闭学习后仍可补词典词。
 * 全拼输入 4 至 16 键时会尝试补一个漏键、去掉误重复字母或邻键擦碰、或交换相邻字母，也会根据触点靠近的键边提供 1 至 2 处邻键备选；4 至 24 键还支持无状态整句空间容错。可在「打字与联想」按组开启双向整句模糊音（平翘舌 `z/zh、c/ch、s/sh`、前后鼻音 `an/ang、en/eng、in/ing`、`n/l`、`f/h`，默认关闭）。拼音破损时，有邻键触点支持的改写或单次漏键、擦碰修复可以升到首选。完整读音和简拼优先保留。开启学习后，可长按候选栏里的中文词置顶或忘记个人记录。
 * 全拼可用 `nue/nve`、`lue/lve` 两种写法，例如 `celue` 和 `celve` 都能打出「策略」。`nu`、`mu`、`lu` 保留原有读音。纠错后选择候选时会检查读音，尽量避免把误触记成偏好。
-* **九键**可试 `64426`、`976`、`9426794`。点前段词只固定这一段，余下按键继续组句。空闲时左栏可上下滑动常用标点，点底部「+」可自定义 1 至 9 个标点（默认 `，。？！…、`）；输入时左栏自动切换为可滚动的拼音选音，「撤音」撤回最后一个音节；点候选栏最右侧的下拉箭头可展开字词，选「单字与前段」可按读音筛选。全拼手动分词也在这里，九键有编码时可直接点 1 键分隔。
-* 在「打字与联想」可开启输入框内预览，默认关闭。英文双击 Shift 锁定大写，再点解除。九键可输入 9434 选择 WiFi，输入 24 选择 AI。九键组词时回车确认首选，点顶栏原始数字可输入数字，空闲时上滑空格输入 0；全拼组词时回车提交原始字母。轻点空格确认首选，横滑空格移动光标。用「改字」替换同码字，点「中/英」切英文，长按「中/英」打开系统输入法切换器。
+* **九键**可试 `64426`、`976`、`9426794`。点前段词只固定这一段，余下按键继续组句。空闲时左栏可上下滑动常用标点，点底部「+」可自定义 1 至 9 个标点（默认 `，。？！…、`）；输入时左栏自动切换为可滚动的拼音选音，「撤音」撤回最后一个音节；点候选栏最右侧的下拉箭头可展开字词，点「单字」或拼音可筛选候选。全拼手动分词也在这里，九键有编码时可直接点 1 键分隔。
+* 在「打字与联想」可开启输入框内预览，默认关闭。英文双击 Shift 锁定大写，再点解除。九键可输入 9434 选择 WiFi，输入 24 选择 AI。九键组词时回车确认首选，拼音旁不再显示编码。需要原始数字时，点候选栏右侧下拉箭头，选「输数字」，空闲时上滑空格输入 0；全拼组词时回车提交原始字母。轻点空格确认首选，横滑空格移动光标。用「改字」替换同码字，点「中/英」切英文，长按「中/英」打开系统输入法切换器。
 * 「键盘外观」可选跟随系统、青玉白、墨玉夜、光核灰、光核深、拟态白、拟态黑、马卡龙。跟随系统时，浅色使用青玉白，深色使用光核深。符号页提供常用、中文、英文、数学、序号、特殊分组。全拼长按底行「123」，九键可直接点「符号」。默认上滑或长按带上标的按键可输入数字或符号，全拼和英文键盘上滑或长按逗号输入对应的句号。
-* 可在「打字与联想」将上标手势改为下滑或关闭，长按仍可用。
+* 可在「打字与联想 → 符号手势」直接切换上滑、下滑或关闭，长按仍可用。
+* 「打字与联想 → 管理快捷短语」支持 2～32 个英文字母或九键数字（2～9），例如用 `dz` 或 `39` 作为地址缩写。两种缩写分别设置，替换同一缩写前需要确认。
 * 九键看错了句子中间的读音？长按顶部拼音，选要改的音节，再从左栏选音。前面的拼音会一起锁定，不会提前上屏。仅适用于能完整对应原始数字、未手动分段的多音节输入。点按拼音后选「全部」可解除锁定。
 * 全拼可在短句中尝试补一个漏掉的字母，正确的完整拼音优先。全拼、九键都尝试修复 4 至 24 键范围内的一处相邻错序，包括跨词错序。九键在完整编码上优先保留原结果。英文模式在未命中词条时提供换位建议，前缀无匹配时还尝试漏键、多键和邻键纠错，点选才替换。表情联想支持口语后缀和同义词，可在「打字与联想」分别开关 Emoji 联想与颜文字表情联想（默认开启），上屏后也可在空闲栏点「接」续写。
 * 「文A 翻译 → AI 一句话定制」（或在主题页快捷进入）支持用自然语言调用已配置大模型生成皮肤配色、翻译人设或快捷短语，严格校验并预览后自动生效，生成的皮肤会自动保存进自定义主题列表（最多 12 套，长按删除）；「更多设置 → 分享设置」支持导入/导出 JSON 配置。默认不导出自定义提示词和短语，始终排除接口密钥、热词、学习记录及剪贴板。详见 [配置示例](AGENTS.md#可分享配置)。
@@ -97,7 +98,7 @@ Paraformer 默认在本机优先识别这些中文词，预览和原稿都会用
 * 「打字与联想」里可分别设置词语、Emoji 和颜文字联想。上屏「哈哈」后可点 😄，点中文联想词则继续联想。最近使用的 16 个表情和 20 个符号只保存在本机，隐私框或关闭学习时不读取、不记录。清空学习与热区记录会一起清除这些历史。
 * 「打字与联想 → 管理快捷短语」使用 2～12 位英文字母缩写，最多 128 条，展开内容限 64 字单行文本。导出含快捷短语的配置前请检查个人信息。
 * 英文句首自动大写，字母或数字后 450 毫秒内连按两次空格可输入句号和空格。邮箱、网址框默认英文并提供常用后缀，不触发这两项自动转换。中文模式在数字后直接输入句号会转为小数点。
-* 可用宽度达到 560 dp 时，26 键默认左右分体（对称布局，默认在左右半区重复中间高频键 `G` 和 `B` 方便双手大拇指盲打，可在「键盘外观」单独关闭重复键或关闭分体）。单手模式优先。可在「键盘外观」独立调整按键和候选字号。
+* 可用宽度达到 560 dp 时，26 键默认左右分体。左右两边都能按 `G` 和 `V`，空格都支持移光标和长按听写。底行左边有符号键，右边有句号键。在「键盘外观」可关闭重复键或关闭分体。竖屏单手模式优先。可在「键盘外观」独立调整按键和候选字号。
 
 ## 键盘显示
 
@@ -159,13 +160,13 @@ Paraformer 默认在本机优先识别这些中文词，预览和原稿都会用
 | `.gram` | 小端 Rime::Grammar/1.0 句内模型，最多 512 MiB | 「移除语法模型」保留词典 |
 | `.safetensors` | 指定版本的 4M 神经重排，单独校验并启用 | 「移除 4M 模型」保留词典和语法 |
 
-**本地导入**可一次选一份词典和一份语法模型。4M 从「词典与增强 → 下载线路、本地导入与链接」单独导入。也可以在文件管理器中选择用轻言打开，确认后导入。部分文件管理器不提供文件名或专用 MIME 类型，此时从首页导入即可。
+**本地导入**可一次选一份词典和一份语法模型。4M 从「词典与增强 → 下载线路与导入」单独导入。也可以在文件管理器中选择用轻言打开，确认后导入。部分文件管理器不提供文件名或专用 MIME 类型，此时从首页导入即可。
 
-**在线下载**在「词典与增强」中一键下载 4M 神经重排或万象简体 LTS 模型；离线语音包请在「语音输入」中单独下载和管理。也可在「词典与增强 → 下载线路、本地导入与链接」中切换下载线路、导入本地 `.qyd` / `.gram` / `.safetensors` 文件，或粘贴 HTTPS 直链（建议填写 64 位 SHA-256 校验值）。手动直链一次下载一个文件，不支持断点续传，进程退出后不会自行重试。
+**在线下载**在「词典与增强」中一键下载 4M 神经重排或万象简体 LTS 模型；离线语音包请在「语音输入」中单独下载和管理。也可在「词典与增强 → 下载线路与导入」中切换下载线路、导入本地 `.qyd` / `.gram` / `.safetensors` 文件，或粘贴 HTTPS 直链（建议填写 64 位 SHA-256 校验值）。手动直链一次下载一个文件，不支持断点续传，进程退出后不会自行重试。
 
 **中文 26 键混输**　不切换键盘，输入 `aishidai` 或 `nadaooffer` 可得到「AI时代」「拿到offer」。`yongai` 先保留「用爱」，也可选「用AI」。`shuax` 先显示「刷新」，也可选「刷X」。[混输组合表](data/en_phrases.tsv)仅匹配完整编码，第三列为 1 时保留已有中文首选。该表独立于中文词典，不参与九键和语音识别。
 
-**内置大词典**　当前源码默认构建 [v30](docs/spoken.md#v30-日常口语和搭配)，共 184,180 个不同词形、184,752 条读音。更新安装包即可使用新词典。后台首次校验后缓存派生索引，复用前核对 APK 文件身份、词典偏移和长度，更新或缓存损坏时重建。若之前安装过旧版外部词典，「词典与增强」页会显示「恢复内置词典」按钮。
+**内置大词典**　当前源码默认构建 [v31](docs/spoken.md#v31-动词搭配)，共 184,461 个不同词形、185,033 条读音。更新安装包即可使用新词典。后台首次校验后缓存派生索引，复用前核对 APK 文件身份、词典偏移和长度，更新或缓存损坏时重建。若之前安装过旧版外部词典，「词典与增强」页会显示「恢复内置词典」按钮。
 
 **预设源**在 [PackSources.java](app/src/main/java/org/qingyan/ink/PackSources.java) 中配置，全部固定 64 位 SHA-256 校验值并支持**官方源 / 国内加速源**切换：「词典与增强」页包含**4M 神经重排（约 4.3 MiB，HuggingFace / `hf-mirror.com`）**与**[万象简体 LTS 模型](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)（约 366 MiB，GitHub / 腾讯 CNB 国内直连 / 加速镜像）**；Paraformer 与 Qwen 只在「语音输入」页按需下载。首次打开应用或键盘不会弹出模型下载窗口。在「词典与增强」可以分别下载，也可以点「一起下载」查看体积再确认。
 
@@ -215,11 +216,11 @@ build/core-test --dictionary local.qyd nihao 64426
 
 ## 构建与验证
 
-构建 APK 会自动获取以下两个固定哈希的基线文件并重建 v30。离线构建可先从 [v0.25.0 附件](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.25.0-preview) 下载 qingyan-large-v4.qyd 和 qingyan-large-v4-NOTICES.txt 到 build/daily，再运行 `python3 tools/large.py build/daily`。脚本校验基线哈希，依次加载 [日常词表](data/large-daily.tsv)、[生活词表](data/large-life.tsv) 、[场景词表](data/large-scenes.tsv) 和 [新词表](data/large-newwords.tsv)，再应用[口语权重](data/large-dialogue.tsv)和[补充词条](data/large-spoken.tsv)。v11 在 QYD1 词条分类字节的高 5 位存放[九键双字词加分](data/large-keypad-v11.tsv)，只在没有上文或锁定读音、独立输入双字词时用于候选显示。v11 补计短消息中被分词拆开的字对和语气词前的双字词，证据少时收紧加分。九键无上文、未选音且有万象时，独立加分明确胜出的双字词跳过 4M。整词平分时仍可重排，拆字组合保留在候选里。有上文时仍由模型结合前文判断。基础词频、原有九键偏移和后续拼句使用的路径分数保持不变。旧词典的这些位为零，仍可导入。v12 和 v13 依次追加[口语审校表](data/large-mined-spoken.tsv)和[现代生活用语](data/large-modern-spoken.tsv)。v14 和 v15 调整九键独立双字词的显示分。v16 追加[日常表达](data/large-everyday-v16.tsv)，v17 追加[餐饮、食材与工具](data/large-kitchen-v17.tsv)，v18 追加[日常生活](data/large-living-v18.tsv)。v19 至 v21 分批追加[生活服务](data/large-services-v19.tsv)、[聊天短回复](data/large-replies-v20.tsv)和[日常搭配](data/large-phrases-v21.tsv)。v22 补[口语搭配](data/large-links-v22.tsv)，v23 补[肉类与川粤菜](data/large-dishes-v23.tsv)，v24 补[日常口语组合和海外生活用语](data/large-conversation-v24.tsv)，v25 补[社交与海外生活](data/large-social-v25.tsv)，v26 补[评论接话和海外生活](data/large-exchange-v26.tsv)，v27 补[评论接话、海外办事和科技表达](data/large-global-v27.tsv)，v28 补[接话与补语](data/large-colloquial-v28.tsv)，v29 补[生活和科技](data/large-routines-v29.tsv)，v30 补[日常搭配](data/large-collocations-v30.tsv)。v16 起均沿用 v15 的九键双字排序表。默认输出 v30、元数据与声明。复现旧版可指定 `--version 5` 至 `--version 29`。JSON 中 added 是相对 v4 的累计增量。
+构建 APK 会自动获取以下两个固定哈希的基线文件并重建 v31。离线构建可先从 [v0.25.0 附件](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.25.0-preview) 下载 qingyan-large-v4.qyd 和 qingyan-large-v4-NOTICES.txt 到 build/daily，再运行 `python3 tools/large.py build/daily`。脚本校验基线哈希，依次加载 [日常词表](data/large-daily.tsv)、[生活词表](data/large-life.tsv) 、[场景词表](data/large-scenes.tsv) 和 [新词表](data/large-newwords.tsv)，再应用[口语权重](data/large-dialogue.tsv)和[补充词条](data/large-spoken.tsv)。v11 在 QYD1 词条分类字节的高 5 位存放[九键双字词加分](data/large-keypad-v11.tsv)，只在没有上文或锁定读音、独立输入双字词时用于候选显示。v11 补计短消息中被分词拆开的字对和语气词前的双字词，证据少时收紧加分。九键无上文、未选音且有万象时，独立加分明确胜出的双字词跳过 4M。整词平分时仍可重排，拆字组合保留在候选里。有上文时仍由模型结合前文判断。基础词频、原有九键偏移和后续拼句使用的路径分数保持不变。旧词典的这些位为零，仍可导入。v12 和 v13 依次追加[口语审校表](data/large-mined-spoken.tsv)和[现代生活用语](data/large-modern-spoken.tsv)。v14 和 v15 调整九键独立双字词的显示分。v16 追加[日常表达](data/large-everyday-v16.tsv)，v17 追加[餐饮、食材与工具](data/large-kitchen-v17.tsv)，v18 追加[日常生活](data/large-living-v18.tsv)。v19 至 v21 分批追加[生活服务](data/large-services-v19.tsv)、[聊天短回复](data/large-replies-v20.tsv)和[日常搭配](data/large-phrases-v21.tsv)。v22 补[口语搭配](data/large-links-v22.tsv)，v23 补[肉类与川粤菜](data/large-dishes-v23.tsv)，v24 补[日常口语组合和海外生活用语](data/large-conversation-v24.tsv)，v25 补[社交与海外生活](data/large-social-v25.tsv)，v26 补[评论接话和海外生活](data/large-exchange-v26.tsv)，v27 补[评论接话、海外办事和科技表达](data/large-global-v27.tsv)，v28 补[接话与补语](data/large-colloquial-v28.tsv)，v29 补[生活和科技](data/large-routines-v29.tsv)，v30 补[日常搭配](data/large-collocations-v30.tsv)。v31 追加[动词搭配](data/large-verbs-v31.tsv)。v16 起均沿用 v15 的九键双字排序表。默认输出 v31、元数据与声明。复现旧版可指定 `--version 5` 至 `--version 30`。JSON 中 added 是相对 v4 的累计增量。
 
 常规构建不需要对话语料。如需复算权重，先运行 `python3 tools/large.py build/daily --version 8`，再运行 `python3 tools/dialogue.py /path/to/lccc_base_train.jsonl.gz`。脚本核对 [LCCC-base 训练集镜像](https://huggingface.co/datasets/silver/lccc/resolve/main/lccc_base_train.jsonl.gz) 和 v8 词典的 SHA-256，只统计匹配已有词条的分词，不使用评测文件。接着运行 `python3 tools/large.py build/daily --version 9`，再用同一份训练集执行 `python3 tools/shortwords.py /path/to/lccc_base_train.jsonl.gz`，再按顺序执行 `python3 tools/large.py build/daily --version 13`、`python3 tools/shortwords.py --v15 /path/to/lccc_base_train.jsonl.gz` 和 `python3 tools/large.py build/daily`。v12 至 v30 的审校流程与校验值见[口语词库](docs/spoken.md)。v11 词典的 SHA-256 为 `2531c918ec062fe1418f6d6d141c3fa7fcd6d44fe25071ad81060924f633b31e`。v9 词典的 SHA-256 为 `60edbb17835e530e86d267d290e790a5b6cd495054d51afe2e5deeabd84458b3`。
 
-运行 `python3 tests/composition.py` 前设置 `QY_4M` 为 4M 模型路径，同时设置 `QY_PAIR_GRAM` 和 `QY_COMPARE_DICTS=build/daily/qingyan-large-v27.qyd:build/daily/qingyan-large-v30.qyd`，可比较两个大词典的整句首选和候选覆盖。通用样本按拼音和目标文字去重，生活专项 life53、scenes60、口语专项 everyday36、餐饮与工具专项 kitchen40、日常对话 living60、生活难词专项 living_terms48、生活服务 services48、口语搭配 links72 和 connect48、餐饮 meals36、口语与海外交流 dialog96 和 abroad48、短语 replies64、社交和海外生活 xchat72、评论接话和海外生活 exchange80、接话和办事 global64、日常连打 spoken64、同码保护样本 spoken_guard12 分开统计。
+运行 `python3 tests/composition.py` 前设置 `QY_4M` 为 4M 模型路径，同时设置 `QY_PAIR_GRAM` 和 `QY_COMPARE_DICTS=build/daily/qingyan-large-v30.qyd:build/daily/qingyan-large-v31.qyd`，可比较两个大词典的整句首选和候选覆盖。通用样本按拼音和目标文字去重，生活专项 life53、scenes60、口语专项 everyday36、餐饮与工具专项 kitchen40、日常对话 living60、生活难词专项 living_terms48、生活服务 services48、口语搭配 links72 和 connect48、餐饮 meals36、口语与海外交流 dialog96 和 abroad48、短语 replies64、社交和海外生活 xchat72、评论接话和海外生活 exchange80、接话和办事 global64、日常连打 spoken64、同码保护样本 spoken_guard12、动词与同码场景 verbs73 分开统计。
 
 增量词条沿用 [MIT 许可](data/licenses/Qingyan-MIT.txt)。
 

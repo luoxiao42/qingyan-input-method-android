@@ -144,7 +144,8 @@ with tempfile.TemporaryDirectory() as folder:
             rows=[]
             special=("life53","scenes60","everyday36","kitchen40","spoken_guard12",
                      "living60","living_terms48","services48",
-                     "links72","connect48","meals36","dialog96","abroad48","replies64","xchat72","exchange80","global64","spoken64")
+                     "links72","connect48","meals36","dialog96","abroad48","replies64","xchat72","exchange80","global64","spoken64",
+                     "verbs73")
             for suite in ("chat40","chat60","daily80","heldout","cases",*special):
                 group=suite if suite in special else "base"
                 for line in Path(f"tests/device/{suite}.txt").read_text().splitlines():
@@ -154,6 +155,11 @@ with tempfile.TemporaryDirectory() as folder:
                     if not (keys.isascii() and keys.isalpha()) or (keys,word) in seen: continue
                     seen.add((keys,word))
                     rows.append(f"{group} {keys} {word}")
+            # Report curated additions separately from independent sentences.
+            # Keep overlaps with the regression sets so every reading is exercised.
+            for word, reading in pack.load(root/"data/large-verbs-v31.tsv"):
+                keys=reading.replace("'", "")
+                rows.append(f"v31-entries {keys} {word}")
             fixtures.write_text("\n".join(rows)+"\n")
             def replay(path):
                 cmd=[*java[:-1],"org.qingyan.ink.DictionaryReplay",table,weights,model,path,fixtures]

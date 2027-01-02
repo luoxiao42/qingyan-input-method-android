@@ -32,14 +32,14 @@ final class SettingsCatalog {
         new Link(SPEAK,"","语音输入","录音 听写 麦克风 说话 语音转文字 豆包 腾讯 混元 DeepSeek 智能整理 完全离线 本机听写 智能纠错 纠错建议 DS纠错 免密钥 不用联网 APIKey Qwen Paraformer 热词 yuyin tingxie voice"),
         new Link(TRANSLATE,"","文A 翻译","翻译语言 跨语种 目标语言 英语 日语 日文 韩语 西班牙语 外语 风格 自定义提示词 prompt Gemini OpenAI DeepSeek 密钥 APIKey 润色 fanyi translate"),
         new Link(PRIVACY,"learning","管理已学词","忘记 删除 词频 学习 个人词库 错词 删词 记住"),
-        new Link(LOOK,"font","键盘和候选字号","字体大小 字号 放大 缩小 看不清 大字 zihao font"),
+        new Link(LOOK,"font","键盘和候选字号","字体大小 键帽字 候选字 字号 放大 缩小 看不清 大字 zihao font"),
         new Link(LOOK,"tools","工具栏快捷键","自定义 图标 常用按钮"),
-        new Link(LOOK,"device","单手与折叠屏","分体 左手 右手 布局"),
+        new Link(LOOK,"device","单手与折叠屏","分体 拆分 双手 重复键 左手 右手 靠左 靠右 布局"),
         new Link(TOUCH,"space","长按空格听写","录音 长按语音 空格语音 预录 开麦 防误触 触发时间"),
         new Link(TOUCH,"feedback","按键动画与气泡","微弹 点击提示 高刷 120Hz 缩小 放大 原尺寸"),
-        new Link(TYPING,"input","拼音与输入习惯","简体 繁体 拼音预览 自动空格 中英 英文加空格 英文空格 标点 成对符号 上滑 下滑 上标 手势 日期 算式 计算"),
+        new Link(TYPING,"input","拼音与输入习惯","简体 繁体 拼音预览 自动空格 中英 英文加空格 英文空格 标点 成对符号 符号手势 滑动 上滑 下滑 上标 手势 标点手势 日期 算式 计算"),
         new Link(TYPING,"predict","词语和表情联想","颜文字 emoji 推荐 表情包 表情联想"),
-        new Link(TYPING,"phrases","快捷短语","缩写 短句 文本替换 自定义 常用语"),
+        new Link(TYPING,"phrases","快捷短语","缩写 九键短语 短句 文本替换 自定义 常用语"),
         new Link(TYPING,"fuzzy","模糊音","平翘舌 前后鼻音 n/l f/h"),
         new Link(TRANSLATE,"reply","怎么回与 AI 定制","生成皮肤 一句话定制 AI回复 润色"),
         new Link(PRIVACY,"clip","剪贴板与验证码","剪切板 复制 粘贴 历史 clipboard jiantieban 短信 手机号 单号 链接"),
@@ -48,7 +48,7 @@ final class SettingsCatalog {
         new Link(PRIVACY,"clear","清空学习记录","清理记录 清空记录"),
         new Link(PACKS,"","词典与增强","词库 下载 导入 模型 万象 cidian ciku dictionary 4M 选词 长句 语法 镜像 线路 词库下载"),
         new Link(MORE,"profile","导入和分享设置","配置 导出 备份 JSON"),
-        new Link(MORE,"help","启用、切换和使用技巧","怎么用 切回原来的键盘 换回原键盘 切换输入法 教程 帮助 版本")
+        new Link(MORE,"help","启用、切换和使用技巧","怎么用 输数字 原始数字 九键数字 句号 切回原来的键盘 换回原键盘 切换输入法 教程 帮助 版本")
     };
     private static String normalize(String text){
         return text.trim().toLowerCase(Locale.ROOT).replace(" ","");

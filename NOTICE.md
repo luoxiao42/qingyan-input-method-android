@@ -34,6 +34,8 @@ v12 的[口语审校表](data/large-mined-spoken.tsv)使用 LCCC-base、[CrossWO
 
 [v19 生活服务](data/large-services-v19.tsv)、[v20 聊天短回复](data/large-replies-v20.tsv)和 [v21 日常搭配](data/large-phrases-v21.tsv)的原创部分沿用[轻言词表 MIT 许可](data/licenses/Qingyan-MIT.txt)。选词参考 v12 已列的 LCCC-base、CrossWOZ、KdConv 训练集的汇总统计，沿用已有拼音数据并校读多音字。使用编辑分，未附带原始对话或个人输入记录。
 
+[v31 动词搭配](data/large-verbs-v31.tsv)的原创部分适用[轻言词表 MIT 许可](data/licenses/Qingyan-MIT.txt)。参考 v12 已列明的 LCCC-base、CrossWOZ、KdConv 训练集汇总统计，结合人工选词、读音复核与编辑分，不分发对话原文。
+
 [v28 接话与补语](data/large-colloquial-v28.tsv)、[v29 生活和科技](data/large-routines-v29.tsv)、[v30 日常搭配](data/large-collocations-v30.tsv)的原创部分适用[轻言词表 MIT 许可](data/licenses/Qingyan-MIT.txt)。根据用户提供的 Gemini、Grok 候选和编辑补充选编，使用轻言编辑分。构建和安装包均不包含原始压缩包、社交帖子或上下文统计表。
 
 [v25 社交与海外生活](data/large-social-v25.tsv)、[v26 评论接话和海外生活](data/large-exchange-v26.tsv)、[v27 评论接话、海外办事和科技表达](data/large-global-v27.tsv)和[26 键混输组合](data/en_phrases.tsv)的原创部分适用[轻言词表 MIT 许可](data/licenses/Qingyan-MIT.txt)。根据用户提供的 X 短语汇总和日常使用场景选编，读音、分值和显示优先级由轻言整理。未打包原帖、帐号或来源统计。

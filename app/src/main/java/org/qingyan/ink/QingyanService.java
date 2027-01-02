@@ -1472,6 +1472,8 @@ public final class QingyanService extends InputMethodService {
                         (nine && ranked!=null && items.length>0 && ranked.wholeWord(items[0]));
                 items=RepairPolicy.merge(nine,raw,pending.hints(),items,repair,repairMargin,
                         protect,ranked!=null && ranked.joint,ranked!=null && ranked.collapsed);
+            } else if(!nine && !pending.moving() && raw.length()>=2 && raw.length()<=4) {
+                items=RepairPolicy.shortNeighbor(raw,pending.hints(),items,session::singleTop);
             }
             if(ranked!=null && ranked.pool!=null && repair!=null && items.length>=2 &&
                     items[0].equals(repair[0])) items=ranked.pool.extend(items);

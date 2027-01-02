@@ -69,7 +69,9 @@ final class DeckPanels {
             tile(kb, header, labels[i], mode == i, () -> kb.openPanel(page));
         }
         if (mode == 2) tile(kb, header, "⌫", false, () -> ime.key("delete")).setContentDescription("删除");
-        tile(kb, header, "返回", false, kb::closePanel);
+        TextView close=kb.toolIcon(KeyArt.CLOSE,"返回键盘",theme.muted);
+        kb.orderedTap(close,v->kb.closePanel());
+        header.addView(close,kb.dp(44),-1);
         deck.addView(new View(ime), 1, kb.dp(3));
 
         if (mode == 0) {
@@ -109,6 +111,22 @@ final class DeckPanels {
         });
         row.addView(button, new LayoutParams(0, -1, 1));
         return button;
+    }
+
+    private static void clipAction(Keyboard kb,LinearLayout row,int icon,String label,boolean selected,Runnable action){
+        Appearance theme=kb.theme;
+        TextView button=kb.toolIcon(icon,label,selected?theme.accent:theme.muted);
+        button.setContentDescription(label);
+        button.setSelected(selected);
+        button.setBackground(new InsetDrawable(
+                kb.pillState(selected?theme.accentSoft:theme.paper,theme.active,9,theme.divider),kb.dp(2)));
+        button.setOnClickListener(v->{
+            if(!kb.ime.toolsAllowed()){kb.closePanel();return;}
+            KeyGrid.feedback(v);
+            action.run();
+            kb.openPanel(1);
+        });
+        row.addView(button,kb.dp(46),-1);
     }
 
     private static void shortcut(Keyboard kb, LinearLayout row, int glyph, String label, Runnable run) {
@@ -347,13 +365,13 @@ final class DeckPanels {
         int rowH = kb.dp(46);
         boolean hasAi = Cloud.prefs(ime).contains("secret");
         if (hasAi) {
-            tile(kb, row(kb, list, rowH), "AI 怎么回 · 读取当前剪贴板", true, () -> {
+            tile(kb, row(kb, list, rowH), "怎么回 · 读取剪贴板", true, () -> {
                 kb.closePanel();
                 ime.openAiReplyFromClipboard();
             });
         }
         if (!ime.historyEnabled()) {
-            tile(kb, row(kb, list, rowH), "开启本机历史 · 仅保留最近 12 条", false, () -> {
+            tile(kb, row(kb, list, rowH), "开启临时历史 · 最近 12 条", false, () -> {
                 Cloud.prefs(ime).edit().putBoolean("clips", true).apply();
                 kb.openPanel(1);
             });
@@ -375,14 +393,8 @@ final class DeckPanels {
                     replyBtn.setLayoutParams(new LayoutParams(kb.dp(60), -1));
                 }
                 boolean pinned = ime.clips.pinned(item);
-                tile(kb, r, pinned ? "取消" : "置顶", pinned, () -> {
-                    ime.clips.pin(item);
-                    kb.openPanel(1);
-                }).setLayoutParams(new LayoutParams(kb.dp(50), -1));
-                tile(kb, r, "删", false, () -> {
-                    ime.clips.remove(item);
-                    kb.openPanel(1);
-                }).setLayoutParams(new LayoutParams(kb.dp(40), -1));
+                clipAction(kb,r,KeyArt.PIN,pinned?"取消置顶":"置顶",pinned,()->ime.clips.pin(item));
+                clipAction(kb,r,KeyArt.TRASH,"删除记录",false,()->ime.clips.remove(item));
             }
             if (items.length > 0) tile(kb, row(kb, list, rowH), "清空历史", false, () -> {
                 android.app.AlertDialog d = new android.app.AlertDialog.Builder(ime)

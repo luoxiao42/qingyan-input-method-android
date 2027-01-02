@@ -347,6 +347,37 @@ Java_org_qingyan_ink_Session_lookupTop(JNIEnv* env, jclass, jlong handle, jboole
     return nullptr;
 }
 
+// Allocation-free O(1) lookup for a single-syllable top Han char and its dictionary weight.
+// Returns (weight << 16) | utf16_han, or 0 if no single-character entry matches.
+extern "C" JNIEXPORT jint JNICALL
+Java_org_qingyan_ink_Session_singleTop(JNIEnv* env, jclass, jlong handle, jstring raw) {
+    auto* session=get(handle);
+    if (!session || !raw || !session->words.ready()) return 0;
+    const int size = env->GetStringLength(raw);
+    if (size < 1 || size > 6) return 0;
+    jchar buf[6];
+    env->GetStringRegion(raw, 0, size, buf);
+    if (env->ExceptionCheck()) return 0;
+    const Trie& index = session->words.dictionary(Layout::Letters);
+    unsigned node = 0;
+    for (int i = 0; i < size; ++i) {
+        if (buf[i] < 'a' || buf[i] > 'z') return 0;
+        node = index.step(node, char(buf[i]));
+        if (!node) return 0;
+    }
+    const Node& n = index.nodes[node];
+    for (unsigned j=0; j<n.exact; ++j) {
+        Word w=session->words.entry(index.ids[n.ids+j]);
+        if (w.count != 1) continue;
+        jchar han[1];
+        size_t bytes=strnlen(w.text,5);
+        if (bytes==5 || utf16(w.text,bytes,han,1)!=1 ||
+            han[0]<0x4e00 || han[0]>0x9fff) return 0;
+        return (static_cast<jint>(w.weight) << 16) | static_cast<jint>(han[0]);
+    }
+    return 0;
+}
+
 extern "C" JNIEXPORT jboolean JNICALL
 Java_org_qingyan_ink_Session_moreThan(JNIEnv*, jclass, jlong handle, jint count) {
     auto* session = get(handle);

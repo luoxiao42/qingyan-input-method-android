@@ -24,7 +24,7 @@ Typing and cloud ASR require no model downloads. For offline speech, open **语�
 
 For manual installation, download [Qingyan’s 1.7B GGUF](https://github.com/luoxiao42/qingyan-input-method-android/releases/download/qwen17-v1/qingyan-qwen3-asr-1.7b-zh-en-v1.gguf), select **1.7B → 备用线路与本地导入** and choose the file. [Mirrors and verification](offline-asr/qwen/README.md#mirrors) · [Model license and changes](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/qwen17-v1)
 
-Open 轻言, tap **去系统设置开启** to enable the keyboard, then **选择轻言输入法** to select it. The APK includes [dictionary v30](docs/spoken.md#v30-日常口语和搭配) with **184,180 distinct Chinese words and phrases**. Dictionary v30 added 3,569 expressions for conversations, daily life abroad and technology. Speech models are separate downloads or imports.
+Open 轻言, tap **去系统设置开启** to enable the keyboard, then **选择轻言输入法** to select it. The 0.4.6 release includes dictionary v30. Builds from this source use [dictionary v31](docs/spoken.md#v31-动词搭配) with **184,461 distinct Chinese words and phrases**, including 281 new everyday verb phrases and public names. Speech models are separate downloads or imports.
 
 For longer T9 input, a touch near the edge of a key and strong grammar evidence can move a correction to the first position. The original candidate stays available. Chinese QWERTY supports 288 mixed Chinese-English phrases. Type `yongclaudecode` to get 用Claude Code without switching keyboards.
 
