@@ -1,8 +1,8 @@
-# 轻言使用与构建手册 · 0.4.6 预览版
+# 轻言使用与构建手册 · 0.4.7 预览版
 
-[下载 0.4.6](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.4.6-preview) · [版本变化与文件校验](docs/release.md)
+[下载 0.4.7](https://github.com/luoxiao42/qingyan-input-method-android/releases/tag/v0.4.7-preview) · [版本变化与文件校验](docs/release.md)
 
-Android 8.0 及以上，ARM64。安装 `qingyan-arm64-preview.apk` 即可。0.4.6 内置 v30 词典，当前源码构建内置 v31。原标准版与 Qwen 离线版沿用同一包名 `org.qingyan.ink` 和签名，直接覆盖通常会保留配置与已装模型。无需卸载。语音模型由你选择后另行下载。
+Android 8.0 及以上，ARM64。安装 `qingyan-arm64-preview.apk` 即可。内置 v31 大词典。原标准版与 Qwen 离线版沿用同一包名 `org.qingyan.ink` 和签名，直接覆盖通常会保留配置与已装模型。无需卸载。语音模型由你选择后另行下载。
 
 ## 开始输入
 
